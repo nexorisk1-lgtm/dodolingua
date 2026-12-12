@@ -26,7 +26,18 @@ export async function updateSession(request: NextRequest) {
     }
   )
 
-  const { data: { user } } = await supabase.auth.getUser()
+  // v10.0.1 — Si Supabase ne répond pas (base en pause, panne), on ne bloque
+  // pas toute l'app : au bout de 4 s on continue comme « non connecté ».
+  let user: { id: string } | null = null
+  try {
+    const res = await Promise.race([
+      supabase.auth.getUser(),
+      new Promise<null>(resolve => setTimeout(() => resolve(null), 4000)),
+    ])
+    user = res ? res.data.user : null
+  } catch {
+    user = null
+  }
 
   // Routes privées
   const path = request.nextUrl.pathname
