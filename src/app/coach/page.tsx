@@ -730,7 +730,7 @@ export default function TutorPage() {
               <button onClick={tryPhrase} disabled={drillTry?.state === 'listening'}
                 className={`w-24 h-24 rounded-full text-white text-4xl shadow-lg ${drillTry?.state === 'listening' ? 'bg-warn animate-pulse' : 'bg-primary-700 animate-breath'}`}
                 aria-label="Répéter la phrase">🎤</button>
-              <div className="text-sm text-muted">{drillTry?.state === 'listening' ? 'Parle maintenant…' : 'Touche et répète la phrase'}</div>
+              <div className="text-sm text-muted">{drillTry?.state === 'listening' ? 'Parle maintenant…' : 'Touche 🎤 et répète'}</div>
             </div>
 
             {drillTry?.state === 'done' && (
@@ -739,8 +739,8 @@ export default function TutorPage() {
                 {drillTry.heard && (drillTry.score || 0) < PASS_SCORE && <div className="text-xs font-normal text-muted mt-1">J&apos;ai entendu : « {drillTry.heard} »</div>}
               </div>
             )}
-            {drillTry?.state === 'done' && (drillTry.score || 0) < PASS_SCORE && (
-              <button onClick={() => nextPhrase(drillTry.score || 0)} className="w-full text-sm text-muted underline">Passer à la phrase suivante ›</button>
+            {drillTry?.state !== 'listening' && (
+              <button onClick={() => nextPhrase(drillTry?.score || 0)} className="w-full text-sm text-muted underline">Passer ›</button>
             )}
           </div>
         )}
