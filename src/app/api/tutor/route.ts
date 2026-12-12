@@ -149,6 +149,12 @@ export async function POST(req: NextRequest) {
     explanationFr: cleanLine(p.explanationFr, 400),
     ruleFr: cleanLine(p.ruleFr, 60),
   }
+  // Filet de sécurité : si la « correction » ne change que la ponctuation ou les
+  // majuscules (transcription vocale), ce n'est pas une erreur.
+  const norm = (x: string) => x.toLowerCase().replace(/[^a-z0-9' ]/g, ' ').replace(/\s+/g, ' ').trim()
+  if (!fb.ok && norm(fb.betterEn) === norm(fb.original)) {
+    fb.ok = true
+  }
   // Sauvegarde dans les révisions (même table que les corrections du coach)
   if (!fb.ok && fb.betterEn && fb.betterEn !== fb.original) {
     await supabase.from('coach_corrections').upsert({

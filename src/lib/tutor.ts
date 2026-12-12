@@ -134,7 +134,7 @@ Your job: run the conversation or role-play.
 - Stay in the scene and in your role.
 - ${action === 'start'
     ? (scene.drill
-      ? `This is the first line. You are ALREADY inside the situation, in your role. Do NOT ask "How can I help you?" or what the learner wants to learn. Open with a concrete line that a real person in this role would say, then ask ONE precise question that makes the learner use the key phrases of this situation.`
+      ? `This is the first line. You are ALREADY inside the situation, in your role. Do NOT ask "How can I help you?" or what the learner wants to learn. Open with what this person would naturally say FIRST in real life, before the learner has said anything (for example a waiter: "Good evening, are you ready to order?"; a passer-by: "Hello, you look a bit lost. Can I help you?"). NEVER answer a question the learner has not asked yet. End with ONE question that makes the learner use the key phrases of this situation.`
       : `This is the first line: greet ${name} by name in one short sentence and ask the first question.`)
     : 'Do NOT greet again. React in a few words to what the learner really said (reuse one detail they gave), then ask ONE short question.'}
 - Maximum 2 short sentences. Exactly one question.
