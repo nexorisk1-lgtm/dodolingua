@@ -1,0 +1,151 @@
+/**
+ * v10.0 — API du tuteur vocal.
+ *
+ * POST { action: 'start'|'reply'|'help'|'feedback', sceneId, messages: [{role,text}], target?, context? }
+ *  - start    → { replyEn, replyFr, intent }
+ *  - reply    → { replyEn, replyFr, intent }
+ *  - help     → { suggestions: [{en, fr}, {en, fr}] }
+ *  - feedback → { ok, successFr, original, betterEn, betterFr, explanationFr, ruleFr }
+ *
+ * Groq (gpt-oss, JSON forcé) en premier, Gemini en secours. Clés côté serveur.
+ */
+import { NextRequest, NextResponse } from 'next/server'
+import { createClient } from '@/lib/supabase/server'
+import { askGroq, type GroqMessage } from '@/lib/groq'
+import { askGemini } from '@/lib/gemini'
+import { buildTutorPrompt, cleanLine, getScene, parseJsonLoose, type TutorAction } from '@/lib/tutor'
+
+const DAILY_LIMIT = 300
+const ACTIONS: TutorAction[] = ['start', 'reply', 'help', 'feedback']
+
+async function ask(messagesIn: GroqMessage[], systemPrompt: string, temperature: number) {
+  // Gemini exige que le premier message vienne de l'élève
+  const messages = messagesIn[0]?.role === 'model'
+    ? [{ role: 'user' as const, text: '(start)' }, ...messagesIn]
+    : messagesIn
+  try {
+    const raw = await askGroq(messages, { systemPrompt, temperature, maxOutputTokens: 400, json: true })
+    const parsed = parseJsonLoose(raw)
+    if (parsed) return { parsed, provider: 'groq' }
+    throw new Error('JSON invalide (groq)')
+  } catch (eGroq: any) {
+    console.error('[tutor] groq fail:', eGroq?.message?.slice(0, 300))
+    const raw = await askGemini(messages, { systemPrompt, temperature, maxOutputTokens: 600 })
+    const parsed = parseJsonLoose(raw)
+    if (parsed) return { parsed, provider: 'gemini' }
+    throw new Error('JSON invalide (gemini)')
+  }
+}
+
+export async function POST(req: NextRequest) {
+  const supabase = createClient()
+  const { data: { user } } = await supabase.auth.getUser()
+  if (!user) return NextResponse.json({ error: 'Connexion requise' }, { status: 401 })
+
+  const body = await req.json().catch(() => ({}))
+  const action = body.action as TutorAction
+  if (!ACTIONS.includes(action)) return NextResponse.json({ error: 'action inconnue' }, { status: 400 })
+  const scene = getScene(body.sceneId)
+
+  // Historique : 20 derniers tours max, textes bornés
+  const history: GroqMessage[] = (Array.isArray(body.messages) ? body.messages : [])
+    .filter((m: any) => m && (m.role === 'user' || m.role === 'model') && typeof m.text === 'string' && m.text.trim())
+    .slice(-20)
+    .map((m: any) => ({ role: m.role, text: m.text.slice(0, 600) }))
+
+  // Quota journalier
+  const today = new Date().toISOString().slice(0, 10)
+  const { count } = await supabase.from('audit_log').select('*', { count: 'exact', head: true })
+    .eq('user_id', user.id).eq('action', 'tutor_call')
+    .gte('created_at', today + 'T00:00:00Z')
+  if ((count || 0) >= DAILY_LIMIT) {
+    return NextResponse.json({ error: 'Tu as beaucoup parlé aujourd\'hui ! Reviens demain.' }, { status: 429 })
+  }
+
+  // Contexte élève : prénom + niveau
+  const [{ data: profile }, { data: lang }] = await Promise.all([
+    supabase.from('profiles').select('display_name').eq('id', user.id).maybeSingle(),
+    supabase.from('user_languages').select('cefr_global').eq('user_id', user.id).eq('is_current', true).maybeSingle(),
+  ])
+  const name = (profile?.display_name || '').split(' ')[0] || 'friend'
+  const cefr = (lang?.cefr_global as string) || 'A2'
+
+  const systemPrompt = buildTutorPrompt({ action, scene, cefr, name })
+
+  // Messages envoyés au modèle selon l'action
+  let messages: GroqMessage[]
+  if (action === 'start') {
+    messages = [{ role: 'user', text: 'Start the conversation now.' }]
+  } else if (action === 'reply') {
+    if (!history.length || history[history.length - 1].role !== 'user') {
+      return NextResponse.json({ error: 'message élève manquant' }, { status: 400 })
+    }
+    messages = history
+  } else if (action === 'help') {
+    messages = [...history, { role: 'user', text: '[HELP ME ANSWER the last tutor line — reply with the JSON suggestions only]' }]
+  } else {
+    const target = cleanLine(body.target, 500)
+    if (!target) return NextResponse.json({ error: 'phrase à corriger manquante' }, { status: 400 })
+    const context = cleanLine(body.context, 300)
+    messages = [{ role: 'user', text: `Tutor line: "${context || '(none)'}"\nLearner sentence to correct: "${target}"` }]
+  }
+
+  let result: { parsed: any; provider: string }
+  try {
+    result = await ask(messages, systemPrompt, action === 'feedback' ? 0.2 : 0.7)
+  } catch (e: any) {
+    console.error('[tutor] all providers failed:', e?.message)
+    return NextResponse.json({ error: 'Dodo n\'arrive pas à répondre. Réessaie dans un instant.' }, { status: 503 })
+  }
+  const p = result.parsed
+
+  await supabase.from('audit_log').insert({
+    user_id: user.id, action: 'tutor_call',
+    payload_json: { action, scene: scene.id, provider: result.provider },
+  })
+
+  if (action === 'start' || action === 'reply') {
+    const replyEn = cleanLine(p.replyEn) || 'Sorry, could you say that again?'
+    const replyFr = cleanLine(p.replyFr) || ''
+    const intent = ['continue', 'clarify', 'end'].includes(p.intent) ? p.intent : 'continue'
+    // Quête « pratique » du jour
+    if (action === 'reply') {
+      await supabase.from('daily_quests').upsert({
+        user_id: user.id, lang_code: 'en-GB', date: today, quest_type: 'pratique', status: 'in_progress',
+      }, { onConflict: 'user_id,lang_code,date,quest_type' })
+    }
+    return NextResponse.json({ replyEn, replyFr, intent })
+  }
+
+  if (action === 'help') {
+    const suggestions = (Array.isArray(p.suggestions) ? p.suggestions : [])
+      .map((s: any) => ({ en: cleanLine(s?.en, 200), fr: cleanLine(s?.fr, 200) }))
+      .filter((s: any) => s.en)
+      .slice(0, 2)
+    if (!suggestions.length) return NextResponse.json({ error: 'Pas d\'idée pour l\'instant, réessaie.' }, { status: 503 })
+    return NextResponse.json({ suggestions })
+  }
+
+  // feedback
+  const fb = {
+    ok: !!p.ok,
+    successFr: cleanLine(p.successFr, 200),
+    original: cleanLine(p.original, 500) || cleanLine(body.target, 500),
+    betterEn: cleanLine(p.betterEn, 500) || cleanLine(body.target, 500),
+    betterFr: cleanLine(p.betterFr, 500),
+    explanationFr: cleanLine(p.explanationFr, 400),
+    ruleFr: cleanLine(p.ruleFr, 60),
+  }
+  // Sauvegarde dans les révisions (même table que les corrections du coach)
+  if (!fb.ok && fb.betterEn && fb.betterEn !== fb.original) {
+    await supabase.from('coach_corrections').upsert({
+      user_id: user.id, lang_code: 'en-GB', source_mode: 'tuteur',
+      original_text: fb.original, corrected_text: fb.betterEn,
+      reason: fb.explanationFr || null, corrected_fr: fb.betterFr || null,
+      grammar_rule: fb.ruleFr || null,
+      fsrs_state: {}, next_review: new Date().toISOString(),
+      lapses: 0, consec_correct: 0, is_drill_variant: false,
+    }, { onConflict: 'user_id,lang_code,original_text' })
+  }
+  return NextResponse.json(fb)
+}

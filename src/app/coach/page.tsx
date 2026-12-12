@@ -1,497 +1,508 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
-import { Container } from '@/components/ui/Container'
-import { Card } from '@/components/ui/Card'
-import { Button } from '@/components/ui/Button'
-import { createClient } from '@/lib/supabase/client'
-import { speak } from '@/components/games/utils'
-import { PronunciationBadge, extractWordScores, type WordScore } from '@/components/coach/PronunciationBadge'
-import type { CoachMode } from '@/types/database'
-
 /**
- * v3 — Refonte coach speaking
+ * v10.0 — Tuteur vocal Dodo (refonte complète du coach, inspiration Praktika).
  *
- * Lot 1 (étanchéité) : un fil de messages PAR mode. Switcher de mode = changer
- *   d'onglet et de fil ; aucun mélange entre Libre / Tuteur / Ami.
- * Lot 2 (anti-boucle) : le micro est explicitement arrêté avant TTS et redémarre
- *   300 ms après la fin du TTS si la voix est ON. speak() expose maintenant
- *   onstart / onend pour cela.
- * Lot 3 (3 états) : machine d'état explicite — 'idle' | 'listening' | 'thinking'
- *   | 'speaking'. Bandeau visible en haut. Mic désactivé pendant 'thinking' et
- *   'speaking'.
+ * Boucle : choisir une scène → Dodo parle → l'élève parle (micro) → Dodo relance
+ * sur ce qui a été dit. À tout moment :
+ *  - 🇫🇷 sur une bulle de Dodo : traduction affichée ET lue en français,
+ *  - 💡 « Aide-moi » : 2 phrases possibles, chacune lisible à voix haute,
+ *  - ✏️ « Corrige-moi » sur sa propre bulle : 1 réussite, 1 correction, explication
+ *    FR lue à voix haute, puis « Écouter » et « Répéter » (score de répétition).
  *
- * v3 — 6 axes benchmarkés (sources : ELSA, Praktika, Langua, Babbel, Loora) :
- *  - Axe 1 (ELSA) : surlignage prononciation vert/jaune/rouge → PronunciationBadge
- *      affiché sur les messages utilisateur en mode "speaking_pur".
- *  - Axe 2 (Praktika) : bouton 💡 "Voir correction" sur chaque message utilisateur
- *      en mode Tuteur. PAS de correction automatique. Appelle /api/coach/correct.
- *  - Axe 3 (déjà couvert par Lot 1) : isolation des fils par mode.
- *  - Axe 4 (Babbel) : "breathing cue" — animation pulse-soft sur le bouton micro
- *      à l'état idle (CSS .animate-breath).
- *  - Axe 5 : espace de discussion libre TOUJOURS disponible (onglet "Libre" en
- *      premier, jamais retiré).
- *  - Axe 9 (Pimsleur/ELSA) : mode Coach speaking pur + bouton 🔁 Refaire pour
- *      répéter et comparer le score.
+ * Accessibilité orale (public qui ne lit pas) : chaque carte, consigne et
+ * correction est lisible à voix haute ; le texte reste un complément.
+ * Le clavier n'est qu'une solution de secours.
  */
 
-interface Msg {
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { Container } from '@/components/ui/Container'
+import { Mascot } from '@/components/Mascot'
+import { speak, stopSpeaking, recognizeSpeech } from '@/components/games/utils'
+import { TUTOR_SCENES, type TutorScene } from '@/lib/tutor'
+
+type Status = 'idle' | 'listening' | 'thinking' | 'speaking'
+
+interface Feedback {
+  ok: boolean
+  successFr: string
+  original: string
+  betterEn: string
+  betterFr: string
+  explanationFr: string
+  ruleFr: string
+}
+
+interface Turn {
+  id: string
   role: 'user' | 'model'
-  text: string
-  /** v3 axe 1 — scores de prononciation par mot (mode speaking_pur uniquement) */
-  wordScores?: WordScore[]
-  /** v3 axe 2 — correction à la demande pour les messages user en mode Tuteur */
-  correction?: { state: 'loading' | 'ready' | 'error'; text?: string }
-}
-
-// 'auto' = pas d'override (le serveur choisit selon les goals de l'utilisateur)
-type ModeKey = 'auto' | CoachMode
-type CoachState = 'idle' | 'listening' | 'thinking' | 'speaking'
-
-// Modes obligatoires v3 (validés avec Raïssa) — toujours présents quels que soient les goals
-const MANDATORY_MODES: CoachMode[] = ['professeur', 'speaking_pur']
-
-const MODE_LABELS: Record<CoachMode, string> = {
-  conversationnel: '💬 Ami',
-  hybride: '🎯 Hybride',
-  professeur: '🎓 Tuteur',
-  business: '💼 Business',
-  guide: '✈️ Guide',
-  expert_grc: '🛡️ GRC',
-  culturel: '🎉 Culturel',
-  speaking_pur: '🎙️ Speaking pur',
-}
-
-const STATE_BADGE: Record<CoachState, { label: string; cls: string }> = {
-  idle:      { label: '○ Prêt',          cls: 'bg-gray-100 text-gray-600' },
-  listening: { label: '🎤 Écoute',       cls: 'bg-blue-100 text-blue-700 animate-pulse' },
-  thinking:  { label: '⏳ Réfléchit…',   cls: 'bg-amber-100 text-amber-700' },
-  speaking:  { label: '🔊 Parle',         cls: 'bg-emerald-100 text-emerald-700' },
+  en: string
+  fr?: string
+  showFr?: boolean
+  fb?: { state: 'loading' | 'ready' | 'error'; data?: Feedback; error?: string }
+  repeat?: { state: 'listening' | 'done'; score?: number; heard?: string }
 }
 
 declare global {
-  interface Window {
-    webkitSpeechRecognition?: any
-    SpeechRecognition?: any
-  }
+  interface Window { webkitSpeechRecognition?: any; SpeechRecognition?: any }
 }
 
-/** v1.3 — Ponctuation basique sur transcripts STT bruts. */
-function addBasicPunctuation(raw: string): string {
-  const trimmed = raw.trim()
-  if (!trimmed) return ''
-  let out = trimmed.charAt(0).toUpperCase() + trimmed.slice(1)
-  const startsWithQuestion = /^(who|what|when|where|why|how|do|does|did|can|could|is|are|am|will|would|should|may|might)\b/i.test(trimmed)
+const STATUS_UI: Record<Status, { label: string; cls: string; pose: 'idle' | 'happy' | 'study' | 'listen' }> = {
+  idle:      { label: 'À toi de parler', cls: 'bg-emerald-100 text-emerald-800', pose: 'idle' },
+  listening: { label: 'Je t\'écoute…',     cls: 'bg-blue-100 text-blue-800 animate-pulse', pose: 'listen' },
+  thinking:  { label: 'Dodo réfléchit…',  cls: 'bg-amber-100 text-amber-800', pose: 'study' },
+  speaking:  { label: 'Dodo parle',        cls: 'bg-primary-100 text-primary-900', pose: 'happy' },
+}
+
+let turnSeq = 0
+const newId = () => `t${Date.now()}_${turnSeq++}`
+
+function punctuate(raw: string): string {
+  const t = raw.trim()
+  if (!t) return ''
+  let out = t.charAt(0).toUpperCase() + t.slice(1)
   if (!/[.!?]$/.test(out)) {
-    out += startsWithQuestion ? '?' : '.'
+    out += /^(who|what|when|where|why|how|do|does|did|can|could|is|are|am|will|would|should)\b/i.test(t) ? '?' : '.'
   }
   return out
 }
 
-export default function CoachPage() {
-  // Lot 1 — un fil par mode
-  const [threads, setThreads] = useState<Partial<Record<ModeKey, Msg[]>>>({ auto: [] })
-  const [activeKey, setActiveKey] = useState<ModeKey>('auto')
-
-  const [val, setVal] = useState('')
-  const [activeModes, setActiveModes] = useState<CoachMode[]>([])
-  const [voiceName, setVoiceName] = useState<string | null>(null)
-  const [voiceOn, setVoiceOn] = useState(true)
-
-  const [state, setState] = useState<CoachState>('idle')
+export default function TutorPage() {
+  const [scene, setScene] = useState<TutorScene | null>(null)
+  const [turns, setTurns] = useState<Turn[]>([])
+  const [status, setStatus] = useState<Status>('idle')
   const [error, setError] = useState<string | null>(null)
+  const [interim, setInterim] = useState('')
+  const [voiceOn, setVoiceOn] = useState(true)
+  const [keyboard, setKeyboard] = useState(false)
+  const [draft, setDraft] = useState('')
+  const [help, setHelp] = useState<{ state: 'loading' | 'ready' | 'error'; items?: { en: string; fr: string }[] } | null>(null)
 
-  const scrollRef = useRef<HTMLDivElement>(null)
+  const turnsRef = useRef<Turn[]>([])
+  turnsRef.current = turns
   const recRef = useRef<any>(null)
-  const ttsActiveRef = useRef(false)
-  // v3 axe 1 — pour capter le score de confidence du dernier résultat STT
-  const lastConfidenceRef = useRef<number>(0)
+  const cancelRecRef = useRef(false)
+  const speakTokenRef = useRef(0)
+  const scrollRef = useRef<HTMLDivElement>(null)
+  const atBottomRef = useRef(true)
 
-  const messages = threads[activeKey] || []
+  // ---------- Voix ----------
 
-  useEffect(() => {
-    (async () => {
-      const supabase = createClient()
-      const { data: { user } } = await supabase.auth.getUser()
-      if (!user) return
-      const { data: p } = await supabase.from('user_preferences')
-        .select('coach_modes_cached').eq('user_id', user.id).single()
-      const userModes = (p?.coach_modes_cached || ['hybride']) as CoachMode[]
-      // v3 axe 5 + contraintes Raïssa : on FORCE les 2 modes obligatoires en plus des modes utilisateur
-      const merged = Array.from(new Set([...userModes, ...MANDATORY_MODES]))
-      setActiveModes(merged)
-      setThreads(prev => {
-        const next: Partial<Record<ModeKey, Msg[]>> = { ...prev }
-        if (!next.auto) next.auto = []
-        for (const m of merged) if (!next[m]) next[m] = []
-        return next
-      })
-      const { data: v } = await supabase.from('user_voice_pref')
-        .select('voice_name').eq('user_id', user.id).eq('lang_code', 'en-GB').maybeSingle()
-      if (v) setVoiceName(v.voice_name)
-    })()
+  /** Lit une suite de segments (EN/FR) ; s'interrompt si une autre lecture démarre. */
+  const say = useCallback((segments: { text: string; lang: 'en-GB' | 'fr-FR' }[], opts: { force?: boolean } = {}) => {
+    const list = segments.filter(s => s.text && s.text.trim())
+    return new Promise<void>(resolve => {
+      if ((!voiceOn && !opts.force) || !list.length || typeof window === 'undefined' || !window.speechSynthesis) return resolve()
+      const token = ++speakTokenRef.current
+      setStatus('speaking')
+      let i = 0
+      const next = () => {
+        if (token !== speakTokenRef.current) return resolve()
+        if (i >= list.length) { setStatus('idle'); return resolve() }
+        const seg = list[i++]
+        let ended = false
+        // Filet de sécurité : certains navigateurs (iOS) n'envoient pas toujours onend
+        const guard = window.setTimeout(() => { if (!ended) { ended = true; next() } }, 1500 + seg.text.length * 110)
+        speak(seg.text, null, {
+          lang: seg.lang,
+          onend: () => { if (!ended) { ended = true; window.clearTimeout(guard); window.setTimeout(next, 150) } },
+        })
+      }
+      next()
+    })
+  }, [voiceOn])
+
+  const silence = useCallback(() => {
+    speakTokenRef.current++
+    stopSpeaking()
+    setStatus(s => (s === 'speaking' ? 'idle' : s))
   }, [])
 
+  useEffect(() => () => { silence(); try { recRef.current?.abort?.() } catch {} }, [silence])
+
+  // Défilement : on suit le dernier tour seulement si l'utilisateur est déjà en bas
   useEffect(() => {
-    scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: 'smooth' })
-  }, [messages])
+    const el = scrollRef.current
+    if (el && atBottomRef.current) el.scrollTo({ top: el.scrollHeight, behavior: 'smooth' })
+  }, [turns, help, interim, status])
 
-  function stopMic() {
-    try { recRef.current?.stop() } catch {}
-    recRef.current = null
-  }
+  // ---------- Appels API ----------
 
-  function speakSafely(text: string) {
-    if (!voiceOn) return
-    // v9.117 — Filtrer les réponses vides ou juste points de suspension
-    // (le coach répond parfois "..." sur mobile → la voix lit "point de suspension")
-    const clean = text.trim()
-    if (!clean || /^[\s.…!?]+$/.test(clean)) return
-    stopMic()
-    ttsActiveRef.current = true
-    setState('speaking')
-    // v9.118 — Le coach parle TOUJOURS en anglais, forcer la voix EN.
-    // Avant : si l'utilisateur avait une voix FR en préférence par défaut (iPhone),
-    // le coach lisait avec un accent français lourd.
-    speak(clean, voiceName, {
-      lang: 'en-GB',
-      onstart: () => { ttsActiveRef.current = true; setState('speaking') },
-      onend: () => {
-        ttsActiveRef.current = false
-        window.setTimeout(() => {
-          if (!ttsActiveRef.current) setState('idle')
-        }, 300)
-      },
+  async function callTutor(payload: Record<string, unknown>) {
+    const res = await fetch('/api/tutor', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ sceneId: scene?.id, ...payload }),
     })
+    const data = await res.json().catch(() => ({}))
+    if (!res.ok) throw new Error(data.error || 'Dodo n\'arrive pas à répondre.')
+    return data
   }
 
-  /**
-   * Envoi d'un message au coach.
-   * @param text  contenu (sinon prend la valeur de l'input)
-   * @param wordScores  (axe 1) scores de prononciation à attacher au message user
-   *                    si on vient du STT en mode speaking_pur.
-   */
-  async function send(text?: string, wordScores?: WordScore[]) {
-    const message = (text ?? val).trim()
-    if (!message || state === 'thinking' || state === 'speaking') return
+  const historyFor = (list: Turn[]) => list.map(t => ({ role: t.role, text: t.en }))
+
+  async function startScene(s: TutorScene) {
+    silence()
+    setScene(s)
+    setTurns([])
+    setHelp(null)
     setError(null)
-
-    const currentKey = activeKey
-    const currentThread = threads[currentKey] || []
-    const userMsg: Msg = { role: 'user', text: message }
-    if (wordScores && wordScores.length) userMsg.wordScores = wordScores
-    const next: Msg[] = [...currentThread, userMsg]
-    setThreads(prev => ({ ...prev, [currentKey]: next }))
-    setVal('')
-    stopMic()
-    setState('thinking')
-
+    setStatus('thinking')
+    // La consigne FR est lue pendant que Dodo prépare sa première phrase
+    const request = fetch('/api/tutor', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'start', sceneId: s.id, messages: [] }),
+    })
+    await say([{ text: s.say, lang: 'fr-FR' }])
+    setStatus('thinking')
     try {
-      const res = await fetch('/api/coach', {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          // L'API attend des objets {role, text} simples ; on retire wordScores et correction.
-          messages: next.map(m => ({ role: m.role, text: m.text })),
-          mode_override: currentKey === 'auto' ? null : currentKey,
-        }),
-      })
-      const data = await res.json()
-      if (!res.ok) {
-        setError(data.error || 'Erreur')
-        setState('idle')
-        return
-      }
-      const updated: Msg[] = [...next, { role: 'model', text: data.reply }]
-      setThreads(prev => ({ ...prev, [currentKey]: updated }))
-      if (voiceOn) speakSafely(data.reply)
-      else setState('idle')
+      const res = await request
+      const data = await res.json().catch(() => ({}))
+      if (!res.ok) throw new Error(data.error || 'Dodo n\'arrive pas à répondre.')
+      const t: Turn = { id: newId(), role: 'model', en: data.replyEn, fr: data.replyFr }
+      setTurns([t])
+      await say([{ text: t.en, lang: 'en-GB' }])
+      setStatus('idle')
     } catch (e: any) {
-      setError(e.message || 'Erreur réseau')
-      setState('idle')
+      setError(e.message)
+      setStatus('idle')
     }
   }
 
-  function startRecording() {
-    if (state === 'thinking' || state === 'speaking') return
+  async function sendUser(text: string) {
+    const clean = punctuate(text)
+    if (!clean || !scene) return
+    setHelp(null)
+    setError(null)
+    const userTurn: Turn = { id: newId(), role: 'user', en: clean }
+    const next = [...turnsRef.current, userTurn]
+    setTurns(next)
+    setStatus('thinking')
+    try {
+      const data = await callTutor({ action: 'reply', messages: historyFor(next) })
+      const t: Turn = { id: newId(), role: 'model', en: data.replyEn, fr: data.replyFr }
+      setTurns(prev => [...prev, t])
+      await say([{ text: t.en, lang: 'en-GB' }])
+      setStatus('idle')
+    } catch (e: any) {
+      // Le message de l'élève est conservé : il peut renvoyer
+      setError(e.message)
+      setStatus('idle')
+    }
+  }
+
+  async function retryLast() {
+    const list = turnsRef.current
+    const last = list[list.length - 1]
+    if (!last || last.role !== 'user') return
+    setTurns(list.slice(0, -1))
+    await sendUser(last.en)
+  }
+
+  async function askHelp() {
+    if (!scene || status === 'thinking') return
+    silence()
+    setHelp({ state: 'loading' })
+    try {
+      const data = await callTutor({ action: 'help', messages: historyFor(turnsRef.current) })
+      setHelp({ state: 'ready', items: data.suggestions })
+      await say([{ text: 'Tu peux dire par exemple :', lang: 'fr-FR' }, ...data.suggestions.map((s: any) => ({ text: s.en, lang: 'en-GB' as const }))])
+    } catch (e: any) {
+      setHelp({ state: 'error' })
+      setError(e.message)
+    }
+  }
+
+  function patchTurn(id: string, patch: Partial<Turn>) {
+    setTurns(prev => prev.map(t => (t.id === id ? { ...t, ...patch } : t)))
+  }
+
+  async function askFeedback(turn: Turn) {
+    if (turn.fb?.state === 'loading') return
+    if (turn.fb?.state === 'ready') { patchTurn(turn.id, { fb: undefined, repeat: undefined }); return }
+    silence()
+    const idx = turnsRef.current.findIndex(t => t.id === turn.id)
+    const context = [...turnsRef.current.slice(0, idx)].reverse().find(t => t.role === 'model')?.en || ''
+    patchTurn(turn.id, { fb: { state: 'loading' } })
+    try {
+      const data: Feedback = await callTutor({ action: 'feedback', target: turn.en, context })
+      patchTurn(turn.id, { fb: { state: 'ready', data } })
+      if (data.ok) {
+        await say([{ text: 'Bravo, ta phrase est correcte !', lang: 'fr-FR' }, { text: data.explanationFr, lang: 'fr-FR' }])
+      } else {
+        await say([
+          { text: data.successFr, lang: 'fr-FR' },
+          { text: data.explanationFr, lang: 'fr-FR' },
+          { text: 'On dit :', lang: 'fr-FR' },
+          { text: data.betterEn, lang: 'en-GB' },
+        ])
+      }
+    } catch (e: any) {
+      patchTurn(turn.id, { fb: { state: 'error', error: e.message } })
+    }
+  }
+
+  async function repeatPhrase(turn: Turn) {
+    const target = turn.fb?.data?.betterEn
+    if (!target) return
+    silence()
+    patchTurn(turn.id, { repeat: { state: 'listening' } })
+    const r = await recognizeSpeech(target, 'en-GB')
+    if (r.unsupported) {
+      patchTurn(turn.id, { repeat: undefined })
+      setError('Le micro n\'est pas disponible sur ce navigateur. Essaie avec Chrome ou Safari à jour.')
+      return
+    }
+    const score = Math.round((r.similarity || 0) * 100)
+    patchTurn(turn.id, { repeat: { state: 'done', score, heard: r.transcript } })
+    await say([{ text: score >= 75 ? 'Bravo, c\'est très bien !' : r.transcript ? 'Presque ! Écoute et réessaie.' : 'Je n\'ai rien entendu. Réessaie.', lang: 'fr-FR' }])
+  }
+
+  async function toggleFr(turn: Turn) {
+    const show = !turn.showFr
+    patchTurn(turn.id, { showFr: show })
+    if (show && turn.fr) { silence(); await say([{ text: turn.fr, lang: 'fr-FR' }], { force: true }) }
+  }
+
+  // ---------- Micro ----------
+
+  function startMic() {
+    if (status === 'thinking') return
+    silence()
+    setError(null)
     const SR = typeof window !== 'undefined' && (window.SpeechRecognition || window.webkitSpeechRecognition)
     if (!SR) {
-      setError('Reconnaissance vocale non disponible sur ce navigateur. Utilise plutôt Chrome.')
+      setKeyboard(true)
+      setError('Le micro n\'est pas disponible ici. Tu peux écrire ta réponse.')
       return
     }
     const rec = new SR()
     rec.lang = 'en-GB'
     rec.continuous = false
     rec.interimResults = true
-    lastConfidenceRef.current = 0
-    rec.onstart = () => setState('listening')
+    rec.maxAlternatives = 1
+    cancelRecRef.current = false
+    let finalText = ''
+    rec.onstart = () => { setStatus('listening'); setInterim('') }
+    rec.onresult = (e: any) => {
+      let txt = ''
+      for (let i = 0; i < e.results.length; i++) txt += e.results[i][0].transcript
+      setInterim(txt)
+      if (e.results[e.results.length - 1].isFinal) finalText = txt
+    }
     rec.onerror = (e: any) => {
-      setError('Erreur micro : ' + e.error)
-      setState('idle')
+      if (e.error === 'not-allowed' || e.error === 'service-not-allowed') {
+        setKeyboard(true)
+        setError('Le micro est bloqué. Autorise-le dans les réglages, ou écris ta réponse.')
+      } else if (e.error === 'no-speech') {
+        setError('Je n\'ai rien entendu. Touche le micro et parle.')
+      }
     }
     rec.onend = () => {
-      setState(s => s === 'listening' ? 'idle' : s)
-    }
-    rec.onresult = (e: any) => {
-      let transcript = ''
-      let confidence = 0
-      for (let i = e.resultIndex; i < e.results.length; i++) {
-        transcript += e.results[i][0].transcript
-        // En mode non-continu, le dernier résultat porte la confiance globale
-        if (typeof e.results[i][0].confidence === 'number') {
-          confidence = e.results[i][0].confidence
-        }
-      }
-      if (e.results[e.results.length - 1].isFinal) {
-        const punctuated = addBasicPunctuation(transcript)
-        // v3 axe 1 — n'attache les scores QU'EN mode speaking_pur (sinon bruit visuel)
-        const scores = activeKey === 'speaking_pur'
-          ? extractWordScores(punctuated, confidence)
-          : undefined
-        lastConfidenceRef.current = confidence
-        send(punctuated, scores)
-      } else {
-        setVal(transcript)
-      }
+      recRef.current = null
+      const text = (finalText || '').trim()
+      setInterim('')
+      setStatus('idle')
+      if (!cancelRecRef.current && text) sendUser(text)
     }
     try { rec.start(); recRef.current = rec } catch (err: any) { setError(err.message) }
   }
 
-  function stopRecording() {
-    stopMic()
-    setState(s => s === 'listening' ? 'idle' : s)
+  function stopMic(cancel = false) {
+    cancelRecRef.current = cancel
+    try { recRef.current?.stop() } catch {}
+    if (cancel) { setInterim(''); setStatus('idle') }
   }
 
-  function switchTo(key: ModeKey) {
-    if (key === activeKey) return
-    if (state === 'listening') stopMic()
-    setActiveKey(key)
-    setVal('')
-    setThreads(prev => prev[key] ? prev : { ...prev, [key]: [] })
+  function submitDraft() {
+    const t = draft.trim()
+    if (!t || status === 'thinking') return
+    setDraft('')
+    sendUser(t)
   }
 
-  function clearActiveThread() {
-    if (!confirm('Effacer le fil de ce mode ?')) return
-    setThreads(prev => ({ ...prev, [activeKey]: [] }))
+  // ---------- Rendu : choix de la scène ----------
+
+  if (!scene) {
+    return (
+      <Container className="space-y-4 pb-28">
+        <div className="flex items-center gap-3 pt-2">
+          <Mascot pose="happy" size={72} animation="wave" />
+          <div className="flex-1">
+            <h1 className="text-xl font-display font-bold text-primary-900">Parler avec Dodo</h1>
+            <p className="text-sm text-muted">Touche une image pour commencer.</p>
+          </div>
+          <button
+            onClick={() => say([{ text: 'Bonjour ! Choisis une situation. Touche une image, et parle avec moi en anglais.', lang: 'fr-FR' }], { force: true })}
+            className="w-12 h-12 rounded-full bg-primary-700 text-white text-xl shadow-soft"
+            aria-label="Écouter la consigne">🔊</button>
+        </div>
+        <div className="grid grid-cols-2 gap-3">
+          {TUTOR_SCENES.map(s => (
+            <button key={s.id} onClick={() => startScene(s)}
+              className={`rounded-2xl p-4 min-h-[112px] flex flex-col items-center justify-center gap-2 border-2 bg-white shadow-soft active:scale-95 transition
+                ${s.id === 'surprise' ? 'border-accent-500 bg-accent-50' : s.pro ? 'border-primary-100' : 'border-rule'}`}>
+              <span className="text-4xl" aria-hidden>{s.emoji}</span>
+              <span className="text-sm font-semibold text-primary-900 text-center leading-tight">{s.label}</span>
+            </button>
+          ))}
+        </div>
+      </Container>
+    )
   }
 
-  /**
-   * v3 axe 2 — Demande la correction d'un message user (à la demande, jamais auto).
-   * Met à jour le message du fil avec la correction renvoyée.
-   */
-  async function requestCorrection(msgIndex: number) {
-    const thread = threads[activeKey] || []
-    const target = thread[msgIndex]
-    if (!target || target.role !== 'user') return
-    // Si déjà corrigé, on toggle l'affichage en effaçant
-    if (target.correction?.state === 'ready') {
-      const updated = [...thread]
-      updated[msgIndex] = { ...target, correction: undefined }
-      setThreads(prev => ({ ...prev, [activeKey]: updated }))
-      return
-    }
-    // Marque "loading"
-    {
-      const updated = [...thread]
-      updated[msgIndex] = { ...target, correction: { state: 'loading' } }
-      setThreads(prev => ({ ...prev, [activeKey]: updated }))
-    }
-    try {
-      const res = await fetch('/api/coach/correct', {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ utterance: target.text }),
-      })
-      const data = await res.json()
-      const fresh = threads[activeKey] || thread
-      const updated = [...fresh]
-      // Re-find index by reference (le fil peut avoir bougé entre temps)
-      const idx = updated.indexOf(target) >= 0 ? updated.indexOf(target) : msgIndex
-      if (!res.ok) {
-        updated[idx] = { ...target, correction: { state: 'error', text: data.error || 'Erreur' } }
-      } else {
-        updated[idx] = { ...target, correction: { state: 'ready', text: data.correction } }
-      }
-      setThreads(prev => ({ ...prev, [activeKey]: updated }))
-    } catch (e: any) {
-      const fresh = threads[activeKey] || thread
-      const updated = [...fresh]
-      const idx = updated.indexOf(target) >= 0 ? updated.indexOf(target) : msgIndex
-      updated[idx] = { ...target, correction: { state: 'error', text: 'Réseau indisponible' } }
-      setThreads(prev => ({ ...prev, [activeKey]: updated }))
-    }
-  }
+  // ---------- Rendu : conversation ----------
 
-  /** v3 axe 9 — Drill : repropose la même phrase à dire (mode speaking_pur). */
-  function redoUtterance(text: string) {
-    if (state === 'thinking' || state === 'speaking') return
-    setVal(text)
-    // L'utilisateur lit la phrase à nouveau au micro pour comparer son score
-  }
-
-  const badge = STATE_BADGE[state]
-  const micDisabled = state === 'thinking' || state === 'speaking'
-
-  // v3 axe 5 + contraintes : "Libre" toujours en premier, puis modes (avec les 2 obligatoires garantis)
-  const tabs: ModeKey[] = ['auto', ...activeModes]
-
-  // Détermine si le mode actif est Tuteur ou Speaking pur (pour boutons spécifiques)
-  const isTuteurMode = activeKey === 'professeur'
-  const isSpeakingPurMode = activeKey === 'speaking_pur'
+  const ui = STATUS_UI[status]
+  const lastTurn = turns[turns.length - 1]
+  const canRetry = !!error && lastTurn?.role === 'user' && status === 'idle'
 
   return (
-    <Container className="max-w-2xl space-y-3">
-      <div className="flex items-center justify-between">
-        <h1 className="text-xl font-bold text-primary-900">💬 Coach</h1>
-        <div className="flex items-center gap-2">
-          <span className={`text-[11px] px-2.5 py-1 rounded-full font-semibold ${badge.cls}`}>
-            {badge.label}
-          </span>
-          <button onClick={() => setVoiceOn(!voiceOn)}
-            className={`text-xs px-3 py-1.5 rounded-full font-semibold ${voiceOn ? 'bg-primary-700 text-white' : 'bg-white border border-rule text-gray-600'}`}>
-            {voiceOn ? '🔊 Voix ON' : '🔇 Voix OFF'}
-          </button>
+    <Container className="flex flex-col h-[calc(100dvh-80px)] pb-2">
+      {/* Bandeau tuteur */}
+      <div className="flex items-center gap-3 py-2">
+        <button onClick={() => { silence(); stopMic(true); setScene(null) }}
+          className="w-10 h-10 rounded-full bg-white border border-rule text-lg" aria-label="Changer de situation">←</button>
+        <Mascot pose={ui.pose} size={56} animation={status === 'speaking' ? 'bounce' : 'breathe'} />
+        <div className="flex-1 min-w-0">
+          <div className="text-sm font-bold text-primary-900 truncate">Dodo · {scene.emoji} {scene.label}</div>
+          <span className={`inline-block mt-0.5 text-[11px] px-2 py-0.5 rounded-full font-semibold ${ui.cls}`}>{ui.label}</span>
         </div>
+        <button onClick={() => { if (voiceOn) silence(); setVoiceOn(v => !v) }}
+          className={`w-10 h-10 rounded-full text-lg ${voiceOn ? 'bg-primary-700 text-white' : 'bg-white border border-rule'}`}
+          aria-label={voiceOn ? 'Couper la voix' : 'Activer la voix'}>{voiceOn ? '🔊' : '🔇'}</button>
       </div>
 
-      <Card className="!p-2">
-        <div className="text-[10px] uppercase font-bold text-gray-500 px-2 py-1">
-          Modes — chaque onglet a son propre fil de conversation
-        </div>
-        <div className="flex flex-wrap gap-1 px-1">
-          {tabs.map(k => {
-            const label = k === 'auto' ? '💬 Libre' : MODE_LABELS[k]
-            const count = (threads[k] || []).length
-            const isActive = activeKey === k
-            const isMandatory = k !== 'auto' && MANDATORY_MODES.includes(k)
-            return (
-              <button key={k} onClick={() => switchTo(k)}
-                className={`text-[11px] px-2.5 py-1 rounded-full ${isActive ? 'bg-primary-700 text-white' : 'bg-white border border-rule text-gray-700'}`}
-                title={isMandatory ? 'Mode obligatoire (Tuteur ou Speaking pur)' : undefined}>
-                {label}{count > 0 && <span className="ml-1 opacity-70">· {count}</span>}
-              </button>
-            )
-          })}
-        </div>
-      </Card>
-
-      {/* Sous-titre contextuel selon le mode */}
-      {isSpeakingPurMode && (
-        <div className="text-[11px] text-emerald-700 bg-emerald-50 px-3 py-2 rounded-md">
-          🎙️ <b>Mode Speaking pur</b> — Focus prononciation et fluidité. Pas de correction de grammaire ici. Parle au micro pour voir ton score par mot.
-        </div>
-      )}
-      {isTuteurMode && (
-        <div className="text-[11px] text-amber-700 bg-amber-50 px-3 py-2 rounded-md">
-          🎓 <b>Mode Tuteur</b> — Révisions, grammaire, contexte pro. Clique sur 💡 sur tes propres messages pour voir une correction ciblée.
-        </div>
-      )}
-
-      <Card className="!p-3">
-        <div ref={scrollRef} className="h-[55vh] overflow-y-auto space-y-2 px-1 py-2">
-          {messages.length === 0 && (
-            <>
-              {/* v9.117 — Vraie bulle d'accueil du coach, lisible en anglais */}
-              <div className="max-w-[85%] mr-auto">
-                <div className="p-3 rounded-2xl text-sm bg-primary-50 text-gray-800 rounded-bl-md">
-                  Hi! 👋 What would you like to practice today?
-                  <button onClick={() => speakSafely('Hi! What would you like to practice today?')}
-                    className="block mt-1 text-[10px] opacity-60">🔊</button>
-                </div>
-              </div>
-              <div className="text-center text-[11px] text-gray-400 italic pt-4">
-                💡 Tape ou clique sur 🎤 pour parler
-              </div>
-            </>
-          )}
-          {messages.map((m, i) => (
-            <div key={i} className={`max-w-[85%] ${m.role === 'user' ? 'ml-auto' : 'mr-auto'}`}>
-              <div className={`p-3 rounded-2xl text-sm ${m.role === 'user' ? 'bg-primary-700 text-white rounded-br-md' : 'bg-primary-50 text-gray-800 rounded-bl-md'}`}>
-                {/* Axe 1 — Surlignage prononciation pour les messages user en mode speaking_pur */}
-                {m.role === 'user' && m.wordScores
-                  ? <PronunciationBadge words={m.wordScores} />
-                  : m.text}
-                {/* Boutons sous le message coach */}
-                {m.role === 'model' && (
-                  <button onClick={() => speakSafely(m.text)} className="block mt-1 text-[10px] opacity-60">🔊</button>
-                )}
-              </div>
-
-              {/* Axe 2 — Bouton 💡 sur messages user en mode Tuteur (à la demande) */}
-              {m.role === 'user' && isTuteurMode && (
-                <div className="mt-1 text-right">
-                  <button
-                    onClick={() => requestCorrection(i)}
-                    className="text-[10px] px-2 py-0.5 rounded-full bg-amber-100 text-amber-700 hover:bg-amber-200"
-                    disabled={m.correction?.state === 'loading'}>
-                    {m.correction?.state === 'loading'  ? '⏳ Correction…'
-                     : m.correction?.state === 'ready'  ? '✕ Masquer la correction'
-                     : '💡 Voir correction'}
-                  </button>
-                </div>
-              )}
-              {/* Affichage de la correction en mode Tuteur */}
-              {m.role === 'user' && m.correction?.state === 'ready' && m.correction.text && (
-                <div className="mt-1 text-[12px] bg-amber-50 border border-amber-200 text-amber-900 rounded-lg p-2 whitespace-pre-line">
-                  {m.correction.text}
-                </div>
-              )}
-              {m.role === 'user' && m.correction?.state === 'error' && (
-                <div className="mt-1 text-[11px] text-warn">
-                  Correction indisponible — {m.correction.text}
-                </div>
-              )}
-
-              {/* Axe 9 — Bouton Refaire sur messages user en mode speaking_pur */}
-              {m.role === 'user' && isSpeakingPurMode && m.wordScores && (
-                <div className="mt-1 text-right">
-                  <button
-                    onClick={() => redoUtterance(m.text)}
-                    className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 hover:bg-emerald-200">
-                    🔁 Refaire cette phrase
-                  </button>
-                </div>
+      {/* Fil de la conversation */}
+      <div ref={scrollRef}
+        onScroll={e => { const el = e.currentTarget; atBottomRef.current = el.scrollHeight - el.scrollTop - el.clientHeight < 80 }}
+        className="flex-1 overflow-y-auto space-y-3 py-2 px-1">
+        {turns.map(t => t.role === 'model' ? (
+          <div key={t.id} className="max-w-[88%] mr-auto">
+            <div className="p-3 rounded-2xl rounded-bl-md bg-white border border-rule shadow-sm text-[15px] text-gray-900">
+              {t.en}
+              {t.showFr && t.fr && <div className="mt-2 pt-2 border-t border-rule text-sm text-muted italic">🇫🇷 {t.fr}</div>}
+            </div>
+            <div className="flex gap-2 mt-1">
+              <button onClick={() => { silence(); say([{ text: t.en, lang: 'en-GB' }], { force: true }) }}
+                className="text-xs px-3 py-1.5 rounded-full bg-primary-50 text-primary-900 font-semibold">🔊 Réécouter</button>
+              {t.fr && (
+                <button onClick={() => toggleFr(t)}
+                  className={`text-xs px-3 py-1.5 rounded-full font-semibold ${t.showFr ? 'bg-primary-700 text-white' : 'bg-primary-50 text-primary-900'}`}>🇫🇷 Traduire</button>
               )}
             </div>
-          ))}
-          {state === 'thinking' && <div className="text-xs text-gray-400 italic">Le coach réfléchit…</div>}
-          {error && <div className="text-xs text-warn p-2 bg-red-50 rounded">{error}</div>}
-        </div>
+          </div>
+        ) : (
+          <div key={t.id} className="max-w-[88%] ml-auto">
+            <div className="p-3 rounded-2xl rounded-br-md bg-primary-700 text-white text-[15px]">{t.en}</div>
+            <div className="flex justify-end gap-2 mt-1">
+              <button onClick={() => { silence(); say([{ text: t.en, lang: 'en-GB' }], { force: true }) }}
+                className="text-xs px-3 py-1.5 rounded-full bg-primary-50 text-primary-900 font-semibold">🔊</button>
+              <button onClick={() => askFeedback(t)} disabled={t.fb?.state === 'loading'}
+                className="text-xs px-3 py-1.5 rounded-full bg-accent-50 text-accent-700 font-semibold border border-accent-500/40">
+                {t.fb?.state === 'loading' ? '⏳ …' : t.fb?.state === 'ready' ? '✕ Fermer' : '✏️ Corrige-moi'}
+              </button>
+            </div>
 
-        <div className="flex gap-2 pt-2 border-t border-rule">
-          <input value={val} onChange={e => setVal(e.target.value)}
-            onKeyDown={e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send() } }}
-            disabled={micDisabled || state === 'listening'}
-            placeholder={
-              state === 'listening' ? 'Parle… 🎤'
-              : state === 'speaking' ? 'Le coach parle…'
-              : state === 'thinking' ? 'Le coach réfléchit…'
-              : 'Tape ou parle…'
-            }
-            className="flex-1 px-3 py-2 border border-rule rounded-full text-sm disabled:bg-gray-50" />
-          {state !== 'listening' ? (
-            <button onClick={startRecording} disabled={micDisabled}
-              className={`w-10 h-10 rounded-full bg-primary-50 text-primary-700 text-lg hover:bg-primary-100 disabled:opacity-40 disabled:cursor-not-allowed ${state === 'idle' && !micDisabled ? 'animate-breath' : ''}`}
-              title={micDisabled ? 'Indisponible pendant que le coach parle/réfléchit' : 'Parler au coach'}>
-              🎤
-            </button>
-          ) : (
-            <button onClick={stopRecording}
-              className="w-10 h-10 rounded-full bg-warn text-white text-lg animate-pulse"
-              title="Arrêter">
-              ■
-            </button>
-          )}
-          <Button size="sm" onClick={() => send()} disabled={micDisabled || !val.trim()}>Envoyer</Button>
-        </div>
+            {t.fb?.state === 'error' && <div className="mt-1 text-xs text-warn text-right">{t.fb.error}</div>}
+            {t.fb?.state === 'ready' && t.fb.data && (
+              <div className="mt-2 rounded-2xl border-2 border-accent-500/50 bg-accent-50 p-3 space-y-2 text-sm text-gray-900">
+                {t.fb.data.ok ? (
+                  <div className="font-semibold text-ok">✅ Phrase correcte !</div>
+                ) : (
+                  <>
+                    {t.fb.data.successFr && <div>👍 {t.fb.data.successFr}</div>}
+                    <div className="line-through text-muted">{t.fb.data.original}</div>
+                    <div className="text-base font-bold text-emerald-800">✅ {t.fb.data.betterEn}</div>
+                    {t.fb.data.betterFr && <div className="text-xs text-muted italic">🇫🇷 {t.fb.data.betterFr}</div>}
+                  </>
+                )}
+                {t.fb.data.explanationFr && <div className="text-[13px]">💡 {t.fb.data.explanationFr}</div>}
+                {t.fb.data.ruleFr && !t.fb.data.ok && <div className="text-[11px] uppercase font-bold text-accent-700">{t.fb.data.ruleFr}</div>}
+                <div className="flex gap-2 pt-1">
+                  <button onClick={() => { silence(); say([{ text: t.fb!.data!.betterEn, lang: 'en-GB' }], { force: true }) }}
+                    className="flex-1 py-2.5 rounded-xl bg-white border border-rule font-semibold">🔊 Écouter</button>
+                  <button onClick={() => repeatPhrase(t)} disabled={t.repeat?.state === 'listening'}
+                    className={`flex-1 py-2.5 rounded-xl font-semibold text-white ${t.repeat?.state === 'listening' ? 'bg-warn animate-pulse' : 'bg-primary-700'}`}>
+                    {t.repeat?.state === 'listening' ? '🎤 Parle…' : '🎤 Répéter'}
+                  </button>
+                </div>
+                {t.repeat?.state === 'done' && (
+                  <div className={`text-center font-bold ${(t.repeat.score || 0) >= 75 ? 'text-ok' : 'text-accent-700'}`}>
+                    {(t.repeat.score || 0) >= 75 ? `🎉 Bravo ! ${t.repeat.score} %` : t.repeat.heard ? `💪 ${t.repeat.score} % — réessaie` : '🎤 Rien entendu — réessaie'}
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+        ))}
 
-        {messages.length > 0 && (
-          <div className="pt-2 text-right">
-            <button onClick={clearActiveThread}
-              className="text-xs px-3 py-1.5 rounded-full bg-red-50 text-red-700 hover:bg-red-100 font-semibold">
-              🗑️ Nouvelle conversation
-            </button>
+        {status === 'thinking' && <div className="text-sm text-muted italic px-2">Dodo réfléchit…</div>}
+        {interim && <div className="max-w-[88%] ml-auto p-3 rounded-2xl bg-primary-100 text-primary-900 italic">{interim}</div>}
+
+        {/* Aide à la réponse */}
+        {help && (
+          <div className="rounded-2xl border-2 border-emerald-300 bg-emerald-50 p-3 space-y-2">
+            <div className="flex items-center justify-between">
+              <span className="text-sm font-bold text-emerald-800">💡 Tu peux dire :</span>
+              <button onClick={() => setHelp(null)} className="text-xs text-muted px-2" aria-label="Fermer l'aide">✕</button>
+            </div>
+            {help.state === 'loading' && <div className="text-sm text-muted">Je cherche des idées…</div>}
+            {help.state === 'ready' && help.items?.map((s, i) => (
+              <button key={i} onClick={() => { silence(); say([{ text: s.en, lang: 'en-GB' }, { text: s.fr, lang: 'fr-FR' }], { force: true }) }}
+                className="w-full text-left p-3 rounded-xl bg-white border border-emerald-200 active:scale-[0.98] transition">
+                <div className="font-semibold text-gray-900">🔊 {s.en}</div>
+                {s.fr && <div className="text-xs text-muted italic mt-0.5">🇫🇷 {s.fr}</div>}
+              </button>
+            ))}
+            {help.state === 'ready' && <div className="text-xs text-emerald-800">Touche une phrase pour l'écouter, puis dis-la au micro 🎤</div>}
           </div>
         )}
-      </Card>
+
+        {error && (
+          <div className="text-sm text-warn bg-red-50 rounded-xl p-3 flex items-center justify-between gap-2">
+            <span>{error}</span>
+            {canRetry && <button onClick={retryLast} className="shrink-0 px-3 py-1.5 rounded-full bg-warn text-white text-xs font-semibold">Renvoyer</button>}
+          </div>
+        )}
+      </div>
+
+      {/* Zone d'action */}
+      <div className="pt-2 border-t border-rule space-y-2">
+        {keyboard && (
+          <div className="flex gap-2">
+            <input value={draft} onChange={e => setDraft(e.target.value)}
+              onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); submitDraft() } }}
+              placeholder="Écris en anglais…" aria-label="Ta réponse écrite"
+              className="flex-1 px-4 py-3 border border-rule rounded-full text-[15px]" />
+            <button onClick={submitDraft} disabled={!draft.trim() || status === 'thinking'}
+              className="px-4 rounded-full bg-primary-700 text-white font-semibold disabled:opacity-40">Envoyer</button>
+          </div>
+        )}
+        <div className="flex items-center justify-between gap-2">
+          <button onClick={askHelp} disabled={status === 'thinking' || status === 'listening' || turns.length === 0}
+            className="h-12 px-4 rounded-full bg-emerald-100 text-emerald-800 font-semibold text-sm disabled:opacity-40">💡 Aide-moi</button>
+
+          {status === 'listening' ? (
+            <button onClick={() => stopMic(false)}
+              className="w-20 h-20 rounded-full bg-warn text-white text-3xl shadow-lg animate-pulse" aria-label="J'ai fini de parler">■</button>
+          ) : (
+            <button onClick={startMic} disabled={status === 'thinking'}
+              className={`w-20 h-20 rounded-full bg-primary-700 text-white text-3xl shadow-lg disabled:opacity-40 ${status === 'idle' ? 'animate-breath' : ''}`}
+              aria-label="Parler à Dodo">🎤</button>
+          )}
+
+          {status === 'listening' ? (
+            <button onClick={() => stopMic(true)} className="h-12 px-4 rounded-full bg-white border border-rule text-sm font-semibold">Annuler</button>
+          ) : (
+            <button onClick={() => setKeyboard(k => !k)}
+              className={`h-12 w-12 rounded-full text-lg ${keyboard ? 'bg-primary-700 text-white' : 'bg-white border border-rule'}`}
+              aria-label={keyboard ? 'Masquer le clavier' : 'Écrire au clavier'}>⌨️</button>
+          )}
+        </div>
+        <div className="text-center text-[11px] text-muted">
+          {status === 'listening' ? 'Parle, puis touche ■ quand tu as fini' : 'Touche 🎤 et parle en anglais'}
+        </div>
+      </div>
     </Container>
   )
 }

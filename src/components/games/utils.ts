@@ -85,6 +85,9 @@ export interface SpeakOptions {
   /** v5.5 — Force la langue (ex: 'fr-FR' pour lire un texte français).
    *  Si non fourni : voix utilisateur (en général EN). */
   lang?: string
+  /** v10.0 — callbacks de cycle de vie (utilisés par le tuteur vocal) */
+  onstart?: () => void
+  onend?: () => void
 }
 
 export function speak(text: string, voiceName?: string | null, optsOrRate: SpeakOptions | number = 1) {
@@ -146,6 +149,15 @@ export function speak(text: string, voiceName?: string | null, optsOrRate: Speak
 
   u.rate = opts.rate ?? 1
   u.pitch = 1
+  if (opts.onstart) u.onstart = () => opts.onstart?.()
+  if (opts.onend) {
+    // v10.0 — onend peut ne jamais arriver (iOS, annulation) : on garantit un
+    // seul appel, soit à la fin, soit en cas d'erreur.
+    let done = false
+    const finish = () => { if (!done) { done = true; opts.onend?.() } }
+    u.onend = finish
+    u.onerror = finish
+  }
   window.speechSynthesis.speak(u)
 }
 
@@ -932,4 +944,4 @@ function levenshtein(a: string, b: string): number {
  *
  *  Auto-vérif appliquée : 12 spot-checks SQL passés, idempotence wrap_en
  *  validée, renumérotation L11 sans conflit. */
-export const TTS_VERSION = 'v9.118'
+export const TTS_VERSION = 'v10.0'

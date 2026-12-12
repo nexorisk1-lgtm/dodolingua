@@ -21,6 +21,8 @@ export interface GroqOptions {
   systemPrompt?: string
   temperature?: number
   maxOutputTokens?: number
+  /** v10.0 — force une réponse JSON valide (response_format json_object) */
+  json?: boolean
 }
 
 export async function askGroq(messages: GroqMessage[], opts: GroqOptions = {}): Promise<string> {
@@ -45,11 +47,19 @@ export async function askGroq(messages: GroqMessage[], opts: GroqOptions = {}): 
         'Authorization': `Bearer ${apiKey}`,
         'Content-Type': 'application/json',
       },
+      // v10.0 — FIX CRITIQUE : gpt-oss est un modèle « qui réfléchit ». Son
+      // raisonnement interne est décompté de max_tokens. Avec 120-250 tokens, il
+      // épuisait tout le budget à réfléchir et renvoyait une réponse VIDE
+      // (d'où les « … » du coach). On réduit le raisonnement au minimum et on
+      // garantit un budget plancher de 1 200 tokens.
       body: JSON.stringify({
         model,
         messages: oaiMessages,
-        max_tokens: opts.maxOutputTokens ?? 300,
+        max_tokens: Math.max(opts.maxOutputTokens ?? 300, 1200),
         temperature: opts.temperature ?? 0.7,
+        reasoning_effort: 'low',
+        include_reasoning: false,
+        ...(opts.json ? { response_format: { type: 'json_object' } } : {}),
       }),
     })
     if (!res.ok) {
@@ -57,7 +67,10 @@ export async function askGroq(messages: GroqMessage[], opts: GroqOptions = {}): 
       throw new Error(`Groq ${model} ${res.status}: ${txt.slice(0, 200)}`)
     }
     const data = await res.json()
-    return data?.choices?.[0]?.message?.content || '…'
+    const content: string = data?.choices?.[0]?.message?.content || ''
+    // v10.0 — une réponse vide est une ERREUR (déclenche le modèle de secours)
+    if (!content.trim()) throw new Error(`Groq ${model}: réponse vide`)
+    return content
   }
 
   try {
