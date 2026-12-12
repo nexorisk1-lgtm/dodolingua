@@ -21,6 +21,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Container } from '@/components/ui/Container'
 import { Mascot } from '@/components/Mascot'
+import { createClient } from '@/lib/supabase/client'
 import { speak, stopSpeaking, recognizeSpeech, speechSimilarity, unlockSpeech } from '@/components/games/utils'
 import { VoiceRecorder, recorderSupported, transcribe } from '@/lib/voice-recorder'
 import { FREE_SCENES, TUTOR_THEMES, type TutorScene, type TutorTheme } from '@/lib/tutor'
@@ -74,17 +75,34 @@ const STATUS_UI: Record<Status, { label: string; cls: string; pose: 'idle' | 'ha
 const TOUR: TourStep[] = [
   { target: 'mic', title: 'Pour parler : garde ton doigt ici',
     say: 'Pour parler, appuie ici, sur le gros micro, et garde ton doigt dessus. Parle en anglais. Quand tu as fini, lâche.' },
-  { target: 'replay', title: 'Pour réécouter Dodo',
-    say: 'Touche ici pour réécouter ce que Dodo a dit.' },
-  { target: 'translate', title: 'Pour comprendre en français',
-    say: 'Touche ici pour entendre la phrase de Dodo en français.' },
-  { target: 'help', title: 'Si tu ne sais pas quoi dire',
-    say: 'Si tu ne sais pas quoi répondre, touche ici. Dodo te propose deux phrases.' },
-  { target: 'finish', title: 'Pour terminer',
-    say: 'Quand tu as fini, touche ici. Dodo te dit ce qu\'il faut revoir.' },
-  { target: 'speed', title: 'Dodo parle trop vite ?',
-    say: 'Si Dodo parle trop vite, touche la tortue pour qu\'il parle plus lentement.' },
+  { target: 'replay', title: 'Pour réécouter Dodo', say: 'Ici, tu réécoutes ce que Dodo a dit.' },
+  { target: 'translate', title: 'Pour comprendre en français', say: 'Ici, Dodo te dit sa phrase en français.' },
+  { target: 'help', title: 'Si tu ne sais pas quoi dire', say: 'Si tu ne sais pas quoi répondre, touche ici. Dodo te propose deux phrases à dire.' },
+  { target: 'keyboard', title: 'Pour écrire', say: 'Si tu préfères écrire, touche le clavier.' },
+  { target: 'speed', title: 'Dodo parle trop vite ?', say: 'Si Dodo parle trop vite, touche la tortue. Il parlera plus lentement.' },
+  { target: 'voice', title: 'Couper la voix', say: 'Ici, tu coupes ou tu remets la voix de Dodo.' },
+  { target: 'question', title: 'Revoir les explications', say: 'Le point d\'interrogation, c\'est pour réécouter toutes ces explications quand tu veux.' },
+  { target: 'finish', title: 'Pour terminer', say: 'Quand tu as fini, touche le drapeau. Dodo te dit ce qu\'il faut revoir.' },
+  { target: 'back', title: 'Pour revenir', say: 'Et la flèche, c\'est pour revenir en arrière.' },
 ]
+
+const HOME_TOUR: TourStep[] = [
+  { target: 'h-libre', title: 'Discuter', say: 'Pour discuter librement avec Dodo, touche ici.' },
+  { target: 'h-surprise', title: 'Surprends-moi', say: 'Pour que Dodo te fasse une surprise, touche ici.' },
+  { target: 'h-presenter', title: 'Se présenter', say: 'Pour apprendre à dire bonjour et parler de toi, touche ici.' },
+  { target: 'h-restaurant', title: 'Au restaurant', say: 'Pour apprendre à commander et payer au restaurant, touche ici.' },
+  { target: 'h-voyage', title: 'En voyage', say: 'Pour te débrouiller en voyage, à l\'aéroport ou à l\'hôtel, touche ici.' },
+  { target: 'h-courses', title: 'Les courses', say: 'Pour faire les courses et demander les prix, touche ici.' },
+  { target: 'h-sante', title: 'La santé', say: 'Pour aller chez le médecin ou à la pharmacie, touche ici.' },
+  { target: 'h-travail', title: 'Au travail', say: 'Pour parler anglais au travail, touche ici.' },
+  { target: 'h-quotidien', title: 'La vie de tous les jours', say: 'Pour parler de ta journée et de la météo, touche ici.' },
+  { target: 'h-guide', title: 'Réécouter', say: 'Et ici, tu peux réécouter ces explications quand tu veux.' },
+]
+const HOME_TOUR_KEY = 'dodo_home_tour_v1'
+const READER_KEY = 'dodo_reading_mode'
+
+/** Score 0-100 → 0 à 3 étoiles (plus parlant qu'un pourcentage pour un enfant). */
+const stars = (score?: number) => (score || 0) >= 90 ? 3 : (score || 0) >= 75 ? 2 : (score || 0) >= 45 ? 1 : 0
 
 let turnSeq = 0
 const newId = () => `t${Date.now()}_${turnSeq++}`
@@ -113,15 +131,36 @@ export default function TutorPage() {
   const [help, setHelp] = useState<{ state: 'loading' | 'ready' | 'error'; items?: Phrase[] } | null>(null)
   const [tourStep, setTourStep] = useState<number | null>(null)
   const [tourSteps, setTourSteps] = useState<TourStep[]>(TOUR)
+  const [tourKey, setTourKey] = useState(TOUR_KEY)
+  const tourTokenRef = useRef(0)
+  // Parcours : 'lecteur' (sait lire) ou 'oral' (tout à l'écoute). null = pas encore demandé.
+  const [reader, setReader] = useState<'lecteur' | 'oral' | null | undefined>(undefined)
+  const [micHelp, setMicHelp] = useState<null | 'denied' | 'nomic'>(null)
   const [level, setLevel] = useState(0)
   const [slow, setSlow] = useState(false)
   useEffect(() => { try { setSlow(localStorage.getItem(RATE_KEY) === 'slow') } catch {} }, [])
+  useEffect(() => {
+    let local: string | null = null
+    try { local = localStorage.getItem(READER_KEY) } catch {}
+    if (local === 'lecteur' || local === 'oral') { setReader(local); return }
+    ;(async () => {
+      try {
+        const supabase = createClient()
+        const { data: { user } } = await supabase.auth.getUser()
+        if (!user) { setReader(null); return }
+        const { data } = await supabase.from('user_preferences').select('reading_mode').eq('user_id', user.id).maybeSingle()
+        const v = (data as any)?.reading_mode
+        setReader(v === 'lecteur' || v === 'oral' ? v : null)
+      } catch { setReader(null) }
+    })()
+  }, [])
 
   // Atelier « Apprendre les phrases »
   const [phrases, setPhrases] = useState<DrillItem[] | null>(null)
   const [drillIdx, setDrillIdx] = useState(0)
   const [drillTry, setDrillTry] = useState<{ state: 'listening' | 'checking' | 'done'; score?: number; heard?: string } | null>(null)
   const [drillScores, setDrillScores] = useState<number[]>([])
+  const drillFailsRef = useRef(0)
   const [learned, setLearned] = useState<string[]>([])
   // Bilan + ajout aux révisions (proposé, l'élève accepte ou non)
   const [recap, setRecap] = useState<{ items: ReviewItem[]; picked: string[]; state: 'ask' | 'saving' | 'saved' | 'declined' | 'error' } | null>(null)
@@ -200,6 +239,12 @@ export default function TutorPage() {
 
   const historyFor = (list: Turn[]) => list.map(t => ({ role: t.role, text: t.en }))
 
+  /** Affiche ET dit l'erreur, avec l'action à faire (parcours non-lecteur). */
+  function fail(msg: string, retry = false) {
+    setError(msg)
+    say([{ text: msg, lang: 'fr-FR' }, ...(retry ? [{ text: 'Touche la flèche ronde pour réessayer.', lang: 'fr-FR' as const }] : [])], { force: true })
+  }
+
   function patchTurn(id: string, patch: Partial<Turn> | ((t: Turn) => Partial<Turn>)) {
     setTurns(prev => prev.map(t => (t.id === id ? { ...t, ...(typeof patch === 'function' ? patch(t) : patch) } : t)))
   }
@@ -214,14 +259,29 @@ export default function TutorPage() {
   function openTheme(t: TutorTheme) {
     silence()
     setTheme(t); setView('theme')
-    say([{ text: t.say, lang: 'fr-FR' }])
+    let seen = false
+    try { seen = localStorage.getItem('dodo_theme_tour_v1') === '1' } catch {}
+    if (reader === 'oral' && !seen) {
+      window.setTimeout(() => runTour(t.scenes.map(x => ({ target: `s-${x.id}`, title: x.label, say: `${x.say} Touche ici.` })), 'dodo_theme_tour_v1'), 350)
+      return
+    }
+    say([{ text: `${t.say} ${t.scenes.map(x => x.say).join(' ')} Choisis une image.`, lang: 'fr-FR' }])
   }
 
   function openScene(s: TutorScene) {
     silence()
     if (s.drill === false) { startChat(s, []); return }
     setScene(s); setView('scene'); setLearned([])
-    say([{ text: `${s.say} Tu veux d'abord apprendre les phrases, ou jouer directement la scène ?`, lang: 'fr-FR' }])
+    let seen = false
+    try { seen = localStorage.getItem('dodo_scene_tour_v1') === '1' } catch {}
+    if (reader === 'oral' && !seen) {
+      window.setTimeout(() => runTour([
+        { target: 'learn', title: 'Apprendre', say: 'Pour apprendre les mots et les phrases, touche ici, le bouton vert.' },
+        { target: 'play', title: 'Jouer', say: 'Pour jouer la scène avec Dodo, touche ici, le bouton bleu.' },
+      ], 'dodo_scene_tour_v1'), 350)
+      return
+    }
+    say([{ text: `${s.say} Pour apprendre les mots, touche le bouton vert, avec la tête qui parle. Pour jouer la scène avec Dodo, touche le bouton bleu, avec le masque.`, lang: 'fr-FR' }])
   }
 
   // ---------- Conversation ----------
@@ -238,34 +298,63 @@ export default function TutorPage() {
       const data = await request
       const t: Turn = { id: newId(), role: 'model', en: data.replyEn, fr: data.replyFr }
       setTurns(prev => [t, ...prev])
-      await say([{ text: t.en, lang: 'en-GB' }])
+      await say([{ text: t.en, lang: 'en-GB' }, ...(reader === 'oral' && t.fr ? [{ text: t.fr, lang: 'fr-FR' as const }] : [])])
       // Visite guidée (une seule fois), une fois que les boutons sont visibles
       let tourDone = true
       try { tourDone = localStorage.getItem(TOUR_KEY) === '1' } catch {}
       if (!tourDone) startTour()
     } catch (e: any) {
-      setError(e.message); setStatus('idle')
+      fail(e.message); setStatus('idle')
     }
   }
 
-  function startTour() {
+  /** Lance une visite guidée ; elle avance seule après chaque explication. */
+  function runTour(all: TourStep[], key: string) {
     silence()
-    const steps = TOUR.filter(st => typeof document !== 'undefined' && document.querySelector(`[data-tour="${st.target}"]`))
-    const list = steps.length ? steps : TOUR
-    setTourSteps(list)
-    setTourStep(0)
-    say([{ text: list[0].say, lang: 'fr-FR' }], { force: true })
+    const steps = all.filter(st => typeof document !== 'undefined' && document.querySelector(`[data-tour="${st.target}"]`))
+    if (!steps.length) return
+    setTourSteps(steps); setTourKey(key)
+    tourGoWith(steps, key, 0)
   }
 
-  function tourGo(i: number | null) {
+  function startTour(full = false) {
+    // Lecteur : l'essentiel (3 étapes + ❓) ; non-lecteur : tous les boutons
+    const essentials = ['mic', 'help', 'finish', 'question']
+    runTour(full || reader === 'oral' ? TOUR : TOUR.filter(t => essentials.includes(t.target)), TOUR_KEY)
+  }
+
+  function tourGoWith(steps: TourStep[], key: string, i: number | null) {
+    const token = ++tourTokenRef.current
     silence()
-    if (i === null || i >= tourSteps.length) {
+    if (i === null || i >= steps.length) {
       setTourStep(null)
-      try { localStorage.setItem(TOUR_KEY, '1') } catch {}
+      try { localStorage.setItem(key, '1') } catch {}
       return
     }
     setTourStep(i)
-    say([{ text: tourSteps[i].say, lang: 'fr-FR' }], { force: true })
+    say([{ text: steps[i].say, lang: 'fr-FR' }], { force: true }).then(done => {
+      // Passe tout seul à l'étape suivante (personne n'a besoin de lire « Suivant »)
+      if (done && tourTokenRef.current === token) {
+        window.setTimeout(() => { if (tourTokenRef.current === token) tourGoWith(steps, key, i + 1) }, 900)
+      }
+    })
+  }
+
+  function tourGo(i: number | null) { tourGoWith(tourSteps, tourKey, i) }
+
+  async function chooseReader(v: 'lecteur' | 'oral') {
+    unlockSpeech()
+    setReader(v)
+    try { localStorage.setItem(READER_KEY, v) } catch {}
+    try {
+      const supabase = createClient()
+      const { data: { user } } = await supabase.auth.getUser()
+      if (user) await supabase.from('user_preferences').update({ reading_mode: v } as any).eq('user_id', user.id)
+    } catch {}
+    await say([{ text: v === 'oral' ? 'D\'accord ! Je vais tout te dire à voix haute.' : 'Très bien !', lang: 'fr-FR' }], { force: true })
+    let done = false
+    try { done = localStorage.getItem(HOME_TOUR_KEY) === '1' } catch {}
+    if (!done) window.setTimeout(() => runTour(HOME_TOUR, HOME_TOUR_KEY), 300)
   }
 
   function checkSentence(turn: Turn, context: string) {
@@ -293,9 +382,14 @@ export default function TutorPage() {
       setTurns(prev => [...prev, t])
       sendingRef.current = false
       setStatus(s => (s === 'thinking' ? 'idle' : s))
-      await say([{ text: t.en, lang: 'en-GB' }])
+      const done = await say([{ text: t.en, lang: 'en-GB' }, ...(reader === 'oral' && t.fr ? [{ text: t.fr, lang: 'fr-FR' as const }] : [])])
+      if (done && reader === 'oral') {
+        const mine = turnsRef.current.find(x => x.id === userTurn.id)
+        const hint = mine?.fb?.state === 'ready' && mine.fb.data && !mine.fb.data.ok ? 'Petite correction : touche le crayon orange. ' : ''
+        await say([{ text: `${hint}À toi !`, lang: 'fr-FR' }])
+      }
     } catch (e: any) {
-      setError(e.message); setStatus(s => (s === 'thinking' ? 'idle' : s))
+      fail(e.message, true); setStatus(s => (s === 'thinking' ? 'idle' : s))
     } finally {
       sendingRef.current = false
     }
@@ -316,9 +410,11 @@ export default function TutorPage() {
     try {
       const data = await callTutor({ action: 'help', messages: historyFor(turnsRef.current) })
       setHelp({ state: 'ready', items: data.suggestions })
-      await say([{ text: 'Tu peux dire par exemple :', lang: 'fr-FR' }, ...data.suggestions.map((s: Phrase) => ({ text: s.en, lang: 'en-GB' as const }))])
+      await say([{ text: 'Tu peux dire par exemple :', lang: 'fr-FR' },
+        ...data.suggestions.flatMap((s: Phrase) => [{ text: s.en, lang: 'en-GB' as const }, ...(reader === 'oral' && s.fr ? [{ text: s.fr, lang: 'fr-FR' as const }] : [])]),
+        { text: 'Touche une phrase pour la réécouter, puis répète-la au micro.', lang: 'fr-FR' }])
     } catch (e: any) {
-      setHelp({ state: 'error' }); setError(e.message)
+      setHelp({ state: 'error' }); fail(e.message)
     }
   }
 
@@ -341,14 +437,14 @@ export default function TutorPage() {
     silence()
     if (!recorderSupported()) {
       const r = await recognizeSpeech(expected, 'en-GB')
-      if (r.unsupported) { setError('Le micro n\'est pas disponible sur ce navigateur.'); return null }
+      if (r.unsupported) { fail('Le micro n\'est pas disponible sur ce navigateur.'); return null }
       return { score: Math.round((r.similarity || 0) * 100), heard: r.transcript }
     }
     const rec = new VoiceRecorder({ silenceMs: 1300, noSpeechMs: 7000, maxMs: 15000, onLevel: setLevel })
     drillRecRef.current = rec
-    try { await rec.start() } catch {
+    try { await rec.start() } catch (err: any) {
       drillRecRef.current = null
-      setError('Le micro est bloqué. Autorise-le dans les réglages du téléphone.')
+      showMicHelp(err?.name === 'NotFoundError' ? 'nomic' : 'denied')
       return null
     }
     const res = await rec.done
@@ -360,7 +456,7 @@ export default function TutorPage() {
       const heard = await transcribe(res.blob)
       return { score: Math.round(speechSimilarity(heard, expected) * 100), heard }
     } catch (e: any) {
-      setError(e.message); return null
+      fail(e.message); return null
     }
   }
 
@@ -393,16 +489,16 @@ export default function TutorPage() {
     setError(null); setHelp(null)
     if (!recorderSupported()) {
       setKeyboard(true)
-      setError('Le micro n\'est pas disponible ici. Tu peux écrire ta réponse.')
+      fail('Le micro n\'est pas disponible ici. Tu peux écrire ta réponse.')
       return
     }
     const rec = new VoiceRecorder({ silenceMs: null, noSpeechMs: 12000, maxMs: 60000, onLevel: setLevel })
     micRef.current = rec
     setStatus('listening')
-    rec.start().catch(() => {
+    rec.start().catch((err: any) => {
       if (micRef.current === rec) micRef.current = null
-      setStatus('idle'); setKeyboard(true)
-      setError('Le micro est bloqué. Autorise-le dans les réglages du téléphone, ou écris ta réponse.')
+      setStatus('idle')
+      showMicHelp(err?.name === 'NotFoundError' || err?.name === 'OverconstrainedError' ? 'nomic' : 'denied')
     })
     rec.done.then(async res => {
       if (micRef.current === rec) micRef.current = null
@@ -410,20 +506,28 @@ export default function TutorPage() {
       if (res.cancelled) { setStatus(st => (st === 'listening' ? 'idle' : st)); return }
       if (!res.blob || !res.hadSpeech) {
         setStatus('idle')
-        setError('Je n\'ai rien entendu. Garde ton doigt sur le micro pendant que tu parles.')
+        fail('Je n\'ai rien entendu. Garde ton doigt sur le micro pendant que tu parles.')
         return
       }
       setStatus('thinking'); setInterim('…')
       try {
         const text = await transcribe(res.blob)
         setInterim('')
-        if (!text) { setStatus('idle'); setError('Je n\'ai pas compris. Parle un peu plus fort, et réessaie.'); return }
+        if (!text) { setStatus('idle'); fail('Je n\'ai pas compris. Parle un peu plus fort, et réessaie.'); return }
         setStatus('idle')
         sendUser(text)
       } catch (e: any) {
-        setInterim(''); setStatus('idle'); setError(e.message)
+        setInterim(''); setStatus('idle'); fail(e.message)
       }
     })
+  }
+
+  function showMicHelp(kind: 'denied' | 'nomic') {
+    setMicHelp(kind)
+    say([{ text: kind === 'nomic'
+      ? 'Je ne trouve pas de micro sur cet appareil. Tu peux écrire ta réponse avec le clavier.'
+      : 'Je n\'arrive pas à utiliser le micro. Si tu as ouvert DodoLingua depuis une autre application, ouvre-le plutôt dans Safari ou Chrome. Sinon, montre cet écran à quelqu\'un qui sait lire : il pourra t\'aider. Ensuite, touche le bouton vert.',
+      lang: 'fr-FR' }], { force: true })
   }
 
   function stopMic(cancel: boolean) {
@@ -447,6 +551,10 @@ export default function TutorPage() {
   async function finishChat() {
     silence(); stopAllRecording()
     const userTurns = turnsRef.current.filter(t => t.role === 'user')
+    if (!userTurns.length) { say([{ text: 'Dis d\'abord une phrase à Dodo.', lang: 'fr-FR' }], { force: true }); return }
+    if (turnsRef.current.some(t => t.fb?.state === 'checking') || status === 'thinking') {
+      say([{ text: 'Attends, je vérifie tes phrases.', lang: 'fr-FR' }], { force: true }); return
+    }
     const items: ReviewItem[] = userTurns
       .filter(t => t.fb?.state === 'ready' && t.fb.data && !t.fb.data.ok)
       .map(t => ({ key: t.id, original: t.fb!.data!.original, corrected: t.fb!.data!.betterEn, fr: t.fb!.data!.betterFr, rule: t.fb!.data!.ruleFr, reason: t.fb!.data!.explanationFr }))
@@ -454,7 +562,8 @@ export default function TutorPage() {
     setRecap({ items, picked: items.map(i => i.key), state: items.length ? 'ask' : 'declined' })
     await say([
       { text: userTurns.length ? `Bravo ! Tu as dit ${userTurns.length} phrases en anglais. ${good} étaient très bien.` : 'À bientôt !', lang: 'fr-FR' },
-      ...(items.length ? [{ text: `Je te propose de revoir ${items.length} phrase${items.length > 1 ? 's' : ''}. Tu veux les ajouter à tes révisions ?`, lang: 'fr-FR' as const }] : []),
+      ...(items.length ? [{ text: `Je te propose de réentraîner ${items.length} phrase${items.length > 1 ? 's' : ''}. Pour les garder, touche le pouce en haut. Sinon, le pouce en bas.`, lang: 'fr-FR' as const }]
+        : [{ text: 'Pour rejouer, touche les flèches. Pour revenir au début, touche la maison.', lang: 'fr-FR' as const }]),
     ], { force: true })
   }
 
@@ -466,7 +575,7 @@ export default function TutorPage() {
     try {
       await callTutor({ action: 'review', items: chosen })
       setRecap(r => r && { ...r, state: 'saved' })
-      say([{ text: 'C\'est noté ! Tu les retrouveras dans tes révisions.', lang: 'fr-FR' }], { force: true })
+      say([{ text: 'C\'est noté ! Tu les retrouveras dans tes révisions.', lang: 'fr-FR' }, { text: view === 'drill' ? 'Pour jouer la scène, touche le masque. Pour recommencer, touche les flèches.' : 'Pour rejouer, touche les flèches. Pour revenir au début, touche la maison.', lang: 'fr-FR' }], { force: true })
     } catch {
       setRecap(r => r && { ...r, state: 'error' })
     }
@@ -481,7 +590,7 @@ export default function TutorPage() {
       <div className="font-bold text-primary-900">📚 {title}</div>
       {recap.items.map(i => (
         <div key={i.key} className="flex items-center gap-2 bg-white rounded-xl p-2 border border-rule">
-          {recap.state === 'ask' && (
+          {recap.state === 'ask' && reader !== 'oral' && (
             <input type="checkbox" checked={recap.picked.includes(i.key)} onChange={() => togglePick(i.key)}
               className="w-6 h-6 accent-primary-700 shrink-0" aria-label={`Garder ${i.corrected}`} />
           )}
@@ -495,8 +604,9 @@ export default function TutorPage() {
       ))}
       {recap.state === 'ask' && (
         <div className="flex gap-2">
-          <button onClick={() => setRecap({ ...recap, state: 'declined' })} className="flex-1 py-3 rounded-xl bg-white border border-rule font-semibold">Non merci</button>
-          <button onClick={saveRecap} className="flex-[2] py-3 rounded-xl bg-primary-700 text-white font-bold">✅ Ajouter à mes révisions</button>
+          <button onClick={() => { setRecap({ ...recap, state: 'declined' }); say([{ text: view === 'drill' ? 'D\'accord. Pour jouer la scène, touche le masque.' : 'D\'accord. Pour rejouer, touche les flèches. Pour revenir au début, touche la maison.', lang: 'fr-FR' }], { force: true }) }}
+            className="flex-1 py-3 rounded-xl bg-white border border-rule font-semibold flex flex-col items-center" aria-label="Non, ne pas garder"><span className="text-3xl">👎</span><span className="text-xs">Non merci</span></button>
+          <button onClick={saveRecap} className="flex-[2] py-3 rounded-xl bg-primary-700 text-white font-bold flex flex-col items-center" aria-label="Oui, je veux les réentraîner"><span className="text-3xl">👍</span><span className="text-xs">Je veux les réentraîner</span></button>
         </div>
       )}
       {recap.state === 'saving' && <div className="text-sm text-muted">Enregistrement…</div>}
@@ -514,7 +624,7 @@ export default function TutorPage() {
     const curated = SCENE_CONTENT[scene.id]
     if (curated?.length) {
       setPhrases(curated)
-      await say([{ text: 'Écoute, puis répète.', lang: 'fr-FR' }, { text: curated[0].fr, lang: 'fr-FR' }, { text: curated[0].en, lang: 'en-GB' }])
+      await say([{ text: 'Écoute, puis touche le micro et répète.', lang: 'fr-FR' }, { text: curated[0].fr, lang: 'fr-FR' }, { text: curated[0].en, lang: 'en-GB' }])
       return
     }
     setPhrases(null)
@@ -522,9 +632,9 @@ export default function TutorPage() {
       const data = await callTutor({ action: 'phrases', messages: [] })
       const items: DrillItem[] = data.phrases.map((x: Phrase) => ({ ...x, kind: 'phrase' as const }))
       setPhrases(items)
-      await say([{ text: 'Écoute, puis répète.', lang: 'fr-FR' }, { text: items[0].fr, lang: 'fr-FR' }, { text: items[0].en, lang: 'en-GB' }])
+      await say([{ text: 'Écoute, puis touche le micro et répète.', lang: 'fr-FR' }, { text: items[0].fr, lang: 'fr-FR' }, { text: items[0].en, lang: 'en-GB' }])
     } catch (e: any) {
-      setError(e.message)
+      fail(e.message, true)
     }
   }
 
@@ -549,7 +659,9 @@ export default function TutorPage() {
       await say([{ text: r.score >= 90 ? 'Parfait !' : 'Bravo !', lang: 'fr-FR' }], { force: true })
       window.setTimeout(() => nextPhrase(r.score), 400)
     } else {
-      await say([{ text: r.heard ? 'Presque ! Écoute encore une fois.' : 'Je n\'ai rien entendu. Réessaie.', lang: 'fr-FR' }, { text: p.en, lang: 'en-GB' }], { force: true })
+      drillFailsRef.current++
+      await say([{ text: r.heard ? 'Presque ! Écoute encore une fois.' : 'Je n\'ai rien entendu. Touche le micro et répète.', lang: 'fr-FR' }, { text: p.en, lang: 'en-GB' },
+        ...(drillFailsRef.current >= 2 ? [{ text: 'Ce n\'est pas grave. Pour passer à la suite, touche la double flèche.', lang: 'fr-FR' as const }] : [])], { force: true })
     }
   }
 
@@ -559,6 +671,7 @@ export default function TutorPage() {
     scores[drillIdx] = score
     setDrillScores(scores)
     setDrillTry(null)
+    drillFailsRef.current = 0
     const i = drillIdx + 1
     setDrillIdx(i)
     if (i < phrases.length) {
@@ -583,6 +696,35 @@ export default function TutorPage() {
       className="w-11 h-11 shrink-0 rounded-full bg-primary-700 text-white text-lg shadow-soft" aria-label={label}>🔊</button>
   )
 
+  const tourOverlay = tourStep !== null && tourSteps[tourStep] ? (
+    <TutorTour steps={tourSteps} index={tourStep} onGo={tourGo}
+      onReplay={() => { silence(); say([{ text: tourSteps[tourStep].say, lang: 'fr-FR' }], { force: true }) }} />
+  ) : null
+
+  const micHelpPanel = micHelp && (
+
+          <div className="rounded-2xl border-2 border-warn/40 bg-red-50 p-4 space-y-3">
+            <div className="flex items-center gap-3">
+              <span className="text-4xl" aria-hidden>🎤🚫</span>
+              <button onClick={() => showMicHelp(micHelp)} className="w-12 h-12 rounded-full bg-white text-xl shadow" aria-label="Réécouter">🔊</button>
+            </div>
+            {micHelp === 'denied' ? (
+              <ol className="text-sm text-gray-900 space-y-1.5 list-decimal pl-5">
+                <li>Ouvert depuis une autre appli (Claude, WhatsApp…) ? Touche <b>⋯</b> ou <b>⤴︎</b> puis <b>« Ouvrir dans Safari »</b>.</li>
+                <li>Dans Safari : touche <b>ᴀA</b> (à gauche de l&apos;adresse) → <b>Réglages du site web</b> → <b>Micro</b> → <b>Autoriser</b>.</li>
+                <li>Sinon : <b>Réglages</b> de l&apos;iPhone → <b>Safari</b> → <b>Micro</b> → <b>Autoriser</b>.</li>
+              </ol>
+            ) : (
+              <div className="text-sm">Aucun micro trouvé. Tu peux écrire ta réponse avec le clavier ⌨️.</div>
+            )}
+            <div className="flex gap-2">
+              {view === 'chat' && <button onClick={() => { setMicHelp(null); setKeyboard(true) }} className="flex-1 py-3 rounded-xl bg-white border border-rule text-2xl" aria-label="Écrire au clavier">⌨️</button>}
+              <button onClick={() => { setMicHelp(null); if (view === 'drill') tryPhrase(); else startMic() }} className="flex-[2] py-3 rounded-xl bg-emerald-500 text-white font-bold text-lg" aria-label="Réessayer le micro">🎤 ↻</button>
+            </div>
+          </div>
+        
+  )
+
   const backBtn = (onClick: () => void) => (
     <button onClick={onClick} className="w-10 h-10 shrink-0 rounded-full bg-white border border-rule text-lg" aria-label="Retour">←</button>
   )
@@ -597,12 +739,17 @@ export default function TutorPage() {
             <h1 className="text-xl font-display font-bold text-primary-900">Parler avec Dodo</h1>
             <p className="text-sm text-muted">Touche une image pour commencer.</p>
           </div>
-          {speakerBtn('Bonjour ! Pour discuter avec moi, touche la bulle. Pour apprendre à parler dans une situation, choisis une image : le restaurant, le voyage, le travail…', 'fr-FR', 'Écouter la consigne')}
+          <button onClick={() => { const v = reader === 'oral' ? 'lecteur' : 'oral'; setReader(v); try { localStorage.setItem(READER_KEY, v) } catch {}
+              ;(async () => { try { const sb = createClient(); const { data: { user } } = await sb.auth.getUser(); if (user) await sb.from('user_preferences').update({ reading_mode: v } as any).eq('user_id', user.id) } catch {} })()
+              unlockSpeech(); say([{ text: v === 'oral' ? 'Mode écoute : je te dis tout à voix haute.' : 'Mode lecture.', lang: 'fr-FR' }], { force: true }) }}
+            className="w-12 h-12 shrink-0 rounded-full bg-white border-2 border-rule text-2xl" aria-label={reader === 'oral' ? 'Mode écoute (changer)' : 'Mode lecture (changer)'}>{reader === 'oral' ? '👂' : '📖'}</button>
+          <button data-tour="h-guide" onClick={() => { unlockSpeech(); runTour(HOME_TOUR, HOME_TOUR_KEY) }}
+            className="w-12 h-12 shrink-0 rounded-full bg-primary-700 text-white text-xl shadow-soft animate-breath" aria-label="Écouter les explications">🔊</button>
         </div>
 
         <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
           {FREE_SCENES.map(s => (
-            <button key={s.id} onClick={() => openScene(s)}
+            <button key={s.id} data-tour={`h-${s.id}`} onClick={() => openScene(s)}
               className={`rounded-2xl p-4 min-h-[100px] flex flex-col items-center justify-center gap-1.5 border-2 shadow-soft active:scale-95 transition
                 ${s.id === 'surprise' ? 'border-accent-500 bg-accent-50' : 'border-primary-300 bg-primary-50'}`}>
               <span className="text-4xl" aria-hidden>{s.emoji}</span>
@@ -614,13 +761,36 @@ export default function TutorPage() {
         <div className="text-xs font-bold uppercase text-muted pt-1">Apprendre à parler dans une situation</div>
         <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
           {TUTOR_THEMES.map(t => (
-            <button key={t.id} onClick={() => openTheme(t)}
+            <button key={t.id} data-tour={`h-${t.id}`} onClick={() => openTheme(t)}
               className={`rounded-2xl p-4 min-h-[100px] flex flex-col items-center justify-center gap-1.5 border-2 shadow-soft active:scale-95 transition ${t.color.card} ${t.color.border}`}>
               <span className="text-4xl" aria-hidden>{t.emoji}</span>
               <span className={`text-sm font-bold text-center leading-tight ${t.color.text}`}>{t.label}</span>
             </button>
           ))}
         </div>
+        {/* Question « sais-tu lire ? » (une seule fois) */}
+        {reader === null && (
+          <div className="fixed inset-0 z-[55] bg-white flex flex-col items-center justify-center gap-6 p-6">
+            <button onClick={() => { unlockSpeech(); say([{ text: 'Bonjour, je suis Dodo ! Est-ce que tu sais lire ? Si tu sais lire, touche le livre. Si tu préfères tout écouter, touche l\'oreille.', lang: 'fr-FR' }], { force: true }) }}
+              className="flex flex-col items-center gap-2 animate-breath" aria-label="Écouter la question">
+              <Mascot pose="happy" size={140} animation="wave" />
+              <span className="text-5xl" aria-hidden>👆🔊</span>
+            </button>
+            <div className="grid grid-cols-2 gap-4 w-full max-w-sm">
+              <button onClick={() => chooseReader('lecteur')}
+                className="rounded-3xl border-4 border-primary-300 bg-primary-50 p-5 flex flex-col items-center gap-2 active:scale-95 transition" aria-label="Je sais lire">
+                <span className="text-6xl" aria-hidden>📖</span>
+                <span className="text-sm font-bold text-primary-900">Je sais lire</span>
+              </button>
+              <button onClick={() => chooseReader('oral')}
+                className="rounded-3xl border-4 border-emerald-300 bg-emerald-50 p-5 flex flex-col items-center gap-2 active:scale-95 transition" aria-label="Je préfère tout écouter">
+                <span className="text-6xl" aria-hidden>👂</span>
+                <span className="text-sm font-bold text-emerald-900">Tout écouter</span>
+              </button>
+            </div>
+          </div>
+        )}
+        {tourOverlay}
       </Container>
     )
   }
@@ -640,7 +810,7 @@ export default function TutorPage() {
         </div>
         <div className="space-y-3">
           {theme.scenes.map(s => (
-            <button key={s.id} onClick={() => openScene(s)}
+            <button key={s.id} data-tour={`s-${s.id}`} onClick={() => openScene(s)}
               className={`w-full flex items-center gap-4 rounded-2xl p-4 border-2 bg-white shadow-soft active:scale-[0.98] transition text-left ${theme.color.border}`}>
               <span className="text-4xl" aria-hidden>{s.emoji}</span>
               <span className={`flex-1 font-semibold ${theme.color.text}`}>{s.label}</span>
@@ -648,6 +818,7 @@ export default function TutorPage() {
             </button>
           ))}
         </div>
+        {tourOverlay}
       </Container>
     )
   }
@@ -663,16 +834,17 @@ export default function TutorPage() {
           {speakerBtn(`${scene.say} Tu veux d'abord apprendre les phrases, ou jouer directement la scène ?`)}
         </div>
         <div className="flex justify-center"><Mascot pose="happy" size={120} animation="breathe" /></div>
-        <button onClick={startDrill}
+        <button data-tour="learn" onClick={startDrill}
           className="w-full rounded-2xl p-5 bg-emerald-500 text-white shadow-soft active:scale-[0.98] transition flex items-center gap-4 text-left">
           <span className="text-4xl" aria-hidden>🗣️</span>
           <span><span className="block text-lg font-bold">Apprendre les mots et les phrases</span><span className="text-sm opacity-90">{SCENE_CONTENT[scene.id] ? `${SCENE_CONTENT[scene.id].filter(x => x.kind === 'word').length} mots + ${SCENE_CONTENT[scene.id].filter(x => x.kind === 'phrase').length} phrases courtes à répéter` : 'Écoute et répète les phrases utiles'}</span></span>
         </button>
-        <button onClick={() => startChat(scene, learned)}
+        <button data-tour="play" onClick={() => startChat(scene, learned)}
           className="w-full rounded-2xl p-5 bg-primary-700 text-white shadow-soft active:scale-[0.98] transition flex items-center gap-4 text-left">
           <span className="text-4xl" aria-hidden>🎭</span>
           <span><span className="block text-lg font-bold">Jouer la scène</span><span className="text-sm opacity-90">Parle avec Dodo comme en vrai</span></span>
         </button>
+        {tourOverlay}
       </Container>
     )
   }
@@ -698,10 +870,11 @@ export default function TutorPage() {
           </div>
         )}
 
+        {micHelpPanel}
         {!phrases && !error && <div className="text-center py-12"><Mascot pose="study" size={110} animation="breathe" /><p className="text-muted mt-2">Dodo prépare tes phrases…</p></div>}
         {error && !phrases && (
           <div className="text-sm text-warn bg-red-50 rounded-xl p-3 flex items-center justify-between gap-2">
-            <span>{error}</span><button onClick={startDrill} className="px-3 py-1.5 rounded-full bg-warn text-white text-xs font-semibold">Réessayer</button>
+            <span>{error}</span><button onClick={startDrill} className="w-12 h-12 rounded-full bg-warn text-white text-xl" aria-label="Réessayer">🔁</button>
           </div>
         )}
 
@@ -709,7 +882,7 @@ export default function TutorPage() {
           <div className="space-y-4">
             <button onClick={() => playPhrase(drillIdx)}
               className="w-full rounded-3xl bg-white border-2 border-primary-100 shadow-soft p-6 text-center active:scale-[0.99] transition">
-              <div className={`inline-block text-[11px] font-bold uppercase px-2 py-0.5 rounded-full mb-2 ${p.kind === 'word' ? 'bg-emerald-100 text-emerald-800' : 'bg-primary-100 text-primary-900'}`}>{p.kind === 'word' ? 'Mot' : 'Phrase'}</div>
+              <div className={`inline-block text-sm font-bold px-3 py-1 rounded-full mb-2 ${p.kind === 'word' ? 'bg-emerald-100 text-emerald-800' : 'bg-primary-100 text-primary-900'}`}>{p.kind === 'word' ? '🔤 Mot' : '💬 Phrase'}</div>
               <div className="text-sm font-semibold text-muted mb-1">🇫🇷 {p.fr}</div>
               <div className="text-2xl font-bold text-primary-900 leading-snug">{p.en}</div>
               <div className="mt-3 text-sm text-primary-700 font-semibold">🔊 Touche pour réécouter</div>
@@ -725,12 +898,12 @@ export default function TutorPage() {
 
             {drillTry?.state === 'done' && (
               <div className={`rounded-2xl p-3 text-center font-bold ${(drillTry.score || 0) >= PASS_SCORE ? 'bg-emerald-50 text-ok' : 'bg-accent-50 text-accent-700'}`}>
-                {(drillTry.score || 0) >= PASS_SCORE ? `🎉 Bravo ! ${drillTry.score} %` : drillTry.heard ? `💪 ${drillTry.score} % — réessaie` : '🎤 Rien entendu — réessaie'}
+                {(drillTry.score || 0) >= PASS_SCORE ? `🎉 Bravo ! ${'⭐'.repeat(stars(drillTry.score))}` : drillTry.heard ? `💪 ${'⭐'.repeat(stars(drillTry.score))}${'☆'.repeat(3 - stars(drillTry.score))} — réessaie` : '🎤 Rien entendu — réessaie'}
                 {drillTry.heard && (drillTry.score || 0) < PASS_SCORE && <div className="text-xs font-normal text-muted mt-1">J&apos;ai entendu : « {drillTry.heard} »</div>}
               </div>
             )}
             {drillTry?.state !== 'listening' && drillTry?.state !== 'checking' && (
-              <button onClick={() => nextPhrase(drillTry?.score || 0)} className="w-full text-sm text-muted underline">Passer ›</button>
+              <div className="flex justify-center"><button onClick={() => nextPhrase(drillTry?.score || 0)} className="w-14 h-14 rounded-full bg-white border border-rule text-2xl shadow-soft" aria-label="Passer à la suite">⏭️</button></div>
             )}
           </div>
         )}
@@ -745,6 +918,7 @@ export default function TutorPage() {
             <button onClick={startDrill} className="w-full rounded-2xl p-3 bg-white border border-rule font-semibold">🔁 Recommencer</button>
           </div>
         )}
+        {tourOverlay}
       </Container>
     )
   }
@@ -766,14 +940,14 @@ export default function TutorPage() {
     <Container className="relative flex flex-col h-[calc(100dvh-146px-env(safe-area-inset-top)-env(safe-area-inset-bottom))] overflow-hidden">
       {/* Barre d'outils */}
       <div className="flex items-center gap-2 pt-1 pb-2">
-        {backBtn(() => { silence(); stopAllRecording(); setTurns([]); setView(scene.drill === false ? 'home' : 'scene') })}
+        <div data-tour="back">{backBtn(() => { silence(); stopAllRecording(); setTurns([]); setView(scene.drill === false ? 'home' : 'scene') })}</div>
         <div className="flex-1 min-w-0 text-sm font-bold text-primary-900 truncate">{scene.emoji} {scene.label}</div>
-        <button onClick={startTour}
-          className="w-10 h-10 rounded-full bg-white border border-rule text-lg" aria-label="Comment ça marche ?">❓</button>
+        <button onClick={() => startTour(true)}
+          data-tour="question" className="w-10 h-10 rounded-full bg-white border border-rule text-lg" aria-label="Comment ça marche ?">❓</button>
         <button data-tour="speed" onClick={() => { const v = !slow; setSlow(v); try { localStorage.setItem(RATE_KEY, v ? 'slow' : 'normal') } catch {} }}
           className={`w-10 h-10 rounded-full text-lg ${slow ? 'bg-emerald-500 text-white' : 'bg-white border border-rule'}`}
           aria-label={slow ? 'Dodo parle lentement' : 'Faire parler Dodo plus lentement'}>🐢</button>
-        <button onClick={() => { if (voiceOn) silence(); setVoiceOn(v => !v) }}
+        <button data-tour="voice" onClick={() => { if (voiceOn) silence(); setVoiceOn(v => !v) }}
           className={`w-10 h-10 rounded-full text-lg ${voiceOn ? 'bg-primary-700 text-white' : 'bg-white border border-rule'}`}
           aria-label={voiceOn ? 'Couper la voix' : 'Activer la voix'}>{voiceOn ? '🔊' : '🔇'}</button>
         <button data-tour="finish" onClick={finishChat} disabled={turns.length < 2 || status === 'thinking' || turns.some(t => t.fb?.state === 'checking')}
@@ -842,7 +1016,7 @@ export default function TutorPage() {
                 </div>
                 {t.repeat?.state === 'done' && (
                   <div className={`text-center font-bold ${(t.repeat.score || 0) >= PASS_SCORE ? 'text-ok' : 'text-accent-700'}`}>
-                    {(t.repeat.score || 0) >= PASS_SCORE ? `🎉 Bravo ! ${t.repeat.score} %` : t.repeat.heard ? `💪 ${t.repeat.score} % — réessaie` : '🎤 Rien entendu — réessaie'}
+                    {(t.repeat.score || 0) >= PASS_SCORE ? `🎉 Bravo ! ${'⭐'.repeat(stars(t.repeat.score))}` : t.repeat.heard ? `💪 ${'⭐'.repeat(stars(t.repeat.score))}${'☆'.repeat(3 - stars(t.repeat.score))} — réessaie` : '🎤 Rien entendu — réessaie'}
                   </div>
                 )}
               </div>
@@ -857,7 +1031,7 @@ export default function TutorPage() {
           <div className="rounded-2xl border-2 border-emerald-300 bg-emerald-50 p-3 space-y-2">
             <div className="flex items-center justify-between">
               <span className="text-sm font-bold text-emerald-800">💡 Tu peux dire :</span>
-              <button onClick={() => setHelp(null)} className="text-xs text-muted px-2" aria-label="Fermer l'aide">✕</button>
+              <button onClick={() => setHelp(null)} className="w-11 h-11 rounded-full bg-white text-lg" aria-label="Fermer l'aide">✕</button>
             </div>
             {help.state === 'loading' && <div className="text-sm text-muted">Je cherche des idées…</div>}
             {help.state === 'ready' && help.items?.map((s, i) => (
@@ -870,10 +1044,12 @@ export default function TutorPage() {
           </div>
         )}
 
+        {micHelpPanel}
+
         {error && (
           <div className="text-sm text-warn bg-red-50 rounded-xl p-3 flex items-center justify-between gap-2">
             <span>{error}</span>
-            {canRetry && <button onClick={retryLast} className="shrink-0 px-3 py-1.5 rounded-full bg-warn text-white text-xs font-semibold">Renvoyer</button>}
+            {canRetry && <button onClick={retryLast} className="shrink-0 w-12 h-12 rounded-full bg-warn text-white text-xl" aria-label="Réessayer">🔁</button>}
           </div>
         )}
       </div>
@@ -921,9 +1097,9 @@ export default function TutorPage() {
             <span style={{ display: 'inline-block', transform: `scale(${status === 'listening' ? 1 + level * 0.4 : 1})`, transition: 'transform 100ms' }}>{status === 'listening' ? '🎙️' : '🎤'}</span>
           </button>
           {status === 'listening' ? (
-            <button onClick={() => stopMic(true)} className="h-12 px-4 rounded-full bg-white border border-rule text-sm font-semibold">Annuler</button>
+            <button onClick={() => stopMic(true)} className="h-12 w-12 rounded-full bg-white border border-rule text-xl" aria-label="Annuler, ne pas envoyer">🗑️</button>
           ) : (
-            <button onClick={() => setKeyboard(k => !k)}
+            <button data-tour="keyboard" onClick={() => setKeyboard(k => !k)}
               className={`h-12 w-12 rounded-full text-lg ${keyboard ? 'bg-primary-700 text-white' : 'bg-white border border-rule'}`}
               aria-label={keyboard ? 'Masquer le clavier' : 'Écrire au clavier'}>⌨️</button>
           )}
@@ -946,7 +1122,7 @@ export default function TutorPage() {
                 </div>
               </div>
             </div>
-            {recap.items.length ? recapPanel('Dodo te propose de revoir :') : <div className="text-sm text-ok font-semibold">✅ Rien à revoir, toutes tes phrases étaient bien !</div>}
+            {recap.items.length ? recapPanel('Dodo te propose de revoir :') : <div className="text-sm text-ok font-semibold">✅ Bravo, toutes tes phrases étaient bien !</div>}
             <div className="flex gap-2">
               <button onClick={() => { setRecap(null); startChat(scene, learned) }} className="flex-1 py-3 rounded-xl bg-white border border-rule font-semibold">🔁 Rejouer</button>
               <button onClick={goHome} className="flex-1 py-3 rounded-xl bg-primary-700 text-white font-bold">🏠 Accueil</button>
@@ -956,10 +1132,7 @@ export default function TutorPage() {
       )}
 
       {/* Visite guidée « projecteur » */}
-      {tourStep !== null && (
-        <TutorTour steps={tourSteps} index={tourStep} onGo={tourGo}
-          onReplay={() => { silence(); say([{ text: tourSteps[tourStep].say, lang: 'fr-FR' }], { force: true }) }} />
-      )}
+      {tourOverlay}
     </Container>
   )
 }
