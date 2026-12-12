@@ -1,7 +1,7 @@
 'use client'
 
 /**
- * v10.1 — Tuteur vocal Dodo.
+ * v10.3 — Tuteur vocal Dodo (micro par enregistrement + transcription serveur, visite « projecteur », mode appel).
  *
  * Parcours :
  *   Accueil (Discuter / Surprends-moi + 7 thèmes)
@@ -21,8 +21,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Container } from '@/components/ui/Container'
 import { Mascot } from '@/components/Mascot'
-import { speak, stopSpeaking, recognizeSpeech } from '@/components/games/utils'
+import { speak, stopSpeaking, recognizeSpeech, speechSimilarity, unlockSpeech } from '@/components/games/utils'
+import { VoiceRecorder, recorderSupported, transcribe } from '@/lib/voice-recorder'
 import { FREE_SCENES, TUTOR_THEMES, type TutorScene, type TutorTheme } from '@/lib/tutor'
+import { TutorTour, type TourStep } from '@/components/coach/TutorTour'
 import { SCENE_CONTENT, type DrillItem } from '@/lib/tutor-content'
 
 type Status = 'idle' | 'listening' | 'thinking' | 'speaking'
@@ -46,7 +48,7 @@ interface Turn {
   fr?: string
   showFr?: boolean
   fb?: { state: 'checking' | 'ready' | 'error'; data?: Feedback; open?: boolean }
-  repeat?: { state: 'listening' | 'done'; score?: number; heard?: string }
+  repeat?: { state: 'listening' | 'checking' | 'done'; score?: number; heard?: string }
 }
 
 interface Phrase { en: string; fr: string }
@@ -57,9 +59,9 @@ declare global {
 }
 
 const SILENCE_MS = 3500        // silence toléré avant l'envoi automatique
-const NO_SPEECH_MS = 9000      // délai max sans aucune parole
 const PASS_SCORE = 75
-const TOUR_KEY = 'dodo_tutor_tour_v2'
+const TOUR_KEY = 'dodo_tutor_tour_v3'
+const RATE_KEY = 'dodo_tutor_rate'
 const HOLD_MS = 450          // au-delà : mode « maintenir puis lâcher »
 
 const STATUS_UI: Record<Status, { label: string; cls: string; pose: 'idle' | 'happy' | 'study' | 'listen' }> = {
@@ -69,17 +71,19 @@ const STATUS_UI: Record<Status, { label: string; cls: string; pose: 'idle' | 'ha
   speaking:  { label: 'Dodo parle',        cls: 'bg-primary-100 text-primary-900', pose: 'happy' },
 }
 
-const TOUR: { emoji: string; title: string; say: string }[] = [
-  { emoji: '🎤', title: 'Garde ton doigt sur le micro pendant que tu parles, puis lâche',
-    say: 'Pour parler, appuie sur le gros micro bleu et garde ton doigt dessus. Parle en anglais. Quand tu as fini, lâche le bouton : Dodo t\'écoute et te répond.' },
-  { emoji: '🔊', title: '🔊 pour réécouter, 🇫🇷 pour comprendre',
-    say: 'Sous chaque phrase de Dodo, touche le haut-parleur pour réécouter, et le drapeau français pour entendre la traduction.' },
-  { emoji: '💡', title: '« Aide-moi » si tu ne sais pas quoi dire',
-    say: 'Si tu ne sais pas quoi répondre, touche Aide-moi. Dodo te propose deux phrases. Écoute-les, puis dis-en une au micro.' },
-  { emoji: '✏️', title: 'Dodo t\'aide à t\'améliorer',
-    say: 'Quand une phrase peut être améliorée, un bouton orange apparaît sous ta phrase. Touche-le pour entendre la correction, puis répète-la.' },
-  { emoji: '🏁', title: 'Touche « Terminer » à la fin',
-    say: 'Quand tu as fini, touche le drapeau Terminer. Dodo te dit ce qu\'il faut revoir, et tu choisis de l\'ajouter à tes révisions, ou pas.' },
+const TOUR: TourStep[] = [
+  { target: 'mic', title: 'Pour parler : garde ton doigt ici',
+    say: 'Pour parler, appuie ici, sur le gros micro, et garde ton doigt dessus. Parle en anglais. Quand tu as fini, lâche.' },
+  { target: 'replay', title: 'Pour réécouter Dodo',
+    say: 'Touche ici pour réécouter ce que Dodo a dit.' },
+  { target: 'translate', title: 'Pour comprendre en français',
+    say: 'Touche ici pour entendre la phrase de Dodo en français.' },
+  { target: 'help', title: 'Si tu ne sais pas quoi dire',
+    say: 'Si tu ne sais pas quoi répondre, touche ici. Dodo te propose deux phrases.' },
+  { target: 'finish', title: 'Pour terminer',
+    say: 'Quand tu as fini, touche ici. Dodo te dit ce qu\'il faut revoir.' },
+  { target: 'speed', title: 'Dodo parle trop vite ?',
+    say: 'Si Dodo parle trop vite, touche la tortue pour qu\'il parle plus lentement.' },
 ]
 
 let turnSeq = 0
@@ -108,11 +112,15 @@ export default function TutorPage() {
   const [draft, setDraft] = useState('')
   const [help, setHelp] = useState<{ state: 'loading' | 'ready' | 'error'; items?: Phrase[] } | null>(null)
   const [tourStep, setTourStep] = useState<number | null>(null)
+  const [tourSteps, setTourSteps] = useState<TourStep[]>(TOUR)
+  const [level, setLevel] = useState(0)
+  const [slow, setSlow] = useState(false)
+  useEffect(() => { try { setSlow(localStorage.getItem(RATE_KEY) === 'slow') } catch {} }, [])
 
   // Atelier « Apprendre les phrases »
   const [phrases, setPhrases] = useState<DrillItem[] | null>(null)
   const [drillIdx, setDrillIdx] = useState(0)
-  const [drillTry, setDrillTry] = useState<{ state: 'listening' | 'done'; score?: number; heard?: string } | null>(null)
+  const [drillTry, setDrillTry] = useState<{ state: 'listening' | 'checking' | 'done'; score?: number; heard?: string } | null>(null)
   const [drillScores, setDrillScores] = useState<number[]>([])
   const [learned, setLearned] = useState<string[]>([])
   // Bilan + ajout aux révisions (proposé, l'élève accepte ou non)
@@ -124,10 +132,12 @@ export default function TutorPage() {
   const speakTokenRef = useRef(0)
   const scrollRef = useRef<HTMLDivElement>(null)
   const atBottomRef = useRef(true)
-  const pendingStartRef = useRef<(() => void) | null>(null)
 
-  // Micro (écoute continue + fin sur silence)
-  const micRef = useRef<{ rec: any; buffer: string; session: string; done: boolean; cancelled: boolean; timer: number | null; holding: boolean; restarts: number; lastStart: number } | null>(null)
+  // Micro : enregistrement audio + transcription serveur (fiable iPhone / Android / ordinateur)
+  const micRef = useRef<VoiceRecorder | null>(null)
+  const drillRecRef = useRef<VoiceRecorder | null>(null)
+  const drillBusyRef = useRef(false)
+  const lastCancelRef = useRef(0)
   const sendingRef = useRef(false)
 
   // ---------- Voix ----------
@@ -147,23 +157,28 @@ export default function TutorPage() {
         const guard = window.setTimeout(() => { if (!ended) { ended = true; next() } }, 1500 + seg.text.length * 110)
         speak(seg.text, null, {
           lang: seg.lang,
+          rate: seg.lang === 'en-GB' && slow ? 0.75 : 1,
           onend: () => { if (!ended) { ended = true; window.clearTimeout(guard); window.setTimeout(next, 150) } },
         })
       }
-      next()
+      // iPhone avale une phrase lancée juste après une annulation : petite pause
+      const sinceCancel = Date.now() - lastCancelRef.current
+      if (sinceCancel < 150) window.setTimeout(next, 150 - sinceCancel)
+      else next()
     })
-  }, [voiceOn])
+  }, [voiceOn, slow])
 
   const silence = useCallback(() => {
     speakTokenRef.current++
+    lastCancelRef.current = Date.now()
     stopSpeaking()
     setStatus(s => (s === 'speaking' ? 'idle' : s))
   }, [])
 
   useEffect(() => () => {
     silence()
-    const m = micRef.current
-    if (m) { m.done = true; m.cancelled = true; try { m.rec?.abort?.() } catch {} }
+    micRef.current?.stop(true)
+    drillRecRef.current?.stop(true)
   }, [silence])
 
   useEffect(() => {
@@ -192,7 +207,7 @@ export default function TutorPage() {
   // ---------- Navigation ----------
 
   function goHome() {
-    silence(); stopMic(true)
+    silence(); stopAllRecording()
     setView('home'); setTheme(null); setScene(null); setTurns([]); setHelp(null); setError(null); setRecap(null)
   }
 
@@ -212,48 +227,45 @@ export default function TutorPage() {
   // ---------- Conversation ----------
 
   async function startChat(s: TutorScene, learnedList: string[]) {
-    const run = async () => {
-      silence()
-      setScene(s); setView('chat'); setTurns([]); setHelp(null); setError(null); setRecap(null)
-      setStatus('thinking')
-      const request = callTutor({ action: 'start', messages: [], learned: learnedList }, s.id)
-      await say([{ text: learnedList.length ? 'À toi de jouer la scène !' : s.say, lang: 'fr-FR' }])
-      setStatus(st => (st === 'listening' ? st : 'thinking'))
-      try {
-        const data = await request
-        const t: Turn = { id: newId(), role: 'model', en: data.replyEn, fr: data.replyFr }
-        setTurns(prev => [t, ...prev])
-        await say([{ text: t.en, lang: 'en-GB' }])
-      } catch (e: any) {
-        setError(e.message); setStatus('idle')
-      }
+    unlockSpeech()
+    silence()
+    setScene(s); setView('chat'); setTurns([]); setHelp(null); setError(null); setRecap(null)
+    setStatus('thinking')
+    const request = callTutor({ action: 'start', messages: [], learned: learnedList }, s.id)
+    await say([{ text: learnedList.length ? 'À toi de jouer la scène !' : s.say, lang: 'fr-FR' }])
+    setStatus(st => (st === 'listening' ? st : 'thinking'))
+    try {
+      const data = await request
+      const t: Turn = { id: newId(), role: 'model', en: data.replyEn, fr: data.replyFr }
+      setTurns(prev => [t, ...prev])
+      await say([{ text: t.en, lang: 'en-GB' }])
+      // Visite guidée (une seule fois), une fois que les boutons sont visibles
+      let tourDone = true
+      try { tourDone = localStorage.getItem(TOUR_KEY) === '1' } catch {}
+      if (!tourDone) startTour()
+    } catch (e: any) {
+      setError(e.message); setStatus('idle')
     }
-    // Visite guidée à la toute première conversation
-    let tourDone = true
-    try { tourDone = localStorage.getItem(TOUR_KEY) === '1' } catch {}
-    if (!tourDone) {
-      setScene(s); setView('chat'); setTurns([])
-      pendingStartRef.current = run
-      setTourStep(0)
-      say([{ text: TOUR[0].say, lang: 'fr-FR' }], { force: true })
-      return
-    }
-    await run()
   }
 
-  function tourNext() {
+  function startTour() {
     silence()
-    const i = (tourStep ?? 0) + 1
-    if (i < TOUR.length) {
-      setTourStep(i)
-      say([{ text: TOUR[i].say, lang: 'fr-FR' }], { force: true })
-    } else {
+    const steps = TOUR.filter(st => typeof document !== 'undefined' && document.querySelector(`[data-tour="${st.target}"]`))
+    const list = steps.length ? steps : TOUR
+    setTourSteps(list)
+    setTourStep(0)
+    say([{ text: list[0].say, lang: 'fr-FR' }], { force: true })
+  }
+
+  function tourGo(i: number | null) {
+    silence()
+    if (i === null || i >= tourSteps.length) {
       setTourStep(null)
       try { localStorage.setItem(TOUR_KEY, '1') } catch {}
-      const run = pendingStartRef.current
-      pendingStartRef.current = null
-      if (run) run()
+      return
     }
+    setTourStep(i)
+    say([{ text: tourSteps[i].say, lang: 'fr-FR' }], { force: true })
   }
 
   function checkSentence(turn: Turn, context: string) {
@@ -323,20 +335,47 @@ export default function TutorPage() {
     ], { force: true })
   }
 
+  /** Enregistre une courte réponse (arrêt auto au silence) et la compare à la phrase attendue. */
+  async function recordAndScore(expected: string, onChecking?: () => void): Promise<{ score: number; heard: string } | null> {
+    unlockSpeech()
+    silence()
+    if (!recorderSupported()) {
+      const r = await recognizeSpeech(expected, 'en-GB')
+      if (r.unsupported) { setError('Le micro n\'est pas disponible sur ce navigateur.'); return null }
+      return { score: Math.round((r.similarity || 0) * 100), heard: r.transcript }
+    }
+    const rec = new VoiceRecorder({ silenceMs: 1300, noSpeechMs: 7000, maxMs: 15000, onLevel: setLevel })
+    drillRecRef.current = rec
+    try { await rec.start() } catch {
+      drillRecRef.current = null
+      setError('Le micro est bloqué. Autorise-le dans les réglages du téléphone.')
+      return null
+    }
+    const res = await rec.done
+    if (drillRecRef.current === rec) drillRecRef.current = null
+    if (res.cancelled) return null
+    if (!res.blob || !res.hadSpeech) return { score: 0, heard: '' }
+    onChecking?.()
+    try {
+      const heard = await transcribe(res.blob)
+      return { score: Math.round(speechSimilarity(heard, expected) * 100), heard }
+    } catch (e: any) {
+      setError(e.message); return null
+    }
+  }
+
   async function repeatCorrection(turn: Turn) {
     const target = turn.fb?.data?.betterEn
     if (!target || micRef.current) return
-    silence()
+    if (drillRecRef.current) { drillRecRef.current.stop(); return }   // 2e toucher = j'ai fini
+    if (drillBusyRef.current) return
+    drillBusyRef.current = true
     patchTurn(turn.id, { repeat: { state: 'listening' } })
-    const r = await recognizeSpeech(target, 'en-GB')
-    if (r.unsupported) {
-      patchTurn(turn.id, { repeat: undefined })
-      setError('Le micro n\'est pas disponible sur ce navigateur.')
-      return
-    }
-    const score = Math.round((r.similarity || 0) * 100)
-    patchTurn(turn.id, { repeat: { state: 'done', score, heard: r.transcript } })
-    await say([{ text: score >= PASS_SCORE ? 'Bravo, c\'est très bien !' : r.transcript ? 'Presque ! Écoute et réessaie.' : 'Je n\'ai rien entendu. Réessaie.', lang: 'fr-FR' }], { force: true })
+    let r: { score: number; heard: string } | null = null
+    try { r = await recordAndScore(target, () => patchTurn(turn.id, { repeat: { state: 'checking' } })) } finally { drillBusyRef.current = false }
+    if (!r) { patchTurn(turn.id, { repeat: undefined }); return }
+    patchTurn(turn.id, { repeat: { state: 'done', score: r.score, heard: r.heard } })
+    await say([{ text: r.score >= PASS_SCORE ? 'Bravo, c\'est très bien !' : r.heard ? 'Presque ! Écoute et réessaie.' : 'Je n\'ai rien entendu. Réessaie.', lang: 'fr-FR' }], { force: true })
   }
 
   async function toggleFr(turn: Turn) {
@@ -345,107 +384,55 @@ export default function TutorPage() {
     if (show && turn.fr) { silence(); await say([{ text: turn.fr, lang: 'fr-FR' }], { force: true }) }
   }
 
-  // ---------- Micro : écoute continue, envoi après 3,5 s de silence ----------
-
-  type Mic = { rec: any; buffer: string; session: string; done: boolean; cancelled: boolean; timer: number | null; holding: boolean; restarts: number; lastStart: number }
-
-  function armTimer(ms: number) {
-    const m = micRef.current
-    if (!m || m.holding) return   // doigt posé : on attend qu'il lâche
-    if (m.timer) window.clearTimeout(m.timer)
-    m.timer = window.setTimeout(() => stopMic(false), ms)
-  }
-
-  function launchRecognition(m: Mic) {
-    const SR = window.SpeechRecognition || window.webkitSpeechRecognition
-    if (!SR || micRef.current !== m) return
-    const rec = new SR()
-    rec.lang = 'en-GB'
-    // Chrome Android renvoie des résultats cumulés en mode continu (mots en double) :
-    // on y reste en mode simple, la relance automatique prend le relais.
-    rec.continuous = !/Android/i.test(navigator.userAgent)
-    rec.interimResults = true
-    rec.maxAlternatives = 1
-    m.rec = rec
-    m.session = ''
-    m.lastStart = Date.now()
-    rec.onresult = (e: any) => {
-      if (micRef.current !== m) return
-      let finals = ''
-      let partial = ''
-      for (let i = 0; i < e.results.length; i++) {
-        const txt = e.results[i][0].transcript
-        if (e.results[i].isFinal) finals += txt + ' '
-        else partial += txt
-      }
-      // On garde aussi le provisoire (Safari ne marque pas toujours la fin)
-      m.session = (finals + partial).replace(/\s+/g, ' ').trim()
-      setInterim((m.buffer + ' ' + m.session).replace(/\s+/g, ' ').trim())
-      armTimer(SILENCE_MS)
-    }
-    rec.onerror = (e: any) => {
-      if (micRef.current !== m) return
-      if (['not-allowed', 'service-not-allowed', 'audio-capture', 'network'].includes(e.error)) {
-        m.done = true
-        if (!m.buffer.trim() && !m.session.trim()) {
-          m.cancelled = true
-          if (e.error === 'network') setError('Pas de connexion internet pour le micro. Réessaie.')
-          else { setKeyboard(true); setError('Le micro est bloqué. Autorise-le dans les réglages, ou écris ta réponse.') }
-        }
-      }
-    }
-    rec.onend = () => {
-      if (micRef.current !== m) return
-      m.buffer = (m.buffer + ' ' + m.session).replace(/\s+/g, ' ').trim()
-      m.session = ''
-      if (!m.done) {
-        // Coupure du navigateur (pause, iPhone…) : on relance, avec une limite anti-boucle
-        if (++m.restarts > 12 || Date.now() - m.lastStart < 300) { m.done = true; finishMic(m); return }
-        try { launchRecognition(m) } catch { finishMic(m) }
-        return
-      }
-      finishMic(m)
-    }
-    try { rec.start() } catch { finishMic(m) }
-  }
-
-  function finishMic(m: Mic | null = micRef.current) {
-    if (!m || micRef.current !== m) return
-    if (m.timer) window.clearTimeout(m.timer)
-    micRef.current = null
-    setInterim('')
-    setStatus(s => (s === 'listening' ? 'idle' : s))
-    const text = (m.buffer + ' ' + m.session).replace(/\s+/g, ' ').trim()
-    if (!m.cancelled) {
-      if (text) sendUser(text)
-      else setError('Je n\'ai rien entendu. Garde ton doigt sur le micro et parle.')
-    }
-  }
+  // ---------- Micro du chat : maintenir puis lâcher (ou toucher = arrêt au silence) ----------
 
   function startMic() {
-    if (status === 'thinking' || micRef.current || sendingRef.current) return
+    if (status === 'thinking' || micRef.current || sendingRef.current || drillRecRef.current) return
+    unlockSpeech()
     silence()
     setError(null); setHelp(null)
-    if (typeof window === 'undefined' || !(window.SpeechRecognition || window.webkitSpeechRecognition)) {
+    if (!recorderSupported()) {
       setKeyboard(true)
       setError('Le micro n\'est pas disponible ici. Tu peux écrire ta réponse.')
       return
     }
-    const m: Mic = { rec: null, buffer: '', session: '', done: false, cancelled: false, timer: null, holding: true, restarts: 0, lastStart: Date.now() }
-    micRef.current = m
-    setStatus('listening'); setInterim('')
-    launchRecognition(m)
+    const rec = new VoiceRecorder({ silenceMs: null, noSpeechMs: 12000, maxMs: 60000, onLevel: setLevel })
+    micRef.current = rec
+    setStatus('listening')
+    rec.start().catch(() => {
+      if (micRef.current === rec) micRef.current = null
+      setStatus('idle'); setKeyboard(true)
+      setError('Le micro est bloqué. Autorise-le dans les réglages du téléphone, ou écris ta réponse.')
+    })
+    rec.done.then(async res => {
+      if (micRef.current === rec) micRef.current = null
+      setLevel(0)
+      if (res.cancelled) { setStatus(st => (st === 'listening' ? 'idle' : st)); return }
+      if (!res.blob || !res.hadSpeech) {
+        setStatus('idle')
+        setError('Je n\'ai rien entendu. Garde ton doigt sur le micro pendant que tu parles.')
+        return
+      }
+      setStatus('thinking'); setInterim('…')
+      try {
+        const text = await transcribe(res.blob)
+        setInterim('')
+        if (!text) { setStatus('idle'); setError('Je n\'ai pas compris. Parle un peu plus fort, et réessaie.'); return }
+        setStatus('idle')
+        sendUser(text)
+      } catch (e: any) {
+        setInterim(''); setStatus('idle'); setError(e.message)
+      }
+    })
   }
 
   function stopMic(cancel: boolean) {
-    const m = micRef.current
-    if (!m) return
-    m.done = true
-    m.cancelled = cancel
-    if (m.timer) window.clearTimeout(m.timer)
-    try { m.rec?.stop() } catch { finishMic(m); return }
-    // Sécurité si onend n'arrive pas (Chrome Android peut être lent)
-    window.setTimeout(() => finishMic(m), 2500)
+    micRef.current?.stop(cancel)
+  }
+
+  function stopAllRecording() {
+    micRef.current?.stop(true)
+    drillRecRef.current?.stop(true)
   }
 
   function submitDraft() {
@@ -458,7 +445,7 @@ export default function TutorPage() {
   // ---------- Bilan de fin + révisions ----------
 
   async function finishChat() {
-    silence(); stopMic(true)
+    silence(); stopAllRecording()
     const userTurns = turnsRef.current.filter(t => t.role === 'user')
     const items: ReviewItem[] = userTurns
       .filter(t => t.fb?.state === 'ready' && t.fb.data && !t.fb.data.ok)
@@ -549,18 +536,20 @@ export default function TutorPage() {
 
   async function tryPhrase() {
     if (!phrases) return
+    if (drillRecRef.current) { drillRecRef.current.stop(); return }   // 2e toucher = j'ai fini
+    if (drillBusyRef.current) return
+    drillBusyRef.current = true
     const p = phrases[drillIdx]
-    silence()
     setDrillTry({ state: 'listening' })
-    const r = await recognizeSpeech(p.en, 'en-GB')
-    if (r.unsupported) { setDrillTry(null); setError('Le micro n\'est pas disponible sur ce navigateur.'); return }
-    const score = Math.round((r.similarity || 0) * 100)
-    setDrillTry({ state: 'done', score, heard: r.transcript })
-    if (score >= PASS_SCORE) {
-      await say([{ text: score >= 90 ? 'Parfait !' : 'Bravo !', lang: 'fr-FR' }], { force: true })
-      window.setTimeout(() => nextPhrase(score), 400)
+    let r: { score: number; heard: string } | null = null
+    try { r = await recordAndScore(p.en, () => setDrillTry({ state: 'checking' })) } finally { drillBusyRef.current = false }
+    if (!r) { setDrillTry(null); return }
+    setDrillTry({ state: 'done', score: r.score, heard: r.heard })
+    if (r.score >= PASS_SCORE) {
+      await say([{ text: r.score >= 90 ? 'Parfait !' : 'Bravo !', lang: 'fr-FR' }], { force: true })
+      window.setTimeout(() => nextPhrase(r.score), 400)
     } else {
-      await say([{ text: r.transcript ? 'Presque ! Écoute encore une fois.' : 'Je n\'ai rien entendu. Réessaie.', lang: 'fr-FR' }, { text: p.en, lang: 'en-GB' }], { force: true })
+      await say([{ text: r.heard ? 'Presque ! Écoute encore une fois.' : 'Je n\'ai rien entendu. Réessaie.', lang: 'fr-FR' }, { text: p.en, lang: 'en-GB' }], { force: true })
     }
   }
 
@@ -611,7 +600,7 @@ export default function TutorPage() {
           {speakerBtn('Bonjour ! Pour discuter avec moi, touche la bulle. Pour apprendre à parler dans une situation, choisis une image : le restaurant, le voyage, le travail…', 'fr-FR', 'Écouter la consigne')}
         </div>
 
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
           {FREE_SCENES.map(s => (
             <button key={s.id} onClick={() => openScene(s)}
               className={`rounded-2xl p-4 min-h-[100px] flex flex-col items-center justify-center gap-1.5 border-2 shadow-soft active:scale-95 transition
@@ -623,7 +612,7 @@ export default function TutorPage() {
         </div>
 
         <div className="text-xs font-bold uppercase text-muted pt-1">Apprendre à parler dans une situation</div>
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
           {TUTOR_THEMES.map(t => (
             <button key={t.id} onClick={() => openTheme(t)}
               className={`rounded-2xl p-4 min-h-[100px] flex flex-col items-center justify-center gap-1.5 border-2 shadow-soft active:scale-95 transition ${t.color.card} ${t.color.border}`}>
@@ -696,7 +685,7 @@ export default function TutorPage() {
     return (
       <Container className="space-y-4 pb-6">
         <div className="flex items-center gap-3 pt-1">
-          {backBtn(() => { silence(); setView('scene') })}
+          {backBtn(() => { silence(); stopAllRecording(); setView('scene') })}
           <span className="text-2xl" aria-hidden>{scene.emoji}</span>
           <h1 className="flex-1 text-base font-display font-bold text-primary-900">{scene.label}</h1>
         </div>
@@ -727,10 +716,11 @@ export default function TutorPage() {
             </button>
 
             <div className="flex flex-col items-center gap-2">
-              <button onClick={tryPhrase} disabled={drillTry?.state === 'listening'}
-                className={`w-24 h-24 rounded-full text-white text-4xl shadow-lg ${drillTry?.state === 'listening' ? 'bg-warn animate-pulse' : 'bg-primary-700 animate-breath'}`}
-                aria-label="Répéter la phrase">🎤</button>
-              <div className="text-sm text-muted">{drillTry?.state === 'listening' ? 'Parle maintenant…' : 'Touche 🎤 et répète'}</div>
+              <button onClick={tryPhrase} disabled={drillTry?.state === 'checking'}
+                className={`w-24 h-24 rounded-full text-white text-4xl shadow-lg ${drillTry?.state === 'listening' ? 'bg-warn' : 'bg-primary-700 animate-breath'}`}
+                style={{ transform: `scale(${drillTry?.state === 'listening' ? 1 + level * 0.25 : 1})`, transition: 'transform 100ms' }}
+                aria-label={drillTry?.state === 'listening' ? 'J\'ai fini' : 'Répéter'}>{drillTry?.state === 'listening' ? '🎙️' : '🎤'}</button>
+              <div className="text-sm text-muted">{drillTry?.state === 'listening' ? 'Parle maintenant… (touche encore quand tu as fini)' : drillTry?.state === 'checking' ? 'Je vérifie…' : 'Touche 🎤 et répète'}</div>
             </div>
 
             {drillTry?.state === 'done' && (
@@ -739,7 +729,7 @@ export default function TutorPage() {
                 {drillTry.heard && (drillTry.score || 0) < PASS_SCORE && <div className="text-xs font-normal text-muted mt-1">J&apos;ai entendu : « {drillTry.heard} »</div>}
               </div>
             )}
-            {drillTry?.state !== 'listening' && (
+            {drillTry?.state !== 'listening' && drillTry?.state !== 'checking' && (
               <button onClick={() => nextPhrase(drillTry?.score || 0)} className="w-full text-sm text-muted underline">Passer ›</button>
             )}
           </div>
@@ -764,24 +754,43 @@ export default function TutorPage() {
   const ui = STATUS_UI[status]
   const lastTurn = turns[turns.length - 1]
   const canRetry = !!error && lastTurn?.role === 'user' && status === 'idle'
+  const sceneTheme = TUTOR_THEMES.find(th => th.scenes.some(x => x.id === scene.id)) || null
+  const callBg: Record<string, string> = {
+    presenter: 'from-amber-300 to-amber-600', restaurant: 'from-rose-300 to-rose-600', voyage: 'from-sky-300 to-sky-600',
+    courses: 'from-lime-300 to-lime-700', sante: 'from-teal-300 to-teal-600', travail: 'from-indigo-300 to-indigo-700',
+    quotidien: 'from-violet-300 to-violet-600',
+  }
+  const firstModelId = turns.find(t => t.role === 'model')?.id
 
   return (
     <Container className="relative flex flex-col h-[calc(100dvh-146px-env(safe-area-inset-top)-env(safe-area-inset-bottom))] overflow-hidden">
-      {/* Bandeau tuteur */}
-      <div className="flex items-center gap-2 py-2">
-        {backBtn(() => { silence(); stopMic(true); setTurns([]); setView(scene.drill === false ? 'home' : 'scene') })}
-        <Mascot pose={ui.pose} size={52} animation={status === 'speaking' ? 'bounce' : 'breathe'} />
-        <div className="flex-1 min-w-0">
-          <div className="text-sm font-bold text-primary-900 truncate">Dodo · {scene.emoji} {scene.label}</div>
-          <span className={`inline-block mt-0.5 text-[11px] px-2 py-0.5 rounded-full font-semibold ${ui.cls}`}>{ui.label}</span>
-        </div>
-        <button onClick={() => { silence(); setTourStep(0); say([{ text: TOUR[0].say, lang: 'fr-FR' }], { force: true }) }}
+      {/* Barre d'outils */}
+      <div className="flex items-center gap-2 pt-1 pb-2">
+        {backBtn(() => { silence(); stopAllRecording(); setTurns([]); setView(scene.drill === false ? 'home' : 'scene') })}
+        <div className="flex-1 min-w-0 text-sm font-bold text-primary-900 truncate">{scene.emoji} {scene.label}</div>
+        <button onClick={startTour}
           className="w-10 h-10 rounded-full bg-white border border-rule text-lg" aria-label="Comment ça marche ?">❓</button>
-        <button onClick={finishChat} disabled={turns.length < 2 || status === 'thinking' || turns.some(t => t.fb?.state === 'checking')}
-          className="h-10 px-3 rounded-full bg-accent-500 text-white text-sm font-bold disabled:opacity-40" aria-label="Terminer la conversation">🏁</button>
+        <button data-tour="speed" onClick={() => { const v = !slow; setSlow(v); try { localStorage.setItem(RATE_KEY, v ? 'slow' : 'normal') } catch {} }}
+          className={`w-10 h-10 rounded-full text-lg ${slow ? 'bg-emerald-500 text-white' : 'bg-white border border-rule'}`}
+          aria-label={slow ? 'Dodo parle lentement' : 'Faire parler Dodo plus lentement'}>🐢</button>
         <button onClick={() => { if (voiceOn) silence(); setVoiceOn(v => !v) }}
           className={`w-10 h-10 rounded-full text-lg ${voiceOn ? 'bg-primary-700 text-white' : 'bg-white border border-rule'}`}
           aria-label={voiceOn ? 'Couper la voix' : 'Activer la voix'}>{voiceOn ? '🔊' : '🔇'}</button>
+        <button data-tour="finish" onClick={finishChat} disabled={turns.length < 2 || status === 'thinking' || turns.some(t => t.fb?.state === 'checking')}
+          className="h-10 px-3 rounded-full bg-accent-500 text-white text-sm font-bold disabled:opacity-40" aria-label="Terminer la conversation">🏁</button>
+      </div>
+
+      {/* « Appel vidéo » avec Dodo */}
+      <div className={`relative shrink-0 rounded-3xl overflow-hidden ${keyboard ? 'h-20' : 'h-40 sm:h-48 md:h-56 [@media(max-height:620px)]:h-20'} flex items-center justify-center bg-gradient-to-br ${sceneTheme ? callBg[sceneTheme.id] || 'from-primary-500 to-primary-900' : 'from-primary-500 to-primary-900'}`}>
+        {/* Halos qui réagissent à la voix */}
+        <div className={`absolute rounded-full bg-white/15 transition-transform duration-150 ${status === 'speaking' ? 'animate-ping' : ''}`}
+          style={{ width: 150, height: 150, transform: `scale(${status === 'listening' ? 1 + level * 0.9 : 1})` }} />
+        <div className="absolute rounded-full bg-white/20" style={{ width: 120, height: 120, transform: `scale(${status === 'listening' ? 1 + level * 0.5 : 1})`, transition: 'transform 120ms' }} />
+        <div className="relative z-10"><Mascot pose={ui.pose} size={keyboard ? 64 : 130} animation={status === 'speaking' ? 'bounce' : status === 'listening' ? 'none' : 'breathe'} /></div>
+        <div className="absolute top-2 left-3 text-white/90 text-xs font-bold drop-shadow">Dodo</div>
+        <span className={`absolute bottom-2 left-1/2 -translate-x-1/2 text-[11px] px-2.5 py-1 rounded-full font-bold shadow ${ui.cls}`}>
+          {status === 'thinking' ? 'Dodo réfléchit…' : ui.label}
+        </span>
       </div>
 
       {/* Fil */}
@@ -795,10 +804,10 @@ export default function TutorPage() {
               {t.showFr && t.fr && <div className="mt-2 pt-2 border-t border-rule text-sm text-muted italic">🇫🇷 {t.fr}</div>}
             </div>
             <div className="flex gap-2 mt-1">
-              <button onClick={() => { silence(); say([{ text: t.en, lang: 'en-GB' }], { force: true }) }}
+              <button data-tour={t.id === firstModelId ? 'replay' : undefined} onClick={() => { silence(); say([{ text: t.en, lang: 'en-GB' }], { force: true }) }}
                 className="text-xs px-3 py-1.5 rounded-full bg-primary-50 text-primary-900 font-semibold">🔊 Réécouter</button>
               {t.fr && (
-                <button onClick={() => toggleFr(t)}
+                <button data-tour={t.id === firstModelId ? 'translate' : undefined} onClick={() => toggleFr(t)}
                   className={`text-xs px-3 py-1.5 rounded-full font-semibold ${t.showFr ? 'bg-primary-700 text-white' : 'bg-primary-50 text-primary-900'}`}>🇫🇷 Traduire</button>
               )}
             </div>
@@ -826,9 +835,9 @@ export default function TutorPage() {
                 <div className="flex gap-2 pt-1">
                   <button onClick={() => { silence(); say([{ text: t.fb!.data!.betterEn, lang: 'en-GB' }], { force: true }) }}
                     className="flex-1 py-2.5 rounded-xl bg-white border border-rule font-semibold">🔊 Écouter</button>
-                  <button onClick={() => repeatCorrection(t)} disabled={t.repeat?.state === 'listening' || status === 'listening'}
+                  <button onClick={() => repeatCorrection(t)} disabled={status === 'listening' || t.repeat?.state === 'checking'}
                     className={`flex-1 py-2.5 rounded-xl font-semibold text-white ${t.repeat?.state === 'listening' ? 'bg-warn animate-pulse' : 'bg-primary-700'}`}>
-                    {t.repeat?.state === 'listening' ? '🎤 Parle…' : '🎤 Répéter'}
+                    {t.repeat?.state === 'listening' ? '🎤 Parle… (touche = fini)' : t.repeat?.state === 'checking' ? 'Je vérifie…' : '🎤 Répéter'}
                   </button>
                 </div>
                 {t.repeat?.state === 'done' && (
@@ -882,14 +891,17 @@ export default function TutorPage() {
           </div>
         )}
         <div className="flex items-center justify-between gap-2">
-          <button onClick={askHelp} disabled={status === 'thinking' || status === 'listening' || turns.length === 0}
+          <button data-tour="help" onClick={askHelp} disabled={status === 'thinking' || status === 'listening' || turns.length === 0}
             className="h-12 px-4 rounded-full bg-emerald-100 text-emerald-800 font-semibold text-sm disabled:opacity-40">💡 Aide-moi</button>
           <button
+            data-tour="mic"
             disabled={status === 'thinking' || turns.length === 0}
             onContextMenu={e => e.preventDefault()}
             onPointerDown={e => {
+              if (e.button !== 0) return
               e.preventDefault()
               try { e.currentTarget.setPointerCapture(e.pointerId) } catch {}
+              if (drillRecRef.current) return
               if (micRef.current) { stopMic(false); pressRef.current = null; return }   // 2e toucher = envoyer
               pressRef.current = Date.now()
               startMic()
@@ -897,16 +909,16 @@ export default function TutorPage() {
             onPointerUp={() => {
               const t0 = pressRef.current
               pressRef.current = null
-              const m = micRef.current
-              if (t0 === null || !m) return
-              if (Date.now() - t0 >= HOLD_MS) stopMic(false)                       // maintenu puis lâché = envoyer
-              else { m.holding = false; armTimer(NO_SPEECH_MS) }                   // simple toucher = écoute libre
+              const rec = micRef.current
+              if (t0 === null || !rec) return
+              if (Date.now() - t0 >= HOLD_MS && rec.recording) rec.stop()   // maintenu puis lâché = envoyer
+              else rec.setSilenceMs(SILENCE_MS)                     // simple toucher = arrêt au silence
             }}
-            onPointerCancel={() => { const m = micRef.current; pressRef.current = null; if (m) { m.holding = false; armTimer(SILENCE_MS) } }}
+            onPointerCancel={() => { pressRef.current = null; micRef.current?.setSilenceMs(SILENCE_MS) }}
             style={{ touchAction: 'none', WebkitUserSelect: 'none', userSelect: 'none', WebkitTouchCallout: 'none' } as React.CSSProperties}
-            className={`w-20 h-20 rounded-full text-white text-3xl shadow-lg disabled:opacity-40 select-none ${status === 'listening' ? 'bg-warn scale-110 animate-pulse' : 'bg-primary-700'} ${status === 'idle' ? 'animate-breath' : ''}`}
+            className={`w-20 h-20 rounded-full text-white text-3xl shadow-lg disabled:opacity-40 select-none transition-transform ${status === 'listening' ? 'bg-warn' : 'bg-primary-700'} ${status === 'idle' ? 'animate-breath' : ''}`}
             aria-label={status === 'listening' ? 'Lâche pour envoyer' : 'Maintiens pour parler'}>
-            {status === 'listening' ? '🎙️' : '🎤'}
+            <span style={{ display: 'inline-block', transform: `scale(${status === 'listening' ? 1 + level * 0.4 : 1})`, transition: 'transform 100ms' }}>{status === 'listening' ? '🎙️' : '🎤'}</span>
           </button>
           {status === 'listening' ? (
             <button onClick={() => stopMic(true)} className="h-12 px-4 rounded-full bg-white border border-rule text-sm font-semibold">Annuler</button>
@@ -943,25 +955,10 @@ export default function TutorPage() {
         </div>
       )}
 
-      {/* Visite guidée */}
+      {/* Visite guidée « projecteur » */}
       {tourStep !== null && (
-        <div className="absolute inset-0 z-20 bg-black/40 flex items-end sm:items-center justify-center p-3">
-          <div className="w-full max-w-md bg-white rounded-3xl p-5 space-y-4 shadow-xl">
-            <div className="flex items-center gap-3">
-              <Mascot pose="happy" size={56} animation="wave" />
-              <div className="text-xs font-bold text-muted">{tourStep + 1} / {TOUR.length}</div>
-            </div>
-            <div className="text-5xl text-center" aria-hidden>{TOUR[tourStep].emoji}</div>
-            <div className="text-lg font-bold text-primary-900 text-center">{TOUR[tourStep].title}</div>
-            <div className="flex gap-2">
-              <button onClick={() => { silence(); say([{ text: TOUR[tourStep].say, lang: 'fr-FR' }], { force: true }) }}
-                className="w-14 h-14 rounded-2xl bg-primary-50 text-2xl" aria-label="Réécouter">🔊</button>
-              <button onClick={tourNext} className="flex-1 h-14 rounded-2xl bg-primary-700 text-white font-bold text-lg">
-                {tourStep + 1 < TOUR.length ? 'Suivant ›' : 'C\'est parti !'}
-              </button>
-            </div>
-          </div>
-        </div>
+        <TutorTour steps={tourSteps} index={tourStep} onGo={tourGo}
+          onReplay={() => { silence(); say([{ text: tourSteps[tourStep].say, lang: 'fr-FR' }], { force: true }) }} />
       )}
     </Container>
   )

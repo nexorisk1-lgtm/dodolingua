@@ -105,7 +105,9 @@ export function speak(text: string, voiceName?: string | null, optsOrRate: Speak
     opts.lang = 'fr-FR'
   }
 
-  window.speechSynthesis.cancel()
+  // v10.3 — iPhone : cancel() suivi immédiatement de speak() peut avaler la phrase.
+  // On n'annule que si quelque chose est réellement en cours.
+  if (window.speechSynthesis.speaking || window.speechSynthesis.pending) window.speechSynthesis.cancel()
   // v6.1 — Fix DÉFINITIF "capital I" : Daniel/macOS épelle "I" comme une lettre.
   // Solution : utiliser l'homophone "eye" qui se prononce strictement /aɪ/
   // (identique au pronom "I"). Visuel inchangé, audio parfait.
@@ -900,7 +902,7 @@ function computeSimilarity(a: string, b: string): number {
   const wordsB = sb.split(/\s+/).filter(Boolean)
   // Score 1 : intersection de mots
   const setB = new Set(wordsB)
-  const wordMatches = wordsA.filter(w => setB.has(w)).length
+  const wordMatches = Array.from(new Set(wordsA)).filter(w => setB.has(w)).length
   const wordScore = wordsB.length ? wordMatches / wordsB.length : 0
   // Score 2 : Levenshtein normalisé sur la chaîne complète (sans espaces)
   const charDist = levenshtein(sa.replace(/\s/g, ''), sb.replace(/\s/g, ''))
@@ -908,6 +910,27 @@ function computeSimilarity(a: string, b: string): number {
   const charScore = 1 - charDist / maxLen
   // On retourne le MAX des deux scores → tolérant à l'accent ET aux variantes phonétiques
   return Math.min(1, Math.max(wordScore, charScore))
+}
+
+/** v10.3 — Score 0..1 entre ce qui a été entendu et la phrase attendue. */
+export function speechSimilarity(heard: string, expected: string): number {
+  const a = normalizeForCompare(heard)
+  const b = normalizeForCompare(expected)
+  if (!a || !b) return 0
+  return a === b ? 1 : computeSimilarity(a, b)
+}
+
+/** v10.3 — Débloque la synthèse vocale sur iPhone/iPad : à appeler pendant un toucher. */
+let __speechUnlocked = false
+export function unlockSpeech(): void {
+  if (__speechUnlocked || typeof window === 'undefined' || !window.speechSynthesis) return
+  __speechUnlocked = true
+  try {
+    const u = new SpeechSynthesisUtterance(' ')
+    u.volume = 0
+    window.speechSynthesis.speak(u)
+    window.speechSynthesis.getVoices()
+  } catch {}
 }
 
 /** Distance d'édition de Levenshtein (matrice classique) */
@@ -947,4 +970,4 @@ function levenshtein(a: string, b: string): number {
  *
  *  Auto-vérif appliquée : 12 spot-checks SQL passés, idempotence wrap_en
  *  validée, renumérotation L11 sans conflit. */
-export const TTS_VERSION = 'v10.2'
+export const TTS_VERSION = 'v10.3'

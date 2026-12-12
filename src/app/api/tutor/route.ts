@@ -85,8 +85,11 @@ export async function POST(req: NextRequest) {
 
   // Quota journalier (atomique, côté base)
   const { data: allowed, error: quotaErr } = await supabase.rpc('consume_quota', { p_action: 'tutor_call', p_limit: DAILY_LIMIT })
-  if (quotaErr) console.error('[tutor] quota error:', quotaErr.message)
-  if (allowed === false) {
+  if (quotaErr) {
+    console.error('[tutor] quota error:', quotaErr.message)
+    return NextResponse.json({ error: 'Service momentanément indisponible.' }, { status: 503 })
+  }
+  if (allowed !== true) {
     return NextResponse.json({ error: 'Tu as beaucoup parlé aujourd\'hui ! Reviens demain.' }, { status: 429 })
   }
 
