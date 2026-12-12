@@ -7,6 +7,7 @@
  */
 
 import { useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 
 export interface TourStep { target: string; title: string; say: string }
 
@@ -58,7 +59,8 @@ export function TutorTour({ steps, index, onGo, onReplay }: Props) {
   const targetLow = box ? box.top + box.height / 2 > vh / 2 : true
   const last = index + 1 >= steps.length
 
-  return (
+  if (typeof document === 'undefined') return null
+  return createPortal(
     <div className="fixed inset-0 z-[60]" role="dialog" aria-modal="true" aria-label={step.title}>
       {/* Fond sombre avec « trou » éclairé autour du bouton */}
       {box ? (
@@ -72,9 +74,9 @@ export function TutorTour({ steps, index, onGo, onReplay }: Props) {
       {box && (
         <div className="absolute text-5xl animate-bounce pointer-events-none select-none" aria-hidden
           style={targetLow
-            ? { top: box.top - 62, left: box.left + box.width / 2 - 24, transform: 'rotate(180deg)' }
+            ? { top: box.top - 62, left: box.left + box.width / 2 - 24 }
             : { top: box.top + box.height + 4, left: box.left + box.width / 2 - 24 }}>
-          👆
+          {targetLow ? '👇' : '👆'}
         </div>
       )}
 
@@ -94,6 +96,7 @@ export function TutorTour({ steps, index, onGo, onReplay }: Props) {
           </div>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body,
   )
 }
