@@ -357,7 +357,7 @@ export default function TutorPage() {
   const canRetry = !!error && lastTurn?.role === 'user' && status === 'idle'
 
   return (
-    <Container className="flex flex-col h-[calc(100dvh-80px)] pb-2">
+    <Container className="flex flex-col h-[calc(100dvh-146px-env(safe-area-inset-top)-env(safe-area-inset-bottom))] overflow-hidden">
       {/* Bandeau tuteur */}
       <div className="flex items-center gap-3 py-2">
         <button onClick={() => { silence(); stopMic(true); setScene(null) }}

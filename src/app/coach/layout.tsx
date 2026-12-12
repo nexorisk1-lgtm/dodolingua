@@ -11,7 +11,7 @@ export default async function CoachLayout({ children }: { children: React.ReactN
   return (
     <div className="min-h-screen bg-[#F5F7FA]">
       <AppHeader />
-      <main className="py-6 pb-24">{children}</main>
+      <main className="pt-2 pb-20">{children}</main>
       <BottomNav />
     </div>
   )

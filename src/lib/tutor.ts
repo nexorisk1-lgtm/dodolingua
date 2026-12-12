@@ -77,6 +77,7 @@ export function buildTutorPrompt({ action, scene, cefr, name }: PromptCtx): stri
 Some learners cannot read well: keep every line short, clear and easy to say out loud.
 ${levelGuide(cefr)}
 Scene: ${scene.brief}
+Always use British spelling (practise as a verb, colour, organise, centre).
 Never use emojis (text is read aloud). Never give medical, legal or financial advice.
 You ALWAYS answer with ONE JSON object and nothing else.`
 
@@ -111,7 +112,7 @@ Give:
 - one precise thing that is good (in French, max 12 words),
 - the SINGLE most useful correction, quoting the original faithfully,
 - a natural corrected version in British English,
-- a short French explanation, no grammar jargon (say "le petit mot", "le verbe", "qui parle"...), max 25 words,
+- a short French explanation for a child or someone who never went to school: NO grammar terms at all (never "present perfect", "auxiliaire", "infinitif", "pronom"...; say "le petit mot", "le verbe", "qui parle", "pour une chose qui dure encore"), max 25 words,
 - a short French rule label (max 4 words, e.g. "Ordre des mots", "Passé simple", "Après need : to").
 If the sentence is already correct and natural, set "ok": true, keep "better" equal to the original and use explanation to say why it is good.
 Judge only words and grammar: NEVER comment on pronunciation (you only see text).
