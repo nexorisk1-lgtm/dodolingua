@@ -14,7 +14,7 @@
  *  - Aucun jugement de prononciation à partir du texte seul.
  */
 
-export type TutorAction = 'start' | 'reply' | 'help' | 'feedback' | 'phrases'
+export type TutorAction = 'start' | 'reply' | 'help' | 'feedback' | 'phrases' | 'review'
 
 /** Une situation jouable (sous-thème). */
 export interface TutorScene {
@@ -35,48 +35,62 @@ export interface TutorTheme {
   emoji: string
   label: string
   say: string
+  /** Ce qu'on apprend dans ce thème (affiché + lu) */
+  desc: string
+  /** Couleur du thème (classes Tailwind) : carte, bordure, texte */
+  color: { card: string; border: string; text: string; solid: string }
   scenes: TutorScene[]
+}
+
+const C = {
+  amber:   { card: 'bg-amber-50',   border: 'border-amber-300',   text: 'text-amber-900',   solid: 'bg-amber-500' },
+  rose:    { card: 'bg-rose-50',    border: 'border-rose-300',    text: 'text-rose-900',    solid: 'bg-rose-500' },
+  sky:     { card: 'bg-sky-50',     border: 'border-sky-300',     text: 'text-sky-900',     solid: 'bg-sky-500' },
+  lime:    { card: 'bg-lime-50',    border: 'border-lime-300',    text: 'text-lime-900',    solid: 'bg-lime-600' },
+  teal:    { card: 'bg-teal-50',    border: 'border-teal-300',    text: 'text-teal-900',    solid: 'bg-teal-500' },
+  indigo:  { card: 'bg-indigo-50',  border: 'border-indigo-300',  text: 'text-indigo-900',  solid: 'bg-indigo-500' },
+  violet:  { card: 'bg-violet-50',  border: 'border-violet-300',  text: 'text-violet-900',  solid: 'bg-violet-500' },
 }
 
 const sc = (id: string, emoji: string, label: string, say: string, brief: string): TutorScene =>
   ({ id, emoji, label, say, brief, drill: true })
 
 export const TUTOR_THEMES: TutorTheme[] = [
-  { id: 'presenter', emoji: '👋', label: 'Se présenter', say: 'Se présenter et parler de soi.', scenes: [
+  { id: 'presenter', emoji: '👋', label: 'Se présenter', say: 'Se présenter et parler de soi.', color: C.amber, desc: 'Dire bonjour, ton prénom, ta famille, ton métier, ce que tu aimes.', scenes: [
     sc('bonjour', '🙂', 'Dire bonjour', 'Dire bonjour et donner son prénom.', 'Meeting someone for the first time: greetings, name, how are you, where are you from. You are a friendly neighbour.'),
     sc('famille', '👨‍👩‍👧', 'Ma famille', 'Parler de sa famille.', 'Talking about family: brothers, sisters, children, parents, ages, where they live. You are a new friend asking questions.'),
     sc('metier', '🧑‍💼', 'Mon métier', 'Dire quel est son métier.', 'Saying what job you do, where you work, what you like about it. You are a new friend at a party.'),
     sc('loisirs', '⚽', 'Mes loisirs', 'Parler de ce que tu aimes faire.', 'Hobbies and free time: sport, music, cooking, TV, weekends. You are a friendly colleague.'),
   ]},
-  { id: 'restaurant', emoji: '🍽️', label: 'Au restaurant', say: 'Manger et boire au restaurant ou au café.', scenes: [
+  { id: 'restaurant', emoji: '🍽️', label: 'Au restaurant', say: 'Manger et boire au restaurant ou au café.', color: C.rose, desc: 'Réserver une table, commander, demander l\'addition et payer.', scenes: [
     sc('reserver', '📅', 'Réserver une table', 'Réserver une table au restaurant.', 'Booking a table by phone or at the door: day, time, number of people, name. You are the restaurant host.'),
     sc('commander', '🍝', 'Commander', 'Commander à manger.', 'Ordering food in a restaurant: menu, starter, main course, drinks, allergies, recommendations. You are the waiter.'),
     sc('cafe', '☕', 'Au café', 'Commander une boisson au café.', 'Ordering drinks and a snack in a London café: size, milk, eat in or take away, price. You are the barista.'),
     sc('addition', '💳', 'Payer l\'addition', 'Demander l\'addition et payer.', 'Asking for the bill, paying by card or cash, tip, a mistake on the bill. You are the waiter.'),
   ]},
-  { id: 'voyage', emoji: '✈️', label: 'En voyage', say: 'Se débrouiller en voyage.', scenes: [
+  { id: 'voyage', emoji: '✈️', label: 'En voyage', say: 'Se débrouiller en voyage.', color: C.sky, desc: 'L\'aéroport, demander son chemin, les transports, l\'hôtel.', scenes: [
     sc('aeroport', '🛫', 'À l\'aéroport', 'Prendre l\'avion à l\'aéroport.', 'At the airport: check-in desk, passport, luggage, gate, boarding, delay. You are the check-in agent.'),
     sc('chemin', '🗺️', 'Demander son chemin', 'Demander son chemin dans la rue.', 'Asking for directions in a city: left, right, straight on, next to, how far, which bus. You are a helpful passer-by in London.'),
     sc('transport', '🚆', 'Train, bus, taxi', 'Prendre le train, le bus ou le taxi.', 'Buying a ticket and taking public transport or a taxi: single or return, platform, price, address. You are the ticket office agent or taxi driver.'),
     sc('hotel', '🏨', 'À l\'hôtel', 'Arriver à l\'hôtel.', 'Checking in at a hotel: reservation, name, room, breakfast time, wifi, a problem in the room. You are the receptionist.'),
   ]},
-  { id: 'courses', emoji: '🛒', label: 'Les courses', say: 'Faire les courses et acheter des choses.', scenes: [
+  { id: 'courses', emoji: '🛒', label: 'Les courses', say: 'Faire les courses et acheter des choses.', color: C.lime, desc: 'Trouver un produit, demander le prix, la taille, payer.', scenes: [
     sc('supermarche', '🥖', 'Au supermarché', 'Trouver des produits au supermarché.', 'Finding products in a supermarket, quantities, prices, paying at the till. You are a shop assistant.'),
     sc('vetements', '👕', 'Acheter des vêtements', 'Acheter des vêtements.', 'Buying clothes: size, colour, trying on, too big or too small, price. You are a shop assistant.'),
     sc('marche', '🍎', 'Au marché', 'Acheter des fruits et légumes au marché.', 'Buying fruit and vegetables at a market stall: how much, a kilo, fresh, change. You are the market seller.'),
   ]},
-  { id: 'sante', emoji: '🩺', label: 'La santé', say: 'Se faire soigner.', scenes: [
+  { id: 'sante', emoji: '🩺', label: 'La santé', say: 'Se faire soigner.', color: C.teal, desc: 'Prendre rendez-vous, dire où tu as mal, aller à la pharmacie.', scenes: [
     sc('rdv', '📞', 'Prendre rendez-vous', 'Prendre rendez-vous chez le médecin.', 'Booking a GP appointment by phone: name, date of birth, day and time, reason. You are the receptionist. Never give medical advice.'),
     sc('mal', '🤒', 'Dire où j\'ai mal', 'Expliquer où tu as mal.', 'Describing simple symptoms to a doctor: head, stomach, fever, since when. You are a kind doctor. Never give real medical advice.'),
     sc('pharmacie', '💊', 'À la pharmacie', 'Demander un médicament à la pharmacie.', 'At the pharmacy: asking for something for a cold or headache, how many times a day. You are the pharmacist. Never give real dosages.'),
   ]},
-  { id: 'travail', emoji: '💼', label: 'Au travail', say: 'Parler anglais au travail.', scenes: [
+  { id: 'travail', emoji: '💼', label: 'Au travail', say: 'Parler anglais au travail.', color: C.indigo, desc: 'Un nouveau collègue, un entretien, une réunion.', scenes: [
     sc('collegue', '🤝', 'Un nouveau collègue', 'Faire connaissance avec un collègue.', 'Small talk with a new colleague: role, team, schedule, lunch, weekend.'),
     sc('entretien', '🎤', 'Entretien d\'embauche', 'S\'entraîner à un entretien d\'embauche.', 'Job interview for a role in finance, insurance or consulting in Luxembourg or London. You are the recruiter. Ask classic questions one at a time: introduce yourself, experience, strengths, a difficult situation, why this role.'),
     sc('reunion', '📊', 'Une réunion', 'Participer à une réunion.', 'A team meeting: giving an update, agreeing and disagreeing politely, asking for clarification, next steps. You are the manager chairing the meeting.'),
     sc('risques', '🛡️', 'Réunion risques', 'Une réunion sur les risques et la conformité.', 'Meeting with a Head of Risk in a bank or insurer. The learner is a GRC consultant. Discuss an operational risk incident, controls, risk appetite, regulators, action plans. Ask for concrete examples.'),
   ]},
-  { id: 'quotidien', emoji: '🏠', label: 'La vie de tous les jours', say: 'Parler de la vie de tous les jours.', scenes: [
+  { id: 'quotidien', emoji: '🏠', label: 'La vie de tous les jours', say: 'Parler de la vie de tous les jours.', color: C.violet, desc: 'Ta journée, la météo, téléphoner.', scenes: [
     sc('journee', '⏰', 'Ma journée', 'Raconter sa journée.', 'Talking about your daily routine: wake up, work, lunch, evening, what time. You are a friend.'),
     sc('meteo', '🌦️', 'La météo', 'Parler du temps qu\'il fait.', 'Talking about the weather and seasons: sunny, rain, cold, hot, tomorrow. You are a neighbour.'),
     sc('telephone', '📱', 'Au téléphone', 'Appeler quelqu\'un au téléphone.', 'A phone call: asking to speak to someone, leaving a message, spelling your name, calling back. You are the receptionist.'),

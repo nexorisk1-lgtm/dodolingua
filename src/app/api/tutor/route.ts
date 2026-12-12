@@ -16,7 +16,7 @@ import { askGemini } from '@/lib/gemini'
 import { buildTutorPrompt, cleanLine, getScene, parseJsonLoose, type TutorAction } from '@/lib/tutor'
 
 const DAILY_LIMIT = 300
-const ACTIONS: TutorAction[] = ['start', 'reply', 'help', 'feedback', 'phrases']
+const ACTIONS: TutorAction[] = ['start', 'reply', 'help', 'feedback', 'phrases', 'review']
 
 async function ask(messagesIn: GroqMessage[], systemPrompt: string, temperature: number) {
   // Gemini exige que le premier message vienne de l'élève
@@ -53,12 +53,40 @@ export async function POST(req: NextRequest) {
     .slice(-20)
     .map((m: any) => ({ role: m.role, text: m.text.slice(0, 600) }))
 
-  // Quota journalier
-  const today = new Date().toISOString().slice(0, 10)
-  const { count } = await supabase.from('audit_log').select('*', { count: 'exact', head: true })
-    .eq('user_id', user.id).eq('action', 'tutor_call')
-    .gte('created_at', today + 'T00:00:00Z')
-  if ((count || 0) >= DAILY_LIMIT) {
+  // Ajout aux révisions (accepté par l'élève) : pas d'appel IA
+  if (action === 'review') {
+    const items = (Array.isArray(body.items) ? body.items : []).slice(0, 20)
+      .map((it: any) => ({
+        original: cleanLine(it?.original, 500),
+        corrected: cleanLine(it?.corrected, 500),
+        fr: cleanLine(it?.fr, 500),
+        rule: cleanLine(it?.rule, 60),
+        reason: cleanLine(it?.reason, 400),
+      }))
+      .filter((it: any) => it.corrected)
+    const seen = new Set<string>()
+    const unique = items.filter((it: any) => {
+      const k = (it.original || it.corrected).toLowerCase()
+      if (seen.has(k)) return false
+      seen.add(k); return true
+    })
+    if (!unique.length) return NextResponse.json({ saved: 0 })
+    const rows = unique.map((it: any) => ({
+      user_id: user.id, lang_code: 'en-GB', source_mode: 'tuteur',
+      original_text: it.original || it.corrected, corrected_text: it.corrected,
+      reason: it.reason || null, corrected_fr: it.fr || null, grammar_rule: it.rule || null,
+      fsrs_state: {}, next_review: new Date().toISOString(),
+      lapses: 0, consec_correct: 0, is_drill_variant: false,
+    }))
+    const { error } = await supabase.from('coach_corrections').upsert(rows, { onConflict: 'user_id,lang_code,original_text', ignoreDuplicates: true })
+    if (error) return NextResponse.json({ error: 'Impossible d\'enregistrer pour le moment.' }, { status: 500 })
+    return NextResponse.json({ saved: rows.length })
+  }
+
+  // Quota journalier (atomique, côté base)
+  const { data: allowed, error: quotaErr } = await supabase.rpc('consume_quota', { p_action: 'tutor_call', p_limit: DAILY_LIMIT })
+  if (quotaErr) console.error('[tutor] quota error:', quotaErr.message)
+  if (allowed === false) {
     return NextResponse.json({ error: 'Tu as beaucoup parlé aujourd\'hui ! Reviens demain.' }, { status: 429 })
   }
 
@@ -103,11 +131,6 @@ export async function POST(req: NextRequest) {
   }
   const p = result.parsed
 
-  await supabase.from('audit_log').insert({
-    user_id: user.id, action: 'tutor_call',
-    payload_json: { action, scene: scene.id, provider: result.provider },
-  })
-
   if (action === 'start' || action === 'reply') {
     const replyEn = cleanLine(p.replyEn) || 'Sorry, could you say that again?'
     const replyFr = cleanLine(p.replyFr) || ''
@@ -115,7 +138,7 @@ export async function POST(req: NextRequest) {
     // Quête « pratique » du jour
     if (action === 'reply') {
       await supabase.from('daily_quests').upsert({
-        user_id: user.id, lang_code: 'en-GB', date: today, quest_type: 'pratique', status: 'in_progress',
+        user_id: user.id, lang_code: 'en-GB', date: new Date().toISOString().slice(0, 10), quest_type: 'pratique', status: 'in_progress',
       }, { onConflict: 'user_id,lang_code,date,quest_type' })
     }
     return NextResponse.json({ replyEn, replyFr, intent })
@@ -154,17 +177,6 @@ export async function POST(req: NextRequest) {
   const norm = (x: string) => x.toLowerCase().replace(/[^a-z0-9' ]/g, ' ').replace(/\s+/g, ' ').trim()
   if (!fb.ok && norm(fb.betterEn) === norm(fb.original)) {
     fb.ok = true
-  }
-  // Sauvegarde dans les révisions (même table que les corrections du coach)
-  if (!fb.ok && fb.betterEn && fb.betterEn !== fb.original) {
-    await supabase.from('coach_corrections').upsert({
-      user_id: user.id, lang_code: 'en-GB', source_mode: 'tuteur',
-      original_text: fb.original, corrected_text: fb.betterEn,
-      reason: fb.explanationFr || null, corrected_fr: fb.betterFr || null,
-      grammar_rule: fb.ruleFr || null,
-      fsrs_state: {}, next_review: new Date().toISOString(),
-      lapses: 0, consec_correct: 0, is_drill_variant: false,
-    }, { onConflict: 'user_id,lang_code,original_text' })
   }
   return NextResponse.json(fb)
 }

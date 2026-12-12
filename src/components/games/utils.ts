@@ -845,9 +845,12 @@ export function recognizeSpeech(expected: string, lang = 'en-US'): Promise<Speec
     recognition.continuous = false
 
     let resolved = false
+    // v10.2 — délai max : Safari iOS n'envoie parfois ni onend ni onerror
+    const timeout = window.setTimeout(() => safeResolve({ transcript: '', similarity: 0 }), 10000)
     const safeResolve = (r: SpeechRecognitionResult) => {
       if (resolved) return
       resolved = true
+      window.clearTimeout(timeout)
       try { recognition.stop() } catch {}
       resolve(r)
     }
@@ -944,4 +947,4 @@ function levenshtein(a: string, b: string): number {
  *
  *  Auto-vérif appliquée : 12 spot-checks SQL passés, idempotence wrap_en
  *  validée, renumérotation L11 sans conflit. */
-export const TTS_VERSION = 'v10.1.1'
+export const TTS_VERSION = 'v10.2'
