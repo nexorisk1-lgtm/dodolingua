@@ -19,6 +19,7 @@
  */
 
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { Container } from '@/components/ui/Container'
 import { Mascot } from '@/components/Mascot'
 import { createClient } from '@/lib/supabase/client'
@@ -769,7 +770,7 @@ export default function TutorPage() {
           ))}
         </div>
         {/* Question « sais-tu lire ? » (une seule fois) */}
-        {reader === null && (
+        {reader === null && typeof document !== 'undefined' && createPortal(
           <div className="fixed inset-0 z-[55] bg-white flex flex-col items-center justify-center gap-6 p-6">
             <button onClick={() => { unlockSpeech(); say([{ text: 'Bonjour, je suis Dodo ! Est-ce que tu sais lire ? Si tu sais lire, touche le livre. Si tu préfères tout écouter, touche l\'oreille.', lang: 'fr-FR' }], { force: true }) }}
               className="flex flex-col items-center gap-2 animate-breath" aria-label="Écouter la question">
@@ -788,7 +789,8 @@ export default function TutorPage() {
                 <span className="text-sm font-bold text-emerald-900">Tout écouter</span>
               </button>
             </div>
-          </div>
+          </div>,
+          document.body,
         )}
         {tourOverlay}
       </Container>
