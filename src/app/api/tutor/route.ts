@@ -16,7 +16,7 @@ import { askGemini } from '@/lib/gemini'
 import { buildTutorPrompt, cleanLine, getScene, parseJsonLoose, type TutorAction } from '@/lib/tutor'
 
 const DAILY_LIMIT = 300
-const ACTIONS: TutorAction[] = ['start', 'reply', 'help', 'feedback']
+const ACTIONS: TutorAction[] = ['start', 'reply', 'help', 'feedback', 'phrases']
 
 async function ask(messagesIn: GroqMessage[], systemPrompt: string, temperature: number) {
   // Gemini exige que le premier message vienne de l'élève
@@ -70,12 +70,16 @@ export async function POST(req: NextRequest) {
   const name = (profile?.display_name || '').split(' ')[0] || 'friend'
   const cefr = (lang?.cefr_global as string) || 'A2'
 
-  const systemPrompt = buildTutorPrompt({ action, scene, cefr, name })
+  const learned: string[] = (Array.isArray(body.learned) ? body.learned : [])
+    .map((x: unknown) => cleanLine(x, 120)).filter(Boolean).slice(0, 8)
+  const systemPrompt = buildTutorPrompt({ action, scene, cefr, name, learned })
 
   // Messages envoyés au modèle selon l'action
   let messages: GroqMessage[]
   if (action === 'start') {
     messages = [{ role: 'user', text: 'Start the conversation now.' }]
+  } else if (action === 'phrases') {
+    messages = [{ role: 'user', text: 'Give the 6 phrases now.' }]
   } else if (action === 'reply') {
     if (!history.length || history[history.length - 1].role !== 'user') {
       return NextResponse.json({ error: 'message élève manquant' }, { status: 400 })
@@ -115,6 +119,15 @@ export async function POST(req: NextRequest) {
       }, { onConflict: 'user_id,lang_code,date,quest_type' })
     }
     return NextResponse.json({ replyEn, replyFr, intent })
+  }
+
+  if (action === 'phrases') {
+    const phrases = (Array.isArray(p.phrases) ? p.phrases : [])
+      .map((s: any) => ({ en: cleanLine(s?.en, 200), fr: cleanLine(s?.fr, 200) }))
+      .filter((s: any) => s.en)
+      .slice(0, 6)
+    if (phrases.length < 3) return NextResponse.json({ error: 'Pas de phrases pour l\'instant, réessaie.' }, { status: 503 })
+    return NextResponse.json({ phrases })
   }
 
   if (action === 'help') {
