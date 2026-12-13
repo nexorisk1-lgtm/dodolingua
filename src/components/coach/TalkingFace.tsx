@@ -83,6 +83,7 @@ export function TalkingFace({ id, name, bg, talking, onWordRef, mood = null, pos
 }) {
   const anim = FACE_ANIM[id]
   const boxRef = useRef<HTMLDivElement>(null)
+  const nodRef = useRef<HTMLDivElement>(null)
   const [size, setSize] = useState<{ w: number; h: number; left: number; top: number; sides: boolean } | null>(null)
   const [mouth, setMouth] = useState<'rest' | 'open' | 'oh'>('rest')
   const [blink, setBlink] = useState(false)
@@ -147,6 +148,12 @@ export function TalkingFace({ id, name, bg, talking, onWordRef, mood = null, pos
     return () => { alive = false; window.clearTimeout(t); setMouth('rest') }
   }, [anim, talking, reduce])
 
+  // Petit hochement de tête (sans recréer les images)
+  useEffect(() => {
+    if (!nod || reduce || !nodRef.current?.animate) return
+    nodRef.current.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(0.9%)', offset: 0.3 }, { transform: 'translateY(0.1%)', offset: 0.6 }, { transform: 'translateY(0.4%)', offset: 0.8 }, { transform: 'translateY(0)' }], { duration: 700, easing: 'ease-in-out' })
+  }, [nod, reduce])
+
   // Clignement discret toutes les 3 à 6 s
   useEffect(() => {
     if (!anim || reduce) return
@@ -180,15 +187,15 @@ export function TalkingFace({ id, name, bg, talking, onWordRef, mood = null, pos
         <div className="absolute" style={{ width: size.w, height: size.h, left: size.left, top: size.top,
           ...(size.sides ? { WebkitMaskImage: 'linear-gradient(90deg, transparent 0, #000 12%, #000 88%, transparent 100%)', maskImage: 'linear-gradient(90deg, transparent 0, #000 12%, #000 88%, transparent 100%)' } : {}) }}>
           <style>{`@keyframes dodoBreath{0%,100%{transform:scale(1)}50%{transform:scale(1.006)}}
-            @keyframes dodoNod{0%,100%{transform:translateY(0)}30%{transform:translateY(0.9%)}60%{transform:translateY(0.1%)}80%{transform:translateY(0.4%)}}`}</style>
+`}</style>
           {/* Respiration très légère (buste) et petit hochement : tout le portrait bouge ensemble, rien ne se dédouble */}
-          <div className="absolute inset-0" style={reduce ? undefined : { animation: 'dodoBreath 4.6s ease-in-out infinite', transformOrigin: '50% 100%' }}>
-          <div key={nod} className="absolute inset-0" style={reduce || !nod ? undefined : { animation: 'dodoNod 700ms ease-in-out 1' }}>
+          <div className="absolute inset-0" style={reduce ? undefined : { animation: 'dodoBreath 4.6s ease-in-out infinite', animationPlayState: talking ? 'paused' : 'running', transformOrigin: '50% 100%', willChange: 'transform' }}>
+          <div ref={nodRef} className="absolute inset-0">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={url(id)} alt="" aria-hidden draggable={false} onError={() => setBroken(true)} className="absolute inset-0 w-full h-full select-none" />
           {!broken && anim && layer(anim.mouth, url(id, 'open'), !!ok.open && mouth === 'open' && !warmTalk)}
           {!broken && anim && layer(anim.mouth, url(id, 'oh'), !!ok.oh && mouth === 'oh' && !warmTalk)}
-          {!broken && anim?.expr?.smile && anim.expr.talksmile && ok.smile && layer(anim.expr.smile, url(id, 'smile'), warmTalk && mouth === 'rest')}
+          {!broken && anim?.expr?.smile && anim.expr.talksmile && ok.smile && layer(anim.expr.smile, url(id, 'smile'), warmTalk && mouth === 'rest', talking ? 0 : 220)}
           {!broken && anim?.expr?.talksmile && ok.talksmile && layer(anim.expr.talksmile, url(id, 'talksmile'), warmTalk && mouth !== 'rest')}
           {!broken && anim?.expr && Object.entries(anim.expr).filter(([k]) => k !== 'talksmile').map(([k, r]) => (
             <Fragment key={k}>{ok[k] && layer(r, url(id, k), mood === k && !talking && !showPose, 220)}</Fragment>

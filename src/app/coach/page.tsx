@@ -611,6 +611,8 @@ function TutorInner({ onStuck }: { onStuck: (v: boolean) => void }) {
       react(r, ms)
       return
     }
+    // Écoute terminée sans envoi (micro annulé, rien entendu…) : on redresse la tête
+    if (prev === 'listening') { reactTokenRef.current++; setPose(null) }
     if (prev === 'thinking') { reactTokenRef.current++; setMood(null); setPose(null) }
   }, [status, partner, view, offerBilan])
   // Arrivée dans l'appel : salut de la main (pendant la consigne de Dodo), puis repos
