@@ -1105,7 +1105,9 @@ function TutorInner({ onStuck }: { onStuck: (v: boolean) => void }) {
         if (convId !== convIdRef.current) return
         const fb = turnsRef.current.find(x => x.id === userTurn.id)?.fb
         const d = fb?.state === 'ready' ? fb.data : undefined
-        if (d && !d.ok && !d.tip && d.betterEn && d.betterEn.trim().toLowerCase() !== d.original.trim().toLowerCase()) {
+        // Garde-fou : mêmes mots dans un autre ordre = simple style, pas une faute → pas de correction pendant l'appel
+        const bag = (x: string) => x.toLowerCase().match(/[a-z']+/g)?.sort().join(' ') || ''
+        if (d && !d.ok && !d.tip && d.betterEn && bag(d.betterEn) !== bag(d.original)) {
           if (callFixTimerRef.current) window.clearTimeout(callFixTimerRef.current)
           setCallFix({ wrong: d.original, right: d.betterEn })
           callFixTimerRef.current = window.setTimeout(() => setCallFix(null), 4500)

@@ -304,6 +304,7 @@ Give:
 - the same explanation in very simple English (max 15 words, no grammar terms).
 In explanationFr, put EVERY English word or phrase between straight double quotes, e.g.: Pour parler d'hier, on dit "went", pas "go". (They are read aloud with an English voice.)
 The sentence comes from speech recognition: IGNORE punctuation, commas, capital letters and small transcription glitches. Only real language problems count (wrong word, missing word, word order, verb form).
+A sentence that a native speaker could naturally say is CORRECT, even if you would say it differently: never rewrite for style, never just move words around (e.g. "Yeah, with my friends and family, I like it." is correct), never replace a correct word by a synonym, never add words that are not needed. Correct ONLY what a native speaker would notice as a mistake.
 If the sentence is already correct or only has those ignored issues, set "ok": true, keep "better" equal to the original and use explanation to say why it is good.
 Judge only words and grammar: NEVER comment on pronunciation (you only see text).
 NEVER correct the spelling of a name (person, town, country): speech recognition writes names approximately. In "original" and "betterEn", copy the name exactly as the learner wrote it; if the name is the only difference, set "ok": true.
