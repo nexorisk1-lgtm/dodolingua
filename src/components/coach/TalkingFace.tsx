@@ -26,7 +26,7 @@ const EYES_D: Rect = { x: 23.611, y: 24.219, w: 52.778, h: 14.844 }   // yeux + 
 export const FACE_ANIM: Record<string, FaceAnim> = {
   // v10.21 — Emma refaite (ChatGPT, 7 images) : parole, clignement, sourire léger, regard pensif, salut
   emma: { mouth: { x: 33, y: 44, w: 38, h: 14 }, eyes: { x: 13, y: 30, w: 78, h: 13.5 },
-    expr: { smile: { x: 16, y: 17, w: 70, h: 51 }, think: { x: 16, y: 17, w: 70, h: 51 } }, poses: ['wave'] },
+    expr: { smile: { x: 16, y: 17, w: 70, h: 51 }, think: { x: 16, y: 17, w: 70, h: 51 }, welcome: { x: 16, y: 17, w: 70, h: 51 }, talksmile: { x: 16, y: 17, w: 70, h: 51 } }, poses: ['wave'], waveVideo: true },
   // v10.28 — Daniel 11 images : repos chaleureux (portrait), sourire de bienvenue, sourire en parlant, écoute inclinée
   daniel: { mouth: { x: 34.9, y: 38.2, w: 33, h: 11.9 }, eyes: { x: 17.1, y: 25.7, w: 68.6, h: 13.4 },
     expr: { smile: { x: 18.4, y: 12.9, w: 66, h: 44.5 }, think: { x: 18.4, y: 12.9, w: 66, h: 44.5 },
@@ -38,14 +38,14 @@ export const FACE_ANIM: Record<string, FaceAnim> = {
   aisha: { mouth: { x: 34.3, y: 36.2, w: 33, h: 11.9 }, eyes: { x: 16.5, y: 23.8, w: 68.6, h: 13.3 },
     expr: { smile: { x: 19.8, y: 12.8, w: 62, h: 41.6 }, think: { x: 19.8, y: 12.8, w: 62, h: 41.6 }, welcome: { x: 19.8, y: 12.8, w: 62, h: 41.6 }, talksmile: { x: 19.8, y: 12.8, w: 62, h: 41.6 } }, poses: ['wave'], waveVideo: true },
   fiona: { mouth: { x: 33.9, y: 40, w: 35.6, h: 11.9 }, eyes: { x: 14.7, y: 27.3, w: 73.9, h: 14.9 },
-    expr: { smile: { x: 18.7, y: 14.5, w: 66, h: 44.5 }, think: { x: 18.7, y: 14.5, w: 66, h: 44.5 } }, poses: ['wave'] },
+    expr: { smile: { x: 18.7, y: 14.5, w: 66, h: 44.5 }, think: { x: 18.7, y: 14.5, w: 66, h: 44.5 }, welcome: { x: 18.7, y: 14.5, w: 66, h: 44.5 }, talksmile: { x: 18.7, y: 14.5, w: 66, h: 44.5 } }, poses: ['wave'], waveVideo: true },
   tunde: { mouth: { x: 32.9, y: 33.9, w: 37, h: 12.6 }, eyes: { x: 17.1, y: 21.4, w: 68.6, h: 13.4 },
     expr: { smile: { x: 18.4, y: 10.5, w: 66, h: 44.6 }, think: { x: 18.4, y: 10.5, w: 66, h: 44.6 } }, poses: ['wave'] },
 }
 
 const BASE = `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/partners`
 /** Version du jeu d'images (à incrémenter à chaque nouvel envoi : portrait + calques ensemble) */
-const V = 'v13'
+const V = 'v14'
 const url = (id: string, k?: string) => `${BASE}/${id}${k ? `-${k}` : ''}.jpg?v=${V}`
 
 const loaded = new Map<string, Promise<boolean>>()
