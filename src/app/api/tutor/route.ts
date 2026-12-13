@@ -119,13 +119,24 @@ export async function POST(req: NextRequest) {
       fsrs_state: {}, next_review: new Date().toISOString(),
       lapses: 0, consec_correct: 0, is_drill_variant: false,
     }))
-    const { data: savedRows, error } = await supabase.from('coach_corrections').upsert(rows, { onConflict: 'user_id,lang_code,original_text', ignoreDuplicates: true }).select('id, original_text')
+    const { error } = await supabase.from('coach_corrections').upsert(rows, { onConflict: 'user_id,lang_code,original_text', ignoreDuplicates: true })
     if (error) return NextResponse.json({ error: 'Impossible d\'enregistrer pour le moment.' }, { status: 500 })
+    const pts = unique.filter((x: any) => x.point).slice(0, 3)
+    const { data: savedRows } = pts.length
+      ? await supabase.from('coach_corrections').select('id, original_text').eq('user_id', user.id).eq('lang_code', 'en-GB')
+          .in('original_text', pts.map((x: any) => x.original || x.corrected))
+      : { data: [] as any[] }
+    // Les phrases d'entraînement comptent dans le quota du jour (une fois par bilan)
+    let canDrill = false
+    if (pts.length) {
+      const { data: ok } = await supabase.rpc('consume_quota', { p_action: 'tutor_call', p_limit: DAILY_LIMIT })
+      canDrill = ok === true
+    }
     // v10.31 — points de conversation libre : 3 NOUVELLES phrases d'entraînement sur la même règle
     // (on ne révise pas la phrase sortie de son contexte, on pratique le point)
-    for (const it of unique.filter((x: any) => x.point).slice(0, 3)) {
+    await Promise.all((canDrill ? pts : []).map(async (it: any) => {
       const parent = (savedRows || []).find((r: any) => r.original_text === (it.original || it.corrected))
-      if (!parent) continue
+      if (!parent) return
       try {
         const raw = await askGroq([{ role: 'user', text: 'Generate now.' }], {
           systemPrompt: `Generate exactly 3 short, natural British English sentences (5 to 10 words, everyday life, easy words) that practise this point: "${it.original} -> ${it.corrected}" (${it.rule || 'grammar'}). Example: "${it.example || it.corrected}". Use different situations. Output 3 lines only, no numbers, no quotes.`,
@@ -139,7 +150,7 @@ export async function POST(req: NextRequest) {
           lapses: 0, consec_correct: 0, parent_correction_id: parent.id, is_drill_variant: true,
         })), { onConflict: 'user_id,lang_code,original_text', ignoreDuplicates: true })
       } catch (e) { console.warn('[tutor] variantes du point non générées', e) }
-    }
+    }))
     return NextResponse.json({ saved: rows.length })
   }
 

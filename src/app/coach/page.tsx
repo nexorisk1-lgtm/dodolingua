@@ -90,7 +90,9 @@ function buildReviewItems(sceneId: string | undefined, userTurns: Turn[]): Revie
     if (freeTalk) {
       const groups = new Map<string, ReviewItem>()
       for (const d of errs) {
-        const wrong = (d.focusWrong || '').trim(), right = (d.focusRight || '').trim()
+        let wrong = (d.focusWrong || '').trim(), right = (d.focusRight || '').trim()
+        // Point incomplet (mot manquant, champ oublié) : on garde la phrase entière plutôt qu'une fiche fausse
+        if (!wrong || !right) { wrong = d.original; right = d.betterEn }
         if (!right) continue
         const rule = (d.ruleFr || (d.kind === 'vocab' ? 'Vocabulaire' : 'Grammaire')).trim()
         const k = rule.toLowerCase()
@@ -114,6 +116,8 @@ const SILENCE_MS = 3500        // silence toléré avant l'envoi automatique
 const PASS_SCORE = 75
 const TOUR_KEY = 'dodo_tutor_tour_v3'
 const PENDING_BILAN_KEY = 'dodo_pending_bilan'   // v10.31 — appel quitté d'un coup : bilan proposé au retour
+/** Par compte : sur un téléphone familial partagé, chacun retrouve SES points */
+const pendingKey = () => `${PENDING_BILAN_KEY}_${currentUserId() || 'anon'}`
 const RATE_KEY = 'dodo_tutor_rate'
 /** v10.16 — mains libres : silence toléré avant l'envoi (débutant qui cherche ses mots) */
 const HF_SILENCE_MS = 1800
@@ -696,13 +700,13 @@ function TutorInner({ onStuck }: { onStuck: (v: boolean) => void }) {
     if (view !== 'chat' || !partner || recap || offerBilan) return
     const items = buildReviewItems(scene?.id, turns.filter(t => t.role === 'user'))
     try {
-      if (items.length) localStorage.setItem(PENDING_BILAN_KEY, JSON.stringify({ items, who: partner.name, at: Date.now() }))
+      if (items.length) localStorage.setItem(pendingKey(), JSON.stringify({ items, who: partner.name, at: Date.now() }))
     } catch {}
   }, [turns, view, partner, recap, offerBilan, scene])
   useEffect(() => {
     if (view !== 'home') return
     let p: { items: ReviewItem[]; who: string; at: number } | null = null
-    try { p = JSON.parse(localStorage.getItem(PENDING_BILAN_KEY) || 'null'); localStorage.removeItem(PENDING_BILAN_KEY) } catch {}
+    try { p = JSON.parse(localStorage.getItem(pendingKey()) || 'null'); localStorage.removeItem(pendingKey()) } catch {}
     if (!p?.items?.length || Date.now() - p.at > 7 * 86400000) return
     setRecap({ items: p.items, picked: p.items.map(i => i.key), state: 'ask' })
     setRecapNext('Touche une image pour choisir une conversation.')
@@ -1506,7 +1510,7 @@ function TutorInner({ onStuck }: { onStuck: (v: boolean) => void }) {
     const items = buildReviewItems(scene?.id, userTurns)
     const good = userTurns.filter(t => t.fb?.state === 'ready' && (t.fb.data?.ok || t.fb.data?.tip)).length
     setOfferBilan(false)
-    try { localStorage.removeItem(PENDING_BILAN_KEY) } catch {}
+    try { localStorage.removeItem(pendingKey()) } catch {}
     setRecap({ items, picked: items.map(i => i.key), state: items.length ? 'ask' : 'declined' })
     const nb = userTurns.length
     const suite = sceneThemeOf(scene)?.scenes[(sceneThemeOf(scene)?.scenes.findIndex(x => x.id === scene?.id) ?? -2) + 1]
@@ -1731,7 +1735,13 @@ function TutorInner({ onStuck }: { onStuck: (v: boolean) => void }) {
             className="w-12 h-12 shrink-0 rounded-full bg-primary-700 text-white text-xl shadow-soft animate-breath" aria-label="Écouter le guide">🔊</button>
         </div>
 
-        {recap && recap.state !== 'declined' && recapPanel('Ton dernier appel, à retravailler :')}
+        {recap && recap.state !== 'declined' && (
+          <div data-tour="h-pending" className="relative">
+            {recapPanel('Ton dernier appel, à retravailler :')}
+            <button onClick={() => { unlockSpeech(); say([{ text: 'Ton dernier appel s\'est arrêté sans bilan. Voici ce que je te propose de retravailler. Pour le garder, touche le pouce en haut. Sinon, le pouce en bas.', lang: 'fr-FR' }], { force: true }) }}
+              className="absolute top-3 right-3 w-11 h-11 rounded-full bg-primary-700 text-white text-lg shadow" aria-label="Écouter le bilan proposé">🔊</button>
+          </div>
+        )}
 
         <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
           {FREE_SCENES.map((s, i) => (
@@ -2140,7 +2150,7 @@ function TutorInner({ onStuck }: { onStuck: (v: boolean) => void }) {
               <div className="flex gap-4">
                 <button onClick={() => { setLeaveAsk(null); finishChat(true) }}
                   className="w-28 h-28 rounded-3xl bg-accent-500 text-white shadow-lg flex flex-col items-center justify-center gap-1" aria-label="Oui, faire le bilan"><span className="text-5xl">👍</span><span className="text-sm font-bold">Bilan</span></button>
-                <button onClick={() => { const p = leaveAsk.proceed; setLeaveAsk(null); try { localStorage.removeItem(PENDING_BILAN_KEY) } catch {} ; p() }}
+                <button onClick={() => { const p = leaveAsk.proceed; setLeaveAsk(null); try { localStorage.removeItem(pendingKey()) } catch {} ; p() }}
                   className="w-28 h-28 rounded-3xl bg-white text-primary-900 shadow-lg flex flex-col items-center justify-center gap-1" aria-label="Non, partir quand même"><span className="text-5xl">🚪</span><span className="text-sm font-bold">Partir</span></button>
               </div>
             </div>
@@ -2177,7 +2187,7 @@ function TutorInner({ onStuck }: { onStuck: (v: boolean) => void }) {
           </span>
           {offerBilan && (
             <div className="absolute inset-x-3 bottom-3 z-20 flex gap-3">
-              <button onClick={() => { setOfferBilan(false); silence(); try { localStorage.removeItem(PENDING_BILAN_KEY) } catch {} ; const id = convIdRef.current; say([{ text: 'See you soon!', lang: 'en-GB' }], { force: true }).then(() => { if (id === convIdRef.current && scene) openPartnerPick(scene) }) }}
+              <button onClick={() => { setOfferBilan(false); silence(); try { localStorage.removeItem(pendingKey()) } catch {} ; const id = convIdRef.current; say([{ text: 'See you soon!', lang: 'en-GB' }], { force: true }).then(() => { if (id === convIdRef.current && scene) openPartnerPick(scene) }) }}
                 className="flex-1 py-4 rounded-2xl bg-white/95 shadow font-semibold flex flex-col items-center" aria-label="Non merci, au revoir"><span className="text-3xl">👎</span><span className="text-xs">{isFr() || reader === 'oral' ? 'Non merci' : 'No thanks'}</span></button>
               <button onClick={() => finishChat(true)}
                 className="flex-[2] py-4 rounded-2xl bg-emerald-500 text-white shadow font-bold flex flex-col items-center" aria-label="Oui, mon bilan"><span className="text-3xl">👍</span><span className="text-xs">{isFr() || reader === 'oral' ? 'Oui, mon bilan' : 'Yes please'}</span></button>
