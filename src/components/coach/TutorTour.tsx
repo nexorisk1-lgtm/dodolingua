@@ -70,7 +70,16 @@ export function TutorTour({ steps, index, onGo, onReplay }: Props) {
   if (typeof document === 'undefined') return null
   return createPortal(
     <div className="fixed inset-0 z-[60]" role="dialog" aria-modal="true" aria-label={step.title}
-      onClick={() => onGo(index + 1)}>
+      onClick={e => {
+        // Toucher le bouton éclairé = l'utiliser tout de suite (la visite s'arrête)
+        if (box && e.clientX >= box.left && e.clientX <= box.left + box.width && e.clientY >= box.top && e.clientY <= box.top + box.height) {
+          const el = document.querySelector(`[data-tour="${step.target}"]`) as HTMLElement | null
+          onGo(null)
+          if (el && !(el as HTMLButtonElement).disabled) window.setTimeout(() => el.click(), 50)
+          return
+        }
+        onGo(index + 1)
+      }}>
       {/* Fond sombre avec « trou » éclairé qui pulse autour du bouton */}
       {box ? (
         <div className="absolute rounded-3xl ring-4 ring-accent-500 animate-pulse transition-all duration-300 pointer-events-none"

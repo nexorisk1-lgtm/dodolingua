@@ -50,6 +50,15 @@ export const SCENE_CONTENT: Record<string, DrillItem[]> = {
     p('At the weekend, I relax.', 'Le week-end, je me repose.'),
   ],
 
+  connaissance: [
+    w('Name', 'Nom, prénom'), w('From', 'De (origine)'), w('Like', 'Aimer'), w('And you?', 'Et toi ?'),
+    p('Hi, I\'m Alex.', 'Salut, je suis Alex.'),
+    p('I\'m from France.', 'Je viens de France.'),
+    p('I like cooking.', 'J\'aime cuisiner.'),
+    p('And you?', 'Et toi ?'),
+    p('What do you like doing?', 'Qu\'est-ce que tu aimes faire ?'),
+  ],
+
   // ---------- Au restaurant ----------
   reserver: [
     w('Table', 'Table'), w('Tonight', 'Ce soir'), w('People', 'Personnes'), w('Booking', 'Réservation'),
@@ -102,12 +111,28 @@ export const SCENE_CONTENT: Record<string, DrillItem[]> = {
     p('Can you show me?', 'Vous pouvez me montrer ?'),
   ],
   transport: [
-    w('Bus', 'Bus'), w('Train', 'Train'), w('Taxi', 'Taxi'), w('Stop', 'Arrêt'),
+    w('Ticket', 'Billet'), w('Single', 'Aller simple'), w('Return', 'Aller-retour'), w('Platform', 'Quai'),
     p('A ticket to London, please.', 'Un billet pour Londres, s\'il vous plaît.'),
     p('A return ticket, please.', 'Un aller-retour, s\'il vous plaît.'),
+    p('How much is it?', 'C\'est combien ?'),
     p('Which platform?', 'Quel quai ?'),
+    p('What time is the train?', 'Le train est à quelle heure ?'),
+  ],
+  bus: [
+    w('Bus', 'Bus'), w('Stop', 'Arrêt'), w('Ticket', 'Billet'), w('Next', 'Prochain'),
     p('Does this bus go to town?', 'Ce bus va en ville ?'),
+    p('One ticket, please.', 'Un billet, s\'il vous plaît.'),
+    p('How much is it?', 'C\'est combien ?'),
+    p('Where do I get off?', 'Où est-ce que je descends ?'),
+    p('Is it the next stop?', 'C\'est le prochain arrêt ?'),
+  ],
+  taxi: [
+    w('Taxi', 'Taxi'), w('Address', 'Adresse'), w('Here', 'Ici'), w('Airport', 'Aéroport'),
+    p('To the airport, please.', 'À l\'aéroport, s\'il vous plaît.'),
     p('To this address, please.', 'À cette adresse, s\'il vous plaît.'),
+    p('How long does it take?', 'Ça prend combien de temps ?'),
+    p('Stop here, please.', 'Arrêtez-vous ici, s\'il vous plaît.'),
+    p('Can I pay by card?', 'Je peux payer par carte ?'),
   ],
   hotel: [
     w('Room', 'Chambre'), w('Key', 'Clé'), w('Breakfast', 'Petit-déjeuner'), w('Night', 'Nuit'),
@@ -116,6 +141,15 @@ export const SCENE_CONTENT: Record<string, DrillItem[]> = {
     p('What time is breakfast?', 'Le petit-déjeuner est à quelle heure ?'),
     p('What\'s the wifi password?', 'Quel est le code du wifi ?'),
     p('There\'s a problem in my room.', 'Il y a un problème dans ma chambre.'),
+  ],
+
+  hotel_probleme: [
+    w('Shower', 'Douche'), w('Heating', 'Chauffage'), w('Broken', 'Cassé'), w('Noise', 'Bruit'),
+    p('There\'s a problem in my room.', 'Il y a un problème dans ma chambre.'),
+    p('The shower doesn\'t work.', 'La douche ne marche pas.'),
+    p('It\'s too cold.', 'Il fait trop froid.'),
+    p('Can someone help me?', 'Quelqu\'un peut m\'aider ?'),
+    p('Can I change rooms?', 'Je peux changer de chambre ?'),
   ],
 
   // ---------- Les courses ----------
@@ -128,11 +162,11 @@ export const SCENE_CONTENT: Record<string, DrillItem[]> = {
     p('That\'s all, thank you.', 'C\'est tout, merci.'),
   ],
   vetements: [
-    w('Size', 'Taille'), w('Small', 'Petit'), w('Big', 'Grand'), w('Colour', 'Couleur'),
+    w('Size', 'Taille'), w('Shoes', 'Chaussures'), w('Colour', 'Couleur'), w('Price', 'Prix'),
     p('Can I try it on?', 'Je peux l\'essayer ?'),
     p('Do you have a bigger size?', 'Vous avez une taille au-dessus ?'),
-    p('It\'s too small.', 'C\'est trop petit.'),
     p('Do you have it in blue?', 'Vous l\'avez en bleu ?'),
+    p('How much is this ring?', 'Combien coûte cette bague ?'),
     p('I\'ll take it.', 'Je le prends.'),
   ],
   marche: [
@@ -142,6 +176,15 @@ export const SCENE_CONTENT: Record<string, DrillItem[]> = {
     p('Are they fresh?', 'C\'est frais ?'),
     p('Just one, please.', 'Juste un, s\'il vous plaît.'),
     p('Keep the change.', 'Gardez la monnaie.'),
+  ],
+
+  echange: [
+    w('Receipt', 'Ticket de caisse'), w('Exchange', 'Échange'), w('Refund', 'Remboursement'), w('Wrong', 'Pas le bon'),
+    p('I bought this yesterday.', 'J\'ai acheté ça hier.'),
+    p('It\'s the wrong size.', 'Ce n\'est pas la bonne taille.'),
+    p('It\'s broken.', 'C\'est cassé.'),
+    p('Can I exchange it?', 'Je peux l\'échanger ?'),
+    p('Here is the receipt.', 'Voici le ticket.'),
   ],
 
   // ---------- La santé ----------
@@ -171,6 +214,14 @@ export const SCENE_CONTENT: Record<string, DrillItem[]> = {
   ],
 
   // ---------- Au travail ----------
+  point_dossier: [
+    w('Done', 'Fini'), w('Next', 'Ensuite'), w('Problem', 'Problème'), w('Report', 'Rapport'),
+    p('It\'s going well.', 'Ça avance bien.'),
+    p('I finished the report.', 'J\'ai fini le rapport.'),
+    p('Next, I\'ll call the client.', 'Ensuite, je vais appeler le client.'),
+    p('I have a small problem.', 'J\'ai un petit problème.'),
+    p('I need more time.', 'J\'ai besoin de plus de temps.'),
+  ],
   collegue: [
     w('Colleague', 'Collègue'), w('Team', 'Équipe'), w('Meeting', 'Réunion'), w('Lunch', 'Déjeuner'),
     p('Hi, I\'m new here.', 'Salut, je viens d\'arriver.'),
@@ -205,6 +256,14 @@ export const SCENE_CONTENT: Record<string, DrillItem[]> = {
   ],
 
   // ---------- La vie de tous les jours ----------
+  rdv_amis: [
+    w('Saturday', 'Samedi'), w('Tonight', 'Ce soir'), w('Free', 'Libre'), w('Meet', 'Se retrouver'),
+    p('Are you free on Saturday?', 'Tu es libre samedi ?'),
+    p('Let\'s meet at six.', 'On se retrouve à dix-huit heures.'),
+    p('Where shall we meet?', 'On se retrouve où ?'),
+    p('Sorry, I\'m busy.', 'Désolé, je ne suis pas libre.'),
+    p('See you on Saturday!', 'À samedi !'),
+  ],
   journee: [
     w('Morning', 'Matin'), w('Evening', 'Soir'), w('Wake up', 'Se réveiller'), w('Sleep', 'Dormir'),
     p('I wake up at seven.', 'Je me réveille à sept heures.'),
@@ -223,8 +282,8 @@ export const SCENE_CONTENT: Record<string, DrillItem[]> = {
   ],
   telephone: [
     w('Phone', 'Téléphone'), w('Message', 'Message'), w('Number', 'Numéro'), w('Call', 'Appeler'),
-    p('Hello, it\'s Sam speaking.', 'Allô, c\'est Sam.'),
-    p('Can I speak to Mr Brown?', 'Je peux parler à M. Brown ?'),
+    p('Hello, it\'s Alex.', 'Allô, c\'est Alex.'),
+    p('Can I speak to Sam, please?', 'Je peux parler à Sam, s\'il vous plaît ?'),
     p('Can I leave a message?', 'Je peux laisser un message ?'),
     p('Can you call me back?', 'Vous pouvez me rappeler ?'),
     p('Can you speak more slowly?', 'Vous pouvez parler plus lentement ?'),

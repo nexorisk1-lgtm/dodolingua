@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next'
 import './globals.css'
+import { ReadingModeGate } from '@/components/ReadingModeGate'
 
 export const metadata: Metadata = {
   title: 'DodoLingua — Apprends efficacement',
@@ -29,7 +30,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="fr">
-      <body className="font-sans antialiased min-h-screen">{children}</body>
+      <body className="font-sans antialiased min-h-screen">{children}<ReadingModeGate /></body>
     </html>
   )
 }

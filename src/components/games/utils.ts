@@ -922,6 +922,7 @@ export function speechSimilarity(heard: string, expected: string): number {
 
 /** v10.3 — Débloque la synthèse vocale sur iPhone/iPad : à appeler pendant un toucher. */
 let __speechUnlocked = false
+export function isSpeechUnlocked(): boolean { return __speechUnlocked }
 export function unlockSpeech(): void {
   if (__speechUnlocked || typeof window === 'undefined' || !window.speechSynthesis) return
   __speechUnlocked = true
@@ -970,4 +971,4 @@ function levenshtein(a: string, b: string): number {
  *
  *  Auto-vérif appliquée : 12 spot-checks SQL passés, idempotence wrap_en
  *  validée, renumérotation L11 sans conflit. */
-export const TTS_VERSION = 'v10.4'
+export const TTS_VERSION = 'v10.5'

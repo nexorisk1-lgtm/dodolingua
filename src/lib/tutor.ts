@@ -27,6 +27,11 @@ export interface TutorScene {
   brief: string
   /** false = pas d'étape « Apprendre les phrases » (discussion libre, surprise) */
   drill?: boolean
+  /** v10.5 — Mission annoncée en français à l'ouverture (« Je suis serveur. Demande un plat. ») */
+  mission?: string
+  /** v10.5 — Première réplique de Dodo (fixe, pas d'appel IA) */
+  openerEn?: string
+  openerFr?: string
 }
 
 /** Un thème regroupe des situations (sous-thèmes). */
@@ -52,56 +57,141 @@ const C = {
   violet:  { card: 'bg-violet-50',  border: 'border-violet-300',  text: 'text-violet-900',  solid: 'bg-violet-500' },
 }
 
-const sc = (id: string, emoji: string, label: string, say: string, brief: string): TutorScene =>
-  ({ id, emoji, label, say, brief, drill: true })
+const sc = (
+  id: string, emoji: string, label: string, say: string, brief: string,
+  mission: string, openerEn: string, openerFr: string,
+): TutorScene => ({ id, emoji, label, say, brief, drill: true, mission, openerEn, openerFr })
 
+/**
+ * v10.5 — Catalogue (brief « Coach oral » du 13/12/2026). Les identifiants techniques
+ * des scènes existantes sont conservés (historique, révisions, reprises).
+ */
 export const TUTOR_THEMES: TutorTheme[] = [
-  { id: 'presenter', emoji: '👋', label: 'Se présenter', say: 'Se présenter et parler de soi.', color: C.amber, desc: 'Dire bonjour, ton prénom, ta famille, ton métier, ce que tu aimes.', scenes: [
-    sc('bonjour', '🙂', 'Dire bonjour', 'Dire bonjour et donner son prénom.', 'Meeting someone for the first time: greetings, name, how are you, where are you from. You are a friendly neighbour.'),
-    sc('famille', '👨‍👩‍👧', 'Ma famille', 'Parler de sa famille.', 'Talking about family: brothers, sisters, children, parents, ages, where they live. You are a new friend asking questions.'),
-    sc('metier', '🧑‍💼', 'Mon métier', 'Dire quel est son métier.', 'Saying what job you do, where you work, what you like about it. You are a new friend at a party.'),
-    sc('loisirs', '⚽', 'Mes loisirs', 'Parler de ce que tu aimes faire.', 'Hobbies and free time: sport, music, cooking, TV, weekends. You are a friendly colleague.'),
+  { id: 'presenter', emoji: '👋', label: 'Se présenter', say: 'Se présenter. Dire qui tu es et parler de toi.', color: C.amber,
+    desc: 'Dire bonjour, parler de ta famille, de ton travail, de tes loisirs, faire connaissance.', scenes: [
+    sc('bonjour', '🙋', 'Dire bonjour', 'Dire bonjour. Salue quelqu\'un et donne ton prénom.',
+      'You are a new acquaintance. Greetings, name, how are you, where are you from.',
+      'Je suis une nouvelle connaissance. Dis bonjour et donne ton prénom.', 'Hi! What\'s your name?', 'Salut ! Comment tu t\'appelles ?'),
+    sc('famille', '👨‍👩‍👧', 'Parler de ma famille', 'Parler de ma famille. Parle d\'un proche, réel ou inventé.',
+      'You are an acquaintance. The learner talks about one family member (real or invented): who, age, where they live, what they do.',
+      'Je suis une connaissance. Parle-moi d\'un proche.', 'Who would you like to tell me about?', 'De qui veux-tu me parler ?'),
+    sc('metier', '🧑‍💼', 'Parler de mon travail', 'Parler de mon travail. Dis ce que tu fais.',
+      'You are an acquaintance at a party. The learner says what job they do, where, and what they like about it.',
+      'Je suis une connaissance. Dis-moi ce que tu fais comme travail.', 'What do you do?', 'Qu\'est-ce que tu fais dans la vie ?'),
+    sc('loisirs', '⚽', 'Parler de mes loisirs', 'Parler de mes loisirs. Parle d\'une activité que tu aimes.',
+      'You are a friend. Hobbies and free time: sport, music, cooking, TV, weekends.',
+      'Je suis ton ami. Parle-moi de ce que tu aimes faire.', 'What do you like doing in your free time?', 'Qu\'est-ce que tu aimes faire pendant ton temps libre ?'),
+    sc('connaissance', '🤝', 'Faire connaissance', 'Faire connaissance. Présente-toi, puis pose une question à Dodo.',
+      'You are Sam, a new acquaintance. Ask one simple question about work or hobbies, then INVITE the learner to ask you a question too ("And you?"). Success: the learner introduced themselves, answered, and asked you a question.',
+      'Je suis Sam. Présente-toi, réponds, puis pose-moi une question.', 'Hi, I\'m Sam. What\'s your name?', 'Salut, moi c\'est Sam. Comment tu t\'appelles ?'),
   ]},
-  { id: 'restaurant', emoji: '🍽️', label: 'Au restaurant', say: 'Manger et boire au restaurant ou au café.', color: C.rose, desc: 'Réserver une table, commander, demander l\'addition et payer.', scenes: [
-    sc('reserver', '📅', 'Réserver une table', 'Réserver une table au restaurant.', 'Booking a table by phone or at the door: day, time, number of people, name. You are the restaurant host.'),
-    sc('commander', '🍝', 'Commander', 'Commander à manger.', 'Ordering food in a restaurant: menu, starter, main course, drinks, allergies, recommendations. You are the waiter.'),
-    sc('cafe', '☕', 'Au café', 'Commander une boisson au café.', 'Ordering drinks and a snack in a London café: size, milk, eat in or take away, price. You are the barista.'),
-    sc('addition', '💳', 'Payer l\'addition', 'Demander l\'addition et payer.', 'Asking for the bill, paying by card or cash, tip, a mistake on the bill. You are the waiter.'),
+  { id: 'restaurant', emoji: '🍽️', label: 'Au restaurant', say: 'Au restaurant. Réserver, commander ou payer.', color: C.rose,
+    desc: 'Réserver une table, commander un repas ou un café, demander l\'addition.', scenes: [
+    sc('reserver', '📞', 'Réserver une table', 'Réserver une table. Dis pour combien de personnes.',
+      'You are the restaurant host on the phone. Number of people, day, time, name.',
+      'Je suis au restaurant. Réserve une table : dis pour combien de personnes.', 'Hello! A table for how many?', 'Bonjour ! Une table pour combien de personnes ?'),
+    sc('commander', '🍲', 'Commander un repas', 'Commander un repas. Demande à manger ou à boire.',
+      'You are the waiter. The learner orders food and a drink. At level A2 or above you may say a dish has run out and offer another.',
+      'Je suis serveur. Demande un plat.', 'What would you like to eat?', 'Qu\'est-ce que vous voulez manger ?'),
+    sc('cafe', '☕', 'Commander au café', 'Commander au café. Demande une boisson au comptoir.',
+      'You are the barista in a London café. Drink, size, milk, eat in or take away, price.',
+      'Je suis au comptoir du café. Demande une boisson.', 'What would you like to drink?', 'Qu\'est-ce que vous voulez boire ?'),
+    sc('addition', '🧾', 'Demander l\'addition', 'Demander l\'addition. Ensuite, tu peux demander à payer par carte.',
+      'You are the waiter at the end of the meal. The learner asks for the bill and pays by card or cash.',
+      'Je suis serveur. Demande l\'addition.', 'Can I get you anything else?', 'Je vous apporte autre chose ?'),
   ]},
-  { id: 'voyage', emoji: '✈️', label: 'En voyage', say: 'Se débrouiller en voyage.', color: C.sky, desc: 'L\'aéroport, demander son chemin, les transports, l\'hôtel.', scenes: [
-    sc('aeroport', '🛫', 'À l\'aéroport', 'Prendre l\'avion à l\'aéroport.', 'At the airport: check-in desk, passport, luggage, gate, boarding, delay. You are the check-in agent.'),
-    sc('chemin', '🗺️', 'Demander son chemin', 'Demander son chemin dans la rue.', 'Asking for directions in a city: left, right, straight on, next to, how far, which bus. You are a helpful passer-by in London.'),
-    sc('transport', '🚆', 'Train, bus, taxi', 'Prendre le train, le bus ou le taxi.', 'Buying a ticket and taking public transport or a taxi: single or return, platform, price, address. You are the ticket office agent or taxi driver.'),
-    sc('hotel', '🏨', 'À l\'hôtel', 'Arriver à l\'hôtel.', 'Checking in at a hotel: reservation, name, room, breakfast time, wifi, a problem in the room. You are the receptionist.'),
+  { id: 'voyage', emoji: '✈️', label: 'Voyage et déplacements', say: 'Voyage et déplacements. Prendre l\'avion, le train, le bus ou le taxi, trouver ton chemin, aller à l\'hôtel.', color: C.sky,
+    desc: 'L\'aéroport, demander son chemin, le train, le bus, le taxi, l\'hôtel.', scenes: [
+    sc('aeroport', '🛫', 'Trouver ma porte d\'embarquement', 'Trouver ma porte d\'embarquement. Demande où est ta porte.',
+      'You are an airport information agent. Gate number, boarding time, delays, which way.',
+      'Je suis à l\'accueil de l\'aéroport. Demande où est ta porte.', 'Hello! How can I help?', 'Bonjour ! Je peux vous aider ?'),
+    sc('chemin', '🗺️', 'Demander son chemin', 'Demander son chemin. Demande où aller.',
+      'You are a friendly passer-by in London. Left, right, straight on, near, far.',
+      'Je suis un passant. Demande ton chemin.', 'Hello! Are you looking for somewhere?', 'Bonjour ! Vous cherchez quelque chose ?'),
+    sc('transport', '🚆', 'Acheter un billet de train', 'Acheter un billet de train. Demande un billet pour ta destination.',
+      'You are the ticket office agent at a train station. Destination, single or return, price, platform, time.',
+      'Je suis au guichet de la gare. Demande un billet.', 'Where would you like to go?', 'Où voulez-vous aller ?'),
+    sc('bus', '🚌', 'Trouver le bon bus', 'Trouver le bon bus. Demande si le bus va au bon arrêt.',
+      'You are the bus driver. The learner asks if the bus goes to their stop, the price, and where to get off.',
+      'Je suis le chauffeur du bus. Demande si le bus va à ton arrêt.', 'Where are you going?', 'Vous allez où ?'),
+    sc('taxi', '🚕', 'Dire où je vais en taxi', 'Dire où je vais en taxi. Donne ta destination au chauffeur.',
+      'You are a taxi driver. Destination, how long, price, stop here.',
+      'Je suis chauffeur de taxi. Dis-moi où tu vas.', 'Where would you like to go?', 'Où voulez-vous aller ?'),
+    sc('hotel', '🏨', 'Arriver à l\'hôtel', 'Arriver à l\'hôtel. Dis que tu as réservé une chambre.',
+      'You are the hotel receptionist. Reservation, name, number of nights, breakfast, wifi. At A2 or above you may not find the booking at first.',
+      'Je suis à la réception de l\'hôtel. Dis que tu as réservé.', 'Hello! Do you have a reservation?', 'Bonjour ! Vous avez une réservation ?'),
+    sc('hotel_probleme', '🚿', 'Signaler un problème à l\'hôtel', 'Signaler un problème à l\'hôtel. Dis ce qui ne marche pas et demande de l\'aide.',
+      'You are the hotel receptionist. The learner reports a problem in the room (shower, heating, wifi, noise) and asks for help.',
+      'Je suis à la réception. Dis ce qui ne marche pas dans ta chambre.', 'What seems to be the problem?', 'Quel est le problème ?'),
   ]},
-  { id: 'courses', emoji: '🛒', label: 'Les courses', say: 'Faire les courses et acheter des choses.', color: C.lime, desc: 'Trouver un produit, demander le prix, la taille, payer.', scenes: [
-    sc('supermarche', '🥖', 'Au supermarché', 'Trouver des produits au supermarché.', 'Finding products in a supermarket, quantities, prices, paying at the till. You are a shop assistant.'),
-    sc('vetements', '👕', 'Acheter des vêtements', 'Acheter des vêtements.', 'Buying clothes: size, colour, trying on, too big or too small, price. You are a shop assistant.'),
-    sc('marche', '🍎', 'Au marché', 'Acheter des fruits et légumes au marché.', 'Buying fruit and vegetables at a market stall: how much, a kilo, fresh, change. You are the market seller.'),
+  { id: 'courses', emoji: '🛍️', label: 'Courses et shopping', say: 'Courses et shopping. Trouver un produit, demander un prix ou une taille, acheter.', color: C.lime,
+    desc: 'Trouver un produit, faire du shopping, acheter au marché, échanger un achat.', scenes: [
+    sc('supermarche', '🔎', 'Trouver un produit', 'Trouver un produit. Demande où trouver un produit.',
+      'You are a supermarket employee. Where is a product, which aisle, price.',
+      'Je travaille au supermarché. Demande où est un produit.', 'Can I help you find something?', 'Je peux vous aider à trouver quelque chose ?'),
+    sc('vetements', '👗', 'Faire du shopping', 'Faire du shopping. Vêtements, chaussures ou bijoux : demande une taille ou un prix.',
+      'You are a shop assistant in a clothes, shoes and accessories shop. Size, colour, trying on, price.',
+      'Je suis vendeuse. Demande une taille, une couleur ou un prix.', 'What size do you need?', 'Quelle taille vous faut-il ?'),
+    sc('marche', '🍎', 'Acheter au marché', 'Acheter au marché. Demande le prix et choisis une quantité.',
+      'You are a market seller. Fruit and vegetables, price, how many, a kilo, change.',
+      'Je suis marchand. Demande un prix et une quantité.', 'What would you like today?', 'Qu\'est-ce que vous voulez aujourd\'hui ?'),
+    sc('echange', '🧾', 'Échanger un achat', 'Échanger un achat. Explique le problème et demande un échange.',
+      'You are a shop assistant. The learner brings back an item with the receipt (wrong size, broken) and asks for an exchange or a refund.',
+      'Je suis vendeur. Explique le problème et demande un échange.', 'Hello! How can I help?', 'Bonjour ! Je peux vous aider ?'),
   ]},
-  { id: 'sante', emoji: '🩺', label: 'La santé', say: 'Se faire soigner.', color: C.teal, desc: 'Prendre rendez-vous, dire où tu as mal, aller à la pharmacie.', scenes: [
-    sc('rdv', '📞', 'Prendre rendez-vous', 'Prendre rendez-vous chez le médecin.', 'Booking a GP appointment by phone: name, date of birth, day and time, reason. You are the receptionist. Never give medical advice.'),
-    sc('mal', '🤒', 'Dire où j\'ai mal', 'Expliquer où tu as mal.', 'Describing simple symptoms to a doctor: head, stomach, fever, since when. You are a kind doctor. Never give real medical advice.'),
-    sc('pharmacie', '💊', 'À la pharmacie', 'Demander un médicament à la pharmacie.', 'At the pharmacy: asking for something for a cold or headache, how many times a day. You are the pharmacist. Never give real dosages.'),
+  { id: 'sante', emoji: '🩺', label: 'La santé', say: 'La santé. Prendre rendez-vous, expliquer une douleur ou parler au pharmacien.', color: C.teal,
+    desc: 'Prendre rendez-vous, dire où tu as mal, parler au pharmacien.', scenes: [
+    sc('rdv', '☎️', 'Prendre rendez-vous chez le médecin', 'Prendre rendez-vous chez le médecin. Choisis un jour qui te convient.',
+      'You are the GP receptionist on the phone. Day, time, name, reason. Never give medical advice.',
+      'Je suis la secrétaire du médecin. Choisis un jour.', 'Hello! Which day suits you?', 'Bonjour ! Quel jour vous convient ?'),
+    sc('mal', '🤕', 'Dire où j\'ai mal', 'Dire où j\'ai mal. Montre et dis où ça fait mal.',
+      'You are a kind doctor. The learner says where it hurts and since when. This is only English practice: never give medical advice.',
+      'Je suis le docteur. Dis-moi où tu as mal.', 'Where does it hurt?', 'Où avez-vous mal ?'),
+    sc('pharmacie', '💊', 'Expliquer mon besoin à la pharmacie', 'Expliquer mon besoin à la pharmacie. Dis ce que tu cherches au pharmacien.',
+      'You are a pharmacist. The learner explains what they need (cold, cough, headache). English practice only: never give real dosages or medical advice.',
+      'Je suis pharmacien. Dis-moi ce que tu cherches.', 'Hello! How can I help you?', 'Bonjour ! Je peux vous aider ?'),
   ]},
-  { id: 'travail', emoji: '💼', label: 'Au travail', say: 'Parler anglais au travail.', color: C.indigo, desc: 'Un nouveau collègue, un entretien, une réunion.', scenes: [
-    sc('collegue', '🤝', 'Un nouveau collègue', 'Faire connaissance avec un collègue.', 'Small talk with a new colleague: role, team, schedule, lunch, weekend.'),
-    sc('entretien', '🎤', 'Entretien d\'embauche', 'S\'entraîner à un entretien d\'embauche.', 'Job interview for a role in finance, insurance or consulting in Luxembourg or London. You are the recruiter. Ask classic questions one at a time: introduce yourself, experience, strengths, a difficult situation, why this role.'),
-    sc('reunion', '📊', 'Une réunion', 'Participer à une réunion.', 'A team meeting: giving an update, agreeing and disagreeing politely, asking for clarification, next steps. You are the manager chairing the meeting.'),
-    sc('risques', '🛡️', 'Réunion risques', 'Une réunion sur les risques et la conformité.', 'Meeting with a Head of Risk in a bank or insurer. The learner is a GRC consultant. Discuss an operational risk incident, controls, risk appetite, regulators, action plans. Ask for concrete examples.'),
+  { id: 'travail', emoji: '💼', label: 'Au travail', say: 'Au travail. Parler avec un collègue ou participer à une réunion.', color: C.indigo,
+    desc: 'Un collègue, un entretien, une réunion, un incident, le point sur un dossier.', scenes: [
+    sc('collegue', '👋', 'Me présenter à un collègue', 'Me présenter à un collègue. Présente-toi au travail.',
+      'You are Sam, a colleague. Name, team, role, lunch, weekend.',
+      'Je suis Sam, un collègue. Présente-toi.', 'Hi, I\'m Sam. What team are you in?', 'Salut, moi c\'est Sam. Tu es dans quelle équipe ?'),
+    sc('entretien', '🪑', 'Passer un entretien', 'Passer un entretien. Présente ton expérience.',
+      'You are a recruiter (finance, insurance or consulting in Luxembourg or London). Classic questions one at a time: experience, strengths, a difficult situation, why this role.',
+      'Je suis recruteur. Présente ton expérience.', 'Could you tell me a little about yourself?', 'Pouvez-vous vous présenter en quelques mots ?'),
+    sc('reunion', '📊', 'Donner mon avis en réunion', 'Donner mon avis en réunion. Donne ton avis ou pose une question.',
+      'You are a colleague in a team meeting. Ask the learner\'s opinion on a proposal. At A2 or above, disagree politely so they add a reason.',
+      'Je suis un collègue. Donne ton avis sur une idée.', 'What do you think about this idea?', 'Qu\'est-ce que tu penses de cette idée ?'),
+    sc('risques', '🛡️', 'Parler d\'un incident', 'Parler d\'un incident. Explique un problème et propose une action. C\'est un exercice spécialisé.',
+      'You are a manager (Head of Risk). First ask what happened; on a later turn ask what should be done next. At A1 keep the incident very simple.',
+      'Je suis responsable. Explique un problème et propose une action.', 'What happened?', 'Qu\'est-ce qui s\'est passé ?'),
+    sc('point_dossier', '📁', 'Faire le point sur un dossier', 'Faire le point sur un dossier. Dis ce que tu as fait et ce que tu feras ensuite.',
+      'You are a manager. Ask how the work is going: what is done, what is next, any problem.',
+      'Je suis ton responsable. Dis ce que tu as fait et ce que tu vas faire.', 'How\'s the work going?', 'Comment avance le travail ?'),
   ]},
-  { id: 'quotidien', emoji: '🏠', label: 'La vie de tous les jours', say: 'Parler de la vie de tous les jours.', color: C.violet, desc: 'Ta journée, la météo, téléphoner.', scenes: [
-    sc('journee', '⏰', 'Ma journée', 'Raconter sa journée.', 'Talking about your daily routine: wake up, work, lunch, evening, what time. You are a friend.'),
-    sc('meteo', '🌦️', 'La météo', 'Parler du temps qu\'il fait.', 'Talking about the weather and seasons: sunny, rain, cold, hot, tomorrow. You are a neighbour.'),
-    sc('telephone', '📱', 'Au téléphone', 'Appeler quelqu\'un au téléphone.', 'A phone call: asking to speak to someone, leaving a message, spelling your name, calling back. You are the receptionist.'),
+  { id: 'quotidien', emoji: '🏠', label: 'La vie de tous les jours', say: 'La vie de tous les jours. Parler de ta journée, de la météo ou appeler quelqu\'un.', color: C.violet,
+    desc: 'Ta journée, la météo, appeler quelqu\'un, fixer un rendez-vous.', scenes: [
+    sc('journee', '⏰', 'Raconter ma journée', 'Raconter ma journée. Dis ce que tu fais le matin ou le soir.',
+      'You are a friend. Daily routine: morning, work, lunch, evening, times.',
+      'Je suis ton ami. Raconte-moi ta journée.', 'What do you do in the morning?', 'Qu\'est-ce que tu fais le matin ?'),
+    sc('meteo', '🌦️', 'Parler de la météo', 'Parler de la météo. Dis quel temps il fait.',
+      'You are a neighbour. Weather today and tomorrow: sun, rain, cold, hot.',
+      'Je suis ton voisin. Dis-moi quel temps il fait.', 'What\'s the weather like today?', 'Quel temps fait-il aujourd\'hui ?'),
+    sc('telephone', '📱', 'Appeler quelqu\'un', 'Appeler quelqu\'un. Demande à parler à quelqu\'un.',
+      'You answer the phone at an office (you are NOT Sam). The learner asks to speak to Sam. At A2 or above Sam is out: offer to take a message.',
+      'Je réponds au téléphone. Demande à parler à Sam.', 'Hello, how can I help?', 'Allô, je peux vous aider ?'),
+    sc('rdv_amis', '🥂', 'Fixer un rendez-vous entre amis', 'Fixer un rendez-vous entre amis. Propose un jour ou une heure.',
+      'You are a friend. Agree on a day, a time and a place to meet.',
+      'Je suis ton ami. Propose un jour ou une heure pour se voir.', 'When would you like to meet?', 'Quand est-ce que tu veux qu\'on se voie ?'),
   ]},
 ]
 
 /** Situations sans thème : discussion libre et surprise. */
 export const FREE_SCENES: TutorScene[] = [
-  { id: 'libre', emoji: '💬', label: 'Discuter', say: 'Discuter librement avec Dodo.', drill: false,
+  { id: 'libre', emoji: '💬', label: 'Discuter librement', say: 'Discuter librement. Parle avec moi du sujet que tu veux.', drill: false,
+    openerEn: 'What would you like to talk about?', openerFr: 'De quoi veux-tu parler ?',
     brief: 'Free friendly conversation about the learner\'s day, family, hobbies and plans.' },
-  { id: 'surprise', emoji: '🎲', label: 'Surprends-moi', say: 'Dodo choisit une situation surprise.', drill: false,
+  { id: 'surprise', emoji: '🎲', label: 'Surprends-moi', say: 'Surprends-moi. Dodo choisit un sujet pour toi, au hasard.', drill: false,
     brief: 'SURPRISE ROLE-PLAY: pick ONE everyday situation yourself (a bakery, a bus, a pharmacy, a hotel desk, a lost phone...). In your first line, say very briefly who you are and where we are, then ask the first question.' },
 ]
 
@@ -135,10 +225,12 @@ export function buildTutorPrompt({ action, scene, cefr, name, learned }: PromptC
   const base = `You are Dodo, a warm British English conversation tutor for ${name}, a French speaker.
 Some learners cannot read well: keep every line short, clear and easy to say out loud.
 ${levelGuide(cefr)}
-Scene: ${scene.brief}
+Scene: ${scene.brief}${scene.openerEn ? `\nYour first line was: "${scene.openerEn}". Stay in that role.` : ''}
 The learner's name is exactly "${name}": write it exactly like that.
 Always use British spelling (practise as a verb, colour, organise, centre).
-Never use emojis (text is read aloud). Never give medical, legal or financial advice.
+Never use emojis (text is read aloud).
+If the learner says "Could you say that again?", "Could you speak more slowly?" or "I don't understand", stay in your role and repeat or rephrase your last line more simply.
+Accept short answers: a single word or a name is enough to continue. Never give medical, legal or financial advice.
 ${learned && learned.length ? `The learner has just practised these phrases; create chances to use them: ${learned.map(l => `"${l}"`).join(', ')}.\n` : ''}You ALWAYS answer with ONE JSON object and nothing else.`
 
   if (action === 'start' || action === 'reply') {

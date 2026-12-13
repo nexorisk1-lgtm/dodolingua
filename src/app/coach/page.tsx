@@ -22,8 +22,8 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { Container } from '@/components/ui/Container'
 import { Mascot } from '@/components/Mascot'
-import { createClient } from '@/lib/supabase/client'
-import { speak, stopSpeaking, recognizeSpeech, speechSimilarity, unlockSpeech } from '@/components/games/utils'
+import { fetchReadingMode, saveReadingMode, currentUserId, READER_EVENT, type ReadingMode } from '@/lib/reading-mode'
+import { speak, stopSpeaking, recognizeSpeech, speechSimilarity, unlockSpeech, isSpeechUnlocked } from '@/components/games/utils'
 import { VoiceRecorder, recorderSupported, transcribe } from '@/lib/voice-recorder'
 import { FREE_SCENES, TUTOR_THEMES, type TutorScene, type TutorTheme } from '@/lib/tutor'
 import { TutorTour, type TourStep } from '@/components/coach/TutorTour'
@@ -74,33 +74,43 @@ const STATUS_UI: Record<Status, { label: string; cls: string; pose: 'idle' | 'ha
 }
 
 const TOUR: TourStep[] = [
-  { target: 'mic', title: 'Pour parler : garde ton doigt ici',
-    say: 'Pour parler, appuie ici, sur le gros micro, et garde ton doigt dessus. Parle en anglais. Quand tu as fini, lâche.' },
-  { target: 'replay', title: 'Pour réécouter Dodo', say: 'Ici, tu réécoutes ce que Dodo a dit.' },
-  { target: 'translate', title: 'Pour comprendre en français', say: 'Ici, Dodo te dit sa phrase en français.' },
-  { target: 'help', title: 'Si tu ne sais pas quoi dire', say: 'Si tu ne sais pas quoi répondre, touche ici. Dodo te propose deux phrases à dire.' },
-  { target: 'keyboard', title: 'Pour écrire', say: 'Si tu préfères écrire, touche le clavier.' },
-  { target: 'speed', title: 'Dodo parle trop vite ?', say: 'Si Dodo parle trop vite, touche la tortue. Il parlera plus lentement.' },
-  { target: 'voice', title: 'Couper la voix', say: 'Ici, tu coupes ou tu remets la voix de Dodo.' },
-  { target: 'question', title: 'Revoir les explications', say: 'Le point d\'interrogation, c\'est pour réécouter toutes ces explications quand tu veux.' },
-  { target: 'finish', title: 'Pour terminer', say: 'Quand tu as fini, touche le drapeau. Dodo te dit ce qu\'il faut revoir.' },
-  { target: 'back', title: 'Pour revenir', say: 'Et la flèche, c\'est pour revenir en arrière.' },
+  { target: 'mic', title: 'Pour parler : touche le micro',
+    say: 'Pour parler, touche le gros micro, puis parle en anglais. Quand tu as fini, touche encore le micro pour envoyer.' },
+  { target: 'replay', title: 'Réécouter', say: 'Ici, tu réécoutes la dernière phrase de Dodo.' },
+  { target: 'slow', title: 'Plus lentement', say: 'Ici, la tortue : Dodo répète sa phrase plus lentement.' },
+  { target: 'help', title: 'Une idée', say: 'L\'ampoule : si tu ne sais pas quoi répondre, Dodo te donne une idée de réponse.' },
+  { target: 'stuck', title: 'Je suis bloqué', say: 'La main levée : si tu es bloqué, tu entends des phrases pour demander de l\'aide, comme : tu peux répéter ?' },
+  { target: 'other', title: 'Autre sujet', say: 'Le bouton avec les flèches croisées : Dodo choisit un autre sujet.' },
+  { target: 'keyboard', title: 'Écrire', say: 'Si tu préfères écrire, touche le clavier.' },
+  { target: 'voice', title: 'Couper le son', say: 'Ici, tu coupes ou tu remets la voix de Dodo.' },
+  { target: 'question', title: 'Revoir les explications', say: 'Le point d\'interrogation, c\'est pour réécouter ces explications quand tu veux.' },
+  { target: 'finish', title: 'Terminer', say: 'Quand tu as fini, touche le drapeau. Dodo te dit ce que tu as bien fait, et ce qu\'il faut revoir.' },
+  { target: 'back', title: 'Revenir', say: 'Et la flèche, c\'est pour revenir en arrière. Maintenant, on commence !' },
 ]
 
 const HOME_TOUR: TourStep[] = [
-  { target: 'h-libre', title: 'Discuter', say: 'Pour discuter librement avec Dodo, touche ici.' },
-  { target: 'h-surprise', title: 'Surprends-moi', say: 'Pour que Dodo te fasse une surprise, touche ici.' },
+  { target: 'h-libre', title: 'Discuter librement', say: 'Pour discuter librement avec Dodo, du sujet que tu veux, touche ici.' },
+  { target: 'h-surprise', title: 'Surprends-moi', say: 'Surprends-moi : Dodo choisit un sujet pour toi, au hasard. Touche ici.' },
   { target: 'h-presenter', title: 'Se présenter', say: 'Pour apprendre à dire bonjour et parler de toi, touche ici.' },
   { target: 'h-restaurant', title: 'Au restaurant', say: 'Pour apprendre à commander et payer au restaurant, touche ici.' },
-  { target: 'h-voyage', title: 'En voyage', say: 'Pour te débrouiller en voyage, à l\'aéroport ou à l\'hôtel, touche ici.' },
-  { target: 'h-courses', title: 'Les courses', say: 'Pour faire les courses et demander les prix, touche ici.' },
+  { target: 'h-voyage', title: 'Voyage et déplacements', say: 'Pour prendre l\'avion, le train, le bus, le taxi, ou trouver ton chemin, touche ici.' },
+  { target: 'h-courses', title: 'Courses et shopping', say: 'Pour faire les courses et du shopping, touche ici.' },
   { target: 'h-sante', title: 'La santé', say: 'Pour aller chez le médecin ou à la pharmacie, touche ici.' },
   { target: 'h-travail', title: 'Au travail', say: 'Pour parler anglais au travail, touche ici.' },
-  { target: 'h-quotidien', title: 'La vie de tous les jours', say: 'Pour parler de ta journée et de la météo, touche ici.' },
-  { target: 'h-guide', title: 'Réécouter', say: 'Et ici, tu peux réécouter ces explications quand tu veux.' },
+  { target: 'h-quotidien', title: 'La vie de tous les jours', say: 'Pour parler de ta journée, de la météo, ou téléphoner, touche ici.' },
+  { target: 'h-card-speaker', title: 'Écouter une image', say: 'Sur chaque image, il y a un petit haut-parleur : touche-le pour savoir ce qu\'elle fait, sans l\'ouvrir.' },
+  { target: 'reader', title: 'Mode écoute ou lecture', say: 'Ce bouton change le mode. L\'oreille : je te dis tout à voix haute. Le livre : tu lis toi-même.' },
+  { target: 'h-guide', title: 'Réécouter', say: 'Et ce gros haut-parleur, c\'est pour réécouter ces explications quand tu veux.' },
 ]
+const STUCK_PHRASES = [
+  { en: 'Could you say that again, please?', fr: 'Tu peux répéter, s\'il te plaît ?' },
+  { en: 'Could you speak more slowly, please?', fr: 'Tu peux parler plus lentement, s\'il te plaît ?' },
+  { en: 'I don\'t understand.', fr: 'Je ne comprends pas.' },
+]
+
 const HOME_TOUR_KEY = 'dodo_home_tour_v1'
-const READER_KEY = 'dodo_reading_mode'
+
+const sceneThemeOf = (sc: TutorScene | null) => (sc ? TUTOR_THEMES.find(th => th.scenes.some(x => x.id === sc.id)) || null : null)
 
 /** Score 0-100 → 0 à 3 étoiles (plus parlant qu'un pourcentage pour un enfant). */
 const stars = (score?: number) => (score || 0) >= 90 ? 3 : (score || 0) >= 75 ? 2 : (score || 0) >= 45 ? 1 : 0
@@ -134,26 +144,26 @@ export default function TutorPage() {
   const [tourSteps, setTourSteps] = useState<TourStep[]>(TOUR)
   const [tourKey, setTourKey] = useState(TOUR_KEY)
   const tourTokenRef = useRef(0)
+  const afterTourRef = useRef<(() => void) | null>(null)
+  const convIdRef = useRef(0)          // change à chaque nouvelle conversation / sortie d'écran
+  const navTimerRef = useRef<number | null>(null)
+  const mountedRef = useRef(true)
+  const tourActiveRef = useRef(false)
+  const [stuck, setStuck] = useState(false)
+  const [recapNext, setRecapNext] = useState('')
   // Parcours : 'lecteur' (sait lire) ou 'oral' (tout à l'écoute). null = pas encore demandé.
   const [reader, setReader] = useState<'lecteur' | 'oral' | null | undefined>(undefined)
   const [micHelp, setMicHelp] = useState<null | 'denied' | 'nomic'>(null)
+  /** Clé de visite propre à l'utilisateur ET au mode (appareil partagé en famille). */
+  const tk = (key: string) => `${key}_${currentUserId() || 'anon'}_${reader || 'lecteur'}`
   const [level, setLevel] = useState(0)
   const [slow, setSlow] = useState(false)
   useEffect(() => { try { setSlow(localStorage.getItem(RATE_KEY) === 'slow') } catch {} }, [])
   useEffect(() => {
-    let local: string | null = null
-    try { local = localStorage.getItem(READER_KEY) } catch {}
-    if (local === 'lecteur' || local === 'oral') { setReader(local); return }
-    ;(async () => {
-      try {
-        const supabase = createClient()
-        const { data: { user } } = await supabase.auth.getUser()
-        if (!user) { setReader(null); return }
-        const { data } = await supabase.from('user_preferences').select('reading_mode').eq('user_id', user.id).maybeSingle()
-        const v = (data as any)?.reading_mode
-        setReader(v === 'lecteur' || v === 'oral' ? v : null)
-      } catch { setReader(null) }
-    })()
+    fetchReadingMode().then(v => setReader(v ?? null))
+    const on = (e: Event) => setReader((e as CustomEvent).detail as ReadingMode)
+    window.addEventListener(READER_EVENT, on)
+    return () => window.removeEventListener(READER_EVENT, on)
   }, [])
 
   // Atelier « Apprendre les phrases »
@@ -182,9 +192,10 @@ export default function TutorPage() {
 
   // ---------- Voix ----------
 
-  const say = useCallback((segments: Seg[], opts: { force?: boolean } = {}) => {
+  const say = useCallback((segments: Seg[], opts: { force?: boolean; rate?: number } = {}) => {
     const list = segments.filter(s => s.text && s.text.trim())
     return new Promise<boolean>(resolve => {
+      if (!mountedRef.current) return resolve(false)
       if ((!voiceOn && !opts.force) || !list.length || typeof window === 'undefined' || !window.speechSynthesis) return resolve(true)
       const token = ++speakTokenRef.current
       setStatus(s => (s === 'listening' ? s : 'speaking'))
@@ -197,7 +208,7 @@ export default function TutorPage() {
         const guard = window.setTimeout(() => { if (!ended) { ended = true; next() } }, 1500 + seg.text.length * 110)
         speak(seg.text, null, {
           lang: seg.lang,
-          rate: seg.lang === 'en-GB' && slow ? 0.75 : 1,
+          rate: opts.rate ?? (seg.lang === 'en-GB' && slow ? 0.75 : 1),
           onend: () => { if (!ended) { ended = true; window.clearTimeout(guard); window.setTimeout(next, 150) } },
         })
       }
@@ -215,6 +226,11 @@ export default function TutorPage() {
     setStatus(s => (s === 'speaking' ? 'idle' : s))
   }, [])
 
+  useEffect(() => {
+    mountedRef.current = true
+    return () => { mountedRef.current = false; tourTokenRef.current++; convIdRef.current++ }
+  }, [])
+
   useEffect(() => () => {
     silence()
     micRef.current?.stop(true)
@@ -225,6 +241,32 @@ export default function TutorPage() {
     const el = scrollRef.current
     if (el && atBottomRef.current) el.scrollTo({ top: el.scrollHeight, behavior: 'smooth' })
   }, [turns, help, interim, status])
+
+  // Accueil : visite guidée la 1re fois ; en mode écoute, court rappel à chaque ouverture
+  const homeGreetedRef = useRef(false)
+  const [greetTick, setGreetTick] = useState(0)
+  useEffect(() => {
+    if (view !== 'home' || !reader || homeGreetedRef.current) return
+    homeGreetedRef.current = true
+    // iPhone : pas de son sans un premier toucher → on attend ce toucher
+    if (!isSpeechUnlocked()) {
+      const onFirst = () => { unlockSpeech(); homeGreetedRef.current = false; setGreetTick(x => x + 1) }
+      document.addEventListener('pointerdown', onFirst, { once: true })
+      return () => document.removeEventListener('pointerdown', onFirst)
+    }
+    let done = false
+    try { done = localStorage.getItem(tk(HOME_TOUR_KEY)) === '1' } catch {}
+    const t = window.setTimeout(() => {
+      if (!done && reader === 'oral') runTour(HOME_TOUR, tk(HOME_TOUR_KEY))
+      else if (reader === 'oral') say([{ text: 'Touche une image pour choisir. Touche son haut-parleur pour savoir ce qu\'elle fait.', lang: 'fr-FR' }])
+      else if (!done) {
+        try { localStorage.setItem(tk(HOME_TOUR_KEY), '1') } catch {}
+        say([{ text: 'Touche une image pour choisir. Pour une visite guidée, touche le gros haut-parleur bleu.', lang: 'fr-FR' }])
+      }
+    }, 600)
+    return () => window.clearTimeout(t)
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [view, reader, greetTick])
 
   // ---------- API ----------
 
@@ -252,68 +294,114 @@ export default function TutorPage() {
 
   // ---------- Navigation ----------
 
-  function goHome() {
+  /** Quitte l'écran courant proprement : coupe voix, visites, minuteurs et conversation en cours. */
+  function leaveScreen() {
     silence(); stopAllRecording()
+    convIdRef.current++
+    tourTokenRef.current++
+    afterTourRef.current = null
+    tourActiveRef.current = false
+    setTourStep(null)
+    if (navTimerRef.current) { window.clearTimeout(navTimerRef.current); navTimerRef.current = null }
+  }
+
+  function later(fn: () => void, ms: number) {
+    if (navTimerRef.current) window.clearTimeout(navTimerRef.current)
+    navTimerRef.current = window.setTimeout(() => { navTimerRef.current = null; if (mountedRef.current) fn() }, ms)
+  }
+
+  function goHome() {
+    leaveScreen()
     setView('home'); setTheme(null); setScene(null); setTurns([]); setHelp(null); setError(null); setRecap(null)
   }
 
   function openTheme(t: TutorTheme) {
-    silence()
+    leaveScreen(); unlockSpeech()
     setTheme(t); setView('theme')
-    let seen = false
-    try { seen = localStorage.getItem('dodo_theme_tour_v1') === '1' } catch {}
-    if (reader === 'oral' && !seen) {
-      window.setTimeout(() => runTour(t.scenes.map(x => ({ target: `s-${x.id}`, title: x.label, say: `${x.say} Touche ici.` })), 'dodo_theme_tour_v1'), 350)
+    if (reader === 'oral') {
+      // Non-lecteur : chaque choix est dit et montré du doigt, à chaque ouverture
+      later(() => listenChoicesFor(t), 350)
       return
     }
-    say([{ text: `${t.say} ${t.scenes.map(x => x.say).join(' ')} Choisis une image.`, lang: 'fr-FR' }])
+    say([{ text: `${t.label}. Choisis une image.`, lang: 'fr-FR' }])
+  }
+
+  function listenChoicesFor(t: TutorTheme) {
+    afterTourRef.current = null
+    runTour([
+      { target: 'theme-title', title: t.label, say: `${t.label}. Choisis une image.` },
+      ...t.scenes.map(x => ({ target: `s-${x.id}`, title: x.label, say: x.say })),
+    ], 'dodo_listen_choices')
   }
 
   function openScene(s: TutorScene) {
-    silence()
+    leaveScreen(); unlockSpeech()
     if (s.drill === false) { startChat(s, []); return }
     setScene(s); setView('scene'); setLearned([])
+    const mission = s.mission || s.say
     let seen = false
-    try { seen = localStorage.getItem('dodo_scene_tour_v1') === '1' } catch {}
+    try { seen = localStorage.getItem(tk('dodo_scene_tour_v2')) === '1' } catch {}
     if (reader === 'oral' && !seen) {
-      window.setTimeout(() => runTour([
-        { target: 'learn', title: 'Apprendre', say: 'Pour apprendre les mots et les phrases, touche ici, le bouton vert.' },
-        { target: 'play', title: 'Jouer', say: 'Pour jouer la scène avec Dodo, touche ici, le bouton bleu.' },
-      ], 'dodo_scene_tour_v1'), 350)
+      later(() => runTour([
+        { target: 'mission', title: 'La mission', say: mission },
+        { target: 'play', title: 'Commencer', say: 'Pour commencer à parler avec Dodo, touche ici, le bouton bleu avec le micro.' },
+        { target: 'learn', title: 'M\'aider d\'abord', say: 'Pour te préparer d\'abord avec des mots et des phrases, touche ici, le bouton vert.' },
+      ], tk('dodo_scene_tour_v2')), 350)
       return
     }
-    say([{ text: `${s.say} Pour apprendre les mots, touche le bouton vert, avec la tête qui parle. Pour jouer la scène avec Dodo, touche le bouton bleu, avec le masque.`, lang: 'fr-FR' }])
+    say([{ text: mission, lang: 'fr-FR' },
+      ...(reader === 'oral' ? [{ text: 'Pour commencer, touche le bouton bleu. Pour te préparer d\'abord, touche le bouton vert.', lang: 'fr-FR' as const }] : [])])
   }
 
   // ---------- Conversation ----------
 
   async function startChat(s: TutorScene, learnedList: string[]) {
     unlockSpeech()
-    silence()
-    setScene(s); setView('chat'); setTurns([]); setHelp(null); setError(null); setRecap(null)
+    leaveScreen()
+    setScene(s); setView('chat'); setTurns([]); setHelp(null); setStuck(false); setError(null); setRecap(null)
+    // 1re fois : présentation des boutons AVANT que Dodo ne commence
+    let tourDone = true
+    try { tourDone = localStorage.getItem(tk(TOUR_KEY)) === '1' } catch {}
+    if (!tourDone) {
+      afterTourRef.current = () => beginConversation(s, learnedList)
+      later(() => startTour(), 400)
+      return
+    }
+    await beginConversation(s, learnedList)
+  }
+
+  async function beginConversation(s: TutorScene, learnedList: string[]) {
+    const id = ++convIdRef.current
+    const alive = () => id === convIdRef.current && mountedRef.current
     setStatus('thinking')
-    const request = callTutor({ action: 'start', messages: [], learned: learnedList }, s.id)
-    await say([{ text: learnedList.length ? 'À toi de jouer la scène !' : s.say, lang: 'fr-FR' }])
+    // Réplique d'ouverture fixe du catalogue (immédiate) ; sinon l'IA ouvre (Surprends-moi)
+    const request = s.openerEn ? null : callTutor({ action: 'start', messages: [], learned: learnedList }, s.id)
+    await say([{ text: 'Écoute Dodo, puis touche le micro pour répondre.', lang: 'fr-FR' }])
+    if (!alive()) return
     setStatus(st => (st === 'listening' ? st : 'thinking'))
     try {
-      const data = await request
-      const t: Turn = { id: newId(), role: 'model', en: data.replyEn, fr: data.replyFr }
-      setTurns(prev => [t, ...prev])
+      const t: Turn = s.openerEn
+        ? { id: newId(), role: 'model', en: s.openerEn, fr: s.openerFr }
+        : await request!.then((data: any) => ({ id: newId(), role: 'model' as const, en: data.replyEn, fr: data.replyFr }))
+      if (!alive()) return
+      setTurns([t])
       await say([{ text: t.en, lang: 'en-GB' }, ...(reader === 'oral' && t.fr ? [{ text: t.fr, lang: 'fr-FR' as const }] : [])])
-      // Visite guidée (une seule fois), une fois que les boutons sont visibles
-      let tourDone = true
-      try { tourDone = localStorage.getItem(TOUR_KEY) === '1' } catch {}
-      if (!tourDone) startTour()
+      if (alive()) setStatus(st => (st === 'thinking' || st === 'speaking' ? 'idle' : st))
     } catch (e: any) {
-      fail(e.message); setStatus('idle')
+      if (alive()) { fail(e.message, true); setStatus('idle') }
     }
   }
 
   /** Lance une visite guidée ; elle avance seule après chaque explication. */
   function runTour(all: TourStep[], key: string) {
-    silence()
     const steps = all.filter(st => typeof document !== 'undefined' && document.querySelector(`[data-tour="${st.target}"]`))
-    if (!steps.length) return
+    if (!steps.length) {
+      const next = afterTourRef.current
+      afterTourRef.current = null
+      if (next) next()
+      return
+    }
+    silence()
     setTourSteps(steps); setTourKey(key)
     tourGoWith(steps, key, 0)
   }
@@ -321,17 +409,23 @@ export default function TutorPage() {
   function startTour(full = false) {
     // Lecteur : l'essentiel (3 étapes + ❓) ; non-lecteur : tous les boutons
     const essentials = ['mic', 'help', 'finish', 'question']
-    runTour(full || reader === 'oral' ? TOUR : TOUR.filter(t => essentials.includes(t.target)), TOUR_KEY)
+    const all = reader === 'oral' ? TOUR.filter(t => t.target !== 'keyboard') : TOUR
+    runTour(full || reader === 'oral' ? all : TOUR.filter(t => essentials.includes(t.target)), tk(TOUR_KEY))
   }
 
   function tourGoWith(steps: TourStep[], key: string, i: number | null) {
     const token = ++tourTokenRef.current
     silence()
     if (i === null || i >= steps.length) {
+      tourActiveRef.current = false
       setTourStep(null)
       try { localStorage.setItem(key, '1') } catch {}
+      const next = afterTourRef.current
+      afterTourRef.current = null
+      if (next) window.setTimeout(next, 300)
       return
     }
+    tourActiveRef.current = true
     setTourStep(i)
     say([{ text: steps[i].say, lang: 'fr-FR' }], { force: true }).then(done => {
       // Passe tout seul à l'étape suivante (personne n'a besoin de lire « Suivant »)
@@ -343,19 +437,12 @@ export default function TutorPage() {
 
   function tourGo(i: number | null) { tourGoWith(tourSteps, tourKey, i) }
 
-  async function chooseReader(v: 'lecteur' | 'oral') {
-    unlockSpeech()
+  function toggleReader() {
+    const v: ReadingMode = reader === 'oral' ? 'lecteur' : 'oral'
     setReader(v)
-    try { localStorage.setItem(READER_KEY, v) } catch {}
-    try {
-      const supabase = createClient()
-      const { data: { user } } = await supabase.auth.getUser()
-      if (user) await supabase.from('user_preferences').update({ reading_mode: v } as any).eq('user_id', user.id)
-    } catch {}
-    await say([{ text: v === 'oral' ? 'D\'accord ! Je vais tout te dire à voix haute.' : 'Très bien !', lang: 'fr-FR' }], { force: true })
-    let done = false
-    try { done = localStorage.getItem(HOME_TOUR_KEY) === '1' } catch {}
-    if (!done) window.setTimeout(() => runTour(HOME_TOUR, HOME_TOUR_KEY), 300)
+    saveReadingMode(v)
+    unlockSpeech()
+    say([{ text: v === 'oral' ? 'Mode écoute : je te dis tout à voix haute.' : 'Mode lecture : tu peux lire, et toucher les haut-parleurs pour écouter.', lang: 'fr-FR' }], { force: true })
   }
 
   function checkSentence(turn: Turn, context: string) {
@@ -372,6 +459,7 @@ export default function TutorPage() {
     silence()
     setHelp(null); setError(null)
     const prevModel = [...turnsRef.current].reverse().find(t => t.role === 'model')?.en || ''
+    const convId = convIdRef.current
     const userTurn: Turn = { id: newId(), role: 'user', en: clean }
     const next = [...turnsRef.current, userTurn]
     setTurns(next)
@@ -379,6 +467,7 @@ export default function TutorPage() {
     checkSentence(userTurn, prevModel)          // vérification silencieuse, en parallèle
     try {
       const data = await callTutor({ action: 'reply', messages: historyFor(next), learned })
+      if (convId !== convIdRef.current) return
       const t: Turn = { id: newId(), role: 'model', en: data.replyEn, fr: data.replyFr }
       setTurns(prev => [...prev, t])
       sendingRef.current = false
@@ -404,9 +493,27 @@ export default function TutorPage() {
     await sendUser(last.en)
   }
 
+  function replayLast(slowly: boolean) {
+    const last = [...turnsRef.current].reverse().find(t => t.role === 'model')
+    if (!last) return
+    unlockSpeech(); silence()
+    if (!slowly) { say([{ text: last.en, lang: 'en-GB' }], { force: true }); return }
+    say([{ text: last.en, lang: 'en-GB' }], { force: true, rate: 0.7 })
+  }
+
+  function openStuck() {
+    unlockSpeech(); silence()
+    setHelp(null)
+    setStuck(true)
+    say([{ text: 'Si tu es bloqué, tu peux dire :', lang: 'fr-FR' },
+      ...STUCK_PHRASES.flatMap(p => [{ text: p.en, lang: 'en-GB' as const }, ...(reader === 'oral' ? [{ text: p.fr, lang: 'fr-FR' as const }] : [])]),
+      { text: 'Touche une phrase pour la réécouter, puis dis-la au micro.', lang: 'fr-FR' }], { force: true })
+  }
+
   async function askHelp() {
     if (!scene || status === 'thinking') return
     silence()
+    setStuck(false)
     setHelp({ state: 'loading' })
     try {
       const data = await callTutor({ action: 'help', messages: historyFor(turnsRef.current) })
@@ -507,7 +614,7 @@ export default function TutorPage() {
       if (res.cancelled) { setStatus(st => (st === 'listening' ? 'idle' : st)); return }
       if (!res.blob || !res.hadSpeech) {
         setStatus('idle')
-        fail('Je n\'ai rien entendu. Garde ton doigt sur le micro pendant que tu parles.')
+        fail('Je n\'ai rien entendu. Touche le micro, parle, puis touche encore pour envoyer.')
         return
       }
       setStatus('thinking'); setInterim('…')
@@ -561,10 +668,14 @@ export default function TutorPage() {
       .map(t => ({ key: t.id, original: t.fb!.data!.original, corrected: t.fb!.data!.betterEn, fr: t.fb!.data!.betterFr, rule: t.fb!.data!.ruleFr, reason: t.fb!.data!.explanationFr }))
     const good = userTurns.filter(t => t.fb?.state === 'ready' && t.fb.data?.ok).length
     setRecap({ items, picked: items.map(i => i.key), state: items.length ? 'ask' : 'declined' })
+    const nb = userTurns.length
+    const suite = sceneThemeOf(scene)?.scenes[(sceneThemeOf(scene)?.scenes.findIndex(x => x.id === scene?.id) ?? -2) + 1]
+    const goTo = `Pour rejouer, touche les flèches.${suite ? ` Pour la suite, ${suite.label}, touche le bouton vert.` : ''} Pour revenir au début, touche la maison.`
+    setRecapNext(goTo)
     await say([
-      { text: userTurns.length ? `Bravo ! Tu as dit ${userTurns.length} phrases en anglais. ${good} étaient très bien.` : 'À bientôt !', lang: 'fr-FR' },
-      ...(items.length ? [{ text: `Je te propose de réentraîner ${items.length} phrase${items.length > 1 ? 's' : ''}. Pour les garder, touche le pouce en haut. Sinon, le pouce en bas.`, lang: 'fr-FR' as const }]
-        : [{ text: 'Pour rejouer, touche les flèches. Pour revenir au début, touche la maison.', lang: 'fr-FR' as const }]),
+      { text: `Bravo ! Tu as parlé anglais avec Dodo : ${nb} phrase${nb > 1 ? 's' : ''}.${good > 0 ? ` ${good > 1 ? `${good} phrases étaient` : 'Une phrase était'} très bien.` : ''}`, lang: 'fr-FR' },
+      ...(items.length ? [{ text: `Tu peux dire aussi : ${items[0].corrected}`, lang: 'fr-FR' as const }, { text: `Je te propose de réentraîner ${items.length > 1 ? `${items.length} phrases` : 'cette phrase'}. Pour ${items.length > 1 ? 'les' : 'la'} garder, touche le pouce en haut. Sinon, le pouce en bas.`, lang: 'fr-FR' as const }]
+        : [{ text: goTo, lang: 'fr-FR' as const }]),
     ], { force: true })
   }
 
@@ -576,7 +687,7 @@ export default function TutorPage() {
     try {
       await callTutor({ action: 'review', items: chosen })
       setRecap(r => r && { ...r, state: 'saved' })
-      say([{ text: 'C\'est noté ! Tu les retrouveras dans tes révisions.', lang: 'fr-FR' }, { text: view === 'drill' ? 'Pour jouer la scène, touche le masque. Pour recommencer, touche les flèches.' : 'Pour rejouer, touche les flèches. Pour revenir au début, touche la maison.', lang: 'fr-FR' }], { force: true })
+      say([{ text: 'C\'est noté ! Tu les retrouveras dans tes révisions.', lang: 'fr-FR' }, { text: view === 'drill' ? 'Pour parler avec Dodo, touche le bouton bleu.' : recapNext, lang: 'fr-FR' }], { force: true })
     } catch {
       setRecap(r => r && { ...r, state: 'error' })
     }
@@ -605,7 +716,7 @@ export default function TutorPage() {
       ))}
       {recap.state === 'ask' && (
         <div className="flex gap-2">
-          <button onClick={() => { setRecap({ ...recap, state: 'declined' }); say([{ text: view === 'drill' ? 'D\'accord. Pour jouer la scène, touche le masque.' : 'D\'accord. Pour rejouer, touche les flèches. Pour revenir au début, touche la maison.', lang: 'fr-FR' }], { force: true }) }}
+          <button onClick={() => { setRecap({ ...recap, state: 'declined' }); say([{ text: view === 'drill' ? 'D\'accord. Pour parler avec Dodo, touche le bouton bleu.' : `D'accord. ${recapNext}`, lang: 'fr-FR' }], { force: true }) }}
             className="flex-1 py-3 rounded-xl bg-white border border-rule font-semibold flex flex-col items-center" aria-label="Non, ne pas garder"><span className="text-3xl">👎</span><span className="text-xs">Non merci</span></button>
           <button onClick={saveRecap} className="flex-[2] py-3 rounded-xl bg-primary-700 text-white font-bold flex flex-col items-center" aria-label="Oui, je veux les réentraîner"><span className="text-3xl">👍</span><span className="text-xs">Je veux les réentraîner</span></button>
         </div>
@@ -686,7 +797,7 @@ export default function TutorPage() {
       if (missed.length) setRecap({ items: missed, picked: missed.map(m => m.key), state: 'ask' })
       say([{ text: `Bravo ! Tu as réussi ${ok} sur ${phrases.length}.`, lang: 'fr-FR' },
         ...(missed.length ? [{ text: `Tu veux ajouter les ${missed.length} à revoir dans tes révisions ?`, lang: 'fr-FR' as const }] : []),
-        { text: 'Ensuite, joue la scène avec Dodo !', lang: 'fr-FR' }])
+        { text: 'Ensuite, pour parler avec Dodo, touche le bouton bleu.', lang: 'fr-FR' }])
     }
   }
 
@@ -699,7 +810,7 @@ export default function TutorPage() {
 
   const tourOverlay = tourStep !== null && tourSteps[tourStep] ? (
     <TutorTour steps={tourSteps} index={tourStep} onGo={tourGo}
-      onReplay={() => { silence(); say([{ text: tourSteps[tourStep].say, lang: 'fr-FR' }], { force: true }) }} />
+      onReplay={() => tourGo(tourStep)} />
   ) : null
 
   const micHelpPanel = micHelp && (
@@ -730,6 +841,22 @@ export default function TutorPage() {
     <button onClick={onClick} className="w-10 h-10 shrink-0 rounded-full bg-white border border-rule text-lg" aria-label="Retour">←</button>
   )
 
+  /** Bouton 📖 / 👂 : change le mode lecture / écoute (présent sur tous les écrans du Coach). */
+  const readerToggle = (
+    <button data-tour="reader" onClick={toggleReader}
+      className="w-12 h-12 shrink-0 rounded-full bg-white border-2 border-rule text-2xl"
+      aria-label={reader === 'oral' ? 'Mode écoute. Toucher pour passer en mode lecture' : 'Mode lecture. Toucher pour passer en mode écoute'}>
+      {reader === 'oral' ? '👂' : '📖'}
+    </button>
+  )
+
+  /** Petit haut-parleur séparé, posé sur une carte : dit ce qu'elle fait SANS l'ouvrir. */
+  const cardSpeaker = (text: string, label: string, tour?: string) => (
+    <button data-tour={tour} onClick={e => { e.stopPropagation(); unlockSpeech(); silence(); say([{ text, lang: 'fr-FR' }], { force: true }) }}
+      className="absolute top-1.5 right-1.5 w-12 h-12 rounded-full bg-white/90 border border-rule text-lg shadow-soft"
+      aria-label={`Écouter : ${label}`}>🔊</button>
+  )
+
   // ----- Accueil -----
   if (view === 'home') {
     return (
@@ -738,60 +865,40 @@ export default function TutorPage() {
           <Mascot pose="happy" size={64} animation="wave" />
           <div className="flex-1">
             <h1 className="text-xl font-display font-bold text-primary-900">Parler avec Dodo</h1>
-            <p className="text-sm text-muted">Touche une image pour commencer.</p>
+            <p className="text-sm text-muted">Touche une image pour choisir.</p>
           </div>
-          <button onClick={() => { const v = reader === 'oral' ? 'lecteur' : 'oral'; setReader(v); try { localStorage.setItem(READER_KEY, v) } catch {}
-              ;(async () => { try { const sb = createClient(); const { data: { user } } = await sb.auth.getUser(); if (user) await sb.from('user_preferences').update({ reading_mode: v } as any).eq('user_id', user.id) } catch {} })()
-              unlockSpeech(); say([{ text: v === 'oral' ? 'Mode écoute : je te dis tout à voix haute.' : 'Mode lecture.', lang: 'fr-FR' }], { force: true }) }}
-            className="w-12 h-12 shrink-0 rounded-full bg-white border-2 border-rule text-2xl" aria-label={reader === 'oral' ? 'Mode écoute (changer)' : 'Mode lecture (changer)'}>{reader === 'oral' ? '👂' : '📖'}</button>
-          <button data-tour="h-guide" onClick={() => { unlockSpeech(); runTour(HOME_TOUR, HOME_TOUR_KEY) }}
-            className="w-12 h-12 shrink-0 rounded-full bg-primary-700 text-white text-xl shadow-soft animate-breath" aria-label="Écouter les explications">🔊</button>
+          {readerToggle}
+          <button data-tour="h-guide" onClick={() => { unlockSpeech(); runTour(HOME_TOUR, tk(HOME_TOUR_KEY)) }}
+            className="w-12 h-12 shrink-0 rounded-full bg-primary-700 text-white text-xl shadow-soft animate-breath" aria-label="Écouter le guide">🔊</button>
         </div>
 
         <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
-          {FREE_SCENES.map(s => (
-            <button key={s.id} data-tour={`h-${s.id}`} onClick={() => openScene(s)}
-              className={`rounded-2xl p-4 min-h-[100px] flex flex-col items-center justify-center gap-1.5 border-2 shadow-soft active:scale-95 transition
-                ${s.id === 'surprise' ? 'border-accent-500 bg-accent-50' : 'border-primary-300 bg-primary-50'}`}>
-              <span className="text-4xl" aria-hidden>{s.emoji}</span>
-              <span className="text-sm font-bold text-primary-900">{s.label}</span>
-            </button>
+          {FREE_SCENES.map((s, i) => (
+            <div key={s.id} className="relative">
+              <button data-tour={`h-${s.id}`} onClick={() => openScene(s)}
+                className={`w-full rounded-2xl p-4 min-h-[120px] flex flex-col items-center justify-center gap-1.5 border-2 shadow-soft active:scale-95 transition
+                  ${s.id === 'surprise' ? 'border-accent-500 bg-accent-50' : 'border-primary-300 bg-primary-50'}`}>
+                <span className="text-5xl" aria-hidden>{s.emoji}</span>
+                <span className="text-sm font-bold text-primary-900 text-center">{s.label}</span>
+              </button>
+              {cardSpeaker(s.say, s.label, i === 0 ? 'h-card-speaker' : undefined)}
+            </div>
           ))}
         </div>
 
         <div className="text-xs font-bold uppercase text-muted pt-1">Apprendre à parler dans une situation</div>
         <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
           {TUTOR_THEMES.map(t => (
-            <button key={t.id} data-tour={`h-${t.id}`} onClick={() => openTheme(t)}
-              className={`rounded-2xl p-4 min-h-[100px] flex flex-col items-center justify-center gap-1.5 border-2 shadow-soft active:scale-95 transition ${t.color.card} ${t.color.border}`}>
-              <span className="text-4xl" aria-hidden>{t.emoji}</span>
-              <span className={`text-sm font-bold text-center leading-tight ${t.color.text}`}>{t.label}</span>
-            </button>
+            <div key={t.id} className="relative">
+              <button data-tour={`h-${t.id}`} onClick={() => openTheme(t)}
+                className={`w-full rounded-2xl p-4 min-h-[120px] flex flex-col items-center justify-center gap-1.5 border-2 shadow-soft active:scale-95 transition ${t.color.card} ${t.color.border}`}>
+                <span className="text-5xl" aria-hidden>{t.emoji}</span>
+                <span className={`text-sm font-bold text-center leading-tight ${t.color.text}`}>{t.label}</span>
+              </button>
+              {cardSpeaker(t.say, t.label)}
+            </div>
           ))}
         </div>
-        {/* Question « sais-tu lire ? » (une seule fois) */}
-        {reader === null && typeof document !== 'undefined' && createPortal(
-          <div className="fixed inset-0 z-[55] bg-white flex flex-col items-center justify-center gap-6 p-6">
-            <button onClick={() => { unlockSpeech(); say([{ text: 'Bonjour, je suis Dodo ! Est-ce que tu sais lire ? Si tu sais lire, touche le livre. Si tu préfères tout écouter, touche l\'oreille.', lang: 'fr-FR' }], { force: true }) }}
-              className="flex flex-col items-center gap-2 animate-breath" aria-label="Écouter la question">
-              <Mascot pose="happy" size={140} animation="wave" />
-              <span className="text-5xl" aria-hidden>👆🔊</span>
-            </button>
-            <div className="grid grid-cols-2 gap-4 w-full max-w-sm">
-              <button onClick={() => chooseReader('lecteur')}
-                className="rounded-3xl border-4 border-primary-300 bg-primary-50 p-5 flex flex-col items-center gap-2 active:scale-95 transition" aria-label="Je sais lire">
-                <span className="text-6xl" aria-hidden>📖</span>
-                <span className="text-sm font-bold text-primary-900">Je sais lire</span>
-              </button>
-              <button onClick={() => chooseReader('oral')}
-                className="rounded-3xl border-4 border-emerald-300 bg-emerald-50 p-5 flex flex-col items-center gap-2 active:scale-95 transition" aria-label="Je préfère tout écouter">
-                <span className="text-6xl" aria-hidden>👂</span>
-                <span className="text-sm font-bold text-emerald-900">Tout écouter</span>
-              </button>
-            </div>
-          </div>,
-          document.body,
-        )}
         {tourOverlay}
       </Container>
     )
@@ -804,20 +911,26 @@ export default function TutorPage() {
         <div className="flex items-center gap-3 pt-1">
           {backBtn(goHome)}
           <span className="text-3xl" aria-hidden>{theme.emoji}</span>
-          <h1 className={`flex-1 text-lg font-display font-bold ${theme.color.text}`}>{theme.label}</h1>
-          {speakerBtn(`${theme.say} Ici, tu apprends : ${theme.desc} Choisis une situation.`)}
+          <h1 data-tour="theme-title" className={`flex-1 text-lg font-display font-bold ${theme.color.text}`}>{theme.label}</h1>
+          {readerToggle}
         </div>
-        <div className={`rounded-2xl p-3 text-sm ${theme.color.card} ${theme.color.text}`}>
-          Tu apprends les mots et les phrases courtes pour : {theme.desc}
-        </div>
+        <button onClick={() => { unlockSpeech(); listenChoicesFor(theme) }}
+          className={`w-full flex items-center justify-center gap-3 rounded-2xl p-3 border-2 font-bold ${theme.color.card} ${theme.color.border} ${theme.color.text}`}
+          aria-label="Écouter les choix">
+          <span className="text-2xl" aria-hidden>🔊</span> Écouter les choix
+        </button>
         <div className="space-y-3">
           {theme.scenes.map(s => (
-            <button key={s.id} data-tour={`s-${s.id}`} onClick={() => openScene(s)}
-              className={`w-full flex items-center gap-4 rounded-2xl p-4 border-2 bg-white shadow-soft active:scale-[0.98] transition text-left ${theme.color.border}`}>
-              <span className="text-4xl" aria-hidden>{s.emoji}</span>
-              <span className={`flex-1 font-semibold ${theme.color.text}`}>{s.label}</span>
-              <span className={`text-2xl ${theme.color.text}`} aria-hidden>›</span>
-            </button>
+            <div key={s.id} className="relative">
+              <button data-tour={`s-${s.id}`} onClick={() => openScene(s)}
+                className={`w-full flex items-center gap-4 rounded-2xl p-4 pr-16 min-h-[76px] border-2 bg-white shadow-soft active:scale-[0.98] transition text-left ${theme.color.border}`}>
+                <span className="text-4xl" aria-hidden>{s.emoji}</span>
+                <span className={`flex-1 font-semibold ${theme.color.text}`}>{s.label}</span>
+              </button>
+              <button onClick={() => { unlockSpeech(); silence(); say([{ text: s.say, lang: 'fr-FR' }], { force: true }) }}
+                className="absolute top-1/2 -translate-y-1/2 right-3 w-12 h-12 rounded-full bg-white border border-rule text-lg shadow-soft"
+                aria-label={`Écouter : ${s.label}`}>🔊</button>
+            </div>
           ))}
         </div>
         {tourOverlay}
@@ -825,27 +938,42 @@ export default function TutorPage() {
     )
   }
 
-  // ----- Situation : apprendre ou jouer -----
+  // ----- Situation : comprendre la mission, puis commencer ou se préparer -----
   if (view === 'scene' && scene) {
+    const hasPrep = !!SCENE_CONTENT[scene.id]
     return (
       <Container className="space-y-5 pb-6">
         <div className="flex items-center gap-3 pt-1">
-          {backBtn(() => { silence(); setView(theme ? 'theme' : 'home') })}
+          {backBtn(() => { leaveScreen(); setView(theme ? 'theme' : 'home') })}
           <span className="text-3xl" aria-hidden>{scene.emoji}</span>
           <h1 className="flex-1 text-lg font-display font-bold text-primary-900">{scene.label}</h1>
-          {speakerBtn(`${scene.say} Tu veux d'abord apprendre les phrases, ou jouer directement la scène ?`)}
+          {readerToggle}
         </div>
-        <div className="flex justify-center"><Mascot pose="happy" size={120} animation="breathe" /></div>
-        <button data-tour="learn" onClick={startDrill}
-          className="w-full rounded-2xl p-5 bg-emerald-500 text-white shadow-soft active:scale-[0.98] transition flex items-center gap-4 text-left">
-          <span className="text-4xl" aria-hidden>🗣️</span>
-          <span><span className="block text-lg font-bold">Apprendre les mots et les phrases</span><span className="text-sm opacity-90">{SCENE_CONTENT[scene.id] ? `${SCENE_CONTENT[scene.id].filter(x => x.kind === 'word').length} mots + ${SCENE_CONTENT[scene.id].filter(x => x.kind === 'phrase').length} phrases courtes à répéter` : 'Écoute et répète les phrases utiles'}</span></span>
+        <button data-tour="mission" onClick={() => { unlockSpeech(); silence(); say([{ text: scene.mission || scene.say, lang: 'fr-FR' }], { force: true }) }}
+          className="w-full flex flex-col items-center gap-2 rounded-3xl bg-white border-2 border-rule p-4 shadow-soft" aria-label="Écouter la mission">
+          <div className="flex items-center gap-3"><Mascot pose="happy" size={90} animation="breathe" /><span className="text-6xl" aria-hidden>{scene.emoji}</span></div>
+          <div className="text-center text-primary-900 font-semibold">🔊 {scene.mission || scene.say}</div>
         </button>
-        <button data-tour="play" onClick={() => startChat(scene, learned)}
-          className="w-full rounded-2xl p-5 bg-primary-700 text-white shadow-soft active:scale-[0.98] transition flex items-center gap-4 text-left">
-          <span className="text-4xl" aria-hidden>🎭</span>
-          <span><span className="block text-lg font-bold">Jouer la scène</span><span className="text-sm opacity-90">Parle avec Dodo comme en vrai</span></span>
-        </button>
+        <div className="relative">
+          <button data-tour="play" onClick={() => startChat(scene, learned)}
+            className="w-full rounded-2xl p-5 pr-16 min-h-[88px] bg-primary-700 text-white shadow-soft active:scale-[0.98] transition flex items-center gap-4 text-left">
+            <span className="text-4xl" aria-hidden>🎤▶️</span>
+            <span><span className="block text-lg font-bold">Commencer</span><span className="text-sm opacity-90">Parler avec Dodo</span></span>
+          </button>
+          <button onClick={() => { unlockSpeech(); silence(); say([{ text: 'Commencer : parler tout de suite avec Dodo.', lang: 'fr-FR' }], { force: true }) }}
+            className="absolute top-1/2 -translate-y-1/2 right-3 w-12 h-12 rounded-full bg-white/90 text-lg" aria-label="Écouter : Commencer">🔊</button>
+        </div>
+        {hasPrep && (
+          <div className="relative">
+            <button data-tour="learn" onClick={startDrill}
+              className={`w-full rounded-2xl p-5 pr-16 min-h-[88px] text-white shadow-soft active:scale-[0.98] transition flex items-center gap-4 text-left ${reader === 'oral' ? 'bg-emerald-600 ring-4 ring-emerald-300' : 'bg-emerald-500'}`}>
+              <span className="text-4xl" aria-hidden>🦤💬</span>
+              <span><span className="block text-lg font-bold">M&apos;aider d&apos;abord</span><span className="text-sm opacity-90">Écouter et répéter les mots et les phrases utiles</span></span>
+            </button>
+            <button onClick={() => { unlockSpeech(); silence(); say([{ text: 'M\'aider d\'abord : écouter des mots et des phrases pour me préparer.', lang: 'fr-FR' }], { force: true }) }}
+              className="absolute top-1/2 -translate-y-1/2 right-3 w-12 h-12 rounded-full bg-white/90 text-lg" aria-label="Écouter : M'aider d'abord">🔊</button>
+          </div>
+        )}
         {tourOverlay}
       </Container>
     )
@@ -859,9 +987,13 @@ export default function TutorPage() {
     return (
       <Container className="space-y-4 pb-6">
         <div className="flex items-center gap-3 pt-1">
-          {backBtn(() => { silence(); stopAllRecording(); setView('scene') })}
+          {backBtn(() => { leaveScreen(); setView('scene') })}
           <span className="text-2xl" aria-hidden>{scene.emoji}</span>
-          <h1 className="flex-1 text-base font-display font-bold text-primary-900">{scene.label}</h1>
+          <h1 className="flex-1 text-base font-display font-bold text-primary-900 truncate">{scene.label}</h1>
+          <button onClick={() => startChat(scene, (phrases || []).slice(0, Math.max(drillIdx, 1)).filter(x => x.kind === 'phrase').map(x => x.en))}
+            className="h-12 px-4 rounded-full bg-primary-700 text-white font-bold flex items-center gap-1 shrink-0" aria-label="Commencer à parler avec Dodo">
+            <span aria-hidden>🎤▶️</span><span className="text-sm">Commencer</span>
+          </button>
         </div>
 
         {phrases && (
@@ -915,8 +1047,8 @@ export default function TutorPage() {
             <Mascot pose={okCount >= phrases.length - 1 ? 'champion' : 'happy'} size={130} animation="celebrate" />
             <div className="text-xl font-bold text-primary-900">{okCount} / {phrases.length} réussis</div>
             {recapPanel('À revoir')}
-            <button onClick={() => startChat(scene, phrases.map(x => x.en))}
-              className="w-full rounded-2xl p-4 bg-primary-700 text-white font-bold text-lg shadow-soft">🎭 Jouer la scène</button>
+            <button onClick={() => startChat(scene, phrases.filter(x => x.kind === 'phrase').map(x => x.en))}
+              className="w-full rounded-2xl p-4 bg-primary-700 text-white font-bold text-lg shadow-soft" aria-label="Commencer à parler avec Dodo">🎤▶️ Commencer</button>
             <button onClick={startDrill} className="w-full rounded-2xl p-3 bg-white border border-rule font-semibold">🔁 Recommencer</button>
           </div>
         )}
@@ -937,22 +1069,20 @@ export default function TutorPage() {
     quotidien: 'from-violet-300 to-violet-600',
   }
   const firstModelId = turns.find(t => t.role === 'model')?.id
+  const nextScene = sceneTheme ? sceneTheme.scenes[sceneTheme.scenes.findIndex(x => x.id === scene.id) + 1] || null : null
 
   return (
     <Container className="relative flex flex-col h-[calc(100dvh-146px-env(safe-area-inset-top)-env(safe-area-inset-bottom))] overflow-hidden">
       {/* Barre d'outils */}
       <div className="flex items-center gap-2 pt-1 pb-2">
-        <div data-tour="back">{backBtn(() => { silence(); stopAllRecording(); setTurns([]); setView(scene.drill === false ? 'home' : 'scene') })}</div>
+        <div data-tour="back">{backBtn(() => { leaveScreen(); setTurns([]); setView(scene.drill === false ? 'home' : 'scene') })}</div>
         <div className="flex-1 min-w-0 text-sm font-bold text-primary-900 truncate">{scene.emoji} {scene.label}</div>
-        <button onClick={() => startTour(true)}
-          data-tour="question" className="w-10 h-10 rounded-full bg-white border border-rule text-lg" aria-label="Comment ça marche ?">❓</button>
-        <button data-tour="speed" onClick={() => { const v = !slow; setSlow(v); try { localStorage.setItem(RATE_KEY, v ? 'slow' : 'normal') } catch {} }}
-          className={`w-10 h-10 rounded-full text-lg ${slow ? 'bg-emerald-500 text-white' : 'bg-white border border-rule'}`}
-          aria-label={slow ? 'Dodo parle lentement' : 'Faire parler Dodo plus lentement'}>🐢</button>
+        <button onClick={() => startTour(true)} disabled={status === 'thinking'}
+          data-tour="question" className="w-11 h-11 rounded-full bg-white border border-rule text-lg" aria-label="Revoir les explications">❓</button>
         <button data-tour="voice" onClick={() => { if (voiceOn) silence(); setVoiceOn(v => !v) }}
           className={`w-10 h-10 rounded-full text-lg ${voiceOn ? 'bg-primary-700 text-white' : 'bg-white border border-rule'}`}
           aria-label={voiceOn ? 'Couper la voix' : 'Activer la voix'}>{voiceOn ? '🔊' : '🔇'}</button>
-        <button data-tour="finish" onClick={finishChat} disabled={turns.length < 2 || status === 'thinking' || turns.some(t => t.fb?.state === 'checking')}
+        <button data-tour="finish" onClick={finishChat}
           className="h-10 px-3 rounded-full bg-accent-500 text-white text-sm font-bold disabled:opacity-40" aria-label="Terminer la conversation">🏁</button>
       </div>
 
@@ -1029,6 +1159,22 @@ export default function TutorPage() {
         {status === 'thinking' && <div className="text-sm text-muted italic px-2">Dodo réfléchit…</div>}
         {interim && <div className="max-w-[88%] ml-auto p-3 rounded-2xl bg-primary-100 text-primary-900 italic">{interim}</div>}
 
+        {stuck && (
+          <div className="rounded-2xl border-2 border-amber-300 bg-amber-50 p-3 space-y-2">
+            <div className="flex items-center justify-between">
+              <span className="text-sm font-bold text-amber-900">✋ Pour demander de l&apos;aide, dis :</span>
+              <button onClick={() => setStuck(false)} className="w-11 h-11 rounded-full bg-white text-lg" aria-label="Fermer">✕</button>
+            </div>
+            {STUCK_PHRASES.map((p, i) => (
+              <button key={i} onClick={() => { silence(); say([{ text: p.en, lang: 'en-GB' }, ...(reader === 'oral' ? [{ text: p.fr, lang: 'fr-FR' as const }] : [])], { force: true }) }}
+                className="w-full text-left p-3 rounded-xl bg-white border border-amber-200 active:scale-[0.98] transition">
+                <div className="font-semibold text-gray-900">🔊 {p.en}</div>
+                <div className="text-xs text-muted italic mt-0.5">🇫🇷 {p.fr}</div>
+              </button>
+            ))}
+          </div>
+        )}
+
         {help && (
           <div className="rounded-2xl border-2 border-emerald-300 bg-emerald-50 p-3 space-y-2">
             <div className="flex items-center justify-between">
@@ -1068,12 +1214,30 @@ export default function TutorPage() {
               className="px-4 rounded-full bg-primary-700 text-white font-semibold disabled:opacity-40">Envoyer</button>
           </div>
         )}
+        {/* Aides rapides (icônes + voix) */}
+        <div className="flex items-center justify-center gap-3">
+          <button data-tour="replay" onClick={() => replayLast(false)} disabled={tourStep === null && !turns.some(t => t.role === 'model')}
+            className="w-12 h-12 rounded-full bg-primary-50 text-xl disabled:opacity-40" aria-label="Réécouter la dernière phrase de Dodo">🔊</button>
+          <button data-tour="slow" onClick={() => replayLast(true)} disabled={tourStep === null && !turns.some(t => t.role === 'model')}
+            className="w-12 h-12 rounded-full bg-primary-50 text-xl disabled:opacity-40" aria-label="Réécouter plus lentement">🐢</button>
+          <button data-tour="stuck" onClick={openStuck}
+            className={`w-12 h-12 rounded-full text-xl ${stuck ? 'bg-amber-400' : 'bg-amber-100'}`} aria-label="Je suis bloqué : phrases pour demander de l'aide">✋</button>
+          {scene.id === 'surprise' && (
+            <button data-tour="other" onClick={() => {
+              if (status === 'thinking') return
+              leaveScreen(); setTurns([]); setRecap(null); setHelp(null); setStuck(false)
+              const id = convIdRef.current
+              say([{ text: 'Un autre sujet !', lang: 'fr-FR' }], { force: true }).then(done => { if (done && id === convIdRef.current) beginConversation(scene, []) })
+            }}
+              className="w-12 h-12 rounded-full bg-accent-50 text-xl" aria-label="Choisir un autre sujet">🔀</button>
+          )}
+        </div>
         <div className="flex items-center justify-between gap-2">
-          <button data-tour="help" onClick={askHelp} disabled={status === 'thinking' || status === 'listening' || turns.length === 0}
-            className="h-12 px-4 rounded-full bg-emerald-100 text-emerald-800 font-semibold text-sm disabled:opacity-40">💡 Aide-moi</button>
+          <button data-tour="help" onClick={askHelp} disabled={tourStep === null && (status === 'thinking' || status === 'listening' || turns.length === 0)}
+            className="h-12 px-4 rounded-full bg-emerald-100 text-emerald-800 font-semibold text-sm disabled:opacity-40" aria-label="Une idée de réponse">💡 Une idée</button>
           <button
             data-tour="mic"
-            disabled={status === 'thinking' || turns.length === 0}
+            disabled={tourStep === null && (status === 'thinking' || turns.length === 0)}
             onContextMenu={e => e.preventDefault()}
             onPointerDown={e => {
               if (e.button !== 0) return
@@ -1095,7 +1259,7 @@ export default function TutorPage() {
             onPointerCancel={() => { pressRef.current = null; micRef.current?.setSilenceMs(SILENCE_MS) }}
             style={{ touchAction: 'none', WebkitUserSelect: 'none', userSelect: 'none', WebkitTouchCallout: 'none' } as React.CSSProperties}
             className={`w-20 h-20 rounded-full text-white text-3xl shadow-lg disabled:opacity-40 select-none transition-transform ${status === 'listening' ? 'bg-warn' : 'bg-primary-700'} ${status === 'idle' ? 'animate-breath' : ''}`}
-            aria-label={status === 'listening' ? 'Lâche pour envoyer' : 'Maintiens pour parler'}>
+            aria-label={status === 'listening' ? 'Envoyer ma réponse' : 'Parler'}>
             <span style={{ display: 'inline-block', transform: `scale(${status === 'listening' ? 1 + level * 0.4 : 1})`, transition: 'transform 100ms' }}>{status === 'listening' ? '🎙️' : '🎤'}</span>
           </button>
           {status === 'listening' ? (
@@ -1107,7 +1271,7 @@ export default function TutorPage() {
           )}
         </div>
         <div className="text-center text-[11px] text-muted">
-          {status === 'listening' ? 'Je t\'écoute… Lâche le bouton quand tu as fini' : 'Garde ton doigt sur 🎤 pendant que tu parles, puis lâche'}
+          {status === 'listening' ? 'Je t\'écoute… Touche encore le micro quand tu as fini' : 'Touche 🎤, parle, puis touche encore pour envoyer'}
         </div>
       </div>
 
@@ -1126,8 +1290,11 @@ export default function TutorPage() {
             </div>
             {recap.items.length ? recapPanel('Dodo te propose de revoir :') : <div className="text-sm text-ok font-semibold">✅ Bravo, toutes tes phrases étaient bien !</div>}
             <div className="flex gap-2">
-              <button onClick={() => { setRecap(null); startChat(scene, learned) }} className="flex-1 py-3 rounded-xl bg-white border border-rule font-semibold">🔁 Rejouer</button>
-              <button onClick={goHome} className="flex-1 py-3 rounded-xl bg-primary-700 text-white font-bold">🏠 Accueil</button>
+              <button onClick={() => { setRecap(null); startChat(scene, learned) }} className="flex-1 py-3 rounded-xl bg-white border border-rule font-semibold flex flex-col items-center" aria-label="Rejouer la scène"><span className="text-2xl">🔁</span><span className="text-xs">Rejouer</span></button>
+              {nextScene && (
+                <button onClick={() => { setRecap(null); openScene(nextScene) }} className="flex-1 py-3 rounded-xl bg-emerald-500 text-white font-bold flex flex-col items-center" aria-label={`Suite : ${nextScene.label}`}><span className="text-2xl">{nextScene.emoji}➡️</span><span className="text-xs">Suite</span></button>
+              )}
+              <button onClick={goHome} className="flex-1 py-3 rounded-xl bg-primary-700 text-white font-bold flex flex-col items-center" aria-label="Retour au Coach"><span className="text-2xl">🏠</span><span className="text-xs">Accueil</span></button>
             </div>
           </div>
         </div>
