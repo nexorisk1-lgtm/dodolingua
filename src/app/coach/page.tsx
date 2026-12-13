@@ -313,6 +313,8 @@ export default function TutorPage() {
           // Anglais pendant un appel : voix et accent du partenaire choisi
           const pv = seg.voice !== undefined ? seg.voice : (seg.lang === 'en-GB' ? activeVoiceRef.current : null)
           const pRate = pv ? pv.rate : 1
+          // Certains navigateurs n'envoient pas « onstart » : la bouche démarre dès le lancement de la phrase
+          if (pv && activePartnerRef.current && token === speakTokenRef.current) setPartnerTalking(true)
           speak(seg.text, null, {
             lang: seg.lang,
             voice: pv?.voice || null,
