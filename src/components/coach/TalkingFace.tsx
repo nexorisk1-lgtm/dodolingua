@@ -36,11 +36,13 @@ export const FACE_ANIM: Record<string, FaceAnim> = {
     expr: { smile: { x: 17.3, y: 14.5, w: 66, h: 44.5 }, think: { x: 17.3, y: 14.5, w: 66, h: 44.5 } }, poses: ['wave'] },
   aisha: { mouth: { x: 34.3, y: 36.2, w: 33, h: 11.9 }, eyes: { x: 16.5, y: 23.8, w: 68.6, h: 13.3 },
     expr: { smile: { x: 19.8, y: 12.8, w: 62, h: 41.6 }, think: { x: 19.8, y: 12.8, w: 62, h: 41.6 } }, poses: ['wave'] },
+  fiona: { mouth: { x: 33.9, y: 40, w: 35.6, h: 11.9 }, eyes: { x: 14.7, y: 27.3, w: 73.9, h: 14.9 },
+    expr: { smile: { x: 18.7, y: 14.5, w: 66, h: 44.5 }, think: { x: 18.7, y: 14.5, w: 66, h: 44.5 } }, poses: ['wave'] },
 }
 
 const BASE = `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/partners`
 /** Version du jeu d'images (à incrémenter à chaque nouvel envoi : portrait + calques ensemble) */
-const V = 'v8'
+const V = 'v9'
 const url = (id: string, k?: string) => `${BASE}/${id}${k ? `-${k}` : ''}.jpg?v=${V}`
 
 const loaded = new Map<string, Promise<boolean>>()
