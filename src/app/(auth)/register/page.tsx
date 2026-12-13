@@ -59,7 +59,10 @@ export default function RegisterPage() {
             <p className="text-xs text-gray-500">100 % gratuit. 0 € d&apos;abonnement.</p>
           </div>
           <form onSubmit={onSubmit} className="space-y-4">
-            <Input label="Prénom" type="text" required value={name} onChange={e => setName(e.target.value)} />
+            <div className="space-y-1">
+              <Input label="Comment veux-tu que l'appli t'appelle ?" type="text" required maxLength={20} value={name} onChange={e => setName(e.target.value)} />
+              <p className="text-xs text-gray-500">Un surnom suffit : pas besoin de ton vrai prénom.</p>
+            </div>
             <Input label="Email" type="email" autoComplete="email" required
               value={email} onChange={e => setEmail(e.target.value)} />
             <Input label="Mot de passe" type="password" autoComplete="new-password" required minLength={8}

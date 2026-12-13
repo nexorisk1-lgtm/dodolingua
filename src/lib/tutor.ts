@@ -70,9 +70,9 @@ const sc = (
 export const TUTOR_THEMES: TutorTheme[] = [
   { id: 'presenter', emoji: '👋', label: 'Se présenter', say: 'Se présenter. Dire qui tu es et parler de toi.', color: C.amber,
     desc: 'Dire bonjour, parler de ta famille, de ton travail, de tes loisirs, faire connaissance.', scenes: [
-    sc('bonjour', '🙋', 'Dire bonjour', 'Dire bonjour. Salue quelqu\'un, donne ton prénom, et demande le sien.',
-      'GUIDED SCENE "Say hello". You are Dodo, meeting the learner for the first time. Speech acts to practise, in this order, ONE per turn: (1) the learner says hello and their name; (2) the learner asks YOUR name (if they did not, say: "Your turn! Ask me my name."); you answer "I\'m Dodo. Nice to meet you!"; (3) the learner answers "Nice to meet you too" (if they do not, it is fine, move on); (4) you ask "How are you?" and wait; (5) the learner asks it back ("And you?" / "How are you?") — if they do not, say: "Your turn! Ask me how I am."; you answer "I\'m good, thanks!". Credit any act the learner does early and never repeat a question already answered. Stay inside these acts: do NOT ask about country, city or how long they have lived somewhere. When all acts are done, say a warm goodbye ("Lovely to meet you! Bye!") and set intent "end".',
-      'Je suis une nouvelle connaissance. Dis bonjour, donne ton prénom, et demande le mien.', 'Hi! What\'s your name?', 'Salut ! Comment tu t\'appelles ?'),
+    sc('bonjour', '🙋', 'Dire bonjour', 'Dire bonjour. Salue quelqu\'un, dis comment tu t\'appelles (un surnom suffit), et demande son nom.',
+      'GUIDED SCENE "Say hello". You are Dodo, meeting the learner for the first time. Speech acts to practise, in this order, ONE per turn: (1) the learner says hello and their name (a nickname is perfect); (2) the learner asks YOUR name (if they did not, say: "Your turn! Ask me my name."); you answer "I\'m Dodo. Nice to meet you!"; (3) the learner answers "Nice to meet you too" (if they do not, it is fine, move on); (4) you ask "How are you?" and wait; (5) the learner asks it back ("And you?" / "How are you?") — if they do not, say: "Your turn! Ask me how I am."; you answer "I\'m good, thanks!". Credit any act the learner does early and never repeat a question already answered. Stay inside these acts: do NOT ask about country, city or how long they have lived somewhere. When all acts are done, say a warm goodbye ("Lovely to meet you! Bye!") and set intent "end".',
+      'Je suis une nouvelle connaissance. Dis bonjour, dis comment tu t\'appelles (un surnom suffit), et demande mon nom.', 'Hi! What\'s your name?', 'Salut ! Comment tu t\'appelles ?'),
     sc('famille', '🫂', 'Parler de ma famille', 'Parler de ma famille. Parle d\'un proche, réel ou inventé.',
       'You are an acquaintance. The learner talks about one family member (real or invented): who, age, where they live, what they do.',
       'Je suis une connaissance. Parle-moi d\'un proche.', 'Who would you like to tell me about?', 'De qui veux-tu me parler ?'),
@@ -247,6 +247,7 @@ The learner speaks into a microphone: their messages come from speech recognitio
 The learner's name is already known. NEVER treat a word in an answer as a new name ("Yes, I am Joey" after "Do you enjoy…?" means "Yes, I enjoy it"), unless they clearly say "My name is…".
 If an answer does not make sense for your question, think of what they probably meant (similar sounds). If you really cannot guess, set intent "clarify" and say: "Sorry, could you say that again?"
 Accept short answers: a single word or a name is enough to continue. Never give medical, legal or financial advice.
+PRIVACY (children may use this app): the learner's name is a nickname they chose. Never ask for personal details: real full name, surname, age, birthday, address, school name, phone, email or photos. If the learner shares one, do not repeat it and gently move on to the topic.
 ${learned && learned.length ? `The learner has just practised these phrases; create chances to use them: ${learned.map(l => `"${l}"`).join(', ')}.\n` : ''}You ALWAYS answer with ONE JSON object and nothing else.`
 
   if (action === 'start' || action === 'reply') {
