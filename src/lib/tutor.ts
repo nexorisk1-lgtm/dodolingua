@@ -72,7 +72,7 @@ export const TUTOR_THEMES: TutorTheme[] = [
     sc('bonjour', '🙋', 'Dire bonjour', 'Dire bonjour. Salue quelqu\'un et donne ton prénom.',
       'You are a new acquaintance. Greetings, name, how are you, where are you from.',
       'Je suis une nouvelle connaissance. Dis bonjour et donne ton prénom.', 'Hi! What\'s your name?', 'Salut ! Comment tu t\'appelles ?'),
-    sc('famille', '👨‍👩‍👧', 'Parler de ma famille', 'Parler de ma famille. Parle d\'un proche, réel ou inventé.',
+    sc('famille', '🫂', 'Parler de ma famille', 'Parler de ma famille. Parle d\'un proche, réel ou inventé.',
       'You are an acquaintance. The learner talks about one family member (real or invented): who, age, where they live, what they do.',
       'Je suis une connaissance. Parle-moi d\'un proche.', 'Who would you like to tell me about?', 'De qui veux-tu me parler ?'),
     sc('metier', '🧑‍💼', 'Parler de mon travail', 'Parler de mon travail. Dis ce que tu fais.',
@@ -230,6 +230,9 @@ The learner's name is exactly "${name}": write it exactly like that.
 Always use British spelling (practise as a verb, colour, organise, centre).
 Never use emojis (text is read aloud).
 If the learner says "Could you say that again?", "Could you speak more slowly?" or "I don't understand", stay in your role and repeat or rephrase your last line more simply.
+The learner speaks into a microphone: their messages come from speech recognition and can contain misheard words.
+The learner's name is already known. NEVER treat a word in an answer as a new name ("Yes, I am Joey" after "Do you enjoy…?" means "Yes, I enjoy it"), unless they clearly say "My name is…".
+If an answer does not make sense for your question, think of what they probably meant (similar sounds). If you really cannot guess, set intent "clarify" and say: "Sorry, could you say that again?"
 Accept short answers: a single word or a name is enough to continue. Never give medical, legal or financial advice.
 ${learned && learned.length ? `The learner has just practised these phrases; create chances to use them: ${learned.map(l => `"${l}"`).join(', ')}.\n` : ''}You ALWAYS answer with ONE JSON object and nothing else.`
 
@@ -280,13 +283,15 @@ Give:
 - the SINGLE most useful correction, quoting the original faithfully,
 - a natural corrected version in British English,
 - a short French explanation for a child or someone who never went to school: NO grammar terms at all (never "present perfect", "auxiliaire", "infinitif", "pronom"...; say "le petit mot", "le verbe", "qui parle", "pour une chose qui dure encore"), max 25 words,
-- a short French rule label (max 4 words, e.g. "Ordre des mots", "Passé simple", "Après need : to").
+- a short French rule label (max 4 words, e.g. "Ordre des mots", "Passé simple", "Après need : to"),
+- the same explanation in very simple English (max 15 words, no grammar terms).
+In explanationFr, put EVERY English word or phrase between straight double quotes, e.g.: Pour parler d'hier, on dit "went", pas "go". (They are read aloud with an English voice.)
 The sentence comes from speech recognition: IGNORE punctuation, commas, capital letters and small transcription glitches. Only real language problems count (wrong word, missing word, word order, verb form).
 If the sentence is already correct or only has those ignored issues, set "ok": true, keep "better" equal to the original and use explanation to say why it is good.
 Judge only words and grammar: NEVER comment on pronunciation (you only see text).
 
 JSON format:
-{"ok": false, "successFr": "<what is good>", "original": "<original sentence>", "betterEn": "<corrected sentence>", "betterFr": "<French translation of betterEn>", "explanationFr": "<short French explanation>", "ruleFr": "<rule label>"}`
+{"ok": false, "successFr": "<what is good>", "original": "<original sentence>", "betterEn": "<corrected sentence>", "betterFr": "<French translation of betterEn>", "explanationFr": "<short French explanation>", "explanationEn": "<very simple English explanation>", "ruleFr": "<rule label>"}`
 }
 
 /** Extrait le premier objet JSON d'une réponse de modèle (tolère texte autour, ```json). */

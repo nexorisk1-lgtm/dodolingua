@@ -18,7 +18,7 @@ const p = (en: string, fr: string): DrillItem => ({ en, fr, kind: 'phrase' })
 export const SCENE_CONTENT: Record<string, DrillItem[]> = {
   // ---------- Se présenter ----------
   bonjour: [
-    w('Hello', 'Bonjour'), w('Name', 'Nom, prénom'), w('Please', 'S\'il vous plaît'), w('Thank you', 'Merci'),
+    w('Hello', 'Bonjour'), w('First name', 'Prénom'), w('Please', 'S\'il vous plaît'), w('Thank you', 'Merci'),
     p('Hello, I\'m Sam.', 'Bonjour, je suis Sam.'),
     p('What\'s your name?', 'Comment tu t\'appelles ?'),
     p('Nice to meet you.', 'Enchanté.'),
@@ -51,7 +51,7 @@ export const SCENE_CONTENT: Record<string, DrillItem[]> = {
   ],
 
   connaissance: [
-    w('Name', 'Nom, prénom'), w('From', 'De (origine)'), w('Like', 'Aimer'), w('And you?', 'Et toi ?'),
+    w('Surname', 'Nom de famille'), w('From', 'De (origine)'), w('Like', 'Aimer'), w('And you?', 'Et toi ?'),
     p('Hi, I\'m Alex.', 'Salut, je suis Alex.'),
     p('I\'m from France.', 'Je viens de France.'),
     p('I like cooking.', 'J\'aime cuisiner.'),

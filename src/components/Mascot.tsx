@@ -4,7 +4,7 @@ import { useState } from 'react'
 
 type Pose = 'idle' | 'happy' | 'sad' | 'study' | 'listen' | 'sleep' | 'champion' | 'quest' | 'stars'
 
-type AnimationType = 'breathe' | 'bounce' | 'shake' | 'wave' | 'pop' | 'celebrate' | 'wobble' | 'peek' | 'slideUp' | 'none'
+type AnimationType = 'breathe' | 'bounce' | 'shake' | 'wave' | 'pop' | 'celebrate' | 'wobble' | 'peek' | 'slideUp' | 'talk' | 'listen' | 'none'
 
 interface MascotProps {
   pose?: Pose
@@ -26,6 +26,8 @@ export function Mascot({ pose = 'idle', size = 120, animation = 'breathe', class
     wobble: 'animate-wobble-strong',
     peek: 'animate-peek-in',
     slideUp: 'animate-slide-up-bounce',
+    talk: 'animate-talk',
+    listen: 'animate-listen-tilt',
     none: '',
   }[animation]
 

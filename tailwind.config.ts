@@ -47,6 +47,8 @@ const config: Config = {
       boxShadow: { soft: '0 6px 22px rgba(37,99,235,.10)', glow: '0 0 24px rgba(251,191,36,.4)' },
       keyframes: {
         breathe: { '0%, 100%': { transform: 'scale(1)' }, '50%': { transform: 'scale(1.04)' } },
+        talk: { '0%, 100%': { transform: 'translateY(0) rotate(0deg) scale(1)' }, '25%': { transform: 'translateY(-6px) rotate(-3deg) scale(1.03)' }, '50%': { transform: 'translateY(0) rotate(0deg) scale(1)' }, '75%': { transform: 'translateY(-4px) rotate(3deg) scale(1.02)' } },
+        'listen-tilt': { '0%, 100%': { transform: 'rotate(0deg)' }, '50%': { transform: 'rotate(-7deg) translateX(-3px)' } },
         'bounce-soft': { '0%, 100%': { transform: 'translateY(0) rotate(0deg)' }, '30%': { transform: 'translateY(-12px) rotate(-3deg)' }, '60%': { transform: 'translateY(-6px) rotate(3deg)' } },
         shake: { '0%, 100%': { transform: 'translateX(0)' }, '20%, 60%': { transform: 'translateX(-8px)' }, '40%, 80%': { transform: 'translateX(8px)' } },
         wave: { '0%, 100%': { transform: 'rotate(0deg)' }, '20%': { transform: 'rotate(-8deg)' }, '40%': { transform: 'rotate(8deg)' }, '60%': { transform: 'rotate(-4deg)' } },
@@ -82,6 +84,8 @@ const config: Config = {
       },
       animation: {
         breathe: 'breathe 3s ease-in-out infinite',
+        talk: 'talk 0.9s ease-in-out infinite',
+        'listen-tilt': 'listen-tilt 2.2s ease-in-out infinite',
         'bounce-soft': 'bounce-soft 0.7s ease-out',
         shake: 'shake 0.4s ease-in-out',
         wave: 'wave 1.6s ease-in-out',

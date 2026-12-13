@@ -173,6 +173,7 @@ export async function POST(req: NextRequest) {
     betterEn: cleanLine(p.betterEn, 500) || cleanLine(body.target, 500),
     betterFr: cleanLine(p.betterFr, 500),
     explanationFr: cleanLine(p.explanationFr, 400),
+    explanationEn: cleanLine(p.explanationEn, 300),
     ruleFr: cleanLine(p.ruleFr, 60),
   }
   // Filet de sécurité : si la « correction » ne change que la ponctuation ou les

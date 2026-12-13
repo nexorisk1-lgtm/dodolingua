@@ -18,10 +18,12 @@
  * Accessibilité orale : toute consigne, carte et correction peut être lue à voix haute.
  */
 
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { Container } from '@/components/ui/Container'
 import { Mascot } from '@/components/Mascot'
+import { Emo } from '@/components/coach/Emo'
+import { FlagUK, FlagFR } from '@/components/coach/Flag'
 import { fetchReadingMode, saveReadingMode, currentUserId, READER_EVENT, type ReadingMode } from '@/lib/reading-mode'
 import { speak, stopSpeaking, recognizeSpeech, speechSimilarity, unlockSpeech, isSpeechUnlocked } from '@/components/games/utils'
 import { VoiceRecorder, recorderSupported, transcribe } from '@/lib/voice-recorder'
@@ -30,7 +32,9 @@ import { TutorTour, type TourStep } from '@/components/coach/TutorTour'
 import { SCENE_CONTENT, type DrillItem } from '@/lib/tutor-content'
 
 type Status = 'idle' | 'listening' | 'thinking' | 'speaking'
-type View = 'home' | 'theme' | 'scene' | 'drill' | 'chat'
+type View = 'home' | 'theme' | 'scene' | 'drill' | 'lang' | 'chat'
+/** Langue de la conversation : tout en anglais, ou anglais avec aide en français. */
+type ConvLang = 'en' | 'fr'
 type Seg = { text: string; lang: 'en-GB' | 'fr-FR' }
 
 interface Feedback {
@@ -40,6 +44,7 @@ interface Feedback {
   betterEn: string
   betterFr: string
   explanationFr: string
+  explanationEn?: string
   ruleFr: string
 }
 
@@ -82,9 +87,10 @@ const TOUR: TourStep[] = [
   { target: 'stuck', title: 'Je suis bloqué', say: 'La main levée : si tu es bloqué, tu entends des phrases pour demander de l\'aide, comme : tu peux répéter ?' },
   { target: 'other', title: 'Autre sujet', say: 'Le bouton avec les flèches croisées : Dodo choisit un autre sujet.' },
   { target: 'keyboard', title: 'Écrire', say: 'Si tu préfères écrire, touche le clavier.' },
+  { target: 'lang', title: 'Langue', say: 'Le drapeau anglais : touche-le pour choisir tout en anglais, ou l\'aide en français.' },
   { target: 'voice', title: 'Couper le son', say: 'Ici, tu coupes ou tu remets la voix de Dodo.' },
   { target: 'question', title: 'Revoir les explications', say: 'Le point d\'interrogation, c\'est pour réécouter ces explications quand tu veux.' },
-  { target: 'finish', title: 'Terminer', say: 'Quand tu as fini, touche le drapeau. Dodo te dit ce que tu as bien fait, et ce qu\'il faut revoir.' },
+  { target: 'finish', title: 'Terminer', say: 'Quand tu as fini, touche le drapeau à damiers, à droite. Dodo te dit ce que tu as bien fait, et ce qu\'il faut revoir.' },
   { target: 'back', title: 'Revenir', say: 'Et la flèche, c\'est pour revenir en arrière. Maintenant, on commence !' },
 ]
 
@@ -128,6 +134,23 @@ function punctuate(raw: string): string {
   return out
 }
 
+/** Texte français contenant des mots anglais entre guillemets → chaque partie lue avec la bonne voix. */
+function frMix(text: string): { text: string; lang: 'fr-FR' | 'en-GB' }[] {
+  const out: { text: string; lang: 'fr-FR' | 'en-GB' }[] = []
+  const re = /["“‘]\s*([^"”’]+?)\s*["”’]/g
+  let last = 0
+  let m: RegExpExecArray | null
+  while ((m = re.exec(text))) {
+    if (m.index > last) out.push({ text: text.slice(last, m.index), lang: 'fr-FR' })
+    // Voix anglaise seulement pour un court passage sans accent (guillemet oublié → reste en français)
+    const en = m[1].split(/\s+/).length <= 6 && !/[éèêëàâîïôûùç]/i.test(m[1])
+    out.push({ text: m[1], lang: en ? 'en-GB' : 'fr-FR' })   // les « … » restent en voix française
+    last = re.lastIndex
+  }
+  if (last < text.length) out.push({ text: text.slice(last), lang: 'fr-FR' })
+  return out
+}
+
 export default function TutorPage() {
   const [view, setView] = useState<View>('home')
   const [theme, setTheme] = useState<TutorTheme | null>(null)
@@ -154,6 +177,16 @@ export default function TutorPage() {
   // Parcours : 'lecteur' (sait lire) ou 'oral' (tout à l'écoute). null = pas encore demandé.
   const [reader, setReader] = useState<'lecteur' | 'oral' | null | undefined>(undefined)
   const [micHelp, setMicHelp] = useState<null | 'denied' | 'nomic'>(null)
+  const [convLang, setConvLang] = useState<ConvLang>('fr')
+  const convLangRef = useRef<ConvLang>('fr')
+  /** Lu au moment de parler (et non figé au rendu) : le choix fait juste avant est bien appliqué. */
+  const isFr = () => convLangRef.current === 'fr'
+  /** Consigne « où toucher » : en français pour un non-lecteur, même en mode tout en anglais. */
+  const guide = (frText: string, enText: string) => (isFr() || reader === 'oral') ? { text: frText, lang: 'fr-FR' as const } : { text: enText, lang: 'en-GB' as const }
+  const langKey = () => `dodo_conv_lang_${currentUserId() || 'anon'}`
+  useEffect(() => { try { const v = localStorage.getItem(langKey()); if (v === 'en' || v === 'fr') { convLangRef.current = v; setConvLang(v) } } catch {} }, [reader])
+  /** Réponse mal comprise par le micro : on la montre avant de l'envoyer. */
+  const [heardCheck, setHeardCheck] = useState<string | null>(null)
   /** Clé de visite propre à l'utilisateur ET au mode (appareil partagé en famille). */
   const tk = (key: string) => `${key}_${currentUserId() || 'anon'}_${reader || 'lecteur'}`
   const [level, setLevel] = useState(0)
@@ -180,6 +213,9 @@ export default function TutorPage() {
   const turnsRef = useRef<Turn[]>([])
   turnsRef.current = turns
   const speakTokenRef = useRef(0)
+  const firstSayRef = useRef(true)
+  const correctionBusyRef = useRef(false)
+  const replayedRef = useRef<Set<string>>(new Set())
   const scrollRef = useRef<HTMLDivElement>(null)
   const atBottomRef = useRef(true)
 
@@ -193,7 +229,7 @@ export default function TutorPage() {
   // ---------- Voix ----------
 
   const say = useCallback((segments: Seg[], opts: { force?: boolean; rate?: number } = {}) => {
-    const list = segments.filter(s => s.text && s.text.trim())
+    const list = segments.filter(s => s.text && /[\p{L}\d]/u.test(s.text))
     return new Promise<boolean>(resolve => {
       if (!mountedRef.current) return resolve(false)
       if ((!voiceOn && !opts.force) || !list.length || typeof window === 'undefined' || !window.speechSynthesis) return resolve(true)
@@ -205,12 +241,32 @@ export default function TutorPage() {
         if (i >= list.length) { setStatus(s => (s === 'speaking' ? 'idle' : s)); return resolve(true) }
         const seg = list[i++]
         let ended = false
-        const guard = window.setTimeout(() => { if (!ended) { ended = true; next() } }, 1500 + seg.text.length * 110)
-        speak(seg.text, null, {
-          lang: seg.lang,
-          rate: opts.rate ?? (seg.lang === 'en-GB' && slow ? 0.75 : 1),
-          onend: () => { if (!ended) { ended = true; window.clearTimeout(guard); window.setTimeout(next, 150) } },
-        })
+        let started = false
+        let attempt = 0
+        const finish = () => { if (!ended) { ended = true; window.clearTimeout(guard); window.clearTimeout(heal); window.setTimeout(next, 150) } }
+        const launch = () => {
+          const n = ++attempt
+          speak(seg.text, null, {
+            lang: seg.lang,
+            rate: opts.rate ?? (seg.lang === 'en-GB' && slow ? 0.75 : 1),
+            onstart: () => { started = true },
+            onend: () => { if (n === attempt) finish() },
+          })
+        }
+        const guard = window.setTimeout(() => { if (!ended) { ended = true; window.clearTimeout(heal); next() } }, 4000 + seg.text.length * 110)
+        // v10.6 — Chrome (Mac) peut rester bloqué après une coupure : la voix ne démarre plus.
+        // Si rien n'a commencé au bout de 2,5 s, on débloque la synthèse et on relance une fois.
+        const heal = window.setTimeout(() => {
+          if (started || ended || token !== speakTokenRef.current) return
+          // Déjà en train de parler (moteur qui n'envoie pas « onstart ») : on ne coupe pas
+          if (window.speechSynthesis.speaking && !window.speechSynthesis.pending) return
+          attempt++
+          try { window.speechSynthesis.cancel(); window.speechSynthesis.resume() } catch {}
+          window.setTimeout(() => { if (!ended && token === speakTokenRef.current) launch() }, 200)
+        }, firstSayRef.current ? 3500 : 2500)
+        firstSayRef.current = false
+        try { if (window.speechSynthesis.paused) window.speechSynthesis.resume() } catch {}
+        launch()
       }
       // iPhone avale une phrase lancée juste après une annulation : petite pause
       const sinceCancel = Date.now() - lastCancelRef.current
@@ -296,7 +352,7 @@ export default function TutorPage() {
 
   /** Quitte l'écran courant proprement : coupe voix, visites, minuteurs et conversation en cours. */
   function leaveScreen() {
-    silence(); stopAllRecording()
+    silence(); stopAllRecording(); setHeardCheck(null)
     convIdRef.current++
     tourTokenRef.current++
     afterTourRef.current = null
@@ -336,7 +392,7 @@ export default function TutorPage() {
 
   function openScene(s: TutorScene) {
     leaveScreen(); unlockSpeech()
-    if (s.drill === false) { startChat(s, []); return }
+    if (s.drill === false) { openLangChoice(s); return }
     setScene(s); setView('scene'); setLearned([])
     const mission = s.mission || s.say
     let seen = false
@@ -345,12 +401,48 @@ export default function TutorPage() {
       later(() => runTour([
         { target: 'mission', title: 'La mission', say: mission },
         { target: 'play', title: 'Commencer', say: 'Pour commencer à parler avec Dodo, touche ici, le bouton bleu avec le micro.' },
-        { target: 'learn', title: 'M\'aider d\'abord', say: 'Pour te préparer d\'abord avec des mots et des phrases, touche ici, le bouton vert.' },
+        { target: 'learn', title: 'M\'aider d\'abord', say: 'Pour apprendre d\'abord les mots et les phrases utiles, avant de parler, touche ici, le bouton vert.' },
       ], tk('dodo_scene_tour_v2')), 350)
       return
     }
     say([{ text: mission, lang: 'fr-FR' },
-      ...(reader === 'oral' ? [{ text: 'Pour commencer, touche le bouton bleu. Pour te préparer d\'abord, touche le bouton vert.', lang: 'fr-FR' as const }] : [])])
+      ...(reader === 'oral' ? [{ text: 'Pour parler tout de suite avec Dodo, touche le bouton bleu. Pour apprendre d\'abord les mots et les phrases utiles, touche le bouton vert.', lang: 'fr-FR' as const }] : [])])
+  }
+
+  // ---------- Choix de la langue (Discuter / Surprends-moi) ----------
+
+  const LANG_SAY: Record<ConvLang, string> = {
+    en: 'Tout en anglais : Dodo parle seulement anglais, sans traduction. C\'est pour ceux qui comprennent déjà un peu l\'anglais.',
+    fr: 'Anglais avec aide en français : tu parles anglais, et Dodo t\'explique en français. C\'est mieux pour commencer.',
+  }
+
+  function openLangChoice(s: TutorScene) {
+    leaveScreen(); unlockSpeech()
+    setScene(s); setView('lang')
+    later(() => {
+      if (reader === 'oral') runTour([
+        { target: 'lang-title', title: 'Langue', say: 'Comment veux-tu parler avec Dodo ?' },
+        { target: 'lang-en', title: 'Tout en anglais', say: LANG_SAY.en },
+        { target: 'lang-fr', title: 'Aide en français', say: LANG_SAY.fr },
+      ], tk('dodo_lang_choice'))
+      else say([{ text: 'Comment veux-tu parler avec Dodo ? Choisis une carte.', lang: 'fr-FR' }])
+    }, 350)
+  }
+
+  function chooseLang(v: ConvLang, then?: () => void) {
+    convLangRef.current = v
+    setConvLang(v)
+    try { localStorage.setItem(langKey(), v) } catch {}
+    then?.()
+  }
+
+  function toggleConvLang() {
+    unlockSpeech(); silence()
+    const v: ConvLang = isFr() ? 'en' : 'fr'
+    chooseLang(v)
+    say(v === 'en'
+      ? [{ text: 'All in English now.', lang: 'en-GB' }, ...(reader === 'oral' ? [{ text: 'Pour avoir l\'aide en français, touche le drapeau anglais, en haut.', lang: 'fr-FR' as const }] : [])]
+      : [{ text: 'D\'accord : anglais, avec l\'aide en français.', lang: 'fr-FR' }], { force: true })
   }
 
   // ---------- Conversation ----------
@@ -376,16 +468,16 @@ export default function TutorPage() {
     setStatus('thinking')
     // Réplique d'ouverture fixe du catalogue (immédiate) ; sinon l'IA ouvre (Surprends-moi)
     const request = s.openerEn ? null : callTutor({ action: 'start', messages: [], learned: learnedList }, s.id)
-    await say([{ text: 'Écoute Dodo, puis touche le micro pour répondre.', lang: 'fr-FR' }])
+    await say([guide('Écoute Dodo, puis touche le micro pour répondre.', 'Listen to Dodo, then tap the microphone to answer.')])
     if (!alive()) return
     setStatus(st => (st === 'listening' ? st : 'thinking'))
     try {
       const t: Turn = s.openerEn
-        ? { id: newId(), role: 'model', en: s.openerEn, fr: s.openerFr }
-        : await request!.then((data: any) => ({ id: newId(), role: 'model' as const, en: data.replyEn, fr: data.replyFr }))
+        ? { id: newId(), role: 'model', en: s.openerEn, fr: s.openerFr, showFr: isFr() && reader !== 'oral' }
+        : await request!.then((data: any) => ({ id: newId(), role: 'model' as const, en: data.replyEn, fr: data.replyFr, showFr: isFr() && reader !== 'oral' }))
       if (!alive()) return
       setTurns([t])
-      await say([{ text: t.en, lang: 'en-GB' }, ...(reader === 'oral' && t.fr ? [{ text: t.fr, lang: 'fr-FR' as const }] : [])])
+      await say([{ text: t.en, lang: 'en-GB' }, ...(isFr() && reader === 'oral' && t.fr ? [{ text: t.fr, lang: 'fr-FR' as const }] : [])])
       if (alive()) setStatus(st => (st === 'thinking' || st === 'speaking' ? 'idle' : st))
     } catch (e: any) {
       if (alive()) { fail(e.message, true); setStatus('idle') }
@@ -460,6 +552,7 @@ export default function TutorPage() {
     setHelp(null); setError(null)
     const prevModel = [...turnsRef.current].reverse().find(t => t.role === 'model')?.en || ''
     const convId = convIdRef.current
+    setHeardCheck(null)
     const userTurn: Turn = { id: newId(), role: 'user', en: clean }
     const next = [...turnsRef.current, userTurn]
     setTurns(next)
@@ -468,15 +561,19 @@ export default function TutorPage() {
     try {
       const data = await callTutor({ action: 'reply', messages: historyFor(next), learned })
       if (convId !== convIdRef.current) return
-      const t: Turn = { id: newId(), role: 'model', en: data.replyEn, fr: data.replyFr }
+      const t: Turn = { id: newId(), role: 'model', en: data.replyEn, fr: data.replyFr, showFr: isFr() && reader !== 'oral' }
       setTurns(prev => [...prev, t])
       sendingRef.current = false
       setStatus(s => (s === 'thinking' ? 'idle' : s))
-      const done = await say([{ text: t.en, lang: 'en-GB' }, ...(reader === 'oral' && t.fr ? [{ text: t.fr, lang: 'fr-FR' as const }] : [])])
+      // Une correction est en train d'être lue : on ne la coupe pas ; elle relira la question ensuite
+      if (correctionBusyRef.current) return
+      const done = await say([{ text: t.en, lang: 'en-GB' }, ...(isFr() && reader === 'oral' && t.fr ? [{ text: t.fr, lang: 'fr-FR' as const }] : [])])
       if (done && reader === 'oral') {
         const mine = turnsRef.current.find(x => x.id === userTurn.id)
-        const hint = mine?.fb?.state === 'ready' && mine.fb.data && !mine.fb.data.ok ? 'Petite correction : touche le crayon orange. ' : ''
-        await say([{ text: `${hint}À toi !`, lang: 'fr-FR' }])
+        const hasFix = mine?.fb?.state === 'ready' && mine.fb.data && !mine.fb.data.ok
+        // Le conseil désigne clairement TA réponse (le crayon est juste dessous) ; après la correction, Dodo répète sa question.
+        await say([guide(hasFix ? 'Pour voir la correction de ta réponse, touche le crayon orange, juste sous ta réponse. Sinon, à toi !' : 'À toi !',
+          hasFix ? 'To see a tip about your answer, tap the orange pencil under it. Or just answer. Your turn!' : 'Your turn!')])
       }
     } catch (e: any) {
       fail(e.message, true); setStatus(s => (s === 'thinking' ? 'idle' : s))
@@ -502,25 +599,31 @@ export default function TutorPage() {
   }
 
   function openStuck() {
-    unlockSpeech(); silence()
+    unlockSpeech(); silence(); setHeardCheck(null)
     setHelp(null)
     setStuck(true)
-    say([{ text: 'Si tu es bloqué, tu peux dire :', lang: 'fr-FR' },
-      ...STUCK_PHRASES.flatMap(p => [{ text: p.en, lang: 'en-GB' as const }, ...(reader === 'oral' ? [{ text: p.fr, lang: 'fr-FR' as const }] : [])]),
-      { text: 'Touche une phrase pour la réécouter, puis dis-la au micro.', lang: 'fr-FR' }], { force: true })
+    say(isFr()
+      ? [{ text: 'Si tu es bloqué, tu peux dire :', lang: 'fr-FR' },
+        ...STUCK_PHRASES.flatMap(p => [{ text: p.en, lang: 'en-GB' as const }, ...(reader === 'oral' ? [{ text: p.fr, lang: 'fr-FR' as const }] : [])]),
+        { text: 'Touche une phrase pour la réécouter, puis dis-la au micro.', lang: 'fr-FR' }]
+      : [guide('Si tu es bloqué, tu peux dire :', 'If you are stuck, you can say:'), ...STUCK_PHRASES.map(p => ({ text: p.en, lang: 'en-GB' as const })),
+        guide('Touche une phrase pour la réécouter, puis dis-la au micro.', 'Tap a sentence to hear it again, then say it.')], { force: true })
   }
 
   async function askHelp() {
     if (!scene || status === 'thinking') return
-    silence()
+    silence(); setHeardCheck(null)
     setStuck(false)
     setHelp({ state: 'loading' })
     try {
       const data = await callTutor({ action: 'help', messages: historyFor(turnsRef.current) })
       setHelp({ state: 'ready', items: data.suggestions })
-      await say([{ text: 'Tu peux dire par exemple :', lang: 'fr-FR' },
-        ...data.suggestions.flatMap((s: Phrase) => [{ text: s.en, lang: 'en-GB' as const }, ...(reader === 'oral' && s.fr ? [{ text: s.fr, lang: 'fr-FR' as const }] : [])]),
-        { text: 'Touche une phrase pour la réécouter, puis répète-la au micro.', lang: 'fr-FR' }])
+      await say(isFr()
+        ? [{ text: 'Tu peux dire par exemple :', lang: 'fr-FR' },
+          ...data.suggestions.flatMap((s: Phrase) => [{ text: s.en, lang: 'en-GB' as const }, ...(reader === 'oral' && s.fr ? [{ text: s.fr, lang: 'fr-FR' as const }] : [])]),
+          { text: 'Touche une phrase pour la réécouter, puis répète-la au micro.', lang: 'fr-FR' }]
+        : [guide('Tu peux dire par exemple :', 'You could say:'), ...data.suggestions.map((s: Phrase) => ({ text: s.en, lang: 'en-GB' as const })),
+          guide('Touche une phrase pour la réécouter, puis répète-la au micro.', 'Tap a sentence to hear it again, then say it.')])
     } catch (e: any) {
       setHelp({ state: 'error' }); fail(e.message)
     }
@@ -530,13 +633,28 @@ export default function TutorPage() {
     const d = turn.fb?.data
     if (!d) return
     if (turn.fb?.open) { patchTurn(turn.id, t => ({ fb: { ...t.fb!, open: false }, repeat: undefined })); return }
-    silence()
+    silence(); unlockSpeech()
+    correctionBusyRef.current = true
     patchTurn(turn.id, t => ({ fb: { ...t.fb!, open: true } }))
-    await say([
-      { text: d.explanationFr, lang: 'fr-FR' },
-      { text: 'On dit :', lang: 'fr-FR' },
-      { text: d.betterEn, lang: 'en-GB' },
-    ], { force: true })
+    try {
+    // 1) la correction de CETTE réponse, chaque mot anglais avec la voix anglaise
+    const done = await say(isFr()
+      ? [{ text: 'Tu as dit :', lang: 'fr-FR' }, { text: d.original, lang: 'en-GB' },
+        ...frMix(d.explanationFr || ''), { text: 'On dit :', lang: 'fr-FR' }, { text: d.betterEn, lang: 'en-GB' }]
+      : [{ text: 'You said:', lang: 'en-GB' }, { text: d.original, lang: 'en-GB' },
+        { text: 'Try:', lang: 'en-GB' }, { text: d.betterEn, lang: 'en-GB' }, ...(d.explanationEn ? [{ text: d.explanationEn, lang: 'en-GB' as const }] : [])],
+      { force: true })
+    // 2) on reprend la discussion : Dodo répète sa question en cours, une seule fois
+    const list = turnsRef.current
+    const idx = list.findIndex(x => x.id === turn.id)
+    const current = [...list].reverse().find(x => x.role === 'model')
+    const currentIdx = current ? list.findIndex(x => x.id === current.id) : -1
+    if (done && current && currentIdx > idx && !replayedRef.current.has(current.id)) {
+      replayedRef.current.add(current.id)
+      await say([isFr() ? { text: 'Reprenons. Dodo te demandait :', lang: 'fr-FR' } : { text: 'Back to my question:', lang: 'en-GB' },
+        { text: current.en, lang: 'en-GB' }, ...(isFr() && reader === 'oral' && current.fr ? [{ text: current.fr, lang: 'fr-FR' as const }] : [])], { force: true })
+    }
+    } finally { correctionBusyRef.current = false }
   }
 
   /** Enregistre une courte réponse (arrêt auto au silence) et la compare à la phrase attendue. */
@@ -561,7 +679,7 @@ export default function TutorPage() {
     if (!res.blob || !res.hadSpeech) return { score: 0, heard: '' }
     onChecking?.()
     try {
-      const heard = await transcribe(res.blob)
+      const { text: heard } = await transcribe(res.blob, { expected })
       return { score: Math.round(speechSimilarity(heard, expected) * 100), heard }
     } catch (e: any) {
       fail(e.message); return null
@@ -594,7 +712,7 @@ export default function TutorPage() {
     if (status === 'thinking' || micRef.current || sendingRef.current || drillRecRef.current) return
     unlockSpeech()
     silence()
-    setError(null); setHelp(null)
+    setError(null); setHelp(null); setHeardCheck(null)
     if (!recorderSupported()) {
       setKeyboard(true)
       fail('Le micro n\'est pas disponible ici. Tu peux écrire ta réponse.')
@@ -619,10 +737,30 @@ export default function TutorPage() {
       }
       setStatus('thinking'); setInterim('…')
       try {
-        const text = await transcribe(res.blob)
+        const lastDodo = [...turnsRef.current].reverse().find(t => t.role === 'model')?.en || ''
+        const conv = convIdRef.current
+        const { text, unsure } = await transcribe(res.blob, { context: lastDodo })
+        if (conv !== convIdRef.current || !mountedRef.current) return   // l'élève a quitté l'écran
         setInterim('')
         if (!text) { setStatus('idle'); fail('Je n\'ai pas compris. Parle un peu plus fort, et réessaie.'); return }
         setStatus('idle')
+        if (unsure) {
+          // Mal entendu : on ne change pas de question, on fait répéter (ou l'élève confirme)
+          setHeardCheck(text)
+          const g = guide('Si c\'est bien ça, touche le pouce vert. Sinon, touche la croix, et redis ta phrase au micro.',
+            'Is that right? Tap the green thumb for yes. Tap the cross to say it again.')
+          say([{ text: 'Sorry, I\'m not sure I heard you.', lang: 'en-GB' }, g.lang === 'fr-FR' ? { text: 'J\'ai entendu :', lang: 'fr-FR' } : { text: 'I heard:', lang: 'en-GB' },
+            { text, lang: 'en-GB' }, g], { force: true }).then(done => {
+            // Non-lecteur, 1re fois : on montre du doigt le pouce et la croix
+            let seen = false
+            try { seen = localStorage.getItem(tk('dodo_heard_tour')) === '1' } catch {}
+            if (done && reader === 'oral' && !seen) runTour([
+              { target: 'heard-yes', title: 'Oui', say: 'Le pouce vert : oui, c\'est bien ce que j\'ai dit.' },
+              { target: 'heard-no', title: 'Non', say: 'La croix : non, je redis ma phrase.' },
+            ], tk('dodo_heard_tour'))
+          })
+          return
+        }
         sendUser(text)
       } catch (e: any) {
         setInterim(''); setStatus('idle'); fail(e.message)
@@ -657,7 +795,7 @@ export default function TutorPage() {
   // ---------- Bilan de fin + révisions ----------
 
   async function finishChat() {
-    silence(); stopAllRecording()
+    silence(); stopAllRecording(); setHeardCheck(null)
     const userTurns = turnsRef.current.filter(t => t.role === 'user')
     if (!userTurns.length) { say([{ text: 'Dis d\'abord une phrase à Dodo.', lang: 'fr-FR' }], { force: true }); return }
     if (turnsRef.current.some(t => t.fb?.state === 'checking') || status === 'thinking') {
@@ -672,9 +810,17 @@ export default function TutorPage() {
     const suite = sceneThemeOf(scene)?.scenes[(sceneThemeOf(scene)?.scenes.findIndex(x => x.id === scene?.id) ?? -2) + 1]
     const goTo = `Pour rejouer, touche les flèches.${suite ? ` Pour la suite, ${suite.label}, touche le bouton vert.` : ''} Pour revenir au début, touche la maison.`
     setRecapNext(goTo)
+    if (!isFr()) {
+      await say([{ text: `Well done! You said ${nb} sentence${nb > 1 ? 's' : ''} in English.${good > 0 ? ` ${good > 1 ? `${good} of them were` : 'One was'} very good.` : ''}`, lang: 'en-GB' },
+        ...(items.length ? [{ text: `The most useful tip: say "${items[0].corrected}"`, lang: 'en-GB' as const }] : [])], { force: true })
+      await say([items.length
+        ? guide('Je te propose de réentraîner ces phrases plus tard. Pour les garder, touche le pouce en haut. Sinon, le pouce en bas.', 'Do you want to practise these sentences again later? Thumbs up for yes. Thumbs down for no.')
+        : { text: goTo, lang: 'fr-FR' }], { force: true })
+      return
+    }
     await say([
       { text: `Bravo ! Tu as parlé anglais avec Dodo : ${nb} phrase${nb > 1 ? 's' : ''}.${good > 0 ? ` ${good > 1 ? `${good} phrases étaient` : 'Une phrase était'} très bien.` : ''}`, lang: 'fr-FR' },
-      ...(items.length ? [{ text: `Tu peux dire aussi : ${items[0].corrected}`, lang: 'fr-FR' as const }, { text: `Je te propose de réentraîner ${items.length > 1 ? `${items.length} phrases` : 'cette phrase'}. Pour ${items.length > 1 ? 'les' : 'la'} garder, touche le pouce en haut. Sinon, le pouce en bas.`, lang: 'fr-FR' as const }]
+      ...(items.length ? [{ text: 'Le conseil le plus utile : on dit', lang: 'fr-FR' as const }, { text: items[0].corrected, lang: 'en-GB' as const }, { text: `Je te propose de réentraîner ${items.length > 1 ? `${items.length} phrases` : 'cette phrase'}. Pour ${items.length > 1 ? 'les' : 'la'} garder, touche le pouce en haut. Sinon, le pouce en bas.`, lang: 'fr-FR' as const }]
         : [{ text: goTo, lang: 'fr-FR' as const }]),
     ], { force: true })
   }
@@ -878,7 +1024,7 @@ export default function TutorPage() {
               <button data-tour={`h-${s.id}`} onClick={() => openScene(s)}
                 className={`w-full rounded-2xl p-4 min-h-[120px] flex flex-col items-center justify-center gap-1.5 border-2 shadow-soft active:scale-95 transition
                   ${s.id === 'surprise' ? 'border-accent-500 bg-accent-50' : 'border-primary-300 bg-primary-50'}`}>
-                <span className="text-5xl" aria-hidden>{s.emoji}</span>
+                <Emo e={s.emoji} size={56} />
                 <span className="text-sm font-bold text-primary-900 text-center">{s.label}</span>
               </button>
               {cardSpeaker(s.say, s.label, i === 0 ? 'h-card-speaker' : undefined)}
@@ -892,7 +1038,7 @@ export default function TutorPage() {
             <div key={t.id} className="relative">
               <button data-tour={`h-${t.id}`} onClick={() => openTheme(t)}
                 className={`w-full rounded-2xl p-4 min-h-[120px] flex flex-col items-center justify-center gap-1.5 border-2 shadow-soft active:scale-95 transition ${t.color.card} ${t.color.border}`}>
-                <span className="text-5xl" aria-hidden>{t.emoji}</span>
+                <Emo e={t.emoji} size={56} />
                 <span className={`text-sm font-bold text-center leading-tight ${t.color.text}`}>{t.label}</span>
               </button>
               {cardSpeaker(t.say, t.label)}
@@ -910,7 +1056,7 @@ export default function TutorPage() {
       <Container className="space-y-4 pb-6">
         <div className="flex items-center gap-3 pt-1">
           {backBtn(goHome)}
-          <span className="text-3xl" aria-hidden>{theme.emoji}</span>
+          <Emo e={theme.emoji} size={40} />
           <h1 data-tour="theme-title" className={`flex-1 text-lg font-display font-bold ${theme.color.text}`}>{theme.label}</h1>
           {readerToggle}
         </div>
@@ -924,7 +1070,7 @@ export default function TutorPage() {
             <div key={s.id} className="relative">
               <button data-tour={`s-${s.id}`} onClick={() => openScene(s)}
                 className={`w-full flex items-center gap-4 rounded-2xl p-4 pr-16 min-h-[76px] border-2 bg-white shadow-soft active:scale-[0.98] transition text-left ${theme.color.border}`}>
-                <span className="text-4xl" aria-hidden>{s.emoji}</span>
+                <Emo e={s.emoji} size={52} />
                 <span className={`flex-1 font-semibold ${theme.color.text}`}>{s.label}</span>
               </button>
               <button onClick={() => { unlockSpeech(); silence(); say([{ text: s.say, lang: 'fr-FR' }], { force: true }) }}
@@ -945,13 +1091,12 @@ export default function TutorPage() {
       <Container className="space-y-5 pb-6">
         <div className="flex items-center gap-3 pt-1">
           {backBtn(() => { leaveScreen(); setView(theme ? 'theme' : 'home') })}
-          <span className="text-3xl" aria-hidden>{scene.emoji}</span>
           <h1 className="flex-1 text-lg font-display font-bold text-primary-900">{scene.label}</h1>
           {readerToggle}
         </div>
         <button data-tour="mission" onClick={() => { unlockSpeech(); silence(); say([{ text: scene.mission || scene.say, lang: 'fr-FR' }], { force: true }) }}
           className="w-full flex flex-col items-center gap-2 rounded-3xl bg-white border-2 border-rule p-4 shadow-soft" aria-label="Écouter la mission">
-          <div className="flex items-center gap-3"><Mascot pose="happy" size={90} animation="breathe" /><span className="text-6xl" aria-hidden>{scene.emoji}</span></div>
+          <Emo e={scene.emoji} size={110} className="animate-breathe" />
           <div className="text-center text-primary-900 font-semibold">🔊 {scene.mission || scene.say}</div>
         </button>
         <div className="relative">
@@ -968,9 +1113,9 @@ export default function TutorPage() {
             <button data-tour="learn" onClick={startDrill}
               className={`w-full rounded-2xl p-5 pr-16 min-h-[88px] text-white shadow-soft active:scale-[0.98] transition flex items-center gap-4 text-left ${reader === 'oral' ? 'bg-emerald-600 ring-4 ring-emerald-300' : 'bg-emerald-500'}`}>
               <span className="text-4xl" aria-hidden>🦤💬</span>
-              <span><span className="block text-lg font-bold">M&apos;aider d&apos;abord</span><span className="text-sm opacity-90">Écouter et répéter les mots et les phrases utiles</span></span>
+              <span><span className="block text-lg font-bold">M&apos;aider d&apos;abord</span><span className="text-sm opacity-90">Apprendre les mots et les phrases utiles avant de parler</span></span>
             </button>
-            <button onClick={() => { unlockSpeech(); silence(); say([{ text: 'M\'aider d\'abord : écouter des mots et des phrases pour me préparer.', lang: 'fr-FR' }], { force: true }) }}
+            <button onClick={() => { unlockSpeech(); silence(); say([{ text: 'M\'aider d\'abord : apprendre les mots et les phrases utiles, avant de parler avec Dodo.', lang: 'fr-FR' }], { force: true }) }}
               className="absolute top-1/2 -translate-y-1/2 right-3 w-12 h-12 rounded-full bg-white/90 text-lg" aria-label="Écouter : M'aider d'abord">🔊</button>
           </div>
         )}
@@ -980,6 +1125,37 @@ export default function TutorPage() {
   }
 
   // ----- Atelier phrases -----
+  // ----- Choix de la langue avant « Discuter » / « Surprends-moi » -----
+  if (view === 'lang' && scene) {
+    const card = (v: ConvLang, flag: ReactNode, title: string, sub: string) => (
+      <div className="relative">
+        <button data-tour={`lang-${v}`} onClick={() => chooseLang(v, () => startChat(scene, []))}
+          className={`w-full rounded-3xl p-5 pr-16 min-h-[120px] flex items-center gap-4 text-left border-4 shadow-soft active:scale-[0.98] transition
+            ${convLang === v ? 'border-primary-700 bg-primary-50' : 'border-rule bg-white'}`}
+          aria-label={title}>
+          <span className="flex flex-col items-center gap-1 shrink-0" aria-hidden>{flag}</span>
+          <span><span className="block text-lg font-bold text-primary-900">{title}{convLang === v ? ' ✓' : ''}</span><span className="text-sm text-muted">{sub}</span></span>
+        </button>
+        <button onClick={() => { unlockSpeech(); silence(); say([{ text: LANG_SAY[v], lang: 'fr-FR' }], { force: true }) }}
+          className="absolute top-1/2 -translate-y-1/2 right-3 w-12 h-12 rounded-full bg-white border border-rule text-lg" aria-label={`Écouter : ${title}`}>🔊</button>
+      </div>
+    )
+    return (
+      <Container className="space-y-4 pb-6">
+        <div className="flex items-center gap-3 pt-1">
+          {backBtn(() => { leaveScreen(); setView('home') })}
+          <Emo e={scene.emoji} size={36} />
+          <h1 data-tour="lang-title" className="flex-1 text-lg font-display font-bold text-primary-900">{scene.label}</h1>
+          {readerToggle}
+        </div>
+        <div className="flex justify-center"><Mascot pose="happy" size={110} animation="breathe" /></div>
+        {card('en', <FlagUK size={56} />, 'Tout en anglais', 'Toute la conversation en anglais, les aides aussi')}
+        {card('fr', <><FlagUK size={56} /><FlagFR size={42} /></>, 'Anglais + aide en français', 'Tu parles anglais, Dodo traduit en français')}
+        {tourOverlay}
+      </Container>
+    )
+  }
+
   if (view === 'drill' && scene) {
     const done = !!phrases && drillIdx >= phrases.length
     const p = phrases && !done ? phrases[drillIdx] : null
@@ -988,7 +1164,7 @@ export default function TutorPage() {
       <Container className="space-y-4 pb-6">
         <div className="flex items-center gap-3 pt-1">
           {backBtn(() => { leaveScreen(); setView('scene') })}
-          <span className="text-2xl" aria-hidden>{scene.emoji}</span>
+          <Emo e={scene.emoji} size={32} />
           <h1 className="flex-1 text-base font-display font-bold text-primary-900 truncate">{scene.label}</h1>
           <button onClick={() => startChat(scene, (phrases || []).slice(0, Math.max(drillIdx, 1)).filter(x => x.kind === 'phrase').map(x => x.en))}
             className="h-12 px-4 rounded-full bg-primary-700 text-white font-bold flex items-center gap-1 shrink-0" aria-label="Commencer à parler avec Dodo">
@@ -1076,14 +1252,16 @@ export default function TutorPage() {
       {/* Barre d'outils */}
       <div className="flex items-center gap-2 pt-1 pb-2">
         <div data-tour="back">{backBtn(() => { leaveScreen(); setTurns([]); setView(scene.drill === false ? 'home' : 'scene') })}</div>
-        <div className="flex-1 min-w-0 text-sm font-bold text-primary-900 truncate">{scene.emoji} {scene.label}</div>
+        <div className="flex-1 min-w-0 text-sm font-bold text-primary-900 truncate flex items-center gap-1.5"><Emo e={scene.emoji} size={26} /><span className="truncate">{scene.label}</span></div>
         <button onClick={() => startTour(true)} disabled={status === 'thinking'}
           data-tour="question" className="w-11 h-11 rounded-full bg-white border border-rule text-lg" aria-label="Revoir les explications">❓</button>
+        <button data-tour="lang" onClick={toggleConvLang}
+          className="h-12 min-w-12 px-2 rounded-full bg-white border border-rule flex items-center justify-center gap-0.5" aria-label={isFr() ? 'Anglais avec aide en français : toucher pour tout en anglais' : 'Tout en anglais : toucher pour avoir l\'aide en français'}><FlagUK size={22} />{isFr() && <FlagFR size={18} />}</button>
         <button data-tour="voice" onClick={() => { if (voiceOn) silence(); setVoiceOn(v => !v) }}
-          className={`w-10 h-10 rounded-full text-lg ${voiceOn ? 'bg-primary-700 text-white' : 'bg-white border border-rule'}`}
+          className={`w-12 h-12 rounded-full text-lg ${voiceOn ? 'bg-primary-700 text-white' : 'bg-white border border-rule'}`}
           aria-label={voiceOn ? 'Couper la voix' : 'Activer la voix'}>{voiceOn ? '🔊' : '🔇'}</button>
         <button data-tour="finish" onClick={finishChat}
-          className="h-10 px-3 rounded-full bg-accent-500 text-white text-sm font-bold disabled:opacity-40" aria-label="Terminer la conversation">🏁</button>
+          className="h-12 px-3 rounded-full bg-accent-500 text-white text-lg font-bold disabled:opacity-40" aria-label="Terminer la conversation">🏁</button>
       </div>
 
       {/* « Appel vidéo » avec Dodo */}
@@ -1092,7 +1270,7 @@ export default function TutorPage() {
         <div className={`absolute rounded-full bg-white/15 transition-transform duration-150 ${status === 'speaking' ? 'animate-ping' : ''}`}
           style={{ width: 150, height: 150, transform: `scale(${status === 'listening' ? 1 + level * 0.9 : 1})` }} />
         <div className="absolute rounded-full bg-white/20" style={{ width: 120, height: 120, transform: `scale(${status === 'listening' ? 1 + level * 0.5 : 1})`, transition: 'transform 120ms' }} />
-        <div className="relative z-10"><Mascot pose={ui.pose} size={keyboard ? 64 : 130} animation={status === 'speaking' ? 'bounce' : status === 'listening' ? 'none' : 'breathe'} /></div>
+        <div className="relative z-10"><Mascot pose={ui.pose} size={keyboard ? 64 : 130} animation={status === 'speaking' ? 'talk' : status === 'listening' ? 'listen' : 'breathe'} /></div>
         <div className="absolute top-2 left-3 text-white/90 text-xs font-bold drop-shadow">Dodo</div>
         <span className={`absolute bottom-2 left-1/2 -translate-x-1/2 text-[11px] px-2.5 py-1 rounded-full font-bold shadow ${ui.cls}`}>
           {status === 'thinking' ? 'Dodo réfléchit…' : ui.label}
@@ -1107,12 +1285,12 @@ export default function TutorPage() {
           <div key={t.id} className="max-w-[88%] mr-auto">
             <div className="p-3 rounded-2xl rounded-bl-md bg-white border border-rule shadow-sm text-[15px] text-gray-900">
               {t.en}
-              {t.showFr && t.fr && <div className="mt-2 pt-2 border-t border-rule text-sm text-muted italic">🇫🇷 {t.fr}</div>}
+              {t.showFr && isFr() && t.fr && <div className="mt-2 pt-2 border-t border-rule text-sm text-muted italic">🇫🇷 {t.fr}</div>}
             </div>
             <div className="flex gap-2 mt-1">
               <button data-tour={t.id === firstModelId ? 'replay' : undefined} onClick={() => { silence(); say([{ text: t.en, lang: 'en-GB' }], { force: true }) }}
                 className="text-xs px-3 py-1.5 rounded-full bg-primary-50 text-primary-900 font-semibold">🔊 Réécouter</button>
-              {t.fr && (
+              {t.fr && isFr() && (
                 <button data-tour={t.id === firstModelId ? 'translate' : undefined} onClick={() => toggleFr(t)}
                   className={`text-xs px-3 py-1.5 rounded-full font-semibold ${t.showFr ? 'bg-primary-700 text-white' : 'bg-primary-50 text-primary-900'}`}>🇫🇷 Traduire</button>
               )}
@@ -1126,7 +1304,8 @@ export default function TutorPage() {
               {t.fb?.state === 'ready' && t.fb.data?.ok && <span className="text-xs px-2 py-1 rounded-full bg-emerald-50 text-emerald-700 font-semibold">✓ Bien dit</span>}
               {t.fb?.state === 'ready' && t.fb.data && !t.fb.data.ok && (
                 <button onClick={() => openCorrection(t)}
-                  className={`text-xs px-3 py-1.5 rounded-full font-bold border ${t.fb.open ? 'bg-white text-accent-700 border-accent-500/40' : 'bg-accent-500 text-white border-accent-500 shadow-soft'}`}>
+                  className={`text-xs px-3 py-1.5 rounded-full font-bold border ${t.fb.open ? 'bg-white text-accent-700 border-accent-500/40' : 'bg-accent-500 text-white border-accent-500 shadow-soft animate-pulse'}`}
+                  aria-label={t.fb.open ? 'Fermer la correction' : 'Écouter la correction de ma réponse'}>
                   {t.fb.open ? '✕ Fermer' : '✏️ 1 correction'}
                 </button>
               )}
@@ -1136,8 +1315,9 @@ export default function TutorPage() {
               <div className="mt-1 rounded-2xl border-2 border-accent-500/50 bg-accent-50 p-3 space-y-2 text-sm text-gray-900">
                 <div className="line-through text-muted">{t.fb.data.original}</div>
                 <div className="text-base font-bold text-emerald-800">✅ {t.fb.data.betterEn}</div>
-                {t.fb.data.betterFr && <div className="text-xs text-muted italic">🇫🇷 {t.fb.data.betterFr}</div>}
-                {t.fb.data.explanationFr && <div className="text-[13px]">💡 {t.fb.data.explanationFr}</div>}
+                {isFr() && t.fb.data.betterFr && <div className="text-xs text-muted italic">🇫🇷 {t.fb.data.betterFr}</div>}
+                {isFr() ? (t.fb.data.explanationFr && <div className="text-[13px]">💡 {t.fb.data.explanationFr}</div>)
+                  : (t.fb.data.explanationEn && <div className="text-[13px]">💡 {t.fb.data.explanationEn}</div>)}
                 <div className="flex gap-2 pt-1">
                   <button onClick={() => { silence(); say([{ text: t.fb!.data!.betterEn, lang: 'en-GB' }], { force: true }) }}
                     className="flex-1 py-2.5 rounded-xl bg-white border border-rule font-semibold">🔊 Écouter</button>
@@ -1214,6 +1394,15 @@ export default function TutorPage() {
               className="px-4 rounded-full bg-primary-700 text-white font-semibold disabled:opacity-40">Envoyer</button>
           </div>
         )}
+        {heardCheck && !recap && (
+          <div className="rounded-2xl border-2 border-amber-300 bg-amber-50 p-2 flex items-center gap-2">
+            <span className="flex-1 text-sm text-amber-900">👂 {isFr() || reader === 'oral' ? 'J\'ai entendu' : 'I heard'} : « {heardCheck} » ?</span>
+            <button data-tour="heard-yes" onClick={() => { const t = heardCheck; setHeardCheck(null); sendUser(t) }}
+              className="w-12 h-12 rounded-full bg-emerald-500 text-2xl shrink-0" aria-label="Oui, c'est bien ça : envoyer">👍</button>
+            <button data-tour="heard-no" onClick={() => { setHeardCheck(null); silence(); say([guide('D\'accord. Touche le micro, et redis ta phrase.', 'OK. Tap the microphone and say it again.')], { force: true }) }}
+              className="w-12 h-12 rounded-full bg-white border border-rule text-xl shrink-0" aria-label="Non : je répète au micro">✕</button>
+          </div>
+        )}
         {/* Aides rapides (icônes + voix) */}
         <div className="flex items-center justify-center gap-3">
           <button data-tour="replay" onClick={() => replayLast(false)} disabled={tourStep === null && !turns.some(t => t.role === 'model')}
@@ -1265,7 +1454,7 @@ export default function TutorPage() {
           {status === 'listening' ? (
             <button onClick={() => stopMic(true)} className="h-12 w-12 rounded-full bg-white border border-rule text-xl" aria-label="Annuler, ne pas envoyer">🗑️</button>
           ) : (
-            <button data-tour="keyboard" onClick={() => setKeyboard(k => !k)}
+            <button data-tour="keyboard" onClick={() => { setHeardCheck(null); setKeyboard(k => !k) }}
               className={`h-12 w-12 rounded-full text-lg ${keyboard ? 'bg-primary-700 text-white' : 'bg-white border border-rule'}`}
               aria-label={keyboard ? 'Masquer le clavier' : 'Écrire au clavier'}>⌨️</button>
           )}
@@ -1292,7 +1481,7 @@ export default function TutorPage() {
             <div className="flex gap-2">
               <button onClick={() => { setRecap(null); startChat(scene, learned) }} className="flex-1 py-3 rounded-xl bg-white border border-rule font-semibold flex flex-col items-center" aria-label="Rejouer la scène"><span className="text-2xl">🔁</span><span className="text-xs">Rejouer</span></button>
               {nextScene && (
-                <button onClick={() => { setRecap(null); openScene(nextScene) }} className="flex-1 py-3 rounded-xl bg-emerald-500 text-white font-bold flex flex-col items-center" aria-label={`Suite : ${nextScene.label}`}><span className="text-2xl">{nextScene.emoji}➡️</span><span className="text-xs">Suite</span></button>
+                <button onClick={() => { setRecap(null); openScene(nextScene) }} className="flex-1 py-3 rounded-xl bg-emerald-500 text-white font-bold flex flex-col items-center" aria-label={`Suite : ${nextScene.label}`}><span className="flex items-center gap-1"><Emo e={nextScene.emoji} size={30} /><span className="text-xl">➡️</span></span><span className="text-xs">Suite</span></button>
               )}
               <button onClick={goHome} className="flex-1 py-3 rounded-xl bg-primary-700 text-white font-bold flex flex-col items-center" aria-label="Retour au Coach"><span className="text-2xl">🏠</span><span className="text-xs">Accueil</span></button>
             </div>
