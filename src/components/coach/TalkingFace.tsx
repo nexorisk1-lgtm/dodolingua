@@ -150,15 +150,11 @@ export function TalkingFace({ id, name, bg, talking, onWordRef, mood = null, pos
 
   return (
     <div ref={boxRef} className="absolute inset-0 overflow-hidden" style={{ background: bg }}>
-      {/* Décor continu : le même portrait, très flouté, derrière (seulement s'il reste de la place sur les côtés) */}
-      {size && boxRef.current && size.w < boxRef.current.clientWidth * 0.94 && (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={url(id)} alt="" aria-hidden decoding="async" className="absolute inset-0 w-full h-full object-cover scale-125 blur-2xl opacity-80 transform-gpu select-none pointer-events-none" />
-      )}
+      {/* Côtés : couleur unie du partenaire (proche du fond du portrait), bords du portrait fondus */}
       {size && (
         // Image fixe : seuls la bouche et les yeux bougent (plus d'effet « panneau » qui penche)
         <div className="absolute" style={{ width: size.w, height: size.h, left: size.left, top: size.top,
-          ...(boxRef.current && size.w < boxRef.current.clientWidth - 2 ? { WebkitMaskImage: 'linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%)', maskImage: 'linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%)' } : {}) }}>
+          ...(boxRef.current && size.w < boxRef.current.clientWidth - 2 ? { WebkitMaskImage: 'linear-gradient(90deg, transparent 0, #000 12%, #000 88%, transparent 100%)', maskImage: 'linear-gradient(90deg, transparent 0, #000 12%, #000 88%, transparent 100%)' } : {}) }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={url(id)} alt="" aria-hidden draggable={false} onError={() => setBroken(true)} className="absolute inset-0 w-full h-full select-none" />
           {!broken && anim && layer(anim.mouth, url(id, 'open'), !!ok.open && mouth === 'open')}
