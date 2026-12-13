@@ -597,17 +597,20 @@ function TutorInner({ onStuck }: { onStuck: (v: boolean) => void }) {
       if (offerBilan || reactedIdRef.current === lastModel.id) return
       reactedIdRef.current = lastModel.id
       const en = lastModel.en
-      let k = ''; let r: { mood?: string; pose?: string } = {}; let ms = 1200
-      if (/your turn|what about you|and you\?/i.test(en)) { k = 'palm'; r = { pose: 'palm' }; ms = 1600 }
-      else if (lastModel.mood === 'giggling') { k = Math.random() < 0.3 ? 'wink' : 'laugh'; r = { mood: k } }
-      else if (lastModel.mood === 'excited') { k = 'bigsmile'; r = { mood: k }; ms = 1300 }
-      else if (lastUser && /\b(and you|what about you|you\?)/i.test(lastUser.en)) { k = 'chest'; r = { pose: 'chest' }; ms = 1300 }
-      else if (/\?\s*$/.test(en)) { k = 'brow'; r = { mood: 'brow' } }
-      else if (lastModel.mood === 'cheerful' || lastModel.mood === 'warm') { k = 'smile'; r = { mood: 'smile' }; ms = 1100 }
+      // Réactions possibles, par ordre de priorité ; on prend la première qui ne se répète pas
+      const cand: { k: string; r: { mood?: string; pose?: string }; ms: number }[] = []
+      if (/your turn|what about you|and you\?/i.test(en)) cand.push({ k: 'palm', r: { pose: 'palm' }, ms: 1600 })
+      if (lastModel.mood === 'giggling') { const w = Math.random() < 0.3 ? 'wink' : 'laugh'; cand.push({ k: w, r: { mood: w }, ms: 1200 }) }
+      if (lastModel.mood === 'excited') cand.push({ k: 'bigsmile', r: { mood: 'bigsmile' }, ms: 1300 })
+      if (lastUser && /\b(and you|what about you|you\?)/i.test(lastUser.en)) cand.push({ k: 'chest', r: { pose: 'chest' }, ms: 1300 })
+      if (/\?\s*$/.test(en)) cand.push({ k: 'brow', r: { mood: 'brow' }, ms: 1200 })
+      if (lastModel.mood && lastModel.mood !== 'casual') cand.push({ k: 'smile', r: { mood: 'smile' }, ms: 1100 })
       // Pas deux fois la même réaction de suite ; paume et sourcil espacés d'au moins 4 tours
       const n = list.length
-      if (!k || k === lastReactRef.current.k || ((k === 'brow' || k === 'palm') && n - lastReactRef.current.n < 4 && lastReactRef.current.n > 0)) return
-      lastReactRef.current = { k, n }
+      const pick = cand.find(c => c.k !== lastReactRef.current.k && !((c.k === 'brow' || c.k === 'palm') && lastReactRef.current.n > 0 && n - lastReactRef.current.n < 4))
+      if (!pick) return
+      lastReactRef.current = { k: pick.k, n }
+      const { r, ms } = pick
       react(r, ms)
       return
     }
