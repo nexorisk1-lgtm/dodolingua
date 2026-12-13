@@ -354,11 +354,19 @@ function TutorInner({ onStuck }: { onStuck: (v: boolean) => void }) {
             pitch: pv?.pitch,
             rate: opts.rate ?? (seg.lang === 'en-GB' ? (slow ? 0.75 : 1) * pRate : 1),
             onstart: () => { started = true; healFailsRef.current = 0; setVoiceStuck(false); if (pv && activePartnerRef.current && token === speakTokenRef.current) setPartnerTalking(true) },
-            onboundary: (() => { healFailsRef.current = 0; if (pv) onWordRef.current?.() }),
+            onboundary: (() => { started = true; healFailsRef.current = 0; if (pv) onWordRef.current?.() }),
             onend: () => { healFailsRef.current = 0; setVoiceStuck(false); if (pv && token === speakTokenRef.current) setPartnerTalking(false); if (n === attempt) finish() },
           })
         }
-        const guard = window.setTimeout(() => { if (!ended) { ended = true; window.clearTimeout(heal); if (token === speakTokenRef.current) setPartnerTalking(false); next() } }, 4000 + seg.text.length * 110)
+        const guard = window.setTimeout(() => { if (!ended) {
+          // Délai largement dépassé, aucun signe de vie et la voix se dit « en train de parler » :
+          // c'est le blocage de Chrome (aucun son). Deux fois de suite → alerte.
+          if (!started && window.speechSynthesis.speaking) {
+            healFailsRef.current++
+            if (healFailsRef.current >= 2) setVoiceStuck(true)
+            try { window.speechSynthesis.cancel() } catch {}
+          }
+          ended = true; window.clearTimeout(heal); if (token === speakTokenRef.current) setPartnerTalking(false); next() } }, 4000 + seg.text.length * 110)
         // v10.6 — Chrome (Mac) peut rester bloqué après une coupure : la voix ne démarre plus.
         // Si rien n'a commencé au bout de 2,5 s, on débloque la synthèse et on relance une fois.
         const heal = window.setTimeout(() => {
