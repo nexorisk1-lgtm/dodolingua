@@ -31,7 +31,7 @@ export interface Partner {
 }
 
 export const PARTNERS: Partner[] = [
-  { id: 'emma', name: 'Emma', gender: 'f', voice: 'gb', rate: 0.95, bg: '#a7caed',
+  { id: 'emma', name: 'Emma', gender: 'f', voice: 'gb', rate: 0.95, bg: '#add3fa',
     persona: 'Emma, about 30, a nurse in London. Relaxed and warm; asks about daily life and builds on what the learner just said.',
     sayFr: 'Emma. Elle est infirmière à Londres. Elle est douce et aime parler de la vie de tous les jours.',
     openerEn: 'Hi, I\'m Emma. What would you like to talk about today?', openerFr: 'Salut, moi c\'est Emma. De quoi veux-tu parler aujourd\'hui ?' },
