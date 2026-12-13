@@ -301,7 +301,8 @@ Give:
 - a natural corrected version in British English,
 - a short French explanation for a child or someone who never went to school: NO grammar terms at all (never "present perfect", "auxiliaire", "infinitif", "pronom"...; say "le petit mot", "le verbe", "qui parle", "pour une chose qui dure encore"), max 25 words,
 - a short French rule label (max 4 words, e.g. "Ordre des mots", "Passé simple", "Après need : to"),
-- the same explanation in very simple English (max 15 words, no grammar terms).
+- the same explanation in very simple English (max 15 words, no grammar terms),
+- the precise point: "focusWrong" = ONLY the wrong word(s) from the original (max 4 words, e.g. "I go") and "focusRight" = the correct word(s) (max 4 words, e.g. "I went"); "kind" = "grammar" or "vocab" (wrong or missing word).
 In explanationFr, put EVERY English word or phrase between straight double quotes, e.g.: Pour parler d'hier, on dit "went", pas "go". (They are read aloud with an English voice.)
 The sentence comes from speech recognition: IGNORE punctuation, commas, capital letters and small transcription glitches. Only real language problems count (wrong word, missing word, word order, verb form).
 A sentence that a native speaker could naturally say is CORRECT, even if you would say it differently: never rewrite for style, never just move words around (e.g. "Yeah, with my friends and family, I like it." is correct), never replace a correct word by a synonym, never add words that are not needed. Correct ONLY what a native speaker would notice as a mistake.
@@ -311,7 +312,7 @@ NEVER correct the spelling of a name (person, town, country): speech recognition
 ${scene.id === 'bonjour' ? '' : `CONVERSATION SKILL: ONLY when the tutor plays a friend, a classmate or a new acquaintance (equals chatting) AND asked a personal question that can be asked back (name, how are you, where are you from, family, hobbies, weekend). NEVER in a service or official role (waiter, shop assistant, doctor, receptionist, interviewer, officer, colleague asking an opinion), and NEVER for orders, requests, opinions, choices or yes/no answers. In that case, if the learner answered correctly but did NOT ask anything back (and the tutor line had not already given that information, e.g. "Hi, I'm Dodo. What's your name?"), give a TIP: set "ok": false and "tip": true, start successFr with "Ta phrase est juste !", keep their sentence and add a short question back in "betterEn" (e.g. "My name is ${name}. What's your name?", "I'm fine, thanks. And you?"), ruleFr "Poser la question à ton tour", and in explanationFr say simply that to keep the conversation going you ask the question back, e.g.: Pour que la conversation continue, pose la question à ton tour : "And you?". A real language mistake is still more important than this.`}
 
 JSON format:
-{"ok": false, "tip": false, "successFr": "<what is good>", "original": "<original sentence>", "betterEn": "<corrected sentence>", "betterFr": "<French translation of betterEn>", "explanationFr": "<short French explanation>", "explanationEn": "<very simple English explanation>", "ruleFr": "<rule label>"}`
+{"ok": false, "tip": false, "successFr": "<what is good>", "original": "<original sentence>", "betterEn": "<corrected sentence>", "betterFr": "<French translation of betterEn>", "explanationFr": "<short French explanation>", "explanationEn": "<very simple English explanation>", "ruleFr": "<rule label>", "focusWrong": "<wrong words>", "focusRight": "<right words>", "kind": "grammar"}`
 }
 
 /** Extrait le premier objet JSON d'une réponse de modèle (tolère texte autour, ```json). */

@@ -101,6 +101,8 @@ export async function POST(req: NextRequest) {
         fr: cleanLine(it?.fr, 500),
         rule: cleanLine(it?.rule, 60),
         reason: cleanLine(it?.reason, 400),
+        point: it?.point === true,
+        example: cleanLine(it?.example, 300),
       }))
       .filter((it: any) => it.corrected)
     const seen = new Set<string>()
@@ -117,8 +119,27 @@ export async function POST(req: NextRequest) {
       fsrs_state: {}, next_review: new Date().toISOString(),
       lapses: 0, consec_correct: 0, is_drill_variant: false,
     }))
-    const { error } = await supabase.from('coach_corrections').upsert(rows, { onConflict: 'user_id,lang_code,original_text', ignoreDuplicates: true })
+    const { data: savedRows, error } = await supabase.from('coach_corrections').upsert(rows, { onConflict: 'user_id,lang_code,original_text', ignoreDuplicates: true }).select('id, original_text')
     if (error) return NextResponse.json({ error: 'Impossible d\'enregistrer pour le moment.' }, { status: 500 })
+    // v10.31 — points de conversation libre : 3 NOUVELLES phrases d'entraînement sur la même règle
+    // (on ne révise pas la phrase sortie de son contexte, on pratique le point)
+    for (const it of unique.filter((x: any) => x.point).slice(0, 3)) {
+      const parent = (savedRows || []).find((r: any) => r.original_text === (it.original || it.corrected))
+      if (!parent) continue
+      try {
+        const raw = await askGroq([{ role: 'user', text: 'Generate now.' }], {
+          systemPrompt: `Generate exactly 3 short, natural British English sentences (5 to 10 words, everyday life, easy words) that practise this point: "${it.original} -> ${it.corrected}" (${it.rule || 'grammar'}). Example: "${it.example || it.corrected}". Use different situations. Output 3 lines only, no numbers, no quotes.`,
+          temperature: 0.7, maxOutputTokens: 150,
+        })
+        const lines = raw.split('\n').map((l: string) => l.replace(/^\s*[-*\d.)]+\s*/, '').replace(/^"|"$/g, '').trim()).filter((l: string) => l.length > 4 && l.length < 120).slice(0, 3)
+        if (lines.length) await supabase.from('coach_corrections').upsert(lines.map((v: string) => ({
+          user_id: user.id, lang_code: 'en-GB', source_mode: 'tuteur', original_text: v, corrected_text: v,
+          reason: it.reason || null, corrected_fr: null, grammar_rule: it.rule || null,
+          fsrs_state: {}, next_review: new Date(Date.now() + 60 * 60 * 1000).toISOString(),
+          lapses: 0, consec_correct: 0, parent_correction_id: parent.id, is_drill_variant: true,
+        })), { onConflict: 'user_id,lang_code,original_text', ignoreDuplicates: true })
+      } catch (e) { console.warn('[tutor] variantes du point non générées', e) }
+    }
     return NextResponse.json({ saved: rows.length })
   }
 

@@ -56,6 +56,10 @@ interface Feedback {
   /** Phrase juste, simple conseil (ex. poser la question à son tour) : pas compté comme une erreur. */
   tip?: boolean
   ruleFr: string
+  /** v10.31 — le point précis (quelques mots) et son type */
+  focusWrong?: string
+  focusRight?: string
+  kind?: 'grammar' | 'vocab'
 }
 
 interface Turn {
@@ -71,7 +75,36 @@ interface Turn {
 }
 
 interface Phrase { en: string; fr: string }
-interface ReviewItem { key: string; original: string; corrected: string; fr: string; rule?: string; reason?: string }
+interface ReviewItem { key: string; original: string; corrected: string; fr: string; rule?: string; reason?: string; /** v10.31 — point à retravailler (conversation libre) : ex. « I go → I went » */ point?: { wrong: string; right: string; times: number; example: string } }
+
+/** v10.31 — ce que le bilan propose de revoir.
+ *  Conversation libre : LE POINT (forme ou mot), regroupé par règle, 3 au plus — pas la phrase hors contexte.
+ *  Conversation guidée : la phrase utile du thème. */
+function buildReviewItems(sceneId: string | undefined, userTurns: Turn[]): ReviewItem[] {
+    const errs = userTurns.filter(t => t.fb?.state === 'ready' && t.fb.data && !t.fb.data.ok && !t.fb.data.tip).map(t => t.fb!.data!)
+  // conversation libre : on ne garde pas la phrase (hors contexte), mais LE POINT à retravailler
+    // (une forme ou un mot), regroupé par règle ; les plus fréquents d'abord, 3 au plus.
+    // Conversation guidée (restaurant, voyage…) : la phrase utile du thème reste pertinente.
+    const freeTalk = FREE_SCENES.some(f => f.id === sceneId)
+    let items: ReviewItem[]
+    if (freeTalk) {
+      const groups = new Map<string, ReviewItem>()
+      for (const d of errs) {
+        const wrong = (d.focusWrong || '').trim(), right = (d.focusRight || '').trim()
+        if (!right) continue
+        const rule = (d.ruleFr || (d.kind === 'vocab' ? 'Vocabulaire' : 'Grammaire')).trim()
+        const k = rule.toLowerCase()
+        const g = groups.get(k)
+        if (g?.point) g.point.times++
+        else groups.set(k, { key: `pt-${k}`, original: wrong || d.original, corrected: right, fr: d.explanationFr, rule, reason: d.explanationFr,
+          point: { wrong, right, times: 1, example: d.betterEn } })
+      }
+      items = [...groups.values()].sort((a, b) => (b.point!.times - a.point!.times)).slice(0, 3)
+    } else {
+      items = errs.map((d, i) => ({ key: `s-${i}`, original: d.original, corrected: d.betterEn, fr: d.betterFr, rule: d.ruleFr, reason: d.explanationFr }))
+    }
+    return items
+}
 
 declare global {
   interface Window { webkitSpeechRecognition?: any; SpeechRecognition?: any }
@@ -80,6 +113,7 @@ declare global {
 const SILENCE_MS = 3500        // silence toléré avant l'envoi automatique
 const PASS_SCORE = 75
 const TOUR_KEY = 'dodo_tutor_tour_v3'
+const PENDING_BILAN_KEY = 'dodo_pending_bilan'   // v10.31 — appel quitté d'un coup : bilan proposé au retour
 const RATE_KEY = 'dodo_tutor_rate'
 /** v10.16 — mains libres : silence toléré avant l'envoi (débutant qui cherche ses mots) */
 const HF_SILENCE_MS = 1800
@@ -656,6 +690,26 @@ function TutorInner({ onStuck }: { onStuck: (v: boolean) => void }) {
     const t = window.setTimeout(() => { if (tok === reactTokenRef.current) { setPose(null); setMood('welcome') } }, 1700)
     return () => window.clearTimeout(t)
   }, [partner, view, turns.length])
+
+  // v10.31 — appli fermée d'un coup pendant un appel : on garde les points à revoir pour les proposer au retour
+  useEffect(() => {
+    if (view !== 'chat' || !partner || recap || offerBilan) return
+    const items = buildReviewItems(scene?.id, turns.filter(t => t.role === 'user'))
+    try {
+      if (items.length) localStorage.setItem(PENDING_BILAN_KEY, JSON.stringify({ items, who: partner.name, at: Date.now() }))
+    } catch {}
+  }, [turns, view, partner, recap, offerBilan, scene])
+  useEffect(() => {
+    if (view !== 'home') return
+    let p: { items: ReviewItem[]; who: string; at: number } | null = null
+    try { p = JSON.parse(localStorage.getItem(PENDING_BILAN_KEY) || 'null'); localStorage.removeItem(PENDING_BILAN_KEY) } catch {}
+    if (!p?.items?.length || Date.now() - p.at > 7 * 86400000) return
+    setRecap({ items: p.items, picked: p.items.map(i => i.key), state: 'ask' })
+    setRecapNext('Touche une image pour choisir une conversation.')
+    const pts = !!p.items[0].point
+    window.setTimeout(() => say([{ text: `La dernière fois, avec ${p!.who}, tu es parti sans faire le bilan. Je te propose de retravailler ${p!.items.length > 1 ? `${p!.items.length} ${pts ? 'points' : 'phrases'}` : pts ? 'ce point' : 'cette phrase'}. Pour ${p!.items.length > 1 ? 'les' : pts ? 'le' : 'la'} garder, touche le pouce en haut. Sinon, le pouce en bas.`, lang: 'fr-FR' }], { force: true }), 700)
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [view])
 
   // v10.16 — préférence mains libres ; appli mise en arrière-plan : on coupe tout, puis micro en pause
   useEffect(() => {
@@ -1449,11 +1503,10 @@ function TutorInner({ onStuck }: { onStuck: (v: boolean) => void }) {
     if (turnsRef.current.some(t => t.fb?.state === 'checking') || status === 'thinking') {
       say([{ text: 'Attends, je vérifie tes phrases.', lang: 'fr-FR' }], { force: true }); return
     }
-    const items: ReviewItem[] = userTurns
-      .filter(t => t.fb?.state === 'ready' && t.fb.data && !t.fb.data.ok && !t.fb.data.tip)
-      .map(t => ({ key: t.id, original: t.fb!.data!.original, corrected: t.fb!.data!.betterEn, fr: t.fb!.data!.betterFr, rule: t.fb!.data!.ruleFr, reason: t.fb!.data!.explanationFr }))
+    const items = buildReviewItems(scene?.id, userTurns)
     const good = userTurns.filter(t => t.fb?.state === 'ready' && (t.fb.data?.ok || t.fb.data?.tip)).length
     setOfferBilan(false)
+    try { localStorage.removeItem(PENDING_BILAN_KEY) } catch {}
     setRecap({ items, picked: items.map(i => i.key), state: items.length ? 'ask' : 'declined' })
     const nb = userTurns.length
     const suite = sceneThemeOf(scene)?.scenes[(sceneThemeOf(scene)?.scenes.findIndex(x => x.id === scene?.id) ?? -2) + 1]
@@ -1461,7 +1514,7 @@ function TutorInner({ onStuck }: { onStuck: (v: boolean) => void }) {
     setRecapNext(goTo)
     if (!isFr()) {
       await say([{ text: `Well done! You said ${nb} sentence${nb > 1 ? 's' : ''} in English.${good > 0 ? ` ${good > 1 ? `${good} of them were` : 'One was'} very good.` : ''}`, lang: 'en-GB' },
-        ...(items.length ? [{ text: `The most useful tip: say "${items[0].corrected}"`, lang: 'en-GB' as const }] : [])], { force: true })
+        ...(items.length ? [{ text: `The most useful tip: say "${items[0].point?.example || items[0].corrected}"`, lang: 'en-GB' as const }] : [])], { force: true })
       await say([items.length
         ? guide('Je te propose de réentraîner ces phrases plus tard. Pour les garder, touche le pouce en haut. Sinon, le pouce en bas.', 'Do you want to practise these sentences again later? Thumbs up for yes. Thumbs down for no.')
         : { text: goTo, lang: 'fr-FR' }], { force: true })
@@ -1469,7 +1522,9 @@ function TutorInner({ onStuck }: { onStuck: (v: boolean) => void }) {
     }
     await say([
       { text: `Bravo ! Tu as parlé anglais avec ${whoName} : ${nb} phrase${nb > 1 ? 's' : ''}.${good > 0 ? ` ${good > 1 ? `${good} phrases étaient` : 'Une phrase était'} très bien.` : ''}`, lang: 'fr-FR' },
-      ...(items.length ? [{ text: 'Le conseil le plus utile : on dit', lang: 'fr-FR' as const }, { text: items[0].corrected, lang: 'en-GB' as const }, { text: `Je te propose de réentraîner ${items.length > 1 ? `${items.length} phrases` : 'cette phrase'}. Pour ${items.length > 1 ? 'les' : 'la'} garder, touche le pouce en haut. Sinon, le pouce en bas.`, lang: 'fr-FR' as const }]
+      ...(items.length ? [{ text: 'Le conseil le plus utile : on dit', lang: 'fr-FR' as const }, { text: items[0].point?.example || items[0].corrected, lang: 'en-GB' as const }, { text: items[0].point
+          ? `Je te propose de retravailler ${items.length > 1 ? `${items.length} points` : 'ce point'}, avec de nouvelles phrases. Pour ${items.length > 1 ? 'les' : 'le'} garder, touche le pouce en haut. Sinon, le pouce en bas.`
+          : `Je te propose de réentraîner ${items.length > 1 ? `${items.length} phrases` : 'cette phrase'}. Pour ${items.length > 1 ? 'les' : 'la'} garder, touche le pouce en haut. Sinon, le pouce en bas.`, lang: 'fr-FR' as const }]
         : [{ text: goTo, lang: 'fr-FR' as const }]),
     ], { force: true })
   }
@@ -1480,7 +1535,7 @@ function TutorInner({ onStuck }: { onStuck: (v: boolean) => void }) {
     if (!chosen.length) { setRecap({ ...recap, state: 'declined' }); return }
     setRecap({ ...recap, state: 'saving' })
     try {
-      await callTutor({ action: 'review', items: chosen })
+      await callTutor({ action: 'review', items: chosen.map(i => ({ ...i, point: !!i.point, example: i.point?.example })) })
       setRecap(r => r && { ...r, state: 'saved' })
       say([{ text: 'C\'est noté ! Tu les retrouveras dans tes révisions.', lang: 'fr-FR' }, { text: view === 'drill' ? 'Pour avoir une conversation avec Dodo, touche le bouton bleu.' : recapNext, lang: 'fr-FR' }], { force: true })
     } catch {
@@ -1501,11 +1556,19 @@ function TutorInner({ onStuck }: { onStuck: (v: boolean) => void }) {
             <input type="checkbox" checked={recap.picked.includes(i.key)} onChange={() => togglePick(i.key)}
               className="w-6 h-6 accent-primary-700 shrink-0" aria-label={`Garder ${i.corrected}`} />
           )}
-          <div className="flex-1 min-w-0">
-            <div className="font-semibold text-gray-900">{i.corrected}</div>
-            {i.fr && <div className="text-xs text-muted italic">🇫🇷 {i.fr}</div>}
-          </div>
-          <button onClick={() => { silence(); say([{ text: i.corrected, lang: 'en-GB' }], { force: true }) }}
+          {i.point ? (
+            <div className="flex-1 min-w-0">
+              <div className="text-xs font-bold text-primary-700">📌 {i.rule}{i.point.times > 1 ? ` · ${i.point.times} fois` : ''}</div>
+              <div className="font-semibold text-gray-900">{i.point.wrong && <><span className="line-through text-gray-400">{i.point.wrong}</span> → </>}{i.point.right}</div>
+              {i.reason && <div className="text-xs text-muted">{i.reason}</div>}
+            </div>
+          ) : (
+            <div className="flex-1 min-w-0">
+              <div className="font-semibold text-gray-900">{i.corrected}</div>
+              {i.fr && <div className="text-xs text-muted italic">🇫🇷 {i.fr}</div>}
+            </div>
+          )}
+          <button onClick={() => { silence(); say(i.point ? [{ text: i.point.example || i.point.right, lang: 'en-GB' }] : [{ text: i.corrected, lang: 'en-GB' }], { force: true }) }}
             className="w-10 h-10 shrink-0 rounded-full bg-primary-50 text-lg" aria-label="Écouter">🔊</button>
         </div>
       ))}
@@ -1667,6 +1730,8 @@ function TutorInner({ onStuck }: { onStuck: (v: boolean) => void }) {
           <button data-tour="h-guide" onClick={() => { unlockSpeech(); runTour(HOME_TOUR, tk(HOME_TOUR_KEY)) }}
             className="w-12 h-12 shrink-0 rounded-full bg-primary-700 text-white text-xl shadow-soft animate-breath" aria-label="Écouter le guide">🔊</button>
         </div>
+
+        {recap && recap.state !== 'declined' && recapPanel('Ton dernier appel, à retravailler :')}
 
         <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
           {FREE_SCENES.map((s, i) => (
@@ -2075,7 +2140,7 @@ function TutorInner({ onStuck }: { onStuck: (v: boolean) => void }) {
               <div className="flex gap-4">
                 <button onClick={() => { setLeaveAsk(null); finishChat(true) }}
                   className="w-28 h-28 rounded-3xl bg-accent-500 text-white shadow-lg flex flex-col items-center justify-center gap-1" aria-label="Oui, faire le bilan"><span className="text-5xl">👍</span><span className="text-sm font-bold">Bilan</span></button>
-                <button onClick={() => { const p = leaveAsk.proceed; setLeaveAsk(null); p() }}
+                <button onClick={() => { const p = leaveAsk.proceed; setLeaveAsk(null); try { localStorage.removeItem(PENDING_BILAN_KEY) } catch {} ; p() }}
                   className="w-28 h-28 rounded-3xl bg-white text-primary-900 shadow-lg flex flex-col items-center justify-center gap-1" aria-label="Non, partir quand même"><span className="text-5xl">🚪</span><span className="text-sm font-bold">Partir</span></button>
               </div>
             </div>
@@ -2112,7 +2177,7 @@ function TutorInner({ onStuck }: { onStuck: (v: boolean) => void }) {
           </span>
           {offerBilan && (
             <div className="absolute inset-x-3 bottom-3 z-20 flex gap-3">
-              <button onClick={() => { setOfferBilan(false); silence(); const id = convIdRef.current; say([{ text: 'See you soon!', lang: 'en-GB' }], { force: true }).then(() => { if (id === convIdRef.current && scene) openPartnerPick(scene) }) }}
+              <button onClick={() => { setOfferBilan(false); silence(); try { localStorage.removeItem(PENDING_BILAN_KEY) } catch {} ; const id = convIdRef.current; say([{ text: 'See you soon!', lang: 'en-GB' }], { force: true }).then(() => { if (id === convIdRef.current && scene) openPartnerPick(scene) }) }}
                 className="flex-1 py-4 rounded-2xl bg-white/95 shadow font-semibold flex flex-col items-center" aria-label="Non merci, au revoir"><span className="text-3xl">👎</span><span className="text-xs">{isFr() || reader === 'oral' ? 'Non merci' : 'No thanks'}</span></button>
               <button onClick={() => finishChat(true)}
                 className="flex-[2] py-4 rounded-2xl bg-emerald-500 text-white shadow font-bold flex flex-col items-center" aria-label="Oui, mon bilan"><span className="text-3xl">👍</span><span className="text-xs">{isFr() || reader === 'oral' ? 'Oui, mon bilan' : 'Yes please'}</span></button>
