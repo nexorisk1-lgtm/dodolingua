@@ -15,9 +15,10 @@ import { useEffect, useRef, useState } from 'react'
 interface Rect { x: number; y: number; w: number; h: number }   // en % de l'image 720 x 1280
 interface FaceAnim { mouth: Rect; eyes: Rect }
 
-/** Zones animées par partenaire (seule Emma pour la 1re version). */
+/** Zones animées par partenaire (Emma, Daniel). */
 export const FACE_ANIM: Record<string, FaceAnim> = {
   emma: { mouth: { x: 25, y: 40, w: 48.889, h: 19.375 }, eyes: { x: 21.806, y: 27.188, w: 59.722, h: 11.25 } },
+  daniel: { mouth: { x: 30.833, y: 39.844, w: 38.889, h: 14.844 }, eyes: { x: 26.389, y: 28.516, w: 47.222, h: 8.594 } },
 }
 
 const BASE = `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/partners`
