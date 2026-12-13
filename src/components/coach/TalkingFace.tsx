@@ -141,12 +141,17 @@ export function TalkingFace({ id, name, bg, talking, onWordRef, mood = null, pos
   }, [anim, reduce])
 
   const showPose = !reduce && !!(pose && anim?.poses?.includes(pose) && ok[pose] && !talking)
+  const maskAt = (r: Rect) => {
+    const m = 'radial-gradient(ellipse 50% 50% at 50% 50%, #000 70%, transparent 100%)'
+    const pos = `${r.w >= 100 ? 0 : (r.x / (100 - r.w)) * 100}% ${r.h >= 100 ? 0 : (r.y / (100 - r.h)) * 100}%`
+    const size = `${r.w}% ${r.h}%`
+    return { WebkitMaskImage: m, maskImage: m, WebkitMaskSize: size, maskSize: size, WebkitMaskPosition: pos, maskPosition: pos, WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat' } as React.CSSProperties
+  }
   const layer = (r: Rect, src: string, show: boolean, fade = 0) => (
     // eslint-disable-next-line @next/next/no-img-element
-    <img src={src} alt="" aria-hidden draggable={false} className="absolute select-none pointer-events-none"
-      style={{ left: `${r.x}%`, top: `${r.y}%`, width: `${r.w}%`, height: `${r.h}%`, opacity: show ? 1 : 0, transition: fade && !reduce ? `opacity ${fade}ms ease` : undefined,
-        WebkitMaskImage: 'radial-gradient(ellipse 50% 50% at 50% 50%, #000 70%, transparent 100%)',
-        maskImage: 'radial-gradient(ellipse 50% 50% at 50% 50%, #000 70%, transparent 100%)' }} />
+    // v10.21 — calques = images ENTIÈRES (même cadrage que le portrait), montrées seulement dans la zone r (masque ovale fondu)
+    <img src={src} alt="" aria-hidden draggable={false} className="absolute inset-0 w-full h-full select-none pointer-events-none"
+      style={{ opacity: show ? 1 : 0, transition: fade && !reduce ? `opacity ${fade}ms ease` : undefined, ...maskAt(r) }} />
   )
 
   return (
