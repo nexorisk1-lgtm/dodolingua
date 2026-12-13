@@ -8,7 +8,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 
-const NAME_RE = /^[a-z]{2,12}(-(open|oh|blink|closed|smile|think))?\.jpg$/
+const NAME_RE = /^[a-z]{2,12}(-[a-z]{2,10})?\.jpg$/
 const MAX_BYTES = 1_000_000
 
 export async function POST(req: NextRequest) {
