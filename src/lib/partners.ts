@@ -35,7 +35,7 @@ export const PARTNERS: Partner[] = [
     persona: 'Emma, about 30, a nurse in London. Relaxed and warm; asks about daily life and builds on what the learner just said.',
     sayFr: 'Emma. Elle est infirmière à Londres. Elle est douce et aime parler de la vie de tous les jours.',
     openerEn: 'Hi, I\'m Emma. What would you like to talk about today?', openerFr: 'Salut, moi c\'est Emma. De quoi veux-tu parler aujourd\'hui ?' },
-  { id: 'daniel', name: 'Daniel', gender: 'm', voice: 'gb', rate: 0.9, bg: '#b6c9a2',
+  { id: 'daniel', name: 'Daniel', gender: 'm', voice: 'gb', rate: 0.9, bg: '#b8cda2',
     persona: 'Daniel, about 45, a librarian. Calm and patient; helps the learner develop an idea and gives time to think.',
     sayFr: 'Daniel. Il est bibliothécaire. Il est calme et patient.',
     openerEn: 'Hi, I\'m Daniel. What would you like to talk about today?', openerFr: 'Salut, moi c\'est Daniel. De quoi veux-tu parler aujourd\'hui ?' },
