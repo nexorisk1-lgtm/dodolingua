@@ -21,14 +21,17 @@ export const FACE_ANIM: Record<string, FaceAnim> = {
 }
 
 const BASE = `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/partners`
+/** Version du jeu d'images (à incrémenter à chaque nouvel envoi : portrait + calques ensemble) */
+const V = 'v1'
+const url = (id: string, k?: string) => `${BASE}/${id}${k ? `-${k}` : ''}.jpg?v=${V}`
 
-export function TalkingFace({ id, bg, talking, listening, wordTick }: {
-  id: string; bg: string
+export function TalkingFace({ id, name, bg, talking, listening, onWordRef }: {
+  id: string; name: string; bg: string
   /** le partenaire parle en ce moment (voix réellement en cours) */
   talking: boolean
   listening: boolean
-  /** change à chaque mot prononcé (si le navigateur le signale) */
-  wordTick: number
+  /** la page appelle onWordRef.current() à chaque mot prononcé (si le navigateur le signale) */
+  onWordRef: React.MutableRefObject<(() => void) | null>
 }) {
   const anim = FACE_ANIM[id]
   const boxRef = useRef<HTMLDivElement>(null)
@@ -38,6 +41,13 @@ export function TalkingFace({ id, bg, talking, listening, wordTick }: {
   const [ok, setOk] = useState({ open: false, oh: false, blink: false })
   const reduce = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
   const lastWord = useRef(0)
+  const wordsThisTurn = useRef(false)
+  const [broken, setBroken] = useState(false)
+  useEffect(() => { if (talking) wordsThisTurn.current = false }, [talking])
+  useEffect(() => {
+    onWordRef.current = () => { lastWord.current = Date.now(); wordsThisTurn.current = true }
+    return () => { onWordRef.current = null }
+  }, [onWordRef])
 
   // Cadrage : comme « object-cover » ancré en haut (téléphone), « contain » sur écran large
   useEffect(() => {
@@ -62,11 +72,9 @@ export function TalkingFace({ id, bg, talking, listening, wordTick }: {
     for (const k of ['open', 'oh', 'blink'] as const) {
       const im = new Image()
       im.onload = () => setOk(o => ({ ...o, [k]: true }))
-      im.src = `${BASE}/${id}-${k}.jpg`
+      im.src = url(id, k)
     }
   }, [id, anim])
-
-  useEffect(() => { lastWord.current = Date.now() }, [wordTick])
 
   // Bouche : rythme de syllabes pendant la parole ; fermée sinon
   useEffect(() => {
@@ -77,15 +85,15 @@ export function TalkingFace({ id, bg, talking, listening, wordTick }: {
       if (!alive) return
       // Repères de mots disponibles : on ne bouge que juste après un mot (sinon pause → bouche fermée)
       const sinceWord = Date.now() - lastWord.current
-      const words = wordTick > 0
+      const words = wordsThisTurn.current
       const r = Math.random()
-      if (words && sinceWord > 450) setMouth('rest')
+      if (words && sinceWord > 700) setMouth('rest')
       else setMouth(m => (m === 'rest' ? (r < 0.65 ? 'open' : 'oh') : r < 0.45 ? 'rest' : r < 0.8 ? 'open' : 'oh'))
       t = window.setTimeout(step, 95 + Math.random() * 70)
     }
     step()
     return () => { alive = false; window.clearTimeout(t); setMouth('rest') }
-  }, [anim, talking, reduce, wordTick > 0])
+  }, [anim, talking, reduce])
 
   // Clignement discret toutes les 3 à 6 s
   useEffect(() => {
@@ -99,21 +107,24 @@ export function TalkingFace({ id, bg, talking, listening, wordTick }: {
   const layer = (r: Rect, src: string, show: boolean) => (
     // eslint-disable-next-line @next/next/no-img-element
     <img src={src} alt="" aria-hidden draggable={false} className="absolute select-none pointer-events-none"
-      style={{ left: `${r.x}%`, top: `${r.y}%`, width: `${r.w}%`, height: `${r.h}%`, opacity: show ? 1 : 0 }} />
+      style={{ left: `${r.x}%`, top: `${r.y}%`, width: `${r.w}%`, height: `${r.h}%`, opacity: show ? 1 : 0,
+        WebkitMaskImage: 'radial-gradient(ellipse 50% 50% at 50% 50%, #000 70%, transparent 100%)',
+        maskImage: 'radial-gradient(ellipse 50% 50% at 50% 50%, #000 70%, transparent 100%)' }} />
   )
 
   return (
     <div ref={boxRef} className="absolute inset-0 overflow-hidden" style={{ background: bg }}>
       {size && (
-        <div className={`absolute ${listening ? 'animate-listen-tilt' : talking ? '' : 'animate-call-breathe'}`}
+        <div className={`absolute ${listening ? 'motion-safe:animate-listen-tilt' : 'motion-safe:animate-call-breathe'}`}
           style={{ width: size.w, height: size.h, left: size.left, top: size.top, transformOrigin: '50% 60%' }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={`${BASE}/${id}.jpg`} alt="" aria-hidden draggable={false} className="absolute inset-0 w-full h-full select-none" />
-          {anim && layer(anim.mouth, `${BASE}/${id}-open.jpg`, ok.open && mouth === 'open')}
-          {anim && layer(anim.mouth, `${BASE}/${id}-oh.jpg`, ok.oh && mouth === 'oh')}
-          {anim && layer(anim.eyes, `${BASE}/${id}-blink.jpg`, ok.blink && blink && !talking)}
+          <img src={url(id)} alt="" aria-hidden draggable={false} onError={() => setBroken(true)} className="absolute inset-0 w-full h-full select-none" />
+          {!broken && anim && layer(anim.mouth, url(id, 'open'), ok.open && mouth === 'open')}
+          {!broken && anim && layer(anim.mouth, url(id, 'oh'), ok.oh && mouth === 'oh')}
+          {!broken && anim && layer(anim.eyes, url(id, 'blink'), ok.blink && blink && !talking)}
         </div>
       )}
+      {broken && <div aria-hidden className="absolute inset-0 flex items-center justify-center text-white font-display font-bold text-8xl">{name[0]}</div>}
     </div>
   )
 }

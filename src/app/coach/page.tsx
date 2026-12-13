@@ -238,7 +238,7 @@ export default function TutorPage() {
   const [showHistory, setShowHistory] = useState(false)
   /** Le partenaire parle VRAIMENT (sa voix est en cours) : pilote la bouche animée */
   const [partnerTalking, setPartnerTalking] = useState(false)
-  const [wordTick, setWordTick] = useState(0)
+  const onWordRef = useRef<(() => void) | null>(null)
   /** Appel : « Tu veux un petit bilan ? » après avoir raccroché */
   const [offerBilan, setOfferBilan] = useState(false)
   const activePartnerRef = useRef<Partner | null>(null)
@@ -318,12 +318,12 @@ export default function TutorPage() {
             voice: pv?.voice || null,
             pitch: pv?.pitch,
             rate: opts.rate ?? (seg.lang === 'en-GB' ? (slow ? 0.75 : 1) * pRate : 1),
-            onstart: () => { started = true; if (pv && activePartnerRef.current) setPartnerTalking(true) },
-            onboundary: pv ? () => setWordTick(x => x + 1) : undefined,
-            onend: () => { if (pv) setPartnerTalking(false); if (n === attempt) finish() },
+            onstart: () => { started = true; if (pv && activePartnerRef.current && token === speakTokenRef.current) setPartnerTalking(true) },
+            onboundary: pv ? () => onWordRef.current?.() : undefined,
+            onend: () => { if (pv && token === speakTokenRef.current) setPartnerTalking(false); if (n === attempt) finish() },
           })
         }
-        const guard = window.setTimeout(() => { if (!ended) { ended = true; window.clearTimeout(heal); setPartnerTalking(false); next() } }, 4000 + seg.text.length * 110)
+        const guard = window.setTimeout(() => { if (!ended) { ended = true; window.clearTimeout(heal); if (token === speakTokenRef.current) setPartnerTalking(false); next() } }, 4000 + seg.text.length * 110)
         // v10.6 — Chrome (Mac) peut rester bloqué après une coupure : la voix ne démarre plus.
         // Si rien n'a commencé au bout de 2,5 s, on débloque la synthèse et on relance une fois.
         const heal = window.setTimeout(() => {
@@ -1656,7 +1656,7 @@ export default function TutorPage() {
       {/* Appel plein écran avec le partenaire */}
       {call && partner && (
         <div className="absolute inset-0 rounded-3xl overflow-hidden" style={{ background: partner.bg }}>
-          <TalkingFace key={partner.id} id={partner.id} bg={partner.bg} talking={partnerTalking} listening={status === 'listening'} wordTick={wordTick} />
+          <TalkingFace key={partner.id} id={partner.id} name={partner.name} bg={partner.bg} talking={partnerTalking} listening={status === 'listening'} onWordRef={onWordRef} />
           {status === 'listening' && <div className="absolute inset-0 rounded-3xl pointer-events-none" style={{ boxShadow: `inset 0 0 0 ${4 + level * 14}px rgba(59,130,246,.75)` }} />}
           <div className="absolute top-3 left-3 flex items-center gap-1.5 bg-black/35 text-white text-sm font-bold rounded-full px-3 py-1.5 backdrop-blur">
             {(() => { const F = FLAG[voiceMap[partner.id]?.kind || partner.voice]; return <F size={18} /> })()}{partner.name}
