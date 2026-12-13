@@ -17,7 +17,7 @@ interface Rect { x: number; y: number; w: number; h: number }   // en % de l'ima
  * expr  : expressions du visage (calques fondus sur le portrait), ex. sourire, regard pensif, rire…
  * poses : gestes avec les mains (images entières recalées), ex. salut, main sur la joue…
  */
-interface FaceAnim { mouth: Rect; eyes: Rect; expr?: Record<string, Rect>; poses?: string[] }
+interface FaceAnim { mouth: Rect; eyes: Rect; expr?: Record<string, Rect>; poses?: string[]; /** salut en vidéo (public/partners/<id>-wave.mp4) */ waveVideo?: boolean }
 export type Mood = string | null
 
 const FACE_D: Rect = { x: 20.139, y: 19.531, w: 59.722, h: 39.063 }   // visage entier de Daniel
@@ -30,7 +30,7 @@ export const FACE_ANIM: Record<string, FaceAnim> = {
   // v10.28 — Daniel 11 images : repos chaleureux (portrait), sourire de bienvenue, sourire en parlant, écoute inclinée
   daniel: { mouth: { x: 34.9, y: 38.2, w: 33, h: 11.9 }, eyes: { x: 17.1, y: 25.7, w: 68.6, h: 13.4 },
     expr: { smile: { x: 18.4, y: 12.9, w: 66, h: 44.5 }, think: { x: 18.4, y: 12.9, w: 66, h: 44.5 },
-      welcome: { x: 18.4, y: 12.9, w: 66, h: 44.5 }, talksmile: { x: 18.4, y: 12.9, w: 66, h: 44.5 } }, poses: ['wave', 'tilt'] },
+      welcome: { x: 18.4, y: 12.9, w: 66, h: 44.5 }, talksmile: { x: 18.4, y: 12.9, w: 66, h: 44.5 } }, poses: ['wave'], waveVideo: true },
   maya: { mouth: { x: 34.6, y: 46.8, w: 33, h: 11.9 }, eyes: { x: 16.8, y: 33.9, w: 68.6, h: 13.4 },
     expr: { smile: { x: 18.1, y: 21.5, w: 66, h: 44.5 }, think: { x: 18.1, y: 21.5, w: 66, h: 44.5 } }, poses: ['wave'] },
   alex: { mouth: { x: 33.8, y: 40.2, w: 33, h: 11.8 }, eyes: { x: 16, y: 26.5, w: 68.6, h: 13.4 },
@@ -60,6 +60,7 @@ export function preloadFace(id: string) {
   if (!anim || typeof window === 'undefined') return
   const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
   load(url(id))
+  if (anim.waveVideo && !reduce) fetch(`/partners/${id}-wave.mp4`).catch(() => {})
   for (const k of ['open', 'oh', 'blink', ...(!reduce && anim.poses?.includes('wave') ? ['wave'] : [])]) load(url(id, k))
   window.setTimeout(() => {
     for (const k of [...Object.keys(anim.expr || {}), ...(reduce ? [] : anim.poses || [])]) load(url(id, k))
@@ -79,7 +80,7 @@ export function TalkingFace({ id, name, bg, talking, onWordRef, mood = null, pos
   /** le partenaire parle en ce moment (voix réellement en cours) */
   talking: boolean
   /** la page appelle onWordRef.current() à chaque mot prononcé (si le navigateur le signale) */
-  onWordRef: React.MutableRefObject<(() => void) | null>
+  onWordRef: React.MutableRefObject<((word?: string) => void) | null>
 }) {
   const anim = FACE_ANIM[id]
   const boxRef = useRef<HTMLDivElement>(null)
@@ -92,9 +93,52 @@ export function TalkingFace({ id, name, bg, talking, onWordRef, mood = null, pos
   const lastWord = useRef(0)
   const wordsThisTurn = useRef(false)
   const [broken, setBroken] = useState(false)
+  const [vid, setVid] = useState({ key: 0, active: false, shown: false })
+  const [vidFail, setVidFail] = useState(false)
+  useEffect(() => {
+    if (pose === 'wave' && anim?.waveVideo && !reduce && !vidFail) setVid(v => ({ key: v.key + 1, active: true, shown: false }))
+  }, [pose, anim, reduce, vidFail])
+  // Si la vidéo ne démarre pas vite (lecture bloquée, réseau lent) : on repasse à l'image du salut
+  useEffect(() => {
+    if (!vid.active || vid.shown) return
+    const t = window.setTimeout(() => { setVidFail(true); setVid(v => ({ ...v, active: false })) }, 900)
+    return () => window.clearTimeout(t)
+  }, [vid.active, vid.shown, vid.key])
+  // v10.29 — bouche calée sur le mot prononcé (repères de la voix) : voyelles ouvertes, o/u arrondis, M/B/P fermés
+  const visemeUntil = useRef(0)
+  const visemeTimers = useRef<number[]>([])
+  const playWord = (word: string) => {
+    if (reduce) return
+    visemeTimers.current.forEach(t => window.clearTimeout(t)); visemeTimers.current = []
+    const w = word.toLowerCase().replace(/[^a-z']/g, '')
+    if (!w) return
+    const per = 62   // ms par lettre (voix du téléphone, débit normal)
+    const seq: { at: number; m: 'rest' | 'open' | 'oh' }[] = []
+    let i = 0
+    while (i < w.length) {
+      const c = w[i]
+      if ('mbp'.includes(c)) { seq.push({ at: i * per, m: 'rest' }); i++; continue }
+      if ('aeiouy'.includes(c)) {
+        let j = i; while (j < w.length && 'aeiouy'.includes(w[j])) j++
+        const g = w.slice(i, j)
+        seq.push({ at: i * per, m: /^(o|oo|ou|u|ow|oa)/.test(g) || (g === 'o') ? 'oh' : 'open' })
+        i = j; continue
+      }
+      if (c === 'w' || c === 'q') seq.push({ at: i * per, m: 'oh' })
+      i++
+    }
+    if (!seq.length) seq.push({ at: 0, m: 'open' })
+    const end = Math.max(w.length * per, 160)
+    seq.push({ at: end, m: 'rest' })
+    visemeUntil.current = Date.now() + end + 250
+    for (const s of seq) visemeTimers.current.push(window.setTimeout(() => setMouth(s.m), s.at))
+  }
   useEffect(() => { if (talking) wordsThisTurn.current = false }, [talking])
   useEffect(() => {
-    onWordRef.current = () => { lastWord.current = Date.now(); wordsThisTurn.current = true }
+    onWordRef.current = (word?: string) => {
+      lastWord.current = Date.now(); wordsThisTurn.current = true
+      if (word) playWord(word)
+    }
     return () => { onWordRef.current = null }
   }, [onWordRef])
 
@@ -140,12 +184,14 @@ export function TalkingFace({ id, name, bg, talking, onWordRef, mood = null, pos
       const sinceWord = Date.now() - lastWord.current
       const words = wordsThisTurn.current
       const r = Math.random()
-      if (words && sinceWord > 700) setMouth('rest')
+      if (Date.now() < visemeUntil.current) { /* le mot en cours pilote la bouche */ }
+      else if (visemeUntil.current && words) setMouth('rest')   // repères de mots disponibles : silence = bouche fermée
+      else if (words && sinceWord > 700) setMouth('rest')
       else setMouth(m => (m === 'rest' ? (r < 0.65 ? 'open' : 'oh') : r < 0.45 ? 'rest' : r < 0.8 ? 'open' : 'oh'))
       t = window.setTimeout(step, 95 + Math.random() * 70)
     }
     step()
-    return () => { alive = false; window.clearTimeout(t); setMouth('rest') }
+    return () => { alive = false; window.clearTimeout(t); visemeTimers.current.forEach(x => window.clearTimeout(x)); visemeTimers.current = []; visemeUntil.current = 0; setMouth('rest') }
   }, [anim, talking, reduce])
 
   // Petit hochement de tête (sans recréer les images)
@@ -164,6 +210,8 @@ export function TalkingFace({ id, name, bg, talking, onWordRef, mood = null, pos
   }, [anim, reduce])
 
   const showPose = !reduce && !!(pose && anim?.poses?.includes(pose) && ok[pose] && !talking)
+  // Salut en vidéo (si disponible) : lancé quand la pose « wave » est demandée, joué une fois jusqu'au bout
+  const useWaveVideo = !!anim?.waveVideo && !reduce && !vidFail
   // Sourire en parlant : visage souriant bouche fermée / bouche ouverte, à la place des bouches neutres
   const warmTalk = !!(talking && warm && anim?.expr?.talksmile && ok.talksmile && ok.smile)
   const maskAt = (r: Rect) => {
@@ -202,11 +250,19 @@ export function TalkingFace({ id, name, bg, talking, onWordRef, mood = null, pos
           ))}
           {!broken && anim && layer(anim.eyes, url(id, 'blink'), !!ok.blink && blink && !talking && !showPose && !(mood && anim.expr?.[mood] && ok[mood]))}
           {/* Gestes : image entière (même cadrage), fondu court ; jamais pendant la parole */}
-          {!broken && !reduce && anim?.poses?.filter(k => ok[k]).map(k => (
+          {!broken && !reduce && anim?.poses?.filter(k => ok[k] && !(k === 'wave' && useWaveVideo)).map(k => (
             // eslint-disable-next-line @next/next/no-img-element
             <img key={k} src={url(id, k)} alt="" aria-hidden draggable={false} className="absolute inset-0 w-full h-full select-none pointer-events-none"
               style={{ opacity: ok[k] && pose === k && !talking ? 1 : 0, transition: reduce ? undefined : `opacity ${k === 'tilt' ? 260 : 180}ms ease` }} />
           ))}
+          {!broken && useWaveVideo && vid.active && (
+            <video key={vid.key} src={`/partners/${id}-wave.mp4`} muted playsInline autoPlay preload="auto" aria-hidden
+              className="absolute inset-0 w-full h-full select-none pointer-events-none"
+              style={{ opacity: vid.shown && !talking ? 1 : 0 }}
+              onPlaying={() => setVid(v => ({ ...v, shown: true }))}
+              onEnded={() => setVid(v => ({ ...v, active: false, shown: false }))}
+              onError={() => { setVidFail(true); setVid(v => ({ ...v, active: false })) }} />
+          )}
           </div>
           </div>
         </div>

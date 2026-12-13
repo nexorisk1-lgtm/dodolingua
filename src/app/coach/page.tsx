@@ -280,7 +280,7 @@ function TutorInner({ onStuck }: { onStuck: (v: boolean) => void }) {
   const [showHistory, setShowHistory] = useState(false)
   /** Le partenaire parle VRAIMENT (sa voix est en cours) : pilote la bouche animée */
   const [partnerTalking, setPartnerTalking] = useState(false)
-  const onWordRef = useRef<(() => void) | null>(null)
+  const onWordRef = useRef<((word?: string) => void) | null>(null)
   /** Appel : « Tu veux un petit bilan ? » après avoir raccroché */
   const [offerBilan, setOfferBilan] = useState(false)
   const activePartnerRef = useRef<Partner | null>(null)
@@ -508,7 +508,17 @@ function TutorInner({ onStuck }: { onStuck: (v: boolean) => void }) {
             pitch: pv?.pitch,
             rate: opts.rate ?? (seg.lang === 'en-GB' ? (slow ? 0.75 : 1) * pRate : 1),
             onstart: () => { started = true; healFailsRef.current = 0; setVoiceStuck(false); if (pv && activePartnerRef.current && token === speakTokenRef.current) setPartnerTalking(true) },
-            onboundary: (() => { started = true; healFailsRef.current = 0; if (pv) onWordRef.current?.() }),
+            onboundary: ((e?: SpeechSynthesisEvent) => {
+              started = true; healFailsRef.current = 0
+              if (!pv) return
+              // v10.29 — on transmet le mot réellement prononcé : la bouche suit ses voyelles et ses M/B/P
+              let word: string | undefined
+              if (e && (e as any).name !== 'sentence' && typeof e.charIndex === 'number') {
+                const rest = seg.text.slice(e.charIndex)
+                word = (e.charLength ? rest.slice(0, e.charLength) : rest.split(/[\s,.!?;:]/)[0]) || undefined
+              }
+              onWordRef.current?.(word)
+            }),
             onend: () => { if (started) { healFailsRef.current = 0; setVoiceStuck(false) } if (pv && token === speakTokenRef.current) setPartnerTalking(false); if (n === attempt) finish() },
           })
         }
@@ -588,9 +598,7 @@ function TutorInner({ onStuck }: { onStuck: (v: boolean) => void }) {
     if (status === 'listening') {
       reactTokenRef.current++
       setMood(null); setPose(null)   // écoute : repos chaleureux, bouche au repos, clignements
-      // v10.28 — si l'élève parle un moment : légère inclinaison de la tête (écoute attentive)
-      const tl = window.setTimeout(() => setPose('tilt'), 3000)
-      return () => window.clearTimeout(tl)
+      return
     }
     if (status === 'speaking') { reactTokenRef.current++; setMood(null); setPose(null); return }
     // Fin de la réplique du partenaire : petite réaction adaptée, puis repos
