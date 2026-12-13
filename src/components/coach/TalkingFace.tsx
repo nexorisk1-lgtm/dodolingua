@@ -27,13 +27,14 @@ export const FACE_ANIM: Record<string, FaceAnim> = {
   // v10.21 — Emma refaite (ChatGPT, 7 images) : parole, clignement, sourire léger, regard pensif, salut
   emma: { mouth: { x: 33, y: 44, w: 38, h: 14 }, eyes: { x: 13, y: 30, w: 78, h: 13.5 },
     expr: { smile: { x: 16, y: 17, w: 70, h: 51 }, think: { x: 16, y: 17, w: 70, h: 51 } }, poses: ['wave'] },
-  // v10.20 — Daniel redessiné dans le même style qu'Emma ; seulement parole + clignement pour l'instant
-  daniel: { mouth: { x: 28, y: 37, w: 44, h: 15 }, eyes: { x: 20, y: 25, w: 60, h: 13 } },
+  // v10.22 — Daniel refait (ChatGPT, 7 images), même méthode qu'Emma
+  daniel: { mouth: { x: 34.9, y: 38.2, w: 33, h: 11.9 }, eyes: { x: 17.1, y: 25.7, w: 68.6, h: 13.4 },
+    expr: { smile: { x: 18.4, y: 12.9, w: 66, h: 44.5 }, think: { x: 18.4, y: 12.9, w: 66, h: 44.5 } }, poses: ['wave'] },
 }
 
 const BASE = `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/partners`
 /** Version du jeu d'images (à incrémenter à chaque nouvel envoi : portrait + calques ensemble) */
-const V = 'v4'
+const V = 'v5'
 const url = (id: string, k?: string) => `${BASE}/${id}${k ? `-${k}` : ''}.jpg?v=${V}`
 
 const loaded = new Map<string, Promise<boolean>>()
