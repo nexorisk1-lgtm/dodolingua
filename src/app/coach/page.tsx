@@ -298,6 +298,7 @@ function TutorInner({ onStuck }: { onStuck: (v: boolean) => void }) {
       const g = leaveGuardRef.current
       if (!a || !g || !g.need() || a.target === '_blank') return
       const href = a.getAttribute('href') || '/'
+      if (!href.startsWith('/') || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
       e.preventDefault(); e.stopPropagation()
       g.guard(() => router.push(href))
     }
@@ -739,6 +740,7 @@ function TutorInner({ onStuck }: { onStuck: (v: boolean) => void }) {
     activeVoiceRef.current = null
     setOfferBilan(false); setSceneDone(false)
     setCallFix(null); setLeaveAsk(null)
+    if (callFixTimerRef.current) { window.clearTimeout(callFixTimerRef.current); callFixTimerRef.current = null }
     convIdRef.current++
     tourTokenRef.current++
     afterTourRef.current = null
@@ -1096,6 +1098,20 @@ function TutorInner({ onStuck }: { onStuck: (v: boolean) => void }) {
       if (convId !== convIdRef.current) return
       if (latRef.current && !latRef.current.reply) latRef.current.reply = Date.now()
       autoPausedRef.current = false; setAutoPaused(false); autoMissRef.current = 0
+      // v10.30 — appel avec un partenaire : il corrige gentiment la phrase (une seule, la plus utile), comme un ami
+      let fixSeg: Seg[] = []
+      if (activePartnerRef.current) {
+        for (let i = 0; i < 12 && turnsRef.current.find(x => x.id === userTurn.id)?.fb?.state === 'checking'; i++) await new Promise(r => setTimeout(r, 150))
+        if (convId !== convIdRef.current) return
+        const fb = turnsRef.current.find(x => x.id === userTurn.id)?.fb
+        const d = fb?.state === 'ready' ? fb.data : undefined
+        if (d && !d.ok && !d.tip && d.betterEn && d.betterEn.trim().toLowerCase() !== d.original.trim().toLowerCase()) {
+          if (callFixTimerRef.current) window.clearTimeout(callFixTimerRef.current)
+          setCallFix({ wrong: d.original, right: d.betterEn })
+          callFixTimerRef.current = window.setTimeout(() => setCallFix(null), 4500)
+          fixSeg = [{ text: `Oh, you mean: ${d.betterEn}`, lang: 'en-GB', mood: 'friendly' }]
+        }
+      }
       const t: Turn = { id: newId(), role: 'model', en: data.replyEn, fr: data.replyFr, mood: data.mood, showFr: isFr() && reader !== 'oral' }
       setTurns(prev => [...prev, t])
       sendingRef.current = false
@@ -1115,20 +1131,6 @@ function TutorInner({ onStuck }: { onStuck: (v: boolean) => void }) {
       }
       // Une correction est en train d'être lue : on ne la coupe pas ; elle relira la question ensuite
       if (correctionBusyRef.current) return
-      // v10.30 — appel avec un partenaire : il corrige gentiment la phrase (une seule, la plus utile), comme un ami
-      let fixSeg: Seg[] = []
-      if (activePartnerRef.current) {
-        for (let i = 0; i < 12 && turnsRef.current.find(x => x.id === userTurn.id)?.fb?.state === 'checking'; i++) await new Promise(r => setTimeout(r, 150))
-        if (convId !== convIdRef.current) return
-        const fb = turnsRef.current.find(x => x.id === userTurn.id)?.fb
-        const d = fb?.state === 'ready' ? fb.data : undefined
-        if (d && !d.ok && !d.tip && d.betterEn && d.betterEn.trim().toLowerCase() !== d.original.trim().toLowerCase()) {
-          if (callFixTimerRef.current) window.clearTimeout(callFixTimerRef.current)
-          setCallFix({ wrong: d.original, right: d.betterEn })
-          callFixTimerRef.current = window.setTimeout(() => setCallFix(null), 4500)
-          fixSeg = [{ text: `Oh, you mean: ${d.betterEn}`, lang: 'en-GB', mood: 'friendly' }]
-        }
-      }
       const done = await say([...fixSeg, { text: t.en, lang: 'en-GB', mood: data.mood }, ...(isFr() && (reader === 'oral' || activePartnerRef.current) && t.fr ? [{ text: t.fr, lang: 'fr-FR' as const }] : [])])
       if (done && reader === 'oral' && !activePartnerRef.current) {
         const mine = turnsRef.current.find(x => x.id === userTurn.id)
@@ -2001,7 +2003,7 @@ function TutorInner({ onStuck }: { onStuck: (v: boolean) => void }) {
   autoArmRef.current = () => {
     if (!handsFreeRef.current || !activePartnerRef.current || view !== 'chat' || autoPausedRef.current) return
     if (micRef.current || sendingRef.current || drillRecRef.current || correctionBusyRef.current) return
-    if (heardCheck || offerBilan || recap || keyboard || micHelp || tourStep !== null || showHistory) return
+    if (heardCheck || offerBilan || recap || leaveAsk || keyboard || micHelp || tourStep !== null || showHistory) return
     if (endedRef.current === convIdRef.current || document.visibilityState !== 'visible') return
     const last = turnsRef.current[turnsRef.current.length - 1]
     if (!last || last.role !== 'model') return
