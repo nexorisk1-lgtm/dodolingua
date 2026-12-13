@@ -360,10 +360,10 @@ function TutorInner({ onStuck }: { onStuck: (v: boolean) => void }) {
         }
         const guard = window.setTimeout(() => { if (!ended) {
           // Délai largement dépassé, aucun signe de vie et la voix se dit « en train de parler » :
-          // c'est le blocage de Chrome (aucun son). Deux fois de suite → alerte.
+          // c'est le blocage de Chrome (aucun son) → alerte.
           if (!started && window.speechSynthesis.speaking) {
-            healFailsRef.current++
-            if (healFailsRef.current >= 2) setVoiceStuck(true)
+            healFailsRef.current = 2
+            setVoiceStuck(true)
             try { window.speechSynthesis.cancel() } catch {}
           }
           ended = true; window.clearTimeout(heal); if (token === speakTokenRef.current) setPartnerTalking(false); next() } }, 4000 + seg.text.length * 110)
