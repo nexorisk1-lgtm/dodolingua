@@ -23,7 +23,7 @@ export const SCENE_CONTENT: Record<string, DrillItem[]> = {
     p('What\'s your name?', 'Comment tu t\'appelles ?'),
     p('Nice to meet you.', 'Enchanté.'),
     p('How are you?', 'Comment ça va ?'),
-    p('I\'m from France.', 'Je viens de France.'),
+    p('I\'m fine, thanks. And you?', 'Ça va bien, merci. Et toi ?'),
   ],
   famille: [
     w('Mother', 'Mère'), w('Father', 'Père'), w('Brother', 'Frère'), w('Sister', 'Sœur'),

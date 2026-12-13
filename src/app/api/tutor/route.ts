@@ -15,11 +15,20 @@ import { askGroq, type GroqMessage } from '@/lib/groq'
 import { askGemini } from '@/lib/gemini'
 import { buildTutorPrompt, cleanLine, getScene, parseJsonLoose, type TutorAction } from '@/lib/tutor'
 import { getPartner } from '@/lib/partners'
+import { SCENE_CONTENT } from '@/lib/tutor-content'
 
 const DAILY_LIMIT = 300
 const ACTIONS: TutorAction[] = ['start', 'reply', 'help', 'feedback', 'phrases', 'review']
 
-async function ask(messagesIn: GroqMessage[], systemPrompt: string, temperature: number) {
+/** Récupère la réplique d'un JSON cassé ; '' si rien d'utilisable (on n'invente rien). */
+function salvageReply(s: string): string {
+  const m = s.match(/"replyEn"\s*:\s*"((?:[^"\\]|\\.)*)/)
+  if (m) return m[1].replace(/\\"/g, '"')
+  if (/[{}]|"\w+"\s*:/.test(s)) return ''
+  return s.trim()
+}
+
+async function ask(messagesIn: GroqMessage[], systemPrompt: string, temperature: number, action: TutorAction) {
   // Gemini exige que le premier message vienne de l'élève
   const messages = messagesIn[0]?.role === 'model'
     ? [{ role: 'user' as const, text: '(start)' }, ...messagesIn]
@@ -28,6 +37,15 @@ async function ask(messagesIn: GroqMessage[], systemPrompt: string, temperature:
     const raw = await askGroq(messages, { systemPrompt, temperature, maxOutputTokens: 400, json: true })
     const parsed = parseJsonLoose(raw)
     if (parsed) return { parsed, provider: 'groq' }
+    // 2e essai sans le mode JSON strict, avec un rappel du format
+    const raw2 = await askGroq(messages, { systemPrompt: `${systemPrompt}\nReply with the JSON object ONLY.`, temperature: 0.3, maxOutputTokens: 400 })
+    const parsed2 = parseJsonLoose(raw2)
+    if (parsed2) return { parsed: parsed2, provider: 'groq' }
+    // Dernier filet (conversation seulement) : on récupère la réplique plutôt qu'une panne
+    if (action === 'start' || action === 'reply') {
+      const plain = cleanLine(salvageReply(raw) || salvageReply(raw2 || ''), 300)
+      if (plain) return { parsed: { replyEn: plain, replyFr: '', intent: 'continue' }, provider: 'groq-text' }
+    }
     throw new Error('JSON invalide (groq)')
   } catch (eGroq: any) {
     console.error('[tutor] groq fail:', eGroq?.message?.slice(0, 300))
@@ -122,7 +140,8 @@ export async function POST(req: NextRequest) {
 
   const learned: string[] = (Array.isArray(body.learned) ? body.learned : [])
     .map((x: unknown) => cleanLine(x, 120)).filter(Boolean).slice(0, 8)
-  const systemPrompt = buildTutorPrompt({ action, scene, cefr, name, learned, partner })
+  const systemPrompt = buildTutorPrompt({ action, scene, cefr, name, learned, partner,
+    prepared: (SCENE_CONTENT[scene.id] || []).filter(x => x.kind === 'phrase').map(x => x.en.replace(/\bSam\b/g, name)) })
 
   // Messages envoyés au modèle selon l'action
   let messages: GroqMessage[]
@@ -146,7 +165,7 @@ export async function POST(req: NextRequest) {
 
   let result: { parsed: any; provider: string }
   try {
-    result = await ask(messages, systemPrompt, action === 'feedback' ? 0.2 : 0.7)
+    result = await ask(messages, systemPrompt, action === 'feedback' ? 0.2 : 0.7, action)
   } catch (e: any) {
     console.error('[tutor] all providers failed:', e?.message)
     return NextResponse.json({ error: 'Dodo n\'arrive pas à répondre. Réessaie dans un instant.' }, { status: 503 })

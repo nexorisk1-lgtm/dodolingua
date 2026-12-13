@@ -129,7 +129,7 @@ const HOME_TOUR_KEY = 'dodo_home_tour_v2'
 /** Aide aux devoirs : niveau scolaire (retenu jusqu'à la rentrée suivante, le 1er septembre). */
 type SchoolLevel = 'primaire' | 'college' | 'lycee' | 'universite'
 const LEVELS: { id: SchoolLevel; emoji: string; label: string; say: string }[] = [
-  { id: 'primaire', emoji: '🧒', label: 'École primaire', say: 'École primaire : du CP au CM2.' },
+  { id: 'primaire', emoji: '🧒', label: 'École primaire', say: 'École primaire : du cé pé au cé emme deux.' },
   { id: 'college', emoji: '🎒', label: 'Collège', say: 'Collège : de la sixième à la troisième.' },
   { id: 'lycee', emoji: '📝', label: 'Lycée', say: 'Lycée : seconde, première et terminale.' },
   { id: 'universite', emoji: '🎓', label: 'Université', say: 'Université ou études supérieures.' },
@@ -271,6 +271,8 @@ export default function TutorPage() {
   const speakTokenRef = useRef(0)
   const firstSayRef = useRef(true)
   const bilanBusyRef = useRef(false)
+  const endedRef = useRef<number | null>(null)
+  const [sceneDone, setSceneDone] = useState(false)
   const prevTopicRef = useRef('')
   const correctionBusyRef = useRef(false)
   const replayedRef = useRef<Set<string>>(new Set())
@@ -417,7 +419,7 @@ export default function TutorPage() {
   function leaveScreen() {
     silence(); stopAllRecording(); setHeardCheck(null)
     activeVoiceRef.current = null
-    setOfferBilan(false)
+    setOfferBilan(false); setSceneDone(false)
     convIdRef.current++
     tourTokenRef.current++
     afterTourRef.current = null
@@ -757,6 +759,19 @@ export default function TutorPage() {
       setTurns(prev => [...prev, t])
       sendingRef.current = false
       setStatus(s => (s === 'thinking' ? 'idle' : s))
+      if (data.intent === 'end') {
+        // Objectif de la scène atteint (une seule fois par conversation)
+        while (correctionBusyRef.current) await new Promise(r => setTimeout(r, 300))
+        if (convId !== convIdRef.current || endedRef.current === convId) return
+        endedRef.current = convId
+        const fin = await say([{ text: t.en, lang: 'en-GB' }, ...(isFr() && (reader === 'oral' || activePartnerRef.current) && t.fr ? [{ text: t.fr, lang: 'fr-FR' as const }] : [])])
+        if (!fin || convId !== convIdRef.current) return
+        if (activePartnerRef.current) { finishChat(); return }
+        setSceneDone(true)
+        await say([guide('Bravo, tu as réussi cette conversation ! Pour ton bilan, touche le drapeau, en haut à droite.', 'Well done, you did it! For your summary, tap the flag at the top.')], { force: true })
+        if (reader === 'oral' && convId === convIdRef.current) runTour(TOUR.filter(x => x.target === 'finish'), 'dodo_finish_hint')
+        return
+      }
       // Une correction est en train d'être lue : on ne la coupe pas ; elle relira la question ensuite
       if (correctionBusyRef.current) return
       const done = await say([{ text: t.en, lang: 'en-GB' }, ...(isFr() && (reader === 'oral' || activePartnerRef.current) && t.fr ? [{ text: t.fr, lang: 'fr-FR' as const }] : [])])
@@ -1614,8 +1629,8 @@ export default function TutorPage() {
         <button data-tour="voice" onClick={() => { if (voiceOn) silence(); setVoiceOn(v => !v) }}
           className={`w-12 h-12 rounded-full text-lg ${voiceOn ? 'bg-primary-700 text-white' : 'bg-white border border-rule'}`}
           aria-label={voiceOn ? 'Couper la voix' : 'Activer la voix'}>{voiceOn ? '🔊' : '🔇'}</button>
-        <button data-tour="finish" onClick={() => finishChat()}
-          className={`h-12 px-3 rounded-full text-white text-lg font-bold disabled:opacity-40 ${call ? 'bg-red-500' : 'bg-accent-500'}`} aria-label={call ? 'Raccrocher et voir le bilan' : 'Terminer la conversation'}>{call ? '📞' : '🏁'}</button>
+        <button data-tour="finish" onClick={() => finishChat(sceneDone)}
+          className={`h-12 px-3 rounded-full text-white text-lg font-bold disabled:opacity-40 ${call ? 'bg-red-500' : 'bg-accent-500'} ${sceneDone ? 'animate-pulse ring-4 ring-accent-300' : ''}`} aria-label={call ? 'Raccrocher et voir le bilan' : 'Terminer la conversation'}>{call ? '📞' : '🏁'}</button>
       </div>
 
       <div className={call ? 'relative flex-1 min-h-[180px]' : 'contents'}>
@@ -1726,6 +1741,7 @@ export default function TutorPage() {
         ))}
 
         {status === 'thinking' && !call && <div className="text-sm text-muted italic px-2">Dodo réfléchit…</div>}
+        {sceneDone && !call && !recap && <div className="rounded-2xl bg-accent-50 border-2 border-accent-500/50 p-3 text-center font-bold text-accent-700">🏁 Bravo ! Touche le drapeau pour ton bilan.</div>}
         {interim && <div className="max-w-[88%] ml-auto p-3 rounded-2xl bg-primary-100 text-primary-900 italic">{interim}</div>}
 
         {stuck && (

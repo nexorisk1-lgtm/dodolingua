@@ -70,9 +70,9 @@ const sc = (
 export const TUTOR_THEMES: TutorTheme[] = [
   { id: 'presenter', emoji: '👋', label: 'Se présenter', say: 'Se présenter. Dire qui tu es et parler de toi.', color: C.amber,
     desc: 'Dire bonjour, parler de ta famille, de ton travail, de tes loisirs, faire connaissance.', scenes: [
-    sc('bonjour', '🙋', 'Dire bonjour', 'Dire bonjour. Salue quelqu\'un et donne ton prénom.',
-      'You are a new acquaintance. Greetings, name, how are you, where are you from.',
-      'Je suis une nouvelle connaissance. Dis bonjour et donne ton prénom.', 'Hi! What\'s your name?', 'Salut ! Comment tu t\'appelles ?'),
+    sc('bonjour', '🙋', 'Dire bonjour', 'Dire bonjour. Salue quelqu\'un, donne ton prénom, et demande le sien.',
+      'GUIDED SCENE "Say hello". You are Dodo, meeting the learner for the first time. Speech acts to practise, in this order, ONE per turn: (1) the learner says hello and their name; (2) the learner asks YOUR name (if they did not, say: "Your turn! Ask me my name."); you answer "I\'m Dodo."; (3) "Nice to meet you" / "Nice to meet you too"; (4) you ask "How are you?" and wait; (5) the learner asks it back ("And you?" / "How are you?") — if they do not, say: "Your turn! Ask me how I am."; you answer "I\'m good, thanks!". Credit any act the learner does early and never repeat a question already answered. Stay inside these acts: do NOT ask about country, city or how long they have lived somewhere. When all acts are done, say a warm goodbye ("Lovely to meet you! Bye!") and set intent "end".',
+      'Je suis une nouvelle connaissance. Dis bonjour, donne ton prénom, et demande le mien.', 'Hi! What\'s your name?', 'Salut ! Comment tu t\'appelles ?'),
     sc('famille', '🫂', 'Parler de ma famille', 'Parler de ma famille. Parle d\'un proche, réel ou inventé.',
       'You are an acquaintance. The learner talks about one family member (real or invented): who, age, where they live, what they do.',
       'Je suis une connaissance. Parle-moi d\'un proche.', 'Who would you like to tell me about?', 'De qui veux-tu me parler ?'),
@@ -225,9 +225,11 @@ interface PromptCtx {
   learned?: string[]
   /** v10.8 — partenaire de conversation (Discuter / Surprends-moi) */
   partner?: Partner | null
+  /** Phrases préparées dans « M'aider d'abord » pour cette scène */
+  prepared?: string[]
 }
 
-export function buildTutorPrompt({ action, scene, cefr, name, learned, partner }: PromptCtx): string {
+export function buildTutorPrompt({ action, scene, cefr, name, learned, partner, prepared }: PromptCtx): string {
   const us = partner?.voice === 'us'
   const who = partner
     ? `You are ${partner.persona} You are a fictional AI conversation partner in the DodoLingua app, chatting with ${name}, a French speaker, like a friend on a video call. If asked, say honestly that you are an AI practice partner; never claim to be human. Keep your personality in every line.`
@@ -257,10 +259,11 @@ Your job: run the conversation or role-play.
       ? `This is the first line. You are ALREADY inside the situation, in your role. Do NOT ask "How can I help you?" or what the learner wants to learn. Open with what this person would naturally say FIRST in real life, before the learner has said anything (for example a waiter: "Good evening, are you ready to order?"; a passer-by: "Hello, you look a bit lost. Can I help you?"). NEVER answer a question the learner has not asked yet. End with ONE question that makes the learner use the key phrases of this situation.`
       : `This is the first line: greet ${name} by name in one short sentence and ask the first question.`)
     : 'Do NOT greet again. React in a few words to what the learner really said (reuse one detail they gave), then ask ONE short question.'}
-- Maximum 2 short sentences. Exactly one question.
+- Maximum 2 short sentences. Exactly one question, EXCEPT when you invite the learner to ask you something ("Your turn! ...") or when you set intent "end" (then no question).
 - If the learner writes in French or seems lost, reply in very simple English and make the question easier.
 ${partner ? `- This is a friendly spoken call, NOT a lesson: never say that something was wrong and never explain grammar. If the learner made a small mistake but you understood, naturally reuse the correct form in your reply (learner: "Yesterday I go to London." -> you: "Oh, you went to London yesterday! What did you do there?").` : ''}
 - Increase difficulty slowly when the learner answers well.
+${prepared && prepared.length ? `- GUIDED PRACTICE: the learner has prepared these phrases for this scene: ${prepared.map(x => `"${x}"`).join(', ')}. Create natural chances for the LEARNER to say them (not you). Leave real turns where the learner asks YOU a question, and answer it about yourself in your role. At A1, stay inside these phrases and the scene's acts; do not drift to new topics.` : ''}
 - If the learner asks you a question back ("And you?", "What about you?"), answer it briefly in your role (invent simple, friendly details), then ask your next question.
 
 JSON format:
@@ -270,7 +273,7 @@ JSON format:
   if (action === 'help') {
     return `${base}
 
-The learner pressed "Help me answer". Read the LAST tutor line in the conversation and propose exactly 2 short, different answers the learner could say (adapted to their level and to the scene). Do not continue the scene yourself.
+The learner pressed "Help me answer". Read the LAST tutor line in the conversation and propose exactly 2 short, different answers the learner could say (adapted to their level and to the scene). If the tutor invited the learner to ask a question, propose that question. Prefer the prepared phrases the learner has not said yet. Do not continue the scene yourself.
 
 JSON format:
 {"suggestions": [{"en": "<answer 1>", "fr": "<French translation>"}, {"en": "<answer 2>", "fr": "<French translation>"}]}`
@@ -303,7 +306,7 @@ The sentence comes from speech recognition: IGNORE punctuation, commas, capital 
 If the sentence is already correct or only has those ignored issues, set "ok": true, keep "better" equal to the original and use explanation to say why it is good.
 Judge only words and grammar: NEVER comment on pronunciation (you only see text).
 NEVER correct the spelling of a name (person, town, country): speech recognition writes names approximately. In "original" and "betterEn", copy the name exactly as the learner wrote it; if the name is the only difference, set "ok": true.
-CONVERSATION SKILL: ONLY when the tutor plays a friend, a classmate or a new acquaintance (equals chatting) AND asked a personal question that can be asked back (name, how are you, where are you from, family, hobbies, weekend). NEVER in a service or official role (waiter, shop assistant, doctor, receptionist, interviewer, officer, colleague asking an opinion), and NEVER for orders, requests, opinions, choices or yes/no answers. In that case, if the learner answered correctly but did NOT ask anything back (and the tutor line had not already given that information, e.g. "Hi, I'm Dodo. What's your name?"), give a TIP: set "ok": false and "tip": true, start successFr with "Ta phrase est juste !", keep their sentence and add a short question back in "betterEn" (e.g. "My name is ${name}. What about you?", "I'm fine, thanks. And you?"), ruleFr "Poser la question à ton tour", and in explanationFr say simply that to keep the conversation going you ask the question back, e.g.: Pour que la conversation continue, pose la question à ton tour : "And you?". A real language mistake is still more important than this.
+${scene.id === 'bonjour' ? '' : `CONVERSATION SKILL: ONLY when the tutor plays a friend, a classmate or a new acquaintance (equals chatting) AND asked a personal question that can be asked back (name, how are you, where are you from, family, hobbies, weekend). NEVER in a service or official role (waiter, shop assistant, doctor, receptionist, interviewer, officer, colleague asking an opinion), and NEVER for orders, requests, opinions, choices or yes/no answers. In that case, if the learner answered correctly but did NOT ask anything back (and the tutor line had not already given that information, e.g. "Hi, I'm Dodo. What's your name?"), give a TIP: set "ok": false and "tip": true, start successFr with "Ta phrase est juste !", keep their sentence and add a short question back in "betterEn" (e.g. "My name is ${name}. What's your name?", "I'm fine, thanks. And you?"), ruleFr "Poser la question à ton tour", and in explanationFr say simply that to keep the conversation going you ask the question back, e.g.: Pour que la conversation continue, pose la question à ton tour : "And you?". A real language mistake is still more important than this.`}
 
 JSON format:
 {"ok": false, "tip": false, "successFr": "<what is good>", "original": "<original sentence>", "betterEn": "<corrected sentence>", "betterFr": "<French translation of betterEn>", "explanationFr": "<short French explanation>", "explanationEn": "<very simple English explanation>", "ruleFr": "<rule label>"}`

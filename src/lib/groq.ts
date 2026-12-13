@@ -40,7 +40,7 @@ export async function askGroq(messages: GroqMessage[], opts: GroqOptions = {}): 
     })
   }
 
-  async function tryModel(model: string): Promise<string> {
+  async function tryModel(model: string, json = !!opts.json): Promise<string> {
     const res = await fetch(GROQ_ENDPOINT, {
       method: 'POST',
       headers: {
@@ -59,11 +59,19 @@ export async function askGroq(messages: GroqMessage[], opts: GroqOptions = {}): 
         temperature: opts.temperature ?? 0.7,
         reasoning_effort: 'low',
         include_reasoning: false,
-        ...(opts.json ? { response_format: { type: 'json_object' } } : {}),
+        ...(json ? { response_format: { type: 'json_object' } } : {}),
       }),
     })
     if (!res.ok) {
       const txt = await res.text()
+      // v10.11 — Le mode JSON strict refuse parfois une réponse presque juste (« json_validate_failed »).
+      // On récupère ce que le modèle a écrit ; s'il n'y a rien d'utilisable, on réessaie sans le mode strict.
+      if (json && res.status === 400 && txt.includes('json_validate_failed')) {
+        let failed = ''
+        try { failed = JSON.parse(txt)?.error?.failed_generation || '' } catch {}
+        if (failed.includes('{') && failed.includes('}')) return failed
+        return await tryModel(model, false)
+      }
       throw new Error(`Groq ${model} ${res.status}: ${txt.slice(0, 200)}`)
     }
     const data = await res.json()
