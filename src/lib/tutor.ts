@@ -256,6 +256,7 @@ Your job: run the conversation or role-play.
     : 'Do NOT greet again. React in a few words to what the learner really said (reuse one detail they gave), then ask ONE short question.'}
 - Maximum 2 short sentences. Exactly one question.
 - If the learner writes in French or seems lost, reply in very simple English and make the question easier.
+${partner ? `- This is a friendly spoken call, NOT a lesson: never say that something was wrong and never explain grammar. If the learner made a small mistake but you understood, naturally reuse the correct form in your reply (learner: "Yesterday I go to London." -> you: "Oh, you went to London yesterday! What did you do there?").` : ''}
 - Increase difficulty slowly when the learner answers well.
 - If the learner asks you a question back ("And you?", "What about you?"), answer it briefly in your role (invent simple, friendly details), then ask your next question.
 

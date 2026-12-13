@@ -94,6 +94,7 @@ const TOUR: TourStep[] = [
   { target: 'other', title: 'Autre sujet', say: 'Le bouton avec les flèches croisées : Dodo choisit un autre sujet.' },
   { target: 'keyboard', title: 'Écrire', say: 'Si tu préfères écrire, touche le clavier.' },
   { target: 'lang', title: 'Langue', say: 'Le drapeau anglais : touche-le pour choisir tout en anglais, ou l\'aide en français.' },
+  { target: 'fix', title: 'Corrige-moi', say: 'Le crayon : pour entendre la bonne façon de dire ta dernière phrase.' },
   { target: 'history', title: 'La conversation écrite', say: 'La bulle blanche : touche-la pour lire tous les mots de l\'appel. Touche-la encore pour revoir le visage.' },
   { target: 'voice', title: 'Couper le son', say: 'Ici, tu coupes ou tu remets la voix de Dodo.' },
   { target: 'question', title: 'Comment utiliser cet écran', say: 'Le point d\'interrogation : touche-le quand tu veux, pour réécouter comment utiliser cet écran.' },
@@ -204,6 +205,8 @@ export default function TutorPage() {
     return () => window.speechSynthesis.removeEventListener('voiceschanged', on)
   }, [])
   const [showHistory, setShowHistory] = useState(false)
+  /** Appel : « Tu veux un petit bilan ? » après avoir raccroché */
+  const [offerBilan, setOfferBilan] = useState(false)
   const activePartnerRef = useRef<Partner | null>(null)
   const activeVoiceRef = useRef<PartnerVoice | null>(null)
   const partnerKey = () => `dodo_partner_${currentUserId() || 'anon'}`
@@ -237,6 +240,7 @@ export default function TutorPage() {
   turnsRef.current = turns
   const speakTokenRef = useRef(0)
   const firstSayRef = useRef(true)
+  const bilanBusyRef = useRef(false)
   const prevTopicRef = useRef('')
   const correctionBusyRef = useRef(false)
   const replayedRef = useRef<Set<string>>(new Set())
@@ -383,6 +387,7 @@ export default function TutorPage() {
   function leaveScreen() {
     silence(); stopAllRecording(); setHeardCheck(null)
     activeVoiceRef.current = null
+    setOfferBilan(false)
     convIdRef.current++
     tourTokenRef.current++
     afterTourRef.current = null
@@ -509,8 +514,8 @@ export default function TutorPage() {
   // ---------- Choix de la langue (Discuter / Surprends-moi) ----------
 
   const LANG_SAY: Record<ConvLang, string> = {
-    en: 'Tout en anglais : Dodo parle seulement anglais, sans traduction. C\'est pour ceux qui comprennent déjà un peu l\'anglais.',
-    fr: 'Anglais avec aide en français : tu parles anglais, et Dodo t\'explique en français. C\'est mieux pour commencer.',
+    en: 'Tout en anglais : toute la conversation est en anglais. Il n\'y a aucune traduction en français.',
+    fr: 'Anglais avec aide en français : chaque phrase en anglais est aussi dite en français, pour que tu comprennes mieux. C\'est mieux pour commencer.',
   }
 
   function openLangChoice(s: TutorScene, p: Partner | null = activePartnerRef.current) {
@@ -583,7 +588,7 @@ export default function TutorPage() {
         : await request!.then((data: any) => ({ id: newId(), role: 'model' as const, en: data.replyEn, fr: data.replyFr, showFr: isFr() && reader !== 'oral' }))
       if (!alive()) return
       setTurns([t])
-      await say([{ text: t.en, lang: 'en-GB' }, ...(isFr() && reader === 'oral' && t.fr ? [{ text: t.fr, lang: 'fr-FR' as const }] : [])])
+      await say([{ text: t.en, lang: 'en-GB' }, ...(isFr() && (reader === 'oral' || activePartnerRef.current) && t.fr ? [{ text: t.fr, lang: 'fr-FR' as const }] : [])])
       if (alive()) setStatus(st => (st === 'thinking' || st === 'speaking' ? 'idle' : st))
     } catch (e: any) {
       if (alive()) { fail(e.message, true); setStatus('idle') }
@@ -606,13 +611,13 @@ export default function TutorPage() {
 
   function startTour(full = false) {
     // Lecteur : l'essentiel (3 étapes + ❓) ; non-lecteur : tous les boutons
-    const essentials = ['mic', 'help', 'finish', 'question']
-    const all = reader === 'oral' ? TOUR.filter(t => t.target !== 'keyboard') : TOUR
     const pn = activePartnerRef.current?.name
+    const essentials = pn ? ['mic', 'help', 'fix', 'history', 'finish', 'question'] : ['mic', 'help', 'finish', 'question']
+    const all = (reader === 'oral' ? TOUR.filter(t => t.target !== 'keyboard') : TOUR).filter(t => t.target !== 'fix' || pn)
     const steps = (full || reader === 'oral' ? all.filter(t => reader !== 'oral' || t.target !== 'history') : TOUR.filter(t => essentials.includes(t.target)))
       .map(t => {
         if (!pn) return t
-        if (t.target === 'finish') return { ...t, say: 'Quand tu as fini, touche le bouton rouge avec le téléphone, tout en haut à droite. Tu raccroches, et Dodo te dit en français ce que tu as bien fait.' }
+        if (t.target === 'finish') return { ...t, say: `Quand tu as fini, touche le bouton rouge avec le téléphone, tout en haut à droite. ${pn} te demande si tu veux un petit bilan : pouce en haut pour oui, pouce en bas pour non.` }
         if (t.target === 'help') return { ...t, say: 'L\'ampoule : si tu ne sais pas quoi répondre, tu reçois une idée de réponse.' }
         return { ...t, say: t.say.replace(/Dodo/g, pn) }
       })
@@ -666,7 +671,7 @@ export default function TutorPage() {
     setHelp(null); setError(null)
     const prevModel = [...turnsRef.current].reverse().find(t => t.role === 'model')?.en || ''
     const convId = convIdRef.current
-    setHeardCheck(null)
+    setHeardCheck(null); setOfferBilan(false)
     const userTurn: Turn = { id: newId(), role: 'user', en: clean }
     const next = [...turnsRef.current, userTurn]
     setTurns(next)
@@ -681,8 +686,8 @@ export default function TutorPage() {
       setStatus(s => (s === 'thinking' ? 'idle' : s))
       // Une correction est en train d'être lue : on ne la coupe pas ; elle relira la question ensuite
       if (correctionBusyRef.current) return
-      const done = await say([{ text: t.en, lang: 'en-GB' }, ...(isFr() && reader === 'oral' && t.fr ? [{ text: t.fr, lang: 'fr-FR' as const }] : [])])
-      if (done && reader === 'oral') {
+      const done = await say([{ text: t.en, lang: 'en-GB' }, ...(isFr() && (reader === 'oral' || activePartnerRef.current) && t.fr ? [{ text: t.fr, lang: 'fr-FR' as const }] : [])])
+      if (done && reader === 'oral' && !activePartnerRef.current) {
         const mine = turnsRef.current.find(x => x.id === userTurn.id)
         const hasFix = mine?.fb?.state === 'ready' && mine.fb.data && !mine.fb.data.ok
         const isTip = !!mine?.fb?.data?.tip
@@ -709,7 +714,7 @@ export default function TutorPage() {
     const last = [...turnsRef.current].reverse().find(t => t.role === 'model')
     if (!last) return
     unlockSpeech(); silence()
-    if (!slowly) { say([{ text: last.en, lang: 'en-GB' }], { force: true }); return }
+    if (!slowly) { say([{ text: last.en, lang: 'en-GB' }, ...(isFr() && activePartnerRef.current && last.fr ? [{ text: last.fr, lang: 'fr-FR' as const }] : [])], { force: true }); return }
     say([{ text: last.en, lang: 'en-GB' }], { force: true, rate: 0.7 })
   }
 
@@ -719,7 +724,7 @@ export default function TutorPage() {
     setStuck(true)
     say(isFr()
       ? [{ text: 'Si tu es bloqué, tu peux dire :', lang: 'fr-FR' },
-        ...STUCK_PHRASES.flatMap(p => [{ text: p.en, lang: 'en-GB' as const }, ...(reader === 'oral' ? [{ text: p.fr, lang: 'fr-FR' as const }] : [])]),
+        ...STUCK_PHRASES.flatMap(p => [{ text: p.en, lang: 'en-GB' as const }, ...((reader === 'oral' || activePartnerRef.current) ? [{ text: p.fr, lang: 'fr-FR' as const }] : [])]),
         { text: 'Touche une phrase pour la réécouter, puis dis-la au micro.', lang: 'fr-FR' }]
       : [guide('Si tu es bloqué, tu peux dire :', 'If you are stuck, you can say:'), ...STUCK_PHRASES.map(p => ({ text: p.en, lang: 'en-GB' as const })),
         guide('Touche une phrase pour la réécouter, puis dis-la au micro.', 'Tap a sentence to hear it again, then say it.')], { force: true })
@@ -735,7 +740,7 @@ export default function TutorPage() {
       setHelp({ state: 'ready', items: data.suggestions })
       await say(isFr()
         ? [{ text: 'Tu peux dire par exemple :', lang: 'fr-FR' },
-          ...data.suggestions.flatMap((s: Phrase) => [{ text: s.en, lang: 'en-GB' as const }, ...(reader === 'oral' && s.fr ? [{ text: s.fr, lang: 'fr-FR' as const }] : [])]),
+          ...data.suggestions.flatMap((s: Phrase) => [{ text: s.en, lang: 'en-GB' as const }, ...((reader === 'oral' || activePartnerRef.current) && s.fr ? [{ text: s.fr, lang: 'fr-FR' as const }] : [])]),
           { text: 'Touche une phrase pour la réécouter, puis répète-la au micro.', lang: 'fr-FR' }]
         : [guide('Tu peux dire par exemple :', 'You could say:'), ...data.suggestions.map((s: Phrase) => ({ text: s.en, lang: 'en-GB' as const })),
           guide('Touche une phrase pour la réécouter, puis répète-la au micro.', 'Tap a sentence to hear it again, then say it.')])
@@ -767,7 +772,7 @@ export default function TutorPage() {
     if (done && current && currentIdx > idx && !replayedRef.current.has(current.id)) {
       replayedRef.current.add(current.id)
       await say([isFr() ? { text: 'Reprenons. Dodo te demandait :', lang: 'fr-FR' } : { text: 'Back to my question:', lang: 'en-GB' },
-        { text: current.en, lang: 'en-GB' }, ...(isFr() && reader === 'oral' && current.fr ? [{ text: current.fr, lang: 'fr-FR' as const }] : [])], { force: true })
+        { text: current.en, lang: 'en-GB' }, ...(isFr() && (reader === 'oral' || activePartnerRef.current) && current.fr ? [{ text: current.fr, lang: 'fr-FR' as const }] : [])], { force: true })
     }
     } finally { correctionBusyRef.current = false }
   }
@@ -909,8 +914,43 @@ export default function TutorPage() {
 
   // ---------- Bilan de fin + révisions ----------
 
-  async function finishChat() {
+  /** Appel : « Corrige-moi » — le partenaire redit la bonne phrase, dans sa voix, puis reprend sa question. */
+  async function correctMeCall() {
+    unlockSpeech(); silence(); setHeardCheck(null)
+    const list = turnsRef.current
+    const mine = [...list].reverse().find(t => t.role === 'user')
+    const current = [...list].reverse().find(t => t.role === 'model')
+    if (!mine) { say([guide('Dis d\'abord une phrase, puis touche le crayon.', 'Say something first, then tap the pencil.')], { force: true }); return }
+    if (mine.fb?.state === 'checking') { say([guide('Une seconde, je vérifie ta phrase.', 'One second, I\'m checking.')], { force: true }); return }
+    const d = mine.fb?.data
+    const segs: Seg[] = mine.fb?.state !== 'ready' || !d
+      ? [guide('Je n\'ai pas pu vérifier cette phrase.', 'Sorry, I couldn\'t check that one.')]
+      : d.ok
+        ? [{ text: 'That was perfect!', lang: 'en-GB' }]
+        : [{ text: d.tip ? 'Good! You could also say:' : 'You could say:', lang: 'en-GB' }, { text: d.betterEn, lang: 'en-GB' },
+          ...(isFr() && d.betterFr ? [{ text: d.betterFr, lang: 'fr-FR' as const }] : [])]
+    const done = await say(segs, { force: true })
+    if (done && current) await say([{ text: current.en, lang: 'en-GB' }, ...(isFr() && current.fr ? [{ text: current.fr, lang: 'fr-FR' as const }] : [])], { force: true })
+  }
+
+  async function finishChat(accepted = false) {
     silence(); stopAllRecording(); setHeardCheck(null)
+    // Appel avec un partenaire : on propose d'abord un petit bilan (facultatif)
+    if (activePartnerRef.current && !accepted && turnsRef.current.some(t => t.role === 'user')) {
+      convIdRef.current++; sendingRef.current = false; setStatus('idle')   // l'appel s'arrête : plus de réponse en route
+      setOfferBilan(true)
+      say([{ text: 'Thanks for the chat! Would you like a quick summary?', lang: 'en-GB' },
+        guide('Tu veux un petit bilan ? Pouce en haut pour oui, pouce en bas pour non.', 'Thumbs up for yes, thumbs down for no.')], { force: true })
+      return
+    }
+    if (accepted) {
+      if (bilanBusyRef.current) return
+      bilanBusyRef.current = true
+      try {
+        // On attend la fin de la vérification des phrases (au plus 8 s)
+        for (let i = 0; i < 16 && turnsRef.current.some(t => t.fb?.state === 'checking'); i++) await new Promise(r => setTimeout(r, 500))
+      } finally { bilanBusyRef.current = false }
+    }
     const userTurns = turnsRef.current.filter(t => t.role === 'user')
     const whoName = activePartnerRef.current?.name || 'Dodo'
     if (!userTurns.length) { say([{ text: `Dis d'abord une phrase à ${whoName}.`, lang: 'fr-FR' }], { force: true }); return }
@@ -921,6 +961,7 @@ export default function TutorPage() {
       .filter(t => t.fb?.state === 'ready' && t.fb.data && !t.fb.data.ok && !t.fb.data.tip)
       .map(t => ({ key: t.id, original: t.fb!.data!.original, corrected: t.fb!.data!.betterEn, fr: t.fb!.data!.betterFr, rule: t.fb!.data!.ruleFr, reason: t.fb!.data!.explanationFr }))
     const good = userTurns.filter(t => t.fb?.state === 'ready' && (t.fb.data?.ok || t.fb.data?.tip)).length
+    setOfferBilan(false)
     setRecap({ items, picked: items.map(i => i.key), state: items.length ? 'ask' : 'declined' })
     const nb = userTurns.length
     const suite = sceneThemeOf(scene)?.scenes[(sceneThemeOf(scene)?.scenes.findIndex(x => x.id === scene?.id) ?? -2) + 1]
@@ -1331,8 +1372,8 @@ export default function TutorPage() {
           {readerToggle}
         </div>
         <div className="flex justify-center"><Mascot pose="happy" size={110} animation="breathe" /></div>
-        {card('en', <FlagUK size={56} />, 'Tout en anglais', 'Toute la conversation en anglais, les aides aussi')}
-        {card('fr', <><FlagUK size={56} /><FlagFR size={42} /></>, 'Anglais + aide en français', `Tu parles anglais, ${partner ? partner.name : 'Dodo'} traduit en français`)}
+        {card('en', <FlagUK size={56} />, 'Tout en anglais', 'Aucune traduction en français')}
+        {card('fr', <><FlagUK size={56} /><FlagFR size={42} /></>, 'Anglais + aide en français', 'Chaque phrase est aussi dite en français')}
         {tourOverlay}
       </Container>
     )
@@ -1430,7 +1471,8 @@ export default function TutorPage() {
   const who = partner ? partner.name : 'Dodo'
   // Appel « FaceTime » : on ne garde au premier plan que le dernier échange (historique sur 💬)
   const call = !!partner
-  const shownTurns = call && !showHistory ? turns.slice(-2) : turns
+  // Appel : AUCUN texte à l'écran (conversation de vive voix) ; l'écrit reste disponible sur 💬
+  const shownTurns = call && !showHistory ? [] : turns
   const nextScene = sceneTheme ? sceneTheme.scenes[sceneTheme.scenes.findIndex(x => x.id === scene.id) + 1] || null : null
 
   return (
@@ -1446,7 +1488,7 @@ export default function TutorPage() {
         <button data-tour="voice" onClick={() => { if (voiceOn) silence(); setVoiceOn(v => !v) }}
           className={`w-12 h-12 rounded-full text-lg ${voiceOn ? 'bg-primary-700 text-white' : 'bg-white border border-rule'}`}
           aria-label={voiceOn ? 'Couper la voix' : 'Activer la voix'}>{voiceOn ? '🔊' : '🔇'}</button>
-        <button data-tour="finish" onClick={finishChat}
+        <button data-tour="finish" onClick={() => finishChat()}
           className={`h-12 px-3 rounded-full text-white text-lg font-bold disabled:opacity-40 ${call ? 'bg-red-500' : 'bg-accent-500'}`} aria-label={call ? 'Raccrocher et voir le bilan' : 'Terminer la conversation'}>{call ? '📞' : '🏁'}</button>
       </div>
 
@@ -1485,6 +1527,14 @@ export default function TutorPage() {
           <span className={`absolute top-16 right-3 text-[11px] px-2.5 py-1 rounded-full font-bold shadow ${ui.cls} ${status === 'speaking' ? 'hidden' : ''}`}>
             {status === 'thinking' ? `${who} réfléchit…` : status === 'speaking' ? `${who} parle` : ui.label}
           </span>
+          {offerBilan && (
+            <div className="absolute inset-x-3 bottom-3 z-20 flex gap-3">
+              <button onClick={() => { setOfferBilan(false); silence(); const id = convIdRef.current; say([{ text: 'See you soon!', lang: 'en-GB' }], { force: true }).then(() => { if (id === convIdRef.current && scene) openPartnerPick(scene) }) }}
+                className="flex-1 py-4 rounded-2xl bg-white/95 shadow font-semibold flex flex-col items-center" aria-label="Non merci, au revoir"><span className="text-3xl">👎</span><span className="text-xs">{isFr() || reader === 'oral' ? 'Non merci' : 'No thanks'}</span></button>
+              <button onClick={() => finishChat(true)}
+                className="flex-[2] py-4 rounded-2xl bg-emerald-500 text-white shadow font-bold flex flex-col items-center" aria-label="Oui, mon bilan"><span className="text-3xl">👍</span><span className="text-xs">{isFr() || reader === 'oral' ? 'Oui, mon bilan' : 'Yes please'}</span></button>
+            </div>
+          )}
         </div>
       )}
 
@@ -1624,7 +1674,11 @@ export default function TutorPage() {
             className="w-12 h-12 rounded-full bg-primary-50 text-xl disabled:opacity-40" aria-label={`Réécouter la dernière phrase de ${who}`}>🔊</button>
           <button data-tour="slow" onClick={() => replayLast(true)} disabled={tourStep === null && !turns.some(t => t.role === 'model')}
             className="w-12 h-12 rounded-full bg-primary-50 text-xl disabled:opacity-40" aria-label="Réécouter plus lentement">🐢</button>
-          <button data-tour="stuck" onClick={openStuck}
+          {call && (
+            <button data-tour="fix" onClick={correctMeCall} disabled={offerBilan || status === 'thinking' || status === 'listening'}
+              className="w-12 h-12 rounded-full bg-accent-50 text-xl disabled:opacity-40" aria-label="Corrige-moi : écouter la bonne façon de dire ma dernière phrase">✏️</button>
+          )}
+          <button data-tour="stuck" onClick={openStuck} disabled={offerBilan}
             className={`w-12 h-12 rounded-full text-xl ${stuck ? 'bg-amber-400' : 'bg-amber-100'}`} aria-label="Je suis bloqué : phrases pour demander de l'aide">✋</button>
           {scene.id === 'surprise' && (
             <button data-tour="other" onClick={() => {
@@ -1638,11 +1692,11 @@ export default function TutorPage() {
           )}
         </div>
         <div className="flex items-center justify-between gap-2">
-          <button data-tour="help" onClick={askHelp} disabled={tourStep === null && (status === 'thinking' || status === 'listening' || turns.length === 0)}
+          <button data-tour="help" onClick={askHelp} disabled={tourStep === null && (offerBilan || status === 'thinking' || status === 'listening' || turns.length === 0)}
             className="h-12 px-4 rounded-full bg-emerald-100 text-emerald-800 font-semibold text-sm disabled:opacity-40" aria-label="Une idée de réponse">💡 Une idée</button>
           <button
             data-tour="mic"
-            disabled={tourStep === null && (status === 'thinking' || turns.length === 0)}
+            disabled={tourStep === null && (offerBilan || status === 'thinking' || turns.length === 0)}
             onContextMenu={e => e.preventDefault()}
             onPointerDown={e => {
               if (e.button !== 0) return
