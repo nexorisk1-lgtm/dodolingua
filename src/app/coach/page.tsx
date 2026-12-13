@@ -1711,7 +1711,7 @@ export default function TutorPage() {
   )
 }
 
-/** v10.8 — Portrait d'un partenaire (image /partners/<id>.jpg ; initiale si l'image manque). */
+/** v10.8 — Portrait d'un partenaire (stockage Supabase public « partners/<id>.jpg » ; initiale si l'image manque). */
 function PartnerFace({ p, size, round, fill }: { p: Partner; size?: number; round?: boolean; fill?: boolean }) {
   const [broken, setBroken] = useState(false)
   const box = fill ? 'w-full h-full' : size ? '' : 'w-full aspect-[3/4]'
@@ -1724,7 +1724,7 @@ function PartnerFace({ p, size, round, fill }: { p: Partner; size?: number; roun
   }
   return (
     // eslint-disable-next-line @next/next/no-img-element
-    <img src={`/partners/${p.id}.jpg`} alt="" aria-hidden draggable={false} onError={() => setBroken(true)}
+    <img src={`${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/partners/${p.id}.jpg`} alt="" aria-hidden draggable={false} onError={() => setBroken(true)}
       className={`${box} object-cover object-top select-none shrink-0 ${round ? 'rounded-full' : ''}`} style={{ ...style, background: p.bg }} />
   )
 }
