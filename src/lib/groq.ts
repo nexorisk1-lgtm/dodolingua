@@ -23,6 +23,8 @@ export interface GroqOptions {
   maxOutputTokens?: number
   /** v10.0 — force une réponse JSON valide (response_format json_object) */
   json?: boolean
+  /** v10.16 — conversation en direct : modèle rapide d'abord (réponse ~2× plus vite), le gros en secours */
+  fast?: boolean
 }
 
 export async function askGroq(messages: GroqMessage[], opts: GroqOptions = {}): Promise<string> {
@@ -81,10 +83,11 @@ export async function askGroq(messages: GroqMessage[], opts: GroqOptions = {}): 
     return content
   }
 
+  const [first, second] = opts.fast ? [FALLBACK_MODEL, PRIMARY_MODEL] : [PRIMARY_MODEL, FALLBACK_MODEL]
   try {
-    return await tryModel(PRIMARY_MODEL)
+    return await tryModel(first)
   } catch (e1) {
-    // Fallback sur 8B Instant si 70B rate-limite ou tombe
-    return await tryModel(FALLBACK_MODEL)
+    // Secours sur l'autre modèle si le premier est limité ou tombe
+    return await tryModel(second)
   }
 }

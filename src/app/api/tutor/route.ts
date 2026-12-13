@@ -34,7 +34,7 @@ async function ask(messagesIn: GroqMessage[], systemPrompt: string, temperature:
     ? [{ role: 'user' as const, text: '(start)' }, ...messagesIn]
     : messagesIn
   try {
-    const raw = await askGroq(messages, { systemPrompt, temperature, maxOutputTokens: 400, json: true })
+    const raw = await askGroq(messages, { systemPrompt, temperature, maxOutputTokens: 400, json: true, fast: action === 'reply' })
     const parsed = parseJsonLoose(raw)
     if (parsed) return { parsed, provider: 'groq' }
     // 2e essai sans le mode JSON strict, avec un rappel du format
