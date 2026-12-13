@@ -24,15 +24,16 @@ const FACE_D: Rect = { x: 20.139, y: 19.531, w: 59.722, h: 39.063 }   // visage 
 const EYES_D: Rect = { x: 23.611, y: 24.219, w: 52.778, h: 14.844 }   // yeux + sourcils de Daniel
 /** Zones animées par partenaire (Emma, Daniel). */
 export const FACE_ANIM: Record<string, FaceAnim> = {
-  emma: { mouth: { x: 25, y: 40, w: 48.889, h: 19.375 }, eyes: { x: 21.806, y: 27.188, w: 59.722, h: 11.25 },
-    expr: { smile: { x: 15, y: 15, w: 70, h: 48 }, think: { x: 15, y: 15, w: 70, h: 48 } }, poses: ['wave'] },
+  // v10.21 — Emma refaite (ChatGPT, 7 images) : parole, clignement, sourire léger, regard pensif, salut
+  emma: { mouth: { x: 33, y: 44, w: 38, h: 14 }, eyes: { x: 13, y: 30, w: 78, h: 13.5 },
+    expr: { smile: { x: 16, y: 17, w: 70, h: 51 }, think: { x: 16, y: 17, w: 70, h: 51 } }, poses: ['wave'] },
   // v10.20 — Daniel redessiné dans le même style qu'Emma ; seulement parole + clignement pour l'instant
   daniel: { mouth: { x: 28, y: 37, w: 44, h: 15 }, eyes: { x: 20, y: 25, w: 60, h: 13 } },
 }
 
 const BASE = `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/partners`
 /** Version du jeu d'images (à incrémenter à chaque nouvel envoi : portrait + calques ensemble) */
-const V = 'v3'
+const V = 'v4'
 const url = (id: string, k?: string) => `${BASE}/${id}${k ? `-${k}` : ''}.jpg?v=${V}`
 
 const loaded = new Map<string, Promise<boolean>>()
@@ -66,7 +67,7 @@ export function TalkingFace({ id, name, bg, talking, onWordRef, mood = null, pos
 }) {
   const anim = FACE_ANIM[id]
   const boxRef = useRef<HTMLDivElement>(null)
-  const [size, setSize] = useState<{ w: number; h: number; left: number; top: number } | null>(null)
+  const [size, setSize] = useState<{ w: number; h: number; left: number; top: number; sides: boolean } | null>(null)
   const [mouth, setMouth] = useState<'rest' | 'open' | 'oh'>('rest')
   const [blink, setBlink] = useState(false)
   const [ok, setOk] = useState<Record<string, boolean>>({})
@@ -80,20 +81,20 @@ export function TalkingFace({ id, name, bg, talking, onWordRef, mood = null, pos
     return () => { onWordRef.current = null }
   }, [onWordRef])
 
-  // Cadrage : plein cadre centré sur le visage (zoom limité sur écran très large)
+  // Cadrage : tête entière + épaules, sans zoom sur le visage
   useEffect(() => {
     const el = boxRef.current?.parentElement
     if (!el) return
     const fit = () => {
       const W = el.clientWidth, H = el.clientHeight
-      // v10.19 — la tête entière, de l'air au-dessus des cheveux, le cou et les épaules :
-      // on montre le haut du portrait (0 → 82 % de sa hauteur), sans zoomer sur le visage.
-      // Si l'écran est plus large que le portrait, le décor (portrait flouté) remplit les côtés.
-      const SHOW = 0.82
+      // v10.21 — on montre le haut du portrait (0 → 82 % de sa hauteur : air au-dessus des cheveux,
+      // cou, épaules). Écran plus large : côtés de la couleur du fond. Téléphone (plus étroit) :
+      // on rogne un peu les côtés (au plus 20 % de chaque côté, le visage et les cheveux restent entiers).
+      const SHOW = 0.82, MAXCROP = 0.6
       let h = H / SHOW
       let w = h * 9 / 16
-      if (w > W) { w = W; h = w * 16 / 9 }                 // écran très étroit : on garde toute la largeur
-      setSize({ w, h, left: (W - w) / 2, top: 0 })
+      if (W < w * MAXCROP) { w = W / MAXCROP; h = w * 16 / 9 }
+      setSize({ w, h, left: (W - w) / 2, top: 0, sides: w < W - 2 })
     }
     fit()
     const ro = new ResizeObserver(fit); ro.observe(el)
@@ -154,7 +155,7 @@ export function TalkingFace({ id, name, bg, talking, onWordRef, mood = null, pos
       {size && (
         // Image fixe : seuls la bouche et les yeux bougent (plus d'effet « panneau » qui penche)
         <div className="absolute" style={{ width: size.w, height: size.h, left: size.left, top: size.top,
-          ...(boxRef.current && size.w < boxRef.current.clientWidth - 2 ? { WebkitMaskImage: 'linear-gradient(90deg, transparent 0, #000 12%, #000 88%, transparent 100%)', maskImage: 'linear-gradient(90deg, transparent 0, #000 12%, #000 88%, transparent 100%)' } : {}) }}>
+          ...(size.sides ? { WebkitMaskImage: 'linear-gradient(90deg, transparent 0, #000 12%, #000 88%, transparent 100%)', maskImage: 'linear-gradient(90deg, transparent 0, #000 12%, #000 88%, transparent 100%)' } : {}) }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={url(id)} alt="" aria-hidden draggable={false} onError={() => setBroken(true)} className="absolute inset-0 w-full h-full select-none" />
           {!broken && anim && layer(anim.mouth, url(id, 'open'), !!ok.open && mouth === 'open')}

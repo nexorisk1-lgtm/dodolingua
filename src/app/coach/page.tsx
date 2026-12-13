@@ -573,19 +573,16 @@ function TutorInner({ onStuck }: { onStuck: (v: boolean) => void }) {
     if ((window as any).__dodoDebug) console.log('[react]', prev, '→', status, turnsRef.current.length, turnsRef.current[turnsRef.current.length - 1]?.role)
     if (!partner || view !== 'chat') { reactTokenRef.current++; setMood(null); setPose(null); return }
     const list = turnsRef.current
-    const lastUser = [...list].reverse().find(t => t.role === 'user')
     const lastModel = [...list].reverse().find(t => t.role === 'model')
     if (status === 'thinking') {
-      // L'élève a fini : bref sourire (ou empathie), puis regard pensif, puis main au menton si ça dure
       reactTokenRef.current++
       setPose(null)
       setMood(m => (m === 'empathy' ? m : 'smile'))
-      // v10.19 — sobre : bref sourire, puis léger regard pensif (plus de main au menton)
+      // L'élève a fini : bref sourire (ou empathie), puis léger regard pensif
       const t1 = window.setTimeout(() => setMood(m => (m === 'empathy' ? m : 'think')), 900)
       return () => { window.clearTimeout(t1) }
     }
     if (status === 'listening') {
-      // Écoute : visage attentif ; main sur la joue seulement si l'élève parle longtemps
       reactTokenRef.current++
       setMood(null); setPose(null)   // écoute : visage calme, bouche au repos, clignements
       return
@@ -596,14 +593,13 @@ function TutorInner({ onStuck }: { onStuck: (v: boolean) => void }) {
       // Une seule réaction par réplique du partenaire (pas après les phrases de Dodo, l'aide, la réécoute…)
       if (offerBilan || reactedIdRef.current === lastModel.id) return
       reactedIdRef.current = lastModel.id
-      const en = lastModel.en
       // Réactions possibles, par ordre de priorité ; on prend la première qui ne se répète pas
       const cand: { k: string; r: { mood?: string; pose?: string }; ms: number }[] = []
       // v10.19 — une seule réaction sobre : un sourire court quand le ton est chaleureux
       if (lastModel.mood && lastModel.mood !== 'casual') cand.push({ k: 'smile', r: { mood: 'smile' }, ms: 1100 })
-      // Pas deux fois la même réaction de suite ; paume et sourcil espacés d'au moins 4 tours
+      // Pas deux fois la même réaction de suite
       const n = list.length
-      const pick = cand.find(c => c.k !== lastReactRef.current.k && !((c.k === 'brow' || c.k === 'palm') && lastReactRef.current.n > 0 && n - lastReactRef.current.n < 4))
+      const pick = cand.find(c => c.k !== lastReactRef.current.k)
       if (!pick) return
       lastReactRef.current = { k: pick.k, n }
       const { r, ms } = pick
@@ -2282,7 +2278,7 @@ function PartnerFace({ p, size, round, fill }: { p: Partner; size?: number; roun
   }
   return (
     // eslint-disable-next-line @next/next/no-img-element
-    <img src={`${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/partners/${p.id}.jpg?v=v3`} alt="" aria-hidden draggable={false} onError={() => setBroken(true)}
+    <img src={`${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/partners/${p.id}.jpg?v=v4`} alt="" aria-hidden draggable={false} onError={() => setBroken(true)}
       className={`${box} ${fill ? 'object-cover sm:object-contain' : 'object-cover'} object-top select-none shrink-0 ${round ? 'rounded-full' : ''}`} style={{ ...style, background: p.bg }} />
   )
 }
