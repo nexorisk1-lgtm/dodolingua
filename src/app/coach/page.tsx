@@ -1332,7 +1332,7 @@ export default function TutorPage() {
         </div>
         <div className="flex justify-center"><Mascot pose="happy" size={110} animation="breathe" /></div>
         {card('en', <FlagUK size={56} />, 'Tout en anglais', 'Toute la conversation en anglais, les aides aussi')}
-        {card('fr', <><FlagUK size={56} /><FlagFR size={42} /></>, 'Anglais + aide en français', 'Tu parles anglais, Dodo traduit en français')}
+        {card('fr', <><FlagUK size={56} /><FlagFR size={42} /></>, 'Anglais + aide en français', `Tu parles anglais, ${partner ? partner.name : 'Dodo'} traduit en français`)}
         {tourOverlay}
       </Container>
     )
@@ -1621,7 +1621,7 @@ export default function TutorPage() {
         {/* Aides rapides (icônes + voix) */}
         <div className="flex items-center justify-center gap-3">
           <button data-tour="replay" onClick={() => replayLast(false)} disabled={tourStep === null && !turns.some(t => t.role === 'model')}
-            className="w-12 h-12 rounded-full bg-primary-50 text-xl disabled:opacity-40" aria-label="Réécouter la dernière phrase de Dodo">🔊</button>
+            className="w-12 h-12 rounded-full bg-primary-50 text-xl disabled:opacity-40" aria-label={`Réécouter la dernière phrase de ${who}`}>🔊</button>
           <button data-tour="slow" onClick={() => replayLast(true)} disabled={tourStep === null && !turns.some(t => t.role === 'model')}
             className="w-12 h-12 rounded-full bg-primary-50 text-xl disabled:opacity-40" aria-label="Réécouter plus lentement">🐢</button>
           <button data-tour="stuck" onClick={openStuck}
@@ -1725,6 +1725,6 @@ function PartnerFace({ p, size, round, fill }: { p: Partner; size?: number; roun
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img src={`${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/partners/${p.id}.jpg`} alt="" aria-hidden draggable={false} onError={() => setBroken(true)}
-      className={`${box} object-cover object-top select-none shrink-0 ${round ? 'rounded-full' : ''}`} style={{ ...style, background: p.bg }} />
+      className={`${box} ${fill ? 'object-cover sm:object-contain' : 'object-cover'} object-top select-none shrink-0 ${round ? 'rounded-full' : ''}`} style={{ ...style, background: p.bg }} />
   )
 }
