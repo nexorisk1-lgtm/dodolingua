@@ -24,7 +24,8 @@ const FACE_D: Rect = { x: 20.139, y: 19.531, w: 59.722, h: 39.063 }   // visage 
 const EYES_D: Rect = { x: 23.611, y: 24.219, w: 52.778, h: 14.844 }   // yeux + sourcils de Daniel
 /** Zones animées par partenaire (Emma, Daniel). */
 export const FACE_ANIM: Record<string, FaceAnim> = {
-  emma: { mouth: { x: 25, y: 40, w: 48.889, h: 19.375 }, eyes: { x: 21.806, y: 27.188, w: 59.722, h: 11.25 } },
+  emma: { mouth: { x: 25, y: 40, w: 48.889, h: 19.375 }, eyes: { x: 21.806, y: 27.188, w: 59.722, h: 11.25 },
+    expr: { smile: { x: 15, y: 15, w: 70, h: 48 }, think: { x: 15, y: 15, w: 70, h: 48 } }, poses: ['wave'] },
   daniel: { mouth: { x: 30.833, y: 39.844, w: 38.889, h: 14.844 }, eyes: { x: 26.389, y: 28.516, w: 47.222, h: 8.594 },
     expr: {
       smile: { x: 29.444, y: 39.063, w: 41.667, h: 15.625 }, think: { x: 25, y: 25.391, w: 50, h: 12.5 },
