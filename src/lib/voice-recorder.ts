@@ -24,6 +24,10 @@ export interface RecorderOptions {
   maxMs: number
   /** Niveau sonore 0..1 (pour l'animation). */
   onLevel?: (level: number) => void
+  /** v10.16 — AudioContext partagé, déjà débloqué par un geste (mains libres : micro ouvert sans toucher). */
+  ctx?: AudioContext | null
+  /** Mains libres : sans mesure du volume fiable, on n'invente pas de parole (on s'arrête vite, sans rien envoyer). */
+  requireAnalyser?: boolean
 }
 
 export function recorderSupported(): boolean {
@@ -45,6 +49,7 @@ export class VoiceRecorder {
   private stream: MediaStream | null = null
   private rec: MediaRecorder | null = null
   private ctx: AudioContext | null = null
+  private src: MediaStreamAudioSourceNode | null = null
   private chunks: Blob[] = []
   private timer: number | null = null
   private startedAt = 0
@@ -61,10 +66,15 @@ export class VoiceRecorder {
 
   /** À appeler depuis un geste de l'utilisateur (toucher/clic). */
   get recording(): boolean { return this.rec?.state === 'recording' }
+  /** Heure (ms) de la dernière parole détectée : sert à mesurer le délai de réponse. */
+  get lastSpeechAt(): number { return this.hadSpeech ? this.lastLoud : 0 }
 
   async start(): Promise<void> {
     // AudioContext créé tout de suite, dans le geste (sinon iPhone le laisse suspendu)
-    try {
+    if (this.opts.ctx) {
+      this.ctx = this.opts.ctx
+      this.ctx.resume().catch(() => {})
+    } else try {
       const AC = window.AudioContext || (window as any).webkitAudioContext
       this.ctx = new AC()
       this.ctx.resume().catch(() => {})
@@ -95,6 +105,7 @@ export class VoiceRecorder {
     try {
       if (this.ctx) {
         const src = this.ctx.createMediaStreamSource(this.stream)
+        this.src = src
         analyser = this.ctx.createAnalyser()
         analyser.fftSize = 1024
         src.connect(analyser)
@@ -106,9 +117,12 @@ export class VoiceRecorder {
       const elapsed = now - this.startedAt
       if (elapsed > this.opts.maxMs) return this.stop()
       if (!analyser || this.ctx?.state !== 'running') {
-        // Pas de mesure fiable : on considère qu'il y a de la parole ; arrêt manuel ou durée max
-        this.hadSpeech = true
-        if (this.opts.silenceMs !== null && elapsed > Math.max(this.opts.silenceMs * 2, 5000)) this.stop()
+        this.ctx?.resume().catch(() => {})
+        if (this.opts.requireAnalyser) { if (elapsed > 1500) return this.stop(); return }
+        if (elapsed < 1500) return                    // reprise du son en cours : on attend
+        // Pas de mesure fiable : on considère qu'il y a de la parole ; pas d'arrêt au silence (toucher = envoyer)
+        this.hadSpeech = true; this.lastLoud = now
+        if (this.opts.silenceMs !== null && elapsed > 12000) this.stop()
         return
       }
       analyser.getFloatTimeDomainData(buf)
@@ -139,8 +153,9 @@ export class VoiceRecorder {
 
   private finish(blob: Blob | null) {
     if (this.timer) { window.clearInterval(this.timer); this.timer = null }
+    try { this.src?.disconnect() } catch {}
     this.stream?.getTracks().forEach(t => t.stop())
-    try { this.ctx?.close() } catch {}
+    if (!this.opts.ctx) { try { this.ctx?.close() } catch {} }
     this.opts.onLevel?.(0)
     const r = this.resolveFn
     this.resolveFn = null

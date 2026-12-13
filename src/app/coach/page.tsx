@@ -76,6 +76,10 @@ const SILENCE_MS = 3500        // silence toléré avant l'envoi automatique
 const PASS_SCORE = 75
 const TOUR_KEY = 'dodo_tutor_tour_v3'
 const RATE_KEY = 'dodo_tutor_rate'
+/** v10.16 — mains libres : silence toléré avant l'envoi (débutant qui cherche ses mots) */
+const HF_SILENCE_MS = 1800
+/** Mains libres : sans parole pendant ce délai, le micro se met en pause (sans message) */
+const HF_NO_SPEECH_MS = 25000
 const HOLD_MS = 450          // au-delà : mode « maintenir puis lâcher »
 
 const STATUS_UI: Record<Status, { label: string; cls: string; pose: 'idle' | 'happy' | 'study' | 'listen' }> = {
@@ -97,6 +101,7 @@ const TOUR: TourStep[] = [
   { target: 'lang', title: 'Langue', say: 'Le drapeau anglais : touche-le pour choisir tout en anglais, ou l\'aide en français.' },
   { target: 'fix', title: 'Corrige-moi', say: 'Le crayon : pour entendre la bonne façon de dire ta dernière phrase.' },
   { target: 'history', title: 'La conversation écrite', say: 'La bulle blanche : touche-la pour lire tous les mots de l\'appel. Touche-la encore pour revoir le visage.' },
+  { target: 'handsfree', title: 'Micro automatique', say: 'Le petit micro, en haut : quand il est allumé, tu n\'as rien à toucher. Le micro s\'ouvre tout seul, tu parles, et ta phrase part quand tu as fini. Pour couper la parole, touche le visage.' },
   { target: 'voice', title: 'Couper le son', say: 'Ici, tu coupes ou tu remets la voix de Dodo.' },
   { target: 'level', title: 'Ta classe', say: 'Ce bouton montre ta classe. Touche-le pour la changer.' },
   { target: 'question', title: 'Comment utiliser cet écran', say: 'Le point d\'interrogation : touche-le quand tu veux, pour réécouter comment utiliser cet écran.' },
@@ -318,6 +323,20 @@ function TutorInner({ onStuck }: { onStuck: (v: boolean) => void }) {
 
   // Micro : enregistrement audio + transcription serveur (fiable iPhone / Android / ordinateur)
   const micRef = useRef<VoiceRecorder | null>(null)
+  // v10.16 — mains libres pendant l'appel
+  const [handsFree, setHandsFreeState] = useState(true)
+  const handsFreeRef = useRef(true)
+  const autoPausedRef = useRef(false)
+  const [autoPaused, setAutoPaused] = useState(false)
+  const audioCtxRef = useRef<AudioContext | null>(null)
+  const autoArmRef = useRef<(() => void) | null>(null)
+  const autoMissRef = useRef(0)
+  const autoRecRef = useRef(false)
+  /** Expression du partenaire (sourire d'écoute, regard pensif), liée aux états réels de l'appel */
+  const [mood, setMood] = useState<'smile' | 'think' | null>(null)
+  const prevStatusRef = useRef<Status>('idle')
+  /** Mesure des délais d'un tour : fin de parole → arrêt micro → texte → réponse IA → premier son */
+  const latRef = useRef<{ end: number; stop: number; stt?: number; reply?: number; first?: number } | null>(null)
   const drillRecRef = useRef<VoiceRecorder | null>(null)
   const drillBusyRef = useRef(false)
   const lastCancelRef = useRef(0)
@@ -329,13 +348,14 @@ function TutorInner({ onStuck }: { onStuck: (v: boolean) => void }) {
     const list = segments.filter(s => s.text && /[\p{L}\d]/u.test(s.text))
     return new Promise<boolean>(resolve => {
       if (!mountedRef.current) return resolve(false)
-      if ((!voiceOn && !opts.force) || !list.length || typeof window === 'undefined' || !window.speechSynthesis) return resolve(true)
+      if ((!voiceOn && !opts.force) || !list.length || typeof window === 'undefined' || !window.speechSynthesis) { window.setTimeout(() => autoArmRef.current?.(), 350); return resolve(true) }
+      if (micRef.current) micRef.current.stop(true)   // jamais de voix de l'appli pendant que le micro écoute
       const token = ++speakTokenRef.current
       setStatus(s => (s === 'listening' ? s : 'speaking'))
       let i = 0
       const next = () => {
         if (token !== speakTokenRef.current) return resolve(false)   // interrompue
-        if (i >= list.length) { setPartnerTalking(false); setStatus(s => (s === 'speaking' ? 'idle' : s)); return resolve(true) }
+        if (i >= list.length) { setPartnerTalking(false); setStatus(s => (s === 'speaking' ? 'idle' : s)); window.setTimeout(() => autoArmRef.current?.(), 350); return resolve(true) }
         const seg = list[i++]
         let ended = false
         let started = false
@@ -348,6 +368,13 @@ function TutorInner({ onStuck }: { onStuck: (v: boolean) => void }) {
           const pRate = pv ? pv.rate : 1
           // Certains navigateurs n'envoient pas « onstart » : la bouche démarre dès le lancement de la phrase
           if (pv && activePartnerRef.current && token === speakTokenRef.current) setPartnerTalking(true)
+          const lat = latRef.current
+          if (lat && lat.reply && !lat.first) {
+            lat.first = Date.now()
+            const m = { finTour: lat.stop - lat.end, texte: (lat.stt || lat.stop) - lat.stop, reponse: lat.reply - (lat.stt || lat.stop), voix: lat.first - lat.reply, total: lat.first - lat.end }
+            try { ((window as any).__dodoLat ||= []).push(m) } catch {}
+            console.log('[lat]', JSON.stringify(m))
+          }
           speak(seg.text, null, {
             lang: seg.lang,
             voice: pv?.voice || null,
@@ -405,9 +432,44 @@ function TutorInner({ onStuck }: { onStuck: (v: boolean) => void }) {
     return () => { mountedRef.current = false; tourTokenRef.current++; convIdRef.current++ }
   }, [])
 
+  // v10.16 — réactions : l'élève a fini → bref sourire ; réponse longue à venir → regard pensif
+  useEffect(() => {
+    const prev = prevStatusRef.current
+    prevStatusRef.current = status
+    if (!partner) { setMood(null); return }
+    if (status === 'thinking') {
+      if (prev === 'listening' || prev === 'idle') setMood('smile')
+      const t = window.setTimeout(() => setMood('think'), 900)
+      return () => window.clearTimeout(t)
+    }
+    setMood(m => (m === 'think' ? null : m))
+    if (status === 'speaking') setMood(null)
+  }, [status, partner])
+  // Premier bonjour : sourire bref quand le partenaire a fini sa première phrase
+  useEffect(() => {
+    if (!partner || partnerTalking || turns.length !== 1) return
+    setMood('smile')
+    const t = window.setTimeout(() => setMood(m => (m === 'smile' ? null : m)), 1400)
+    return () => window.clearTimeout(t)
+  }, [partnerTalking, partner, turns.length])
+
+  // v10.16 — préférence mains libres ; appli mise en arrière-plan : on coupe tout, puis micro en pause
+  useEffect(() => {
+    try { const v = localStorage.getItem('dodo_handsfree'); if (v === '0') { handsFreeRef.current = false; setHandsFreeState(false) } } catch {}
+    const onVis = () => {
+      if (document.visibilityState === 'hidden') {
+        micRef.current?.stop(true)
+        autoPausedRef.current = true; setAutoPaused(true)
+      }
+    }
+    document.addEventListener('visibilitychange', onVis)
+    return () => document.removeEventListener('visibilitychange', onVis)
+  }, [])
+
   useEffect(() => () => {
     silence()
     micRef.current?.stop(true)
+    try { audioCtxRef.current?.close() } catch {}
     drillRecRef.current?.stop(true)
   }, [silence])
 
@@ -590,17 +652,20 @@ function TutorInner({ onStuck }: { onStuck: (v: boolean) => void }) {
 
   /** p = null : parler avec Dodo (sans partenaire). */
   function choosePartner(p: Partner | null) {
+    ensureAudioCtx()
     if (!scene) return
     if (p && !voicesReady) { loadVoiceMap().then(() => choosePartner(p)); return }
     if (p && !voiceMap[p.id]) { previewPartner(p); return }
     try { if (p) localStorage.setItem(partnerKey(), p.id) } catch {}
     setPartner(p)
     activePartnerRef.current = p
+    if (p) { ensureAudioCtx(); autoPausedRef.current = false; setAutoPaused(false) }   // geste de démarrage de l'appel : débloque l'écoute mains libres
     if (!hasLangPref()) { openLangChoice(scene, p); return }
     startChat(scene, [], p)
   }
 
   function randomPartner() {
+    ensureAudioCtx()
     if (!voicesReady) { loadVoiceMap().then(() => randomPartner()); return }
     let last: string | null = null
     try { last = localStorage.getItem(partnerKey()) } catch {}
@@ -707,7 +772,9 @@ function TutorInner({ onStuck }: { onStuck: (v: boolean) => void }) {
     const opener = pp && s.id === 'libre' ? { en: pp.openerEn, fr: pp.openerFr } : s.openerEn ? { en: s.openerEn, fr: s.openerFr || '' } : null
     const request = opener ? null : callTutor({ action: 'start', messages: [], learned: learnedList, previous: prevTopicRef.current }, s.id)
     const who = pp ? pp.name : 'Dodo'
-    await say([guide(`Écoute ${who}, puis touche le micro pour répondre.`, `Listen to ${who}, then tap the microphone to answer.`)])
+    await say([handsFreeRef.current && pp
+      ? guide(`Écoute ${who}, puis réponds : le micro s'ouvre tout seul.`, `Listen to ${who}, then answer: the microphone opens by itself.`)
+      : guide(`Écoute ${who}, puis touche le micro pour répondre.`, `Listen to ${who}, then tap the microphone to answer.`)])
     if (!alive()) return
     setStatus(st => (st === 'listening' ? st : 'thinking'))
     try {
@@ -740,7 +807,7 @@ function TutorInner({ onStuck }: { onStuck: (v: boolean) => void }) {
   function startTour(full = false) {
     // Lecteur : l'essentiel (3 étapes + ❓) ; non-lecteur : tous les boutons
     const pn = activePartnerRef.current?.name
-    const essentials = pn ? ['mic', 'help', 'fix', 'history', 'finish', 'question'] : ['mic', 'help', 'finish', 'question']
+    const essentials = pn ? ['mic', 'handsfree', 'help', 'fix', 'history', 'finish', 'question'] : ['mic', 'help', 'finish', 'question']
     const all = (reader === 'oral' ? TOUR.filter(t => t.target !== 'keyboard') : TOUR).filter(t => t.target !== 'fix' || pn)
     const steps = (full || reader === 'oral' ? all.filter(t => reader !== 'oral' || t.target !== 'history') : TOUR.filter(t => essentials.includes(t.target)))
       .map(t => {
@@ -808,6 +875,8 @@ function TutorInner({ onStuck }: { onStuck: (v: boolean) => void }) {
     try {
       const data = await callTutor({ action: 'reply', messages: historyFor(next), learned })
       if (convId !== convIdRef.current) return
+      if (latRef.current && !latRef.current.reply) latRef.current.reply = Date.now()
+      autoPausedRef.current = false; setAutoPaused(false); autoMissRef.current = 0
       const t: Turn = { id: newId(), role: 'model', en: data.replyEn, fr: data.replyFr, showFr: isFr() && reader !== 'oral' }
       setTurns(prev => [...prev, t])
       sendingRef.current = false
@@ -969,8 +1038,36 @@ function TutorInner({ onStuck }: { onStuck: (v: boolean) => void }) {
 
   // ---------- Micro du chat : maintenir puis lâcher (ou toucher = arrêt au silence) ----------
 
-  function startMic() {
+  /** Échec d'écoute : en mains libres, on redemande une fois, puis le micro se met en pause (pas de boucle). */
+  function micMiss(msg: string) {
+    if (handsFreeRef.current && activePartnerRef.current) {
+      if (++autoMissRef.current >= 2) { autoPausedRef.current = true; setAutoPaused(true); fail('Je n\'ai pas compris. Je coupe le micro : touche-le quand tu es prêt.'); return }
+      fail('Je n\'ai pas compris. Redis ta phrase, un peu plus fort.'); return
+    }
+    fail(msg)
+  }
+
+  function ensureAudioCtx() {
+    try {
+      if (!audioCtxRef.current) {
+        const AC = window.AudioContext || (window as any).webkitAudioContext
+        audioCtxRef.current = new AC()
+      }
+      audioCtxRef.current!.resume().catch(() => {})
+    } catch { audioCtxRef.current = null }
+  }
+
+  function setHandsFree(on: boolean) {
+    handsFreeRef.current = on; setHandsFreeState(on)
+    try { localStorage.setItem('dodo_handsfree', on ? '1' : '0') } catch {}
+  }
+
+  /** auto = ouvert tout seul après la réplique du partenaire (mains libres) */
+  function startMic(auto = false) {
     if (status === 'thinking' || micRef.current || sendingRef.current || drillRecRef.current) return
+    const hf = handsFreeRef.current && !!activePartnerRef.current
+    if (!auto) { autoPausedRef.current = false; setAutoPaused(false); autoMissRef.current = 0; if (hf) ensureAudioCtx() }
+    autoRecRef.current = auto
     unlockSpeech()
     silence()
     setError(null); setHelp(null); setHeardCheck(null)
@@ -979,21 +1076,35 @@ function TutorInner({ onStuck }: { onStuck: (v: boolean) => void }) {
       fail('Le micro n\'est pas disponible ici. Tu peux écrire ta réponse.')
       return
     }
-    const rec = new VoiceRecorder({ silenceMs: null, noSpeechMs: 12000, maxMs: 60000, onLevel: setLevel })
+    const rec = new VoiceRecorder({ silenceMs: hf ? HF_SILENCE_MS : null, noSpeechMs: auto ? HF_NO_SPEECH_MS : 12000, maxMs: 60000, onLevel: setLevel,
+      ctx: hf ? audioCtxRef.current : null, requireAnalyser: auto })
     micRef.current = rec
     setStatus('listening')
     rec.start().catch((err: any) => {
       if (micRef.current === rec) micRef.current = null
       setStatus('idle')
+      if (auto) {
+        // Micro automatique refusé (ex. : l'iPhone veut un toucher) : on passe au micro manuel, sans alarme
+        autoPausedRef.current = true; setAutoPaused(true)
+        say([guide('Touche le micro pour parler.', 'Tap the microphone to talk.')], { force: true })
+        return
+      }
       showMicHelp(err?.name === 'NotFoundError' || err?.name === 'OverconstrainedError' ? 'nomic' : 'denied')
     })
     rec.done.then(async res => {
       if (micRef.current === rec) micRef.current = null
       setLevel(0)
       if (res.cancelled) { setStatus(st => (st === 'listening' ? 'idle' : st)); return }
+      if (auto && !res.hadSpeech) {
+        // Silence prolongé : le micro se met en pause, sans message (l'élève touche 🎤 quand il est prêt)
+        autoPausedRef.current = true; setAutoPaused(true); setStatus('idle')
+        say([guide('Je coupe le micro. Touche-le quand tu es prêt.', 'Tap the microphone when you are ready.')], { force: true })
+        return
+      }
+      if (res.hadSpeech) latRef.current = { end: rec.lastSpeechAt || Date.now(), stop: Date.now() }
       if (!res.blob || !res.hadSpeech) {
         setStatus('idle')
-        fail('Je n\'ai rien entendu. Touche le micro, parle, puis touche encore pour envoyer.')
+        micMiss('Je n\'ai rien entendu. Touche le micro, parle, puis touche encore pour envoyer.')
         return
       }
       setStatus('thinking'); setInterim('…')
@@ -1002,8 +1113,9 @@ function TutorInner({ onStuck }: { onStuck: (v: boolean) => void }) {
         const conv = convIdRef.current
         const { text, unsure } = await transcribe(res.blob, { context: lastDodo, anyLang: scene?.id === 'devoirs' })
         if (conv !== convIdRef.current || !mountedRef.current) return   // l'élève a quitté l'écran
+        if (latRef.current) latRef.current.stt = Date.now()
         setInterim('')
-        if (!text) { setStatus('idle'); fail('Je n\'ai pas compris. Parle un peu plus fort, et réessaie.'); return }
+        if (!text) { setStatus('idle'); micMiss('Je n\'ai pas compris. Parle un peu plus fort, et réessaie.'); return }
         setStatus('idle')
         if (unsure) {
           // Mal entendu : on ne change pas de question, on fait répéter (ou l'élève confirme)
@@ -1024,7 +1136,7 @@ function TutorInner({ onStuck }: { onStuck: (v: boolean) => void }) {
         }
         sendUser(text)
       } catch (e: any) {
-        setInterim(''); setStatus('idle'); fail(e.message)
+        setInterim(''); setStatus('idle'); micMiss(e.message)
       }
     })
   }
@@ -1302,6 +1414,7 @@ function TutorInner({ onStuck }: { onStuck: (v: boolean) => void }) {
   )
 
   // ----- Accueil -----
+  autoArmRef.current = null   // réassigné seulement dans l'écran d'appel
   if (view === 'home') {
     return (
       <Container className="space-y-4 pb-6">
@@ -1648,6 +1761,17 @@ function TutorInner({ onStuck }: { onStuck: (v: boolean) => void }) {
 
   // ----- Conversation -----
   if (!scene) return null
+  // v10.16 — mains libres : après la réplique du partenaire, le micro s'ouvre tout seul
+  autoArmRef.current = () => {
+    if (!handsFreeRef.current || !activePartnerRef.current || view !== 'chat' || autoPausedRef.current) return
+    if (micRef.current || sendingRef.current || drillRecRef.current || correctionBusyRef.current) return
+    if (heardCheck || offerBilan || recap || keyboard || micHelp || tourStep !== null || showHistory) return
+    if (endedRef.current === convIdRef.current || document.visibilityState !== 'visible') return
+    const last = turnsRef.current[turnsRef.current.length - 1]
+    if (!last || last.role !== 'model') return
+    startMic(true)
+  }
+
   const ui = STATUS_UI[status]
   const lastTurn = turns[turns.length - 1]
   const canRetry = !!error && lastTurn?.role === 'user' && status === 'idle'
@@ -1703,17 +1827,29 @@ function TutorInner({ onStuck }: { onStuck: (v: boolean) => void }) {
       {/* Appel plein écran avec le partenaire */}
       {call && partner && (
         <div className="absolute inset-0 rounded-3xl overflow-hidden" style={{ background: partner.bg }}>
-          <TalkingFace key={partner.id} id={partner.id} name={partner.name} bg={partner.bg} talking={partnerTalking} onWordRef={onWordRef} />
+          <TalkingFace key={partner.id} id={partner.id} name={partner.name} bg={partner.bg} talking={partnerTalking} onWordRef={onWordRef} mood={mood} />
+          {status === 'speaking' && !offerBilan && (
+            <button onClick={() => startMic()} className="absolute inset-0 w-full h-full cursor-pointer" aria-label={`Prendre la parole (couper ${partner.name})`} />
+          )}
           {status === 'listening' && <div className="absolute inset-0 rounded-3xl pointer-events-none" style={{ boxShadow: `inset 0 0 0 ${4 + level * 14}px rgba(59,130,246,.75)` }} />}
           <div className="absolute top-3 left-3 flex items-center gap-1.5 bg-black/45 text-white text-sm font-bold rounded-full px-3 py-1.5">
             {(() => { const F = FLAG[voiceMap[partner.id]?.kind || partner.voice]; return <F size={18} /> })()}{partner.name}
             {partnerTalking && <span className="flex items-end gap-0.5 h-4 ml-1" aria-hidden>{[0, 1, 2, 3].map(i => <span key={i} className="w-1 h-4 rounded-full bg-white animate-eq origin-bottom" style={{ animationDelay: `${i * 0.12}s` }} />)}</span>}
           </div>
+          <button onClick={() => {
+              const on = !handsFree
+              setHandsFree(on)
+              if (!on && micRef.current) stopMic(true)
+              if (on) { ensureAudioCtx(); autoPausedRef.current = false; setAutoPaused(false) }
+              say([{ text: on ? 'Mains libres : le micro s\'ouvre tout seul quand ' + partner.name + ' a fini de parler.' : 'Micro coupé. Touche le gros micro pour parler.', lang: 'fr-FR' }], { force: true })
+            }} data-tour="handsfree"
+            className={`absolute top-3 right-[4.25rem] w-12 h-12 rounded-full text-xl shadow ${handsFree ? 'bg-white/90' : 'bg-gray-700 text-white'}`}
+            aria-label={handsFree ? 'Mains libres activé. Toucher pour couper le micro automatique' : 'Micro automatique coupé. Toucher pour le rétablir'}>{handsFree ? '🎙️' : '🔇'}</button>
           <button onClick={() => setShowHistory(h => !h)} data-tour="history"
             className={`absolute top-3 right-3 w-12 h-12 rounded-full text-xl shadow ${showHistory ? 'bg-primary-700 text-white' : 'bg-white/90'}`}
             aria-label={showHistory ? 'Masquer la conversation écrite' : 'Voir toute la conversation écrite'}>💬</button>
           <span className={`absolute bottom-3 left-1/2 -translate-x-1/2 text-[11px] px-2.5 py-1 rounded-full font-bold shadow ${ui.cls} ${status === 'speaking' || offerBilan ? 'hidden' : ''}`}>
-            {status === 'thinking' ? `${who} réfléchit…` : status === 'speaking' ? `${who} parle` : ui.label}
+            {status === 'thinking' ? `${who} réfléchit…` : status === 'speaking' ? `${who} parle` : status === 'listening' ? (handsFree ? '🎙️ Micro ouvert' : ui.label) : handsFree && !autoPaused ? ui.label : '🎤 Touche le micro quand tu es prêt'}
           </span>
           {offerBilan && (
             <div className="absolute inset-x-3 bottom-3 z-20 flex gap-3">
@@ -1894,7 +2030,11 @@ function TutorInner({ onStuck }: { onStuck: (v: boolean) => void }) {
               e.preventDefault()
               try { e.currentTarget.setPointerCapture(e.pointerId) } catch {}
               if (drillRecRef.current) return
-              if (micRef.current) { stopMic(false); pressRef.current = null; return }   // 2e toucher = envoyer
+              if (micRef.current) {
+                // Micro ouvert tout seul et rien dit encore : le toucher ne coupe pas (l'enfant obéit à « touche le micro »)
+                if (autoRecRef.current && !micRef.current.lastSpeechAt) { pressRef.current = null; return }
+                stopMic(false); pressRef.current = null; return   // 2e toucher = envoyer
+              }
               pressRef.current = Date.now()
               startMic()
             }}
@@ -1904,12 +2044,12 @@ function TutorInner({ onStuck }: { onStuck: (v: boolean) => void }) {
               const rec = micRef.current
               if (t0 === null || !rec) return
               if (Date.now() - t0 >= HOLD_MS && rec.recording) rec.stop()   // maintenu puis lâché = envoyer
-              else rec.setSilenceMs(SILENCE_MS)                     // simple toucher = arrêt au silence
+              else rec.setSilenceMs(handsFreeRef.current && activePartnerRef.current ? HF_SILENCE_MS : SILENCE_MS)   // simple toucher = arrêt au silence
             }}
-            onPointerCancel={() => { pressRef.current = null; micRef.current?.setSilenceMs(SILENCE_MS) }}
+            onPointerCancel={() => { pressRef.current = null; micRef.current?.setSilenceMs(handsFreeRef.current && activePartnerRef.current ? HF_SILENCE_MS : SILENCE_MS) }}
             style={{ touchAction: 'none', WebkitUserSelect: 'none', userSelect: 'none', WebkitTouchCallout: 'none' } as React.CSSProperties}
             className={`w-20 h-20 rounded-full text-white text-3xl shadow-lg disabled:opacity-40 select-none transition-transform ${status === 'listening' ? 'bg-warn' : 'bg-primary-700'} ${status === 'idle' ? 'animate-breath' : ''}`}
-            aria-label={status === 'listening' ? 'Envoyer ma réponse' : 'Parler'}>
+            aria-label={status === 'listening' ? 'J\'ai fini : envoyer ma réponse' : status === 'speaking' ? 'Prendre la parole' : 'Parler'}>
             <span style={{ display: 'inline-block', transform: `scale(${status === 'listening' ? 1 + level * 0.4 : 1})`, transition: 'transform 100ms' }}>{status === 'listening' ? '🎙️' : '🎤'}</span>
           </button>
           {status === 'listening' ? (
@@ -1921,7 +2061,9 @@ function TutorInner({ onStuck }: { onStuck: (v: boolean) => void }) {
           )}
         </div>
         <div className="text-center text-[11px] text-muted">
-          {status === 'listening' ? 'Je t\'écoute… Touche encore le micro quand tu as fini' : 'Touche 🎤, parle, puis touche encore pour envoyer'}
+          {call && handsFree
+            ? (status === 'listening' ? 'Parle tranquillement : j\'envoie quand tu as fini (ou touche le micro)' : status === 'speaking' ? 'Touche le visage ou le micro pour prendre la parole' : 'Mains libres : le micro s\'ouvre tout seul')
+            : status === 'listening' ? 'Je t\'écoute… Touche encore le micro quand tu as fini' : 'Touche 🎤, parle, puis touche encore pour envoyer'}
         </div>
       </div>
 
