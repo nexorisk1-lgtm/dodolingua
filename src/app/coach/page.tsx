@@ -2278,7 +2278,7 @@ function PartnerFace({ p, size, round, fill }: { p: Partner; size?: number; roun
   }
   return (
     // eslint-disable-next-line @next/next/no-img-element
-    <img src={`${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/partners/${p.id}.jpg?v=v9`} alt="" aria-hidden draggable={false} onError={() => setBroken(true)}
+    <img src={`${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/partners/${p.id}.jpg?v=v10`} alt="" aria-hidden draggable={false} onError={() => setBroken(true)}
       className={`${box} ${fill ? 'object-cover sm:object-contain' : 'object-cover'} object-top select-none shrink-0 ${round ? 'rounded-full' : ''}`} style={{ ...style, background: p.bg }} />
   )
 }
