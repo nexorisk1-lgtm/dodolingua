@@ -580,16 +580,15 @@ function TutorInner({ onStuck }: { onStuck: (v: boolean) => void }) {
       reactTokenRef.current++
       setPose(null)
       setMood(m => (m === 'empathy' ? m : 'smile'))
+      // v10.19 — sobre : bref sourire, puis léger regard pensif (plus de main au menton)
       const t1 = window.setTimeout(() => setMood(m => (m === 'empathy' ? m : 'think')), 900)
-      const t2 = window.setTimeout(() => { setMood(null); setPose('chin') }, 2600)
-      return () => { window.clearTimeout(t1); window.clearTimeout(t2) }
+      return () => { window.clearTimeout(t1) }
     }
     if (status === 'listening') {
       // Écoute : visage attentif ; main sur la joue seulement si l'élève parle longtemps
       reactTokenRef.current++
-      setMood(null); setPose(null)
-      const t = window.setTimeout(() => setPose('cheek'), 7000)
-      return () => window.clearTimeout(t)
+      setMood(null); setPose(null)   // écoute : visage calme, bouche au repos, clignements
+      return
     }
     if (status === 'speaking') { reactTokenRef.current++; setMood(null); setPose(null); return }
     // Fin de la réplique du partenaire : petite réaction adaptée, puis repos
@@ -600,11 +599,7 @@ function TutorInner({ onStuck }: { onStuck: (v: boolean) => void }) {
       const en = lastModel.en
       // Réactions possibles, par ordre de priorité ; on prend la première qui ne se répète pas
       const cand: { k: string; r: { mood?: string; pose?: string }; ms: number }[] = []
-      if (/your turn|what about you|and you\?/i.test(en)) cand.push({ k: 'palm', r: { pose: 'palm' }, ms: 1600 })
-      if (lastModel.mood === 'giggling') { const w = Math.random() < 0.3 ? 'wink' : 'laugh'; cand.push({ k: w, r: { mood: w }, ms: 1200 }) }
-      if (lastModel.mood === 'excited') cand.push({ k: 'bigsmile', r: { mood: 'bigsmile' }, ms: 1300 })
-      if (lastUser && /\b(and you|what about you|you\?)/i.test(lastUser.en)) cand.push({ k: 'chest', r: { pose: 'chest' }, ms: 1300 })
-      if (/\?\s*$/.test(en)) cand.push({ k: 'brow', r: { mood: 'brow' }, ms: 1200 })
+      // v10.19 — une seule réaction sobre : un sourire court quand le ton est chaleureux
       if (lastModel.mood && lastModel.mood !== 'casual') cand.push({ k: 'smile', r: { mood: 'smile' }, ms: 1100 })
       // Pas deux fois la même réaction de suite ; paume et sourcil espacés d'au moins 4 tours
       const n = list.length

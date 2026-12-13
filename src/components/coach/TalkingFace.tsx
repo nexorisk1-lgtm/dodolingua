@@ -89,12 +89,14 @@ export function TalkingFace({ id, name, bg, talking, onWordRef, mood = null, pos
     if (!el) return
     const fit = () => {
       const W = el.clientWidth, H = el.clientHeight
-      // v10.15 — toujours plein cadre (plus de bandes sur les côtés) ; le visage reste centré
-      // zoom limité sur écran très large (fines bandes unies de la couleur du partenaire au-delà)
-      const w = Math.max(Math.min(W, H * 1.4), H * 9 / 16)
-      const h = w * 16 / 9
-      const top = Math.min(0, Math.max(H - h, H * 0.42 - h * 0.40))   // visage (~40 % du portrait) à 42 % de l'écran
-      setSize({ w, h, left: (W - w) / 2, top })
+      // v10.19 — la tête entière, de l'air au-dessus des cheveux, le cou et les épaules :
+      // on montre le haut du portrait (0 → 82 % de sa hauteur), sans zoomer sur le visage.
+      // Si l'écran est plus large que le portrait, le décor (portrait flouté) remplit les côtés.
+      const SHOW = 0.82
+      let h = H / SHOW
+      let w = h * 9 / 16
+      if (w > W) { w = W; h = w * 16 / 9 }                 // écran très étroit : on garde toute la largeur
+      setSize({ w, h, left: (W - w) / 2, top: 0 })
     }
     fit()
     const ro = new ResizeObserver(fit); ro.observe(el)
@@ -151,9 +153,15 @@ export function TalkingFace({ id, name, bg, talking, onWordRef, mood = null, pos
 
   return (
     <div ref={boxRef} className="absolute inset-0 overflow-hidden" style={{ background: bg }}>
+      {/* Décor continu : le même portrait, très flouté, derrière (seulement s'il reste de la place sur les côtés) */}
+      {size && boxRef.current && size.w < boxRef.current.clientWidth * 0.94 && (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={url(id)} alt="" aria-hidden decoding="async" className="absolute inset-0 w-full h-full object-cover scale-125 blur-2xl opacity-80 transform-gpu select-none pointer-events-none" />
+      )}
       {size && (
         // Image fixe : seuls la bouche et les yeux bougent (plus d'effet « panneau » qui penche)
-        <div className="absolute" style={{ width: size.w, height: size.h, left: size.left, top: size.top }}>
+        <div className="absolute" style={{ width: size.w, height: size.h, left: size.left, top: size.top,
+          ...(boxRef.current && size.w < boxRef.current.clientWidth - 2 ? { WebkitMaskImage: 'linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%)', maskImage: 'linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%)' } : {}) }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={url(id)} alt="" aria-hidden draggable={false} onError={() => setBroken(true)} className="absolute inset-0 w-full h-full select-none" />
           {!broken && anim && layer(anim.mouth, url(id, 'open'), !!ok.open && mouth === 'open')}
