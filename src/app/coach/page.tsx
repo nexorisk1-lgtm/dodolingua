@@ -20,6 +20,7 @@
 
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
+import { useRouter } from 'next/navigation'
 import { Container } from '@/components/ui/Container'
 import { Mascot } from '@/components/Mascot'
 import { Emo } from '@/components/coach/Emo'
@@ -283,6 +284,26 @@ function TutorInner({ onStuck }: { onStuck: (v: boolean) => void }) {
   const onWordRef = useRef<((word?: string, rate?: number) => void) | null>(null)
   /** Appel : « Tu veux un petit bilan ? » après avoir raccroché */
   const [offerBilan, setOfferBilan] = useState(false)
+  /** v10.30 — correction montrée pendant l'appel (❌ phrase dite → ✅ bonne phrase), quelques secondes */
+  const [callFix, setCallFix] = useState<{ wrong: string; right: string } | null>(null)
+  const callFixTimerRef = useRef<number | null>(null)
+  /** v10.30 — on veut quitter un appel sans bilan : on propose d'abord le bilan */
+  const [leaveAsk, setLeaveAsk] = useState<{ proceed: () => void } | null>(null)
+  const router = useRouter()
+  const leaveGuardRef = useRef<{ need: () => boolean; guard: (p: () => void) => void } | null>(null)
+  // Liens de l'application (Retour, onglets du bas) pendant un appel sans bilan : on propose d'abord le bilan
+  useEffect(() => {
+    const onClick = (e: MouseEvent) => {
+      const a = (e.target as Element | null)?.closest?.('a[href]') as HTMLAnchorElement | null
+      const g = leaveGuardRef.current
+      if (!a || !g || !g.need() || a.target === '_blank') return
+      const href = a.getAttribute('href') || '/'
+      e.preventDefault(); e.stopPropagation()
+      g.guard(() => router.push(href))
+    }
+    document.addEventListener('click', onClick, true)
+    return () => document.removeEventListener('click', onClick, true)
+  }, [router])
   const activePartnerRef = useRef<Partner | null>(null)
   const activeVoiceRef = useRef<PartnerVoice | null>(null)
   const partnerKey = () => `dodo_partner_${currentUserId() || 'anon'}`
@@ -717,6 +738,7 @@ function TutorInner({ onStuck }: { onStuck: (v: boolean) => void }) {
     silence(); stopAllRecording(); setHeardCheck(null)
     activeVoiceRef.current = null
     setOfferBilan(false); setSceneDone(false)
+    setCallFix(null); setLeaveAsk(null)
     convIdRef.current++
     tourTokenRef.current++
     afterTourRef.current = null
@@ -729,6 +751,19 @@ function TutorInner({ onStuck }: { onStuck: (v: boolean) => void }) {
     if (navTimerRef.current) window.clearTimeout(navTimerRef.current)
     navTimerRef.current = window.setTimeout(() => { navTimerRef.current = null; if (mountedRef.current) fn() }, ms)
   }
+
+  /** v10.30 — appel en cours avec au moins une phrase et sans bilan : on propose le bilan avant de partir */
+  const needLeaveGuard = () => view === 'chat' && !!activePartnerRef.current && !offerBilan && !recap && turnsRef.current.some(t => t.role === 'user')
+  function guardLeave(proceed: () => void) {
+    if (!needLeaveGuard()) { proceed(); return }
+    silence(); stopAllRecording(); setHeardCheck(null)
+    convIdRef.current++; sendingRef.current = false; setStatus('idle')
+    setLeaveAsk({ proceed })
+    say([guide('Avant de partir, on fait le bilan ? Il sert à préparer tes révisions. Pouce en haut pour le bilan. La porte pour partir quand même.',
+      'Before you go, shall we do a quick summary? It helps plan your revision. Thumbs up for the summary, the door to leave anyway.')], { force: true })
+  }
+
+  leaveGuardRef.current = { need: needLeaveGuard, guard: guardLeave }
 
   function goHome() {
     leaveScreen()
@@ -1080,7 +1115,21 @@ function TutorInner({ onStuck }: { onStuck: (v: boolean) => void }) {
       }
       // Une correction est en train d'être lue : on ne la coupe pas ; elle relira la question ensuite
       if (correctionBusyRef.current) return
-      const done = await say([{ text: t.en, lang: 'en-GB', mood: data.mood }, ...(isFr() && (reader === 'oral' || activePartnerRef.current) && t.fr ? [{ text: t.fr, lang: 'fr-FR' as const }] : [])])
+      // v10.30 — appel avec un partenaire : il corrige gentiment la phrase (une seule, la plus utile), comme un ami
+      let fixSeg: Seg[] = []
+      if (activePartnerRef.current) {
+        for (let i = 0; i < 12 && turnsRef.current.find(x => x.id === userTurn.id)?.fb?.state === 'checking'; i++) await new Promise(r => setTimeout(r, 150))
+        if (convId !== convIdRef.current) return
+        const fb = turnsRef.current.find(x => x.id === userTurn.id)?.fb
+        const d = fb?.state === 'ready' ? fb.data : undefined
+        if (d && !d.ok && !d.tip && d.betterEn && d.betterEn.trim().toLowerCase() !== d.original.trim().toLowerCase()) {
+          if (callFixTimerRef.current) window.clearTimeout(callFixTimerRef.current)
+          setCallFix({ wrong: d.original, right: d.betterEn })
+          callFixTimerRef.current = window.setTimeout(() => setCallFix(null), 4500)
+          fixSeg = [{ text: `Oh, you mean: ${d.betterEn}`, lang: 'en-GB', mood: 'friendly' }]
+        }
+      }
+      const done = await say([...fixSeg, { text: t.en, lang: 'en-GB', mood: data.mood }, ...(isFr() && (reader === 'oral' || activePartnerRef.current) && t.fr ? [{ text: t.fr, lang: 'fr-FR' as const }] : [])])
       if (done && reader === 'oral' && !activePartnerRef.current) {
         const mine = turnsRef.current.find(x => x.id === userTurn.id)
         const hasFix = mine?.fb?.state === 'ready' && mine.fb.data && !mine.fb.data.ok
@@ -1980,7 +2029,7 @@ function TutorInner({ onStuck }: { onStuck: (v: boolean) => void }) {
     <Container className="relative flex flex-col h-[calc(100dvh-146px-env(safe-area-inset-top)-env(safe-area-inset-bottom))] overflow-hidden">
       {/* Barre d'outils */}
       <div className="flex items-center gap-2 pt-1 pb-2">
-        <div data-tour="back">{backBtn(() => { leaveScreen(); setTurns([]); if (scene.id === 'devoirs') setView('home'); else if (scene.drill === false) openPartnerPick(scene); else setView('scene') })}</div>
+        <div data-tour="back">{backBtn(() => guardLeave(() => { leaveScreen(); setTurns([]); if (scene.id === 'devoirs') setView('home'); else if (scene.drill === false) openPartnerPick(scene); else setView('scene') }))}</div>
         <div className="flex-1 min-w-0 text-sm font-bold text-primary-900 truncate flex items-center gap-1.5">{partner ? <PartnerFace key={partner.id} p={partner} size={30} round /> : <Emo e={scene.emoji} size={26} />}<span className="truncate">{partner ? partner.name : scene.label}</span></div>
         {scene.id === 'devoirs' && (
           <button data-tour="level" onClick={() => openLevelPick(scene)} className="w-11 h-11 rounded-full bg-white border border-rule text-lg"
@@ -2016,6 +2065,24 @@ function TutorInner({ onStuck }: { onStuck: (v: boolean) => void }) {
         <div className="absolute inset-0 rounded-3xl overflow-hidden" style={{ background: partner.bg }}>
           <TalkingFace key={partner.id} id={partner.id} name={partner.name} bg={partner.bg} talking={partnerTalking} onWordRef={onWordRef} mood={mood} pose={pose} nod={nod}
             warm={([...turns].reverse().find(t => t.role === 'model')?.mood ?? 'warm') !== 'casual'} />
+          {leaveAsk && (
+            <div className="absolute inset-0 z-20 bg-black/55 flex flex-col items-center justify-center gap-4 p-4 text-center">
+              <div className="bg-white rounded-2xl px-4 py-3 shadow text-primary-900 font-bold text-base max-w-xs">📝 Avant de partir, on fait le bilan ? Il sert à préparer tes révisions.</div>
+              <div className="flex gap-4">
+                <button onClick={() => { setLeaveAsk(null); finishChat(true) }}
+                  className="w-28 h-28 rounded-3xl bg-accent-500 text-white shadow-lg flex flex-col items-center justify-center gap-1" aria-label="Oui, faire le bilan"><span className="text-5xl">👍</span><span className="text-sm font-bold">Bilan</span></button>
+                <button onClick={() => { const p = leaveAsk.proceed; setLeaveAsk(null); p() }}
+                  className="w-28 h-28 rounded-3xl bg-white text-primary-900 shadow-lg flex flex-col items-center justify-center gap-1" aria-label="Non, partir quand même"><span className="text-5xl">🚪</span><span className="text-sm font-bold">Partir</span></button>
+              </div>
+            </div>
+          )}
+          {callFix && (
+            // Correction : ta phrase (❌) puis la bonne (✅), dite à voix haute par le partenaire ; disparaît seule
+            <div role="status" className="absolute left-3 right-3 bottom-14 z-10 space-y-1.5 pointer-events-none animate-[fadeIn_200ms_ease]">
+              <div className="flex items-center gap-2 bg-white/95 rounded-2xl px-3 py-2 shadow text-base text-primary-900"><span className="text-xl shrink-0" aria-label="Ta phrase">❌</span><span className="line-through decoration-red-400/70">{callFix.wrong}</span></div>
+              <div className="flex items-center gap-2 bg-white rounded-2xl px-3 py-2 shadow text-lg font-bold text-primary-900"><span className="text-xl shrink-0" aria-label="On dit">✅</span><span>{callFix.right}</span></div>
+            </div>
+          )}
           {status === 'speaking' && !offerBilan && (
             <button onClick={() => startMic()} className="absolute inset-0 w-full h-full cursor-pointer" aria-label={`Prendre la parole (couper ${partner.name})`} />
           )}
