@@ -267,7 +267,7 @@ ${prepared && prepared.length ? `- GUIDED PRACTICE: the learner has prepared the
 - If the learner asks you a question back ("And you?", "What about you?"), answer it briefly in your role (invent simple, friendly details), then ask your next question.
 
 JSON format:
-{"replyEn": "<your line in British English>", "replyFr": "<natural French translation of replyEn>", "intent": "continue" | "clarify" | "end"}`
+{"replyEn": "<your line in ${us ? 'American' : 'British'} English>", "replyFr": "<natural French translation of replyEn>", "intent": "continue" | "clarify" | "end"${partner ? ', "mood": "cheerful" | "warm" | "friendly" | "excited" | "casual" | "giggling"' : ''}}${partner ? '\n"mood" is the tone of your voice for this line, like a real friend on a call: usually "warm" or "friendly"; "excited" for good news; "giggling" only when something is really funny.' : ''}`
   }
 
   if (action === 'help') {

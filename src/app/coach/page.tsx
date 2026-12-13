@@ -38,7 +38,9 @@ type Status = 'idle' | 'listening' | 'thinking' | 'speaking'
 type View = 'home' | 'theme' | 'scene' | 'drill' | 'lang' | 'partner' | 'level' | 'chat'
 /** Langue de la conversation : tout en anglais, ou anglais avec aide en français. */
 type ConvLang = 'en' | 'fr'
-type Seg = { text: string; lang: 'en-GB' | 'fr-FR'; voice?: PartnerVoice | null }
+type Seg = { text: string; lang: 'en-GB' | 'fr-FR'; voice?: PartnerVoice | null
+  /** v10.17 — voix expressive (Orpheus) : identifiant de voix et ton ; sinon voix du téléphone */
+  expr?: string | null; mood?: string }
 
 const FLAG: Record<PartnerVoiceKind, (p: { size?: number }) => JSX.Element> = { gb: FlagUK, us: FlagUS, scot: FlagScot, ng: FlagNG }
 
@@ -344,6 +346,99 @@ function TutorInner({ onStuck }: { onStuck: (v: boolean) => void }) {
 
   // ---------- Voix ----------
 
+  // v10.17 — voix expressive (essai Orpheus) : lue par le son du navigateur (WebAudio)
+  const exprSrcRef = useRef<AudioBufferSourceNode | null>(null)
+  const exprOffRef = useRef(false)          // quota gratuit épuisé ou panne : voix du téléphone pour la suite
+  const exprCacheRef = useRef(new Map<string, ArrayBuffer>())
+
+  const exprPauseUntilRef = useRef(0)      // refus passager de Groq (10 phrases/minute) : pause d'une minute
+  const exprFailRef = useRef(0)             // pannes répétées : voix du téléphone pour la suite
+
+  /** Morceaux de 175 caractères max (limite du modèle : 200, ton compris), coupés en fin de phrase ou de mot. */
+  function splitForTts(text: string): string[] {
+    const out: string[] = []
+    const push = (t: string) => {
+      t = t.trim()
+      while (t.length > 175) {
+        const cut = Math.max(t.lastIndexOf(', ', 175), t.lastIndexOf(' ', 175))
+        const at = cut > 40 ? cut + 1 : 175
+        out.push(t.slice(0, at).trim()); t = t.slice(at).trim()
+      }
+      if (t) out.push(t)
+    }
+    let cur = ''
+    for (const p of text.match(/[^.!?]+[.!?]*\s*/g) || [text]) {
+      if ((cur + p).length > 175 && cur) { push(cur); cur = '' }
+      cur += p
+    }
+    push(cur)
+    return out
+  }
+
+  async function fetchTts(text: string, voice: string, mood?: string): Promise<ArrayBuffer | null> {
+    const key = `${voice}|${text}`   // la réécoute redonne le même son (même ton), sans nouvelle requête
+    const hit = exprCacheRef.current.get(key)
+    if (hit) return hit.slice(0)
+    const ac = new AbortController()
+    const to = window.setTimeout(() => ac.abort(), 8000)
+    const res = await fetch('/api/tutor/tts', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text, voice, mood }), signal: ac.signal }).catch(() => null)
+    window.clearTimeout(to)
+    if (!res || !res.ok) {
+      if (res?.status === 429) exprOffRef.current = true                    // notre quota du jour
+      else if (res?.status === 503) exprPauseUntilRef.current = Date.now() + 60000   // Groq : limite passagère
+      else if (++exprFailRef.current >= 2) exprOffRef.current = true
+      return null
+    }
+    exprFailRef.current = 0
+    const buf = await res.arrayBuffer()
+    if (exprCacheRef.current.size > 40) exprCacheRef.current.clear()
+    exprCacheRef.current.set(key, buf.slice(0))
+    return buf
+  }
+
+  /** Joue une phrase avec la voix expressive. En cas d'échec, `rest` = ce qui reste à dire avec la voix du téléphone. */
+  async function playExpressive(text: string, voice: string, mood: string | undefined, token: number, onFirst: () => void): Promise<{ r: 'done' | 'fail' | 'cancel'; rest?: string }> {
+    const ctx = audioCtxRef.current
+    if (!ctx || exprOffRef.current) return { r: 'fail', rest: text }
+    try { if (ctx.state !== 'running') await Promise.race([ctx.resume(), new Promise(r => setTimeout(r, 400))]) } catch {}
+    if (ctx.state !== 'running') return { r: 'fail', rest: text }
+    const chunks = splitForTts(text)
+    const pending = chunks.map((c, i) => fetchTts(c, voice, i === 0 ? mood : undefined))   // téléchargées en parallèle
+    for (let k = 0; k < pending.length; k++) {
+      const raw = await pending[k]
+      if (token !== speakTokenRef.current) return { r: 'cancel' }
+      const rest = chunks.slice(k).join(' ')
+      if (!raw) return { r: 'fail', rest }
+      let audio: AudioBuffer
+      try { audio = await ctx.decodeAudioData(raw) } catch { return { r: 'fail', rest } }
+      if (token !== speakTokenRef.current) return { r: 'cancel' }
+      const src = ctx.createBufferSource()
+      src.buffer = audio
+      const an = ctx.createAnalyser(); an.fftSize = 512
+      src.connect(an); an.connect(ctx.destination)
+      exprSrcRef.current = src
+      const data = new Float32Array(512)
+      // Bouche calée sur le volume réel de la voix
+      const tick = window.setInterval(() => {
+        an.getFloatTimeDomainData(data)
+        let sum = 0
+        for (let q = 0; q < data.length; q++) sum += data[q] * data[q]
+        if (Math.sqrt(sum / data.length) > 0.03) onWordRef.current?.()
+      }, 60)
+      // iPhone : lecture même avec l'interrupteur silencieux, et par le haut-parleur
+      try { (navigator as any).audioSession && ((navigator as any).audioSession.type = 'playback') } catch {}
+      const ended = new Promise<void>(r => { src.onended = () => r(); window.setTimeout(r, audio.duration * 1000 + 1500) })
+      src.start()
+      if (k === 0) onFirst()
+      await ended
+      window.clearInterval(tick)
+      try { src.disconnect(); an.disconnect() } catch {}
+      if (exprSrcRef.current === src) exprSrcRef.current = null
+      if (token !== speakTokenRef.current) return { r: 'cancel' }
+    }
+    return { r: 'done' }
+  }
+
   const say = useCallback((segments: Seg[], opts: { force?: boolean; rate?: number } = {}) => {
     const list = segments.filter(s => s.text && /[\p{L}\d]/u.test(s.text))
     return new Promise<boolean>(resolve => {
@@ -351,12 +446,34 @@ function TutorInner({ onStuck }: { onStuck: (v: boolean) => void }) {
       if ((!voiceOn && !opts.force) || !list.length || typeof window === 'undefined' || !window.speechSynthesis) { window.setTimeout(() => autoArmRef.current?.(), 350); return resolve(true) }
       if (micRef.current) micRef.current.stop(true)   // jamais de voix de l'appli pendant que le micro écoute
       const token = ++speakTokenRef.current
+      try { exprSrcRef.current?.stop() } catch {}
+      exprSrcRef.current = null
       setStatus(s => (s === 'listening' ? s : 'speaking'))
       let i = 0
       const next = () => {
         if (token !== speakTokenRef.current) return resolve(false)   // interrompue
         if (i >= list.length) { setPartnerTalking(false); setStatus(s => (s === 'speaking' ? 'idle' : s)); window.setTimeout(() => autoArmRef.current?.(), 350); return resolve(true) }
         const seg = list[i++]
+        // Voix expressive : segment anglais d'un partenaire qui en a une (ou échantillon du sélecteur)
+        const exprVoice = seg.expr !== undefined ? seg.expr
+          : (seg.lang === 'en-GB' && seg.voice === undefined && activeVoiceRef.current ? activePartnerRef.current?.expressive : null)
+        if (exprVoice && !exprOffRef.current && exprPauseUntilRef.current < Date.now() && !opts.rate && !slow) {
+          if (activePartnerRef.current && token === speakTokenRef.current) setPartnerTalking(true)
+          playExpressive(seg.text, exprVoice, seg.mood, token, () => {
+            const lat = latRef.current
+            if (lat && lat.reply && !lat.first) {
+              lat.first = Date.now()
+              const m = { finTour: lat.stop - lat.end, texte: (lat.stt || lat.stop) - lat.stop, reponse: lat.reply - (lat.stt || lat.stop), voix: lat.first - lat.reply, total: lat.first - lat.end, expressive: true }
+              try { ((window as any).__dodoLat ||= []).push(m) } catch {}
+              console.log('[lat]', JSON.stringify(m))
+            }
+          }).then(({ r, rest }) => {
+            if (r === 'cancel') return next()
+            if (r === 'done') { if (token === speakTokenRef.current) setPartnerTalking(false); window.setTimeout(next, 120); return }
+            i--; list[i] = { ...seg, text: rest || seg.text, expr: null }; next()   // la suite avec la voix du téléphone
+          })
+          return
+        }
         let ended = false
         let started = false
         let attempt = 0
@@ -421,6 +538,8 @@ function TutorInner({ onStuck }: { onStuck: (v: boolean) => void }) {
 
   const silence = useCallback(() => {
     setPartnerTalking(false)
+    try { exprSrcRef.current?.stop() } catch {}
+    exprSrcRef.current = null
     speakTokenRef.current++
     lastCancelRef.current = Date.now()
     stopSpeaking()
@@ -646,8 +765,9 @@ function TutorInner({ onStuck }: { onStuck: (v: boolean) => void }) {
     unlockSpeech(); silence()
     const pv = voiceMap[p.id]
     if (!pv) { say([{ text: `${p.name} n'a pas encore de voix sur ce téléphone. Choisis un visage en couleur, ou touche le bouton avec la flèche pour ajouter des voix gratuites.`, lang: 'fr-FR' }], { force: true }); return }
+    if (p.expressive) ensureAudioCtx()   // geste : débloque le son pour la voix expressive
     say([{ text: `${p.sayFr} ${p.gender === 'm' ? 'Il' : 'Elle'} parle ${ACCENT_FR[pv.kind]}. Voici sa voix.`, lang: 'fr-FR' },
-      { text: partnerSample(p), lang: 'en-GB', voice: pv }], { force: true })
+      { text: partnerSample(p), lang: 'en-GB', voice: pv, expr: p.expressive || null, mood: 'cheerful' }], { force: true })
   }
 
   /** p = null : parler avec Dodo (sans partenaire). */
@@ -783,7 +903,7 @@ function TutorInner({ onStuck }: { onStuck: (v: boolean) => void }) {
         : await request!.then((data: any) => ({ id: newId(), role: 'model' as const, en: data.replyEn, fr: data.replyFr, showFr: isFr() && reader !== 'oral' }))
       if (!alive()) return
       setTurns([t])
-      await say([{ text: t.en, lang: 'en-GB' }, ...(isFr() && (reader === 'oral' || activePartnerRef.current) && t.fr ? [{ text: t.fr, lang: 'fr-FR' as const }] : [])])
+      await say([{ text: t.en, lang: 'en-GB', mood: 'cheerful' }, ...(isFr() && (reader === 'oral' || activePartnerRef.current) && t.fr ? [{ text: t.fr, lang: 'fr-FR' as const }] : [])])
       if (alive()) setStatus(st => (st === 'thinking' || st === 'speaking' ? 'idle' : st))
     } catch (e: any) {
       if (alive()) { fail(e.message, true); setStatus('idle') }
@@ -886,7 +1006,7 @@ function TutorInner({ onStuck }: { onStuck: (v: boolean) => void }) {
         while (correctionBusyRef.current) await new Promise(r => setTimeout(r, 300))
         if (convId !== convIdRef.current || endedRef.current === convId) return
         endedRef.current = convId
-        const fin = await say([{ text: t.en, lang: 'en-GB' }, ...(isFr() && (reader === 'oral' || activePartnerRef.current) && t.fr ? [{ text: t.fr, lang: 'fr-FR' as const }] : [])])
+        const fin = await say([{ text: t.en, lang: 'en-GB', mood: data.mood }, ...(isFr() && (reader === 'oral' || activePartnerRef.current) && t.fr ? [{ text: t.fr, lang: 'fr-FR' as const }] : [])])
         if (!fin || convId !== convIdRef.current) return
         if (activePartnerRef.current) { finishChat(); return }
         setSceneDone(true)
@@ -896,7 +1016,7 @@ function TutorInner({ onStuck }: { onStuck: (v: boolean) => void }) {
       }
       // Une correction est en train d'être lue : on ne la coupe pas ; elle relira la question ensuite
       if (correctionBusyRef.current) return
-      const done = await say([{ text: t.en, lang: 'en-GB' }, ...(isFr() && (reader === 'oral' || activePartnerRef.current) && t.fr ? [{ text: t.fr, lang: 'fr-FR' as const }] : [])])
+      const done = await say([{ text: t.en, lang: 'en-GB', mood: data.mood }, ...(isFr() && (reader === 'oral' || activePartnerRef.current) && t.fr ? [{ text: t.fr, lang: 'fr-FR' as const }] : [])])
       if (done && reader === 'oral' && !activePartnerRef.current) {
         const mine = turnsRef.current.find(x => x.id === userTurn.id)
         const hasFix = mine?.fb?.state === 'ready' && mine.fb.data && !mine.fb.data.ok
@@ -1076,6 +1196,7 @@ function TutorInner({ onStuck }: { onStuck: (v: boolean) => void }) {
       fail('Le micro n\'est pas disponible ici. Tu peux écrire ta réponse.')
       return
     }
+    try { (navigator as any).audioSession && ((navigator as any).audioSession.type = 'play-and-record') } catch {}
     const rec = new VoiceRecorder({ silenceMs: hf ? HF_SILENCE_MS : null, noSpeechMs: auto ? HF_NO_SPEECH_MS : 12000, maxMs: 60000, onLevel: setLevel,
       ctx: hf ? audioCtxRef.current : null, requireAnalyser: auto })
     micRef.current = rec
@@ -1574,7 +1695,8 @@ function TutorInner({ onStuck }: { onStuck: (v: boolean) => void }) {
                   <div className="bg-white px-3 py-2">
                     <div className="font-bold text-primary-900">{p.name}</div>
                     <div className="flex items-center gap-1.5 text-xs text-muted">{off ? <span aria-hidden className="text-base">🔇</span> : <F size={18} />}{pv ? ACCENT_FR[pv.kind] : off ? 'ne parle pas ici' : '…'}</div>
-                    {pv && voiceLabel(pv) && <div className="text-[11px] text-muted">🗣️ voix « {voiceLabel(pv)} »</div>}
+                    {p.expressive ? <div className="text-[11px] font-semibold text-accent-700">✨ voix expressive (essai)</div>
+                      : pv && voiceLabel(pv) && <div className="text-[11px] text-muted">🗣️ voix « {voiceLabel(pv)} »</div>}
                   </div>
                 </button>
                 <button onClick={() => previewPartner(p)}

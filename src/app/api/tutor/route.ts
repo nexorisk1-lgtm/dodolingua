@@ -184,7 +184,9 @@ export async function POST(req: NextRequest) {
         user_id: user.id, lang_code: 'en-GB', date: new Date().toISOString().slice(0, 10), quest_type: 'pratique', status: 'in_progress',
       }, { onConflict: 'user_id,lang_code,date,quest_type' })
     }
-    return NextResponse.json({ replyEn, replyFr, intent })
+    const MOODS = ['cheerful', 'warm', 'friendly', 'excited', 'casual', 'giggling']
+    const mood = partner && MOODS.includes(p.mood) ? p.mood : undefined
+    return NextResponse.json({ replyEn, replyFr, intent, ...(mood ? { mood } : {}) })
   }
 
   if (action === 'phrases') {

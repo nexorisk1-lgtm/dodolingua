@@ -26,6 +26,8 @@ export interface Partner {
   /** Première réplique dans « Discuter » : toujours demander de quoi l'élève veut parler (décision de Raïssa, 13/12) */
   openerEn: string
   openerFr: string
+  /** v10.17 — essai voix expressive (Orpheus chez Groq, accent américain) ; sinon voix du téléphone */
+  expressive?: 'autumn' | 'diana' | 'hannah' | 'austin' | 'daniel' | 'troy'
 }
 
 export const PARTNERS: Partner[] = [
@@ -49,11 +51,11 @@ export const PARTNERS: Partner[] = [
     persona: 'Fiona, about 65, a retired primary school teacher in Edinburgh. Kind and patient; loves stories.',
     sayFr: 'Fiona. Elle est institutrice à la retraite, en Écosse. Elle est gentille et patiente.',
     openerEn: 'Hi, I\'m Fiona. What would you like to talk about today?', openerFr: 'Salut, moi c\'est Fiona. De quoi veux-tu parler aujourd\'hui ?' },
-  { id: 'maya', name: 'Maya', gender: 'f', voice: 'us', rate: 1, bg: '#f4cdb6',
+  { id: 'maya', name: 'Maya', gender: 'f', voice: 'us', expressive: 'hannah', rate: 1, bg: '#f4cdb6',
     persona: 'Maya, about 28, a graphic designer in Chicago. Cheerful; suggests light topics and bounces back naturally.',
     sayFr: 'Maya. Elle est graphiste à Chicago, aux États-Unis. Elle est pleine d\'énergie.',
     openerEn: 'Hey, I\'m Maya. What would you like to talk about today?', openerFr: 'Salut, moi c\'est Maya. De quoi veux-tu parler aujourd\'hui ?' },
-  { id: 'alex', name: 'Alex', gender: 'm', voice: 'us', rate: 0.95, bg: '#efe0b4',
+  { id: 'alex', name: 'Alex', gender: 'm', voice: 'us', expressive: 'austin', rate: 0.95, bg: '#efe0b4',
     persona: 'Alex, about 35, a sports coach in Los Angeles. Curious and direct; asks concrete questions about plans and hobbies.',
     sayFr: 'Alex. Il est coach sportif à Los Angeles, aux États-Unis. Il est curieux et direct.',
     openerEn: 'Hi, I\'m Alex. What would you like to talk about today?', openerFr: 'Salut, moi c\'est Alex. De quoi veux-tu parler aujourd\'hui ?' },
