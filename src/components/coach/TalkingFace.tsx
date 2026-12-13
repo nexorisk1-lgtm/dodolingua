@@ -26,17 +26,13 @@ const EYES_D: Rect = { x: 23.611, y: 24.219, w: 52.778, h: 14.844 }   // yeux + 
 export const FACE_ANIM: Record<string, FaceAnim> = {
   emma: { mouth: { x: 25, y: 40, w: 48.889, h: 19.375 }, eyes: { x: 21.806, y: 27.188, w: 59.722, h: 11.25 },
     expr: { smile: { x: 15, y: 15, w: 70, h: 48 }, think: { x: 15, y: 15, w: 70, h: 48 } }, poses: ['wave'] },
-  daniel: { mouth: { x: 30.833, y: 39.844, w: 38.889, h: 14.844 }, eyes: { x: 26.389, y: 28.516, w: 47.222, h: 8.594 },
-    expr: {
-      smile: { x: 29.444, y: 39.063, w: 41.667, h: 15.625 }, think: { x: 25, y: 25.391, w: 50, h: 12.5 },
-      bigsmile: FACE_D, laugh: FACE_D, surprise: FACE_D, empathy: FACE_D, brow: EYES_D, wink: EYES_D,
-    },
-    poses: ['wave', 'cheek', 'chin', 'palm', 'chest'] },
+  // v10.20 — Daniel redessiné dans le même style qu'Emma ; seulement parole + clignement pour l'instant
+  daniel: { mouth: { x: 28, y: 37, w: 44, h: 15 }, eyes: { x: 20, y: 25, w: 60, h: 13 } },
 }
 
 const BASE = `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/partners`
 /** Version du jeu d'images (à incrémenter à chaque nouvel envoi : portrait + calques ensemble) */
-const V = 'v1'
+const V = 'v3'
 const url = (id: string, k?: string) => `${BASE}/${id}${k ? `-${k}` : ''}.jpg?v=${V}`
 
 const loaded = new Map<string, Promise<boolean>>()
