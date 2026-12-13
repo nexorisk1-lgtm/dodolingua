@@ -570,6 +570,7 @@ function TutorInner({ onStuck }: { onStuck: (v: boolean) => void }) {
   useEffect(() => {
     const prev = prevStatusRef.current
     prevStatusRef.current = status
+    if ((window as any).__dodoDebug) console.log('[react]', prev, '→', status, turnsRef.current.length, turnsRef.current[turnsRef.current.length - 1]?.role)
     if (!partner || view !== 'chat') { reactTokenRef.current++; setMood(null); setPose(null); return }
     const list = turnsRef.current
     const lastUser = [...list].reverse().find(t => t.role === 'user')
