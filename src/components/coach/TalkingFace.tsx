@@ -114,6 +114,9 @@ export function TalkingFace({ id, name, bg, talking, listening, onWordRef }: {
 
   return (
     <div ref={boxRef} className="absolute inset-0 overflow-hidden" style={{ background: bg }}>
+      {/* Fond : le même portrait, flouté, pour éviter l'effet « colonne » sur écran large */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={url(id)} alt="" aria-hidden decoding="async" className="hidden sm:block absolute inset-0 w-full h-full object-cover scale-125 blur-xl opacity-70 transform-gpu will-change-transform select-none pointer-events-none" />
       {size && (
         <div className={`absolute ${listening ? 'motion-safe:animate-listen-tilt' : 'motion-safe:animate-call-breathe'}`}
           style={{ width: size.w, height: size.h, left: size.left, top: size.top, transformOrigin: '50% 60%' }}>

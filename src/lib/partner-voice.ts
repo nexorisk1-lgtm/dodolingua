@@ -24,7 +24,7 @@ function kindOf(v: SpeechSynthesisVoice): PartnerVoiceKind | null {
 }
 
 export const ACCENT_FR: Record<PartnerVoiceKind, string> = {
-  gb: 'l\'anglais d\'Angleterre', us: 'l\'anglais d\'Amérique', scot: 'l\'anglais d\'Écosse', ng: 'l\'anglais du Nigeria, un pays d\'Afrique',
+  gb: 'anglais britannique (Royaume-Uni)', us: 'anglais américain (États-Unis)', scot: 'anglais écossais (Écosse)', ng: 'anglais nigérian (Nigeria, en Afrique)',
 }
 
 export interface PartnerVoice { voice: SpeechSynthesisVoice; kind: PartnerVoiceKind; pitch: number; rate: number }

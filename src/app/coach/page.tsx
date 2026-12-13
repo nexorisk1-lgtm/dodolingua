@@ -181,6 +181,37 @@ function frMix(text: string): { text: string; lang: 'fr-FR' | 'en-GB' }[] {
 }
 
 export default function TutorPage() {
+  const [stuck, setStuck] = useState(false)
+  return (
+    <>
+      <TutorInner onStuck={setStuck} />
+      {stuck && <VoiceStuckBanner onClose={() => setStuck(false)} />}
+    </>
+  )
+}
+
+/** Bandeau « voix bloquée » : grands pictogrammes pour les non-lecteurs (la voix du navigateur ne marche plus). */
+function VoiceStuckBanner({ onClose }: { onClose: () => void }) {
+  const touch = typeof window !== 'undefined' && window.matchMedia?.('(pointer:coarse)').matches
+  return (
+    <div role="alert" className="fixed left-3 right-3 z-50 rounded-2xl bg-red-600 text-white p-3 shadow-lg" style={{ top: 'calc(env(safe-area-inset-top) + 8px)' }}>
+      <div className="flex items-center gap-3">
+        <span className="text-4xl" aria-hidden>🔇</span>
+        <div className="flex-1 flex items-center justify-center gap-2 text-2xl font-black" aria-hidden>
+          {touch ? <><span>⬆️</span><span>📱</span></> : <><kbd className="rounded-lg bg-white text-red-700 px-2.5 py-1">⌘</kbd><span>+</span><kbd className="rounded-lg bg-white text-red-700 px-2.5 py-1">Q</kbd></>}
+          <span>→</span><span>↻</span><img src="/icon-192.png" alt="" className="w-10 h-10 rounded-xl" />
+        </div>
+        <button onClick={onClose} className="w-11 h-11 rounded-full bg-white/20 text-lg shrink-0" aria-label="Fermer">✕</button>
+      </div>
+      <p className="mt-2 text-sm font-semibold">
+        {touch ? 'La voix est bloquée. Ferme complètement l\'application (glisse-la vers le haut), puis rouvre DodoLingua.'
+          : 'La voix de ce navigateur est bloquée. Quitte complètement le navigateur (⌘Q sur Mac, Ctrl+Q sur PC), puis rouvre DodoLingua.'}
+      </p>
+    </div>
+  )
+}
+
+function TutorInner({ onStuck }: { onStuck: (v: boolean) => void }) {
   const [view, setView] = useState<View>('home')
   const [theme, setTheme] = useState<TutorTheme | null>(null)
   const [scene, setScene] = useState<TutorScene | null>(null)
@@ -274,6 +305,8 @@ export default function TutorPage() {
   turnsRef.current = turns
   const speakTokenRef = useRef(0)
   const firstSayRef = useRef(true)
+  const healFailsRef = useRef(0)
+  const setVoiceStuck = onStuck
   const bilanBusyRef = useRef(false)
   const endedRef = useRef<number | null>(null)
   const [sceneDone, setSceneDone] = useState(false)
@@ -320,9 +353,9 @@ export default function TutorPage() {
             voice: pv?.voice || null,
             pitch: pv?.pitch,
             rate: opts.rate ?? (seg.lang === 'en-GB' ? (slow ? 0.75 : 1) * pRate : 1),
-            onstart: () => { started = true; if (pv && activePartnerRef.current && token === speakTokenRef.current) setPartnerTalking(true) },
-            onboundary: pv ? () => onWordRef.current?.() : undefined,
-            onend: () => { if (pv && token === speakTokenRef.current) setPartnerTalking(false); if (n === attempt) finish() },
+            onstart: () => { started = true; healFailsRef.current = 0; setVoiceStuck(false); if (pv && activePartnerRef.current && token === speakTokenRef.current) setPartnerTalking(true) },
+            onboundary: (() => { healFailsRef.current = 0; if (pv) onWordRef.current?.() }),
+            onend: () => { healFailsRef.current = 0; setVoiceStuck(false); if (pv && token === speakTokenRef.current) setPartnerTalking(false); if (n === attempt) finish() },
           })
         }
         const guard = window.setTimeout(() => { if (!ended) { ended = true; window.clearTimeout(heal); if (token === speakTokenRef.current) setPartnerTalking(false); next() } }, 4000 + seg.text.length * 110)
@@ -333,6 +366,10 @@ export default function TutorPage() {
           // Déjà en train de parler (moteur qui n'envoie pas « onstart ») : on ne coupe pas
           if (window.speechSynthesis.speaking && !window.speechSynthesis.pending) return
           attempt++
+          // On ne compte un échec que si la file de lecture reste coincée (pas une phrase déjà finie sans événements)
+          if (window.speechSynthesis.speaking || window.speechSynthesis.pending) healFailsRef.current++
+          // Plusieurs relances sans aucun son : le moteur de voix du navigateur est bloqué
+          if (healFailsRef.current >= 2) setVoiceStuck(true)
           try { window.speechSynthesis.cancel(); window.speechSynthesis.resume() } catch {}
           window.setTimeout(() => { if (!ended && token === speakTokenRef.current) launch() }, 200)
         }, firstSayRef.current ? 3500 : 2500)
@@ -1660,18 +1697,14 @@ export default function TutorPage() {
         <div className="absolute inset-0 rounded-3xl overflow-hidden" style={{ background: partner.bg }}>
           <TalkingFace key={partner.id} id={partner.id} name={partner.name} bg={partner.bg} talking={partnerTalking} listening={status === 'listening'} onWordRef={onWordRef} />
           {status === 'listening' && <div className="absolute inset-0 rounded-3xl pointer-events-none" style={{ boxShadow: `inset 0 0 0 ${4 + level * 14}px rgba(59,130,246,.75)` }} />}
-          <div className="absolute top-3 left-3 flex items-center gap-1.5 bg-black/35 text-white text-sm font-bold rounded-full px-3 py-1.5 backdrop-blur">
+          <div className="absolute top-3 left-3 flex items-center gap-1.5 bg-black/45 text-white text-sm font-bold rounded-full px-3 py-1.5">
             {(() => { const F = FLAG[voiceMap[partner.id]?.kind || partner.voice]; return <F size={18} /> })()}{partner.name}
+            {partnerTalking && <span className="flex items-end gap-0.5 h-4 ml-1" aria-hidden>{[0, 1, 2, 3].map(i => <span key={i} className="w-1 h-4 rounded-full bg-white animate-eq origin-bottom" style={{ animationDelay: `${i * 0.12}s` }} />)}</span>}
           </div>
           <button onClick={() => setShowHistory(h => !h)} data-tour="history"
             className={`absolute top-3 right-3 w-12 h-12 rounded-full text-xl shadow ${showHistory ? 'bg-primary-700 text-white' : 'bg-white/90'}`}
             aria-label={showHistory ? 'Masquer la conversation écrite' : 'Voir toute la conversation écrite'}>💬</button>
-          {status === 'speaking' && (
-            <div className="absolute top-16 left-1/2 -translate-x-1/2 flex items-end gap-1 h-6" aria-hidden>
-              {[0, 1, 2, 3, 4].map(i => <span key={i} className="w-1.5 h-6 rounded-full bg-white/90 animate-eq origin-bottom" style={{ animationDelay: `${i * 0.12}s` }} />)}
-            </div>
-          )}
-          <span className={`absolute top-16 right-3 text-[11px] px-2.5 py-1 rounded-full font-bold shadow ${ui.cls} ${status === 'speaking' ? 'hidden' : ''}`}>
+          <span className={`absolute bottom-3 left-1/2 -translate-x-1/2 text-[11px] px-2.5 py-1 rounded-full font-bold shadow ${ui.cls} ${status === 'speaking' || offerBilan ? 'hidden' : ''}`}>
             {status === 'thinking' ? `${who} réfléchit…` : status === 'speaking' ? `${who} parle` : ui.label}
           </span>
           {offerBilan && (
