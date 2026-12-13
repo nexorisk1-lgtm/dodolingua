@@ -168,6 +168,7 @@ export async function POST(req: NextRequest) {
   // feedback
   const fb = {
     ok: !!p.ok,
+    tip: !p.ok && !!p.tip,
     successFr: cleanLine(p.successFr, 200),
     original: cleanLine(p.original, 500) || cleanLine(body.target, 500),
     betterEn: cleanLine(p.betterEn, 500) || cleanLine(body.target, 500),

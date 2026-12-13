@@ -249,6 +249,7 @@ Your job: run the conversation or role-play.
 - Maximum 2 short sentences. Exactly one question.
 - If the learner writes in French or seems lost, reply in very simple English and make the question easier.
 - Increase difficulty slowly when the learner answers well.
+- If the learner asks you a question back ("And you?", "What about you?"), answer it briefly in your role (invent simple, friendly details), then ask your next question.
 
 JSON format:
 {"replyEn": "<your line in British English>", "replyFr": "<natural French translation of replyEn>", "intent": "continue" | "clarify" | "end"}`
@@ -289,9 +290,11 @@ In explanationFr, put EVERY English word or phrase between straight double quote
 The sentence comes from speech recognition: IGNORE punctuation, commas, capital letters and small transcription glitches. Only real language problems count (wrong word, missing word, word order, verb form).
 If the sentence is already correct or only has those ignored issues, set "ok": true, keep "better" equal to the original and use explanation to say why it is good.
 Judge only words and grammar: NEVER comment on pronunciation (you only see text).
+NEVER correct the spelling of a name (person, town, country): speech recognition writes names approximately. In "original" and "betterEn", copy the name exactly as the learner wrote it; if the name is the only difference, set "ok": true.
+CONVERSATION SKILL: ONLY when the tutor plays a friend, a classmate or a new acquaintance (equals chatting) AND asked a personal question that can be asked back (name, how are you, where are you from, family, hobbies, weekend). NEVER in a service or official role (waiter, shop assistant, doctor, receptionist, interviewer, officer, colleague asking an opinion), and NEVER for orders, requests, opinions, choices or yes/no answers. In that case, if the learner answered correctly but did NOT ask anything back (and the tutor line had not already given that information, e.g. "Hi, I'm Dodo. What's your name?"), give a TIP: set "ok": false and "tip": true, start successFr with "Ta phrase est juste !", keep their sentence and add a short question back in "betterEn" (e.g. "My name is ${name}. What about you?", "I'm fine, thanks. And you?"), ruleFr "Poser la question à ton tour", and in explanationFr say simply that to keep the conversation going you ask the question back, e.g.: Pour que la conversation continue, pose la question à ton tour : "And you?". A real language mistake is still more important than this.
 
 JSON format:
-{"ok": false, "successFr": "<what is good>", "original": "<original sentence>", "betterEn": "<corrected sentence>", "betterFr": "<French translation of betterEn>", "explanationFr": "<short French explanation>", "explanationEn": "<very simple English explanation>", "ruleFr": "<rule label>"}`
+{"ok": false, "tip": false, "successFr": "<what is good>", "original": "<original sentence>", "betterEn": "<corrected sentence>", "betterFr": "<French translation of betterEn>", "explanationFr": "<short French explanation>", "explanationEn": "<very simple English explanation>", "ruleFr": "<rule label>"}`
 }
 
 /** Extrait le premier objet JSON d'une réponse de modèle (tolère texte autour, ```json). */

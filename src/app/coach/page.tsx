@@ -45,6 +45,8 @@ interface Feedback {
   betterFr: string
   explanationFr: string
   explanationEn?: string
+  /** Phrase juste, simple conseil (ex. poser la question à son tour) : pas compté comme une erreur. */
+  tip?: boolean
   ruleFr: string
 }
 
@@ -89,7 +91,7 @@ const TOUR: TourStep[] = [
   { target: 'keyboard', title: 'Écrire', say: 'Si tu préfères écrire, touche le clavier.' },
   { target: 'lang', title: 'Langue', say: 'Le drapeau anglais : touche-le pour choisir tout en anglais, ou l\'aide en français.' },
   { target: 'voice', title: 'Couper le son', say: 'Ici, tu coupes ou tu remets la voix de Dodo.' },
-  { target: 'question', title: 'Revoir les explications', say: 'Le point d\'interrogation, c\'est pour réécouter ces explications quand tu veux.' },
+  { target: 'question', title: 'Comment utiliser cet écran', say: 'Le point d\'interrogation : touche-le quand tu veux, pour réécouter comment utiliser cet écran.' },
   { target: 'finish', title: 'Terminer', say: 'Quand tu as fini, touche le drapeau à damiers, à droite. Dodo te dit ce que tu as bien fait, et ce qu\'il faut revoir.' },
   { target: 'back', title: 'Revenir', say: 'Et la flèche, c\'est pour revenir en arrière. Maintenant, on commence !' },
 ]
@@ -106,7 +108,7 @@ const HOME_TOUR: TourStep[] = [
   { target: 'h-quotidien', title: 'La vie de tous les jours', say: 'Pour parler de ta journée, de la météo, ou téléphoner, touche ici.' },
   { target: 'h-card-speaker', title: 'Écouter une image', say: 'Sur chaque image, il y a un petit haut-parleur : touche-le pour savoir ce qu\'elle fait, sans l\'ouvrir.' },
   { target: 'reader', title: 'Mode écoute ou lecture', say: 'Ce bouton change le mode. L\'oreille : je te dis tout à voix haute. Le livre : tu lis toi-même.' },
-  { target: 'h-guide', title: 'Réécouter', say: 'Et ce gros haut-parleur, c\'est pour réécouter ces explications quand tu veux.' },
+  { target: 'h-guide', title: 'Réécouter', say: 'Et ce gros haut-parleur : touche-le quand tu veux, pour réécouter comment utiliser cet écran.' },
 ]
 const STUCK_PHRASES = [
   { en: 'Could you say that again, please?', fr: 'Tu peux répéter, s\'il te plaît ?' },
@@ -400,13 +402,13 @@ export default function TutorPage() {
     if (reader === 'oral' && !seen) {
       later(() => runTour([
         { target: 'mission', title: 'La mission', say: mission },
-        { target: 'play', title: 'Commencer', say: 'Pour commencer à parler avec Dodo, touche ici, le bouton bleu avec le micro.' },
+        { target: 'play', title: 'Commencer', say: 'Pour avoir une conversation avec Dodo, touche ici, le bouton bleu avec le micro.' },
         { target: 'learn', title: 'M\'aider d\'abord', say: 'Pour apprendre d\'abord les mots et les phrases utiles, avant de parler, touche ici, le bouton vert.' },
       ], tk('dodo_scene_tour_v2')), 350)
       return
     }
     say([{ text: mission, lang: 'fr-FR' },
-      ...(reader === 'oral' ? [{ text: 'Pour parler tout de suite avec Dodo, touche le bouton bleu. Pour apprendre d\'abord les mots et les phrases utiles, touche le bouton vert.', lang: 'fr-FR' as const }] : [])])
+      ...(reader === 'oral' ? [{ text: 'Pour avoir une conversation avec Dodo, touche le bouton bleu. Pour apprendre d\'abord les mots et les phrases utiles, touche le bouton vert.', lang: 'fr-FR' as const }] : [])])
   }
 
   // ---------- Choix de la langue (Discuter / Surprends-moi) ----------
@@ -571,8 +573,9 @@ export default function TutorPage() {
       if (done && reader === 'oral') {
         const mine = turnsRef.current.find(x => x.id === userTurn.id)
         const hasFix = mine?.fb?.state === 'ready' && mine.fb.data && !mine.fb.data.ok
+        const isTip = !!mine?.fb?.data?.tip
         // Le conseil désigne clairement TA réponse (le crayon est juste dessous) ; après la correction, Dodo répète sa question.
-        await say([guide(hasFix ? 'Pour voir la correction de ta réponse, touche le crayon orange, juste sous ta réponse. Sinon, à toi !' : 'À toi !',
+        await say([guide(hasFix ? (isTip ? 'Ta réponse est juste ! Pour une astuce, touche le bouton orange, juste sous ta réponse. Sinon, à toi !' : 'Pour voir la correction de ta réponse, touche le crayon orange, juste sous ta réponse. Sinon, à toi !') : 'À toi !',
           hasFix ? 'To see a tip about your answer, tap the orange pencil under it. Or just answer. Your turn!' : 'Your turn!')])
       }
     } catch (e: any) {
@@ -640,9 +643,9 @@ export default function TutorPage() {
     // 1) la correction de CETTE réponse, chaque mot anglais avec la voix anglaise
     const done = await say(isFr()
       ? [{ text: 'Tu as dit :', lang: 'fr-FR' }, { text: d.original, lang: 'en-GB' },
-        ...frMix(d.explanationFr || ''), { text: 'On dit :', lang: 'fr-FR' }, { text: d.betterEn, lang: 'en-GB' }]
+        ...frMix(d.explanationFr || ''), { text: d.tip ? 'Tu peux dire :' : 'On dit :', lang: 'fr-FR' }, { text: d.betterEn, lang: 'en-GB' }]
       : [{ text: 'You said:', lang: 'en-GB' }, { text: d.original, lang: 'en-GB' },
-        { text: 'Try:', lang: 'en-GB' }, { text: d.betterEn, lang: 'en-GB' }, ...(d.explanationEn ? [{ text: d.explanationEn, lang: 'en-GB' as const }] : [])],
+        { text: d.tip ? 'You could say:' : 'Try:', lang: 'en-GB' }, { text: d.betterEn, lang: 'en-GB' }, ...(d.explanationEn ? [{ text: d.explanationEn, lang: 'en-GB' as const }] : [])],
       { force: true })
     // 2) on reprend la discussion : Dodo répète sa question en cours, une seule fois
     const list = turnsRef.current
@@ -802,9 +805,9 @@ export default function TutorPage() {
       say([{ text: 'Attends, je vérifie tes phrases.', lang: 'fr-FR' }], { force: true }); return
     }
     const items: ReviewItem[] = userTurns
-      .filter(t => t.fb?.state === 'ready' && t.fb.data && !t.fb.data.ok)
+      .filter(t => t.fb?.state === 'ready' && t.fb.data && !t.fb.data.ok && !t.fb.data.tip)
       .map(t => ({ key: t.id, original: t.fb!.data!.original, corrected: t.fb!.data!.betterEn, fr: t.fb!.data!.betterFr, rule: t.fb!.data!.ruleFr, reason: t.fb!.data!.explanationFr }))
-    const good = userTurns.filter(t => t.fb?.state === 'ready' && t.fb.data?.ok).length
+    const good = userTurns.filter(t => t.fb?.state === 'ready' && (t.fb.data?.ok || t.fb.data?.tip)).length
     setRecap({ items, picked: items.map(i => i.key), state: items.length ? 'ask' : 'declined' })
     const nb = userTurns.length
     const suite = sceneThemeOf(scene)?.scenes[(sceneThemeOf(scene)?.scenes.findIndex(x => x.id === scene?.id) ?? -2) + 1]
@@ -833,7 +836,7 @@ export default function TutorPage() {
     try {
       await callTutor({ action: 'review', items: chosen })
       setRecap(r => r && { ...r, state: 'saved' })
-      say([{ text: 'C\'est noté ! Tu les retrouveras dans tes révisions.', lang: 'fr-FR' }, { text: view === 'drill' ? 'Pour parler avec Dodo, touche le bouton bleu.' : recapNext, lang: 'fr-FR' }], { force: true })
+      say([{ text: 'C\'est noté ! Tu les retrouveras dans tes révisions.', lang: 'fr-FR' }, { text: view === 'drill' ? 'Pour avoir une conversation avec Dodo, touche le bouton bleu.' : recapNext, lang: 'fr-FR' }], { force: true })
     } catch {
       setRecap(r => r && { ...r, state: 'error' })
     }
@@ -862,7 +865,7 @@ export default function TutorPage() {
       ))}
       {recap.state === 'ask' && (
         <div className="flex gap-2">
-          <button onClick={() => { setRecap({ ...recap, state: 'declined' }); say([{ text: view === 'drill' ? 'D\'accord. Pour parler avec Dodo, touche le bouton bleu.' : `D'accord. ${recapNext}`, lang: 'fr-FR' }], { force: true }) }}
+          <button onClick={() => { setRecap({ ...recap, state: 'declined' }); say([{ text: view === 'drill' ? 'D\'accord. Pour avoir une conversation avec Dodo, touche le bouton bleu.' : `D'accord. ${recapNext}`, lang: 'fr-FR' }], { force: true }) }}
             className="flex-1 py-3 rounded-xl bg-white border border-rule font-semibold flex flex-col items-center" aria-label="Non, ne pas garder"><span className="text-3xl">👎</span><span className="text-xs">Non merci</span></button>
           <button onClick={saveRecap} className="flex-[2] py-3 rounded-xl bg-primary-700 text-white font-bold flex flex-col items-center" aria-label="Oui, je veux les réentraîner"><span className="text-3xl">👍</span><span className="text-xs">Je veux les réentraîner</span></button>
         </div>
@@ -943,7 +946,7 @@ export default function TutorPage() {
       if (missed.length) setRecap({ items: missed, picked: missed.map(m => m.key), state: 'ask' })
       say([{ text: `Bravo ! Tu as réussi ${ok} sur ${phrases.length}.`, lang: 'fr-FR' },
         ...(missed.length ? [{ text: `Tu veux ajouter les ${missed.length} à revoir dans tes révisions ?`, lang: 'fr-FR' as const }] : []),
-        { text: 'Ensuite, pour parler avec Dodo, touche le bouton bleu.', lang: 'fr-FR' }])
+        { text: 'Maintenant, pour utiliser ces phrases dans une conversation avec Dodo, touche le bouton bleu.', lang: 'fr-FR' }])
     }
   }
 
@@ -1010,7 +1013,7 @@ export default function TutorPage() {
         <div className="flex items-center gap-3 pt-1">
           <Mascot pose="happy" size={64} animation="wave" />
           <div className="flex-1">
-            <h1 className="text-xl font-display font-bold text-primary-900">Parler avec Dodo</h1>
+            <h1 className="text-xl font-display font-bold text-primary-900">Une conversation avec Dodo</h1>
             <p className="text-sm text-muted">Touche une image pour choisir.</p>
           </div>
           {readerToggle}
@@ -1103,9 +1106,9 @@ export default function TutorPage() {
           <button data-tour="play" onClick={() => startChat(scene, learned)}
             className="w-full rounded-2xl p-5 pr-16 min-h-[88px] bg-primary-700 text-white shadow-soft active:scale-[0.98] transition flex items-center gap-4 text-left">
             <span className="text-4xl" aria-hidden>🎤▶️</span>
-            <span><span className="block text-lg font-bold">Commencer</span><span className="text-sm opacity-90">Parler avec Dodo</span></span>
+            <span><span className="block text-lg font-bold">Commencer</span><span className="text-sm opacity-90">Avoir une conversation avec Dodo</span></span>
           </button>
-          <button onClick={() => { unlockSpeech(); silence(); say([{ text: 'Commencer : parler tout de suite avec Dodo.', lang: 'fr-FR' }], { force: true }) }}
+          <button onClick={() => { unlockSpeech(); silence(); say([{ text: 'Commencer : avoir une conversation avec Dodo.', lang: 'fr-FR' }], { force: true }) }}
             className="absolute top-1/2 -translate-y-1/2 right-3 w-12 h-12 rounded-full bg-white/90 text-lg" aria-label="Écouter : Commencer">🔊</button>
         </div>
         {hasPrep && (
@@ -1115,7 +1118,7 @@ export default function TutorPage() {
               <span className="text-4xl" aria-hidden>🦤💬</span>
               <span><span className="block text-lg font-bold">M&apos;aider d&apos;abord</span><span className="text-sm opacity-90">Apprendre les mots et les phrases utiles avant de parler</span></span>
             </button>
-            <button onClick={() => { unlockSpeech(); silence(); say([{ text: 'M\'aider d\'abord : apprendre les mots et les phrases utiles, avant de parler avec Dodo.', lang: 'fr-FR' }], { force: true }) }}
+            <button onClick={() => { unlockSpeech(); silence(); say([{ text: 'M\'aider d\'abord : apprendre les mots et les phrases utiles, avant la conversation avec Dodo.', lang: 'fr-FR' }], { force: true }) }}
               className="absolute top-1/2 -translate-y-1/2 right-3 w-12 h-12 rounded-full bg-white/90 text-lg" aria-label="Écouter : M'aider d'abord">🔊</button>
           </div>
         )}
@@ -1167,7 +1170,7 @@ export default function TutorPage() {
           <Emo e={scene.emoji} size={32} />
           <h1 className="flex-1 text-base font-display font-bold text-primary-900 truncate">{scene.label}</h1>
           <button onClick={() => startChat(scene, (phrases || []).slice(0, Math.max(drillIdx, 1)).filter(x => x.kind === 'phrase').map(x => x.en))}
-            className="h-12 px-4 rounded-full bg-primary-700 text-white font-bold flex items-center gap-1 shrink-0" aria-label="Commencer à parler avec Dodo">
+            className="h-12 px-4 rounded-full bg-primary-700 text-white font-bold flex items-center gap-1 shrink-0" aria-label="Commencer la conversation avec Dodo">
             <span aria-hidden>🎤▶️</span><span className="text-sm">Commencer</span>
           </button>
         </div>
@@ -1224,7 +1227,7 @@ export default function TutorPage() {
             <div className="text-xl font-bold text-primary-900">{okCount} / {phrases.length} réussis</div>
             {recapPanel('À revoir')}
             <button onClick={() => startChat(scene, phrases.filter(x => x.kind === 'phrase').map(x => x.en))}
-              className="w-full rounded-2xl p-4 bg-primary-700 text-white font-bold text-lg shadow-soft" aria-label="Commencer à parler avec Dodo">🎤▶️ Commencer</button>
+              className="w-full rounded-2xl p-4 bg-primary-700 text-white font-bold text-lg shadow-soft" aria-label="Commencer la conversation avec Dodo">🎤▶️ Commencer</button>
             <button onClick={startDrill} className="w-full rounded-2xl p-3 bg-white border border-rule font-semibold">🔁 Recommencer</button>
           </div>
         )}
@@ -1254,7 +1257,7 @@ export default function TutorPage() {
         <div data-tour="back">{backBtn(() => { leaveScreen(); setTurns([]); setView(scene.drill === false ? 'home' : 'scene') })}</div>
         <div className="flex-1 min-w-0 text-sm font-bold text-primary-900 truncate flex items-center gap-1.5"><Emo e={scene.emoji} size={26} /><span className="truncate">{scene.label}</span></div>
         <button onClick={() => startTour(true)} disabled={status === 'thinking'}
-          data-tour="question" className="w-11 h-11 rounded-full bg-white border border-rule text-lg" aria-label="Revoir les explications">❓</button>
+          data-tour="question" className="w-11 h-11 rounded-full bg-white border border-rule text-lg" aria-label="Comment utiliser cet écran">❓</button>
         <button data-tour="lang" onClick={toggleConvLang}
           className="h-12 min-w-12 px-2 rounded-full bg-white border border-rule flex items-center justify-center gap-0.5" aria-label={isFr() ? 'Anglais avec aide en français : toucher pour tout en anglais' : 'Tout en anglais : toucher pour avoir l\'aide en français'}><FlagUK size={22} />{isFr() && <FlagFR size={18} />}</button>
         <button data-tour="voice" onClick={() => { if (voiceOn) silence(); setVoiceOn(v => !v) }}
@@ -1306,7 +1309,7 @@ export default function TutorPage() {
                 <button onClick={() => openCorrection(t)}
                   className={`text-xs px-3 py-1.5 rounded-full font-bold border ${t.fb.open ? 'bg-white text-accent-700 border-accent-500/40' : 'bg-accent-500 text-white border-accent-500 shadow-soft animate-pulse'}`}
                   aria-label={t.fb.open ? 'Fermer la correction' : 'Écouter la correction de ma réponse'}>
-                  {t.fb.open ? '✕ Fermer' : '✏️ 1 correction'}
+                  {t.fb.open ? '✕ Fermer' : t.fb.data.tip ? '💬 Astuce' : '✏️ 1 correction'}
                 </button>
               )}
             </div>
