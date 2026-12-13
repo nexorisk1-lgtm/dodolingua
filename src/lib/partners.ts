@@ -43,7 +43,7 @@ export const PARTNERS: Partner[] = [
     persona: 'Tunde, about 35, an engineer in London, born in Lagos, Nigeria. Friendly and calm; likes football and cooking.',
     sayFr: 'Tunde. Il est ingénieur à Londres. Il est né au Nigeria. Il aime le football et la cuisine.',
     openerEn: 'Hi, I\'m Tunde. What would you like to talk about today?', openerFr: 'Salut, moi c\'est Tunde. De quoi veux-tu parler aujourd\'hui ?' },
-  { id: 'aisha', name: 'Aisha', gender: 'f', voice: 'gb', rate: 1, bg: '#eac0db',
+  { id: 'aisha', name: 'Aisha', gender: 'f', voice: 'gb', rate: 1, bg: '#fac9e6',
     persona: 'Aisha, about 25, a pharmacy student in Birmingham. Curious, quick and funny.',
     sayFr: 'Aisha. Elle est étudiante en pharmacie à Birmingham. Elle est curieuse et drôle.',
     openerEn: 'Hi, I\'m Aisha. What would you like to talk about today?', openerFr: 'Salut, moi c\'est Aisha. De quoi veux-tu parler aujourd\'hui ?' },
