@@ -280,7 +280,7 @@ function TutorInner({ onStuck }: { onStuck: (v: boolean) => void }) {
   const [showHistory, setShowHistory] = useState(false)
   /** Le partenaire parle VRAIMENT (sa voix est en cours) : pilote la bouche animée */
   const [partnerTalking, setPartnerTalking] = useState(false)
-  const onWordRef = useRef<((word?: string) => void) | null>(null)
+  const onWordRef = useRef<((word?: string, rate?: number) => void) | null>(null)
   /** Appel : « Tu veux un petit bilan ? » après avoir raccroché */
   const [offerBilan, setOfferBilan] = useState(false)
   const activePartnerRef = useRef<Partner | null>(null)
@@ -511,13 +511,14 @@ function TutorInner({ onStuck }: { onStuck: (v: boolean) => void }) {
             onboundary: ((e?: SpeechSynthesisEvent) => {
               started = true; healFailsRef.current = 0
               if (!pv) return
+              if ((e as any)?.name === 'sentence') return   // repère de phrase : la boucle habituelle garde la main
               // v10.29 — on transmet le mot réellement prononcé : la bouche suit ses voyelles et ses M/B/P
               let word: string | undefined
               if (e && (e as any).name !== 'sentence' && typeof e.charIndex === 'number') {
                 const rest = seg.text.slice(e.charIndex)
-                word = (e.charLength ? rest.slice(0, e.charLength) : rest.split(/[\s,.!?;:]/)[0]) || undefined
+                word = (e.charLength > 0 ? rest.slice(0, e.charLength) : '').match(/[\p{L}']+/u)?.[0] || rest.match(/[\p{L}']+/u)?.[0]
               }
-              onWordRef.current?.(word)
+              onWordRef.current?.(word, opts.rate ?? (seg.lang === 'en-GB' ? (slow ? 0.75 : 1) * pRate : 1))
             }),
             onend: () => { if (started) { healFailsRef.current = 0; setVoiceStuck(false) } if (pv && token === speakTokenRef.current) setPartnerTalking(false); if (n === attempt) finish() },
           })

@@ -80,7 +80,7 @@ export function TalkingFace({ id, name, bg, talking, onWordRef, mood = null, pos
   /** le partenaire parle en ce moment (voix réellement en cours) */
   talking: boolean
   /** la page appelle onWordRef.current() à chaque mot prononcé (si le navigateur le signale) */
-  onWordRef: React.MutableRefObject<((word?: string) => void) | null>
+  onWordRef: React.MutableRefObject<((word?: string, rate?: number) => void) | null>
 }) {
   const anim = FACE_ANIM[id]
   const boxRef = useRef<HTMLDivElement>(null)
@@ -101,18 +101,24 @@ export function TalkingFace({ id, name, bg, talking, onWordRef, mood = null, pos
   // Si la vidéo ne démarre pas vite (lecture bloquée, réseau lent) : on repasse à l'image du salut
   useEffect(() => {
     if (!vid.active || vid.shown) return
-    const t = window.setTimeout(() => { setVidFail(true); setVid(v => ({ ...v, active: false })) }, 900)
+    const t = window.setTimeout(() => setVid(v => ({ ...v, active: false })), 900)   // réessayé au prochain salut
+    return () => window.clearTimeout(t)
+  }, [vid.active, vid.shown, vid.key])
+  // Vidéo bloquée en cours de route : retirée au plus tard 3,5 s après son démarrage
+  useEffect(() => {
+    if (!vid.active || !vid.shown) return
+    const t = window.setTimeout(() => setVid(v => ({ ...v, active: false, shown: false })), 3500)
     return () => window.clearTimeout(t)
   }, [vid.active, vid.shown, vid.key])
   // v10.29 — bouche calée sur le mot prononcé (repères de la voix) : voyelles ouvertes, o/u arrondis, M/B/P fermés
   const visemeUntil = useRef(0)
   const visemeTimers = useRef<number[]>([])
-  const playWord = (word: string) => {
+  const playWord = (word: string, rate = 1) => {
     if (reduce) return
     visemeTimers.current.forEach(t => window.clearTimeout(t)); visemeTimers.current = []
     const w = word.toLowerCase().replace(/[^a-z']/g, '')
     if (!w) return
-    const per = 62   // ms par lettre (voix du téléphone, débit normal)
+    const per = 62 / Math.max(0.5, Math.min(1.5, rate || 1))   // ms par lettre, selon la vitesse de la voix
     const seq: { at: number; m: 'rest' | 'open' | 'oh' }[] = []
     let i = 0
     while (i < w.length) {
@@ -135,9 +141,9 @@ export function TalkingFace({ id, name, bg, talking, onWordRef, mood = null, pos
   }
   useEffect(() => { if (talking) wordsThisTurn.current = false }, [talking])
   useEffect(() => {
-    onWordRef.current = (word?: string) => {
+    onWordRef.current = (word?: string, rate?: number) => {
       lastWord.current = Date.now(); wordsThisTurn.current = true
-      if (word) playWord(word)
+      if (word) playWord(word, rate)
     }
     return () => { onWordRef.current = null }
   }, [onWordRef])
@@ -250,7 +256,7 @@ export function TalkingFace({ id, name, bg, talking, onWordRef, mood = null, pos
           ))}
           {!broken && anim && layer(anim.eyes, url(id, 'blink'), !!ok.blink && blink && !talking && !showPose && !(mood && anim.expr?.[mood] && ok[mood]))}
           {/* Gestes : image entière (même cadrage), fondu court ; jamais pendant la parole */}
-          {!broken && !reduce && anim?.poses?.filter(k => ok[k] && !(k === 'wave' && useWaveVideo)).map(k => (
+          {!broken && !reduce && anim?.poses?.filter(k => ok[k] && !(k === 'wave' && useWaveVideo && vid.active)).map(k => (
             // eslint-disable-next-line @next/next/no-img-element
             <img key={k} src={url(id, k)} alt="" aria-hidden draggable={false} className="absolute inset-0 w-full h-full select-none pointer-events-none"
               style={{ opacity: ok[k] && pose === k && !talking ? 1 : 0, transition: reduce ? undefined : `opacity ${k === 'tilt' ? 260 : 180}ms ease` }} />
