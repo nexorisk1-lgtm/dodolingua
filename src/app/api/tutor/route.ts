@@ -69,8 +69,10 @@ export async function POST(req: NextRequest) {
   const partner = baseScene.drill === false && baseScene.id !== 'devoirs' ? getPartner(body.partnerId) : null
   // Avec un partenaire, « Surprends-moi » = un sujet surprise entre amis (pas un jeu de rôle)
   let scene = partner && baseScene.id === 'surprise'
-    ? { ...baseScene, brief: 'SURPRISE TOPIC between friends: pick ONE light everyday topic adapted to the level (weekend, food, weather, a trip, music, animals, a film, the park...), different from the previous one if given. In your first line, greet the learner by name, announce the topic in a few words and ask ONE easy question about it.' }
-    : baseScene
+    ? { ...baseScene, brief: 'SURPRISE TOPIC between friends: pick ONE light everyday topic adapted to the level (weekend, food, weather, a trip, music, animals, a film, the park...), NOT based on your own job or hobbies, different from the previous one if given. In your first line, greet the learner by name, announce the topic in a few words and ask ONE easy question about it.' }
+    : partner && baseScene.id === 'libre'
+      ? { ...baseScene, brief: 'FREE CONVERSATION: the LEARNER chooses the topic. You already asked what they want to talk about. Follow their topic and ask about it. Your own job and tastes are optional: mention them only if they fit the topic or if the learner asks. Never steer the conversation to your own hobbies. If the learner has no idea, suggest two easy topics and let them choose.' }
+      : baseScene
   // Aide aux devoirs : on adapte le professeur au niveau scolaire
   const LEVEL_EN: Record<string, string> = {
     primaire: 'a primary school child in France (age 6 to 11, beginner English): tiny sentences, lots of encouragement, games',

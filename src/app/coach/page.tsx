@@ -1703,7 +1703,7 @@ function TutorInner({ onStuck }: { onStuck: (v: boolean) => void }) {
       {/* Appel plein écran avec le partenaire */}
       {call && partner && (
         <div className="absolute inset-0 rounded-3xl overflow-hidden" style={{ background: partner.bg }}>
-          <TalkingFace key={partner.id} id={partner.id} name={partner.name} bg={partner.bg} talking={partnerTalking} listening={status === 'listening'} onWordRef={onWordRef} />
+          <TalkingFace key={partner.id} id={partner.id} name={partner.name} bg={partner.bg} talking={partnerTalking} onWordRef={onWordRef} />
           {status === 'listening' && <div className="absolute inset-0 rounded-3xl pointer-events-none" style={{ boxShadow: `inset 0 0 0 ${4 + level * 14}px rgba(59,130,246,.75)` }} />}
           <div className="absolute top-3 left-3 flex items-center gap-1.5 bg-black/45 text-white text-sm font-bold rounded-full px-3 py-1.5">
             {(() => { const F = FLAG[voiceMap[partner.id]?.kind || partner.voice]; return <F size={18} /> })()}{partner.name}
@@ -1789,7 +1789,7 @@ function TutorInner({ onStuck }: { onStuck: (v: boolean) => void }) {
 
         {status === 'thinking' && !call && <div className="text-sm text-muted italic px-2">Dodo réfléchit…</div>}
         {sceneDone && !call && !recap && <div className="rounded-2xl bg-accent-50 border-2 border-accent-500/50 p-3 text-center font-bold text-accent-700">🏁 Bravo ! Touche le drapeau pour ton bilan.</div>}
-        {interim && <div className="max-w-[88%] ml-auto p-3 rounded-2xl bg-primary-100 text-primary-900 italic">{interim}</div>}
+        {interim && !(call && !showHistory && !keyboard) && <div className="max-w-[88%] ml-auto p-3 rounded-2xl bg-primary-100 text-primary-900 italic">{interim}</div>}
 
         {stuck && (
           <div className="rounded-2xl border-2 border-amber-300 bg-amber-50 p-3 space-y-2">
@@ -1827,8 +1827,10 @@ function TutorInner({ onStuck }: { onStuck: (v: boolean) => void }) {
         {micHelpPanel}
 
         {error && (
-          <div className="text-sm text-warn bg-red-50 rounded-xl p-3 flex items-center justify-between gap-2">
-            <span>{error}</span>
+          <div className={`text-sm text-warn bg-red-50 rounded-xl p-3 flex items-center gap-2 ${call && !showHistory && !keyboard ? 'justify-center' : 'justify-between'}`}>
+            {call && !showHistory && !keyboard
+              ? <button onClick={() => { silence(); say([{ text: error, lang: 'fr-FR' }, ...(canRetry ? [{ text: 'Touche la flèche ronde pour réessayer.', lang: 'fr-FR' as const }] : [])], { force: true }) }} className="w-12 h-12 rounded-full bg-white text-xl" aria-label={`Réécouter : ${error}`}>🔊</button>
+              : <span>{error}</span>}
             {canRetry && <button onClick={retryLast} className="shrink-0 w-12 h-12 rounded-full bg-warn text-white text-xl" aria-label="Réessayer">🔁</button>}
           </div>
         )}

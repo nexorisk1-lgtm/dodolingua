@@ -26,11 +26,10 @@ const BASE = `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/p
 const V = 'v1'
 const url = (id: string, k?: string) => `${BASE}/${id}${k ? `-${k}` : ''}.jpg?v=${V}`
 
-export function TalkingFace({ id, name, bg, talking, listening, onWordRef }: {
+export function TalkingFace({ id, name, bg, talking, onWordRef }: {
   id: string; name: string; bg: string
   /** le partenaire parle en ce moment (voix réellement en cours) */
   talking: boolean
-  listening: boolean
   /** la page appelle onWordRef.current() à chaque mot prononcé (si le navigateur le signale) */
   onWordRef: React.MutableRefObject<(() => void) | null>
 }) {
@@ -50,17 +49,18 @@ export function TalkingFace({ id, name, bg, talking, listening, onWordRef }: {
     return () => { onWordRef.current = null }
   }, [onWordRef])
 
-  // Cadrage : comme « object-cover » ancré en haut (téléphone), « contain » sur écran large
+  // Cadrage : plein cadre centré sur le visage (zoom limité sur écran très large)
   useEffect(() => {
     const el = boxRef.current?.parentElement
     if (!el) return
     const fit = () => {
       const W = el.clientWidth, H = el.clientHeight
-      const contain = W / H > 0.8
-      let w = contain ? H * 9 / 16 : Math.max(W, H * 9 / 16)
-      let h = w * 16 / 9
-      if (contain && w > W) { w = W; h = w * 16 / 9 }
-      setSize({ w, h, left: (W - w) / 2, top: contain ? (H - h) / 2 : 0 })
+      // v10.15 — toujours plein cadre (plus de bandes sur les côtés) ; le visage reste centré
+      // zoom limité sur écran très large (fines bandes unies de la couleur du partenaire au-delà)
+      const w = Math.max(Math.min(W, H * 1.4), H * 9 / 16)
+      const h = w * 16 / 9
+      const top = Math.min(0, Math.max(H - h, H * 0.42 - h * 0.40))   // visage (~40 % du portrait) à 42 % de l'écran
+      setSize({ w, h, left: (W - w) / 2, top })
     }
     fit()
     const ro = new ResizeObserver(fit); ro.observe(el)
@@ -115,12 +115,9 @@ export function TalkingFace({ id, name, bg, talking, listening, onWordRef }: {
 
   return (
     <div ref={boxRef} className="absolute inset-0 overflow-hidden" style={{ background: bg }}>
-      {/* Fond : le même portrait, flouté, pour éviter l'effet « colonne » sur écran large */}
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={url(id)} alt="" aria-hidden decoding="async" className="hidden sm:block absolute inset-0 w-full h-full object-cover scale-125 blur-xl opacity-70 transform-gpu will-change-transform select-none pointer-events-none" />
       {size && (
-        <div className={`absolute ${listening ? 'motion-safe:animate-listen-tilt' : 'motion-safe:animate-call-breathe'}`}
-          style={{ width: size.w, height: size.h, left: size.left, top: size.top, transformOrigin: '50% 60%' }}>
+        // Image fixe : seuls la bouche et les yeux bougent (plus d'effet « panneau » qui penche)
+        <div className="absolute" style={{ width: size.w, height: size.h, left: size.left, top: size.top }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={url(id)} alt="" aria-hidden draggable={false} onError={() => setBroken(true)} className="absolute inset-0 w-full h-full select-none" />
           {!broken && anim && layer(anim.mouth, url(id, 'open'), ok.open && mouth === 'open')}
