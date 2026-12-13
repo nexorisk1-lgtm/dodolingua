@@ -355,7 +355,7 @@ function TutorInner({ onStuck }: { onStuck: (v: boolean) => void }) {
             rate: opts.rate ?? (seg.lang === 'en-GB' ? (slow ? 0.75 : 1) * pRate : 1),
             onstart: () => { started = true; healFailsRef.current = 0; setVoiceStuck(false); if (pv && activePartnerRef.current && token === speakTokenRef.current) setPartnerTalking(true) },
             onboundary: (() => { started = true; healFailsRef.current = 0; if (pv) onWordRef.current?.() }),
-            onend: () => { healFailsRef.current = 0; setVoiceStuck(false); if (pv && token === speakTokenRef.current) setPartnerTalking(false); if (n === attempt) finish() },
+            onend: () => { if (started) { healFailsRef.current = 0; setVoiceStuck(false) } if (pv && token === speakTokenRef.current) setPartnerTalking(false); if (n === attempt) finish() },
           })
         }
         const guard = window.setTimeout(() => { if (!ended) {
