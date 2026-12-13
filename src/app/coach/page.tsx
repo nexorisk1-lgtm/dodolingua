@@ -1730,7 +1730,7 @@ function TutorInner({ onStuck }: { onStuck: (v: boolean) => void }) {
       <div ref={scrollRef}
         onScroll={e => { const el = e.currentTarget; atBottomRef.current = el.scrollHeight - el.scrollTop - el.clientHeight < 80 }}
         className={call
-          ? `absolute inset-x-2 bottom-2 z-10 overflow-y-auto space-y-2 p-2 rounded-2xl ${showHistory || keyboard ? 'top-2 bg-white/95' : 'max-h-[58%] [@media(max-height:620px)]:max-h-[85%] bg-gradient-to-t from-black/40 to-transparent'}`
+          ? `absolute inset-x-2 bottom-2 z-10 overflow-y-auto space-y-2 p-2 rounded-2xl ${showHistory || keyboard ? 'top-2 bg-white/95' : 'max-h-[58%] [@media(max-height:620px)]:max-h-[85%] pointer-events-none [&>*]:pointer-events-auto'}`
           : 'flex-1 overflow-y-auto space-y-3 py-2 px-1'}>
         {shownTurns.map(t => t.role === 'model' ? (
           <div key={t.id} className="max-w-[88%] mr-auto">
