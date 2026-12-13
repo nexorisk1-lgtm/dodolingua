@@ -40,12 +40,12 @@ export const FACE_ANIM: Record<string, FaceAnim> = {
   fiona: { mouth: { x: 33.9, y: 40, w: 35.6, h: 11.9 }, eyes: { x: 14.7, y: 27.3, w: 73.9, h: 14.9 },
     expr: { smile: { x: 18.7, y: 14.5, w: 66, h: 44.5 }, think: { x: 18.7, y: 14.5, w: 66, h: 44.5 }, welcome: { x: 18.7, y: 14.5, w: 66, h: 44.5 }, talksmile: { x: 18.7, y: 14.5, w: 66, h: 44.5 } }, poses: ['wave'], waveVideo: true },
   tunde: { mouth: { x: 32.9, y: 33.9, w: 37, h: 12.6 }, eyes: { x: 17.1, y: 21.4, w: 68.6, h: 13.4 },
-    expr: { smile: { x: 18.4, y: 10.5, w: 66, h: 44.6 }, think: { x: 18.4, y: 10.5, w: 66, h: 44.6 } }, poses: ['wave'] },
+    expr: { smile: { x: 18.4, y: 10.5, w: 66, h: 44.6 }, think: { x: 18.4, y: 10.5, w: 66, h: 44.6 }, welcome: { x: 18.4, y: 10.5, w: 66, h: 44.6 }, talksmile: { x: 18.4, y: 10.5, w: 66, h: 44.6 } }, poses: ['wave'], waveVideo: true },
 }
 
 const BASE = `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/partners`
 /** Version du jeu d'images (à incrémenter à chaque nouvel envoi : portrait + calques ensemble) */
-const V = 'v14'
+const V = 'v15'
 const url = (id: string, k?: string) => `${BASE}/${id}${k ? `-${k}` : ''}.jpg?v=${V}`
 
 const loaded = new Map<string, Promise<boolean>>()
