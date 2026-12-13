@@ -23,7 +23,7 @@ import { createPortal } from 'react-dom'
 import { Container } from '@/components/ui/Container'
 import { Mascot } from '@/components/Mascot'
 import { Emo } from '@/components/coach/Emo'
-import { TalkingFace } from '@/components/coach/TalkingFace'
+import { TalkingFace, preloadFace } from '@/components/coach/TalkingFace'
 import { FlagUK, FlagFR, FlagUS, FlagScot, FlagNG } from '@/components/coach/Flag'
 import { PARTNERS, partnerSample, getPartner, type Partner, type PartnerVoiceKind } from '@/lib/partners'
 import { assignPartnerVoices, ACCENT_FR, voiceLabel, type PartnerVoice } from '@/lib/partner-voice'
@@ -62,6 +62,8 @@ interface Turn {
   role: 'user' | 'model'
   en: string
   fr?: string
+  /** ton de la réplique du partenaire (IA) : sert aux réactions du visage */
+  mood?: string
   showFr?: boolean
   fb?: { state: 'checking' | 'ready' | 'error'; data?: Feedback; open?: boolean }
   repeat?: { state: 'listening' | 'checking' | 'done'; score?: number; heard?: string }
@@ -80,6 +82,8 @@ const TOUR_KEY = 'dodo_tutor_tour_v3'
 const RATE_KEY = 'dodo_tutor_rate'
 /** v10.16 — mains libres : silence toléré avant l'envoi (débutant qui cherche ses mots) */
 const HF_SILENCE_MS = 1800
+/** Phrase de l'élève qui appelle de l'empathie (le partenaire compatit au lieu de sourire) */
+const SAD = /\b(tired|sick|sad|bad|not (?:good|great|well)|difficult|hard|worried|stressed|ill|hurt|lonely|bored|upset|angry)\b/i
 /** Mains libres : sans parole pendant ce délai, le micro se met en pause (sans message) */
 const HF_NO_SPEECH_MS = 25000
 const HOLD_MS = 450          // au-delà : mode « maintenir puis lâcher »
@@ -335,7 +339,11 @@ function TutorInner({ onStuck }: { onStuck: (v: boolean) => void }) {
   const autoMissRef = useRef(0)
   const autoRecRef = useRef(false)
   /** Expression du partenaire (sourire d'écoute, regard pensif), liée aux états réels de l'appel */
-  const [mood, setMood] = useState<'smile' | 'think' | null>(null)
+  const [mood, setMood] = useState<string | null>(null)
+  const [pose, setPose] = useState<string | null>(null)
+  const reactTokenRef = useRef(0)
+  const reactedIdRef = useRef<string | null>(null)
+  const lastReactRef = useRef<{ k: string; n: number }>({ k: '', n: 0 })
   const prevStatusRef = useRef<Status>('idle')
   /** Mesure des délais d'un tour : fin de parole → arrêt micro → texte → réponse IA → premier son */
   const latRef = useRef<{ end: number; stop: number; stt?: number; reply?: number; first?: number } | null>(null)
@@ -551,26 +559,66 @@ function TutorInner({ onStuck }: { onStuck: (v: boolean) => void }) {
     return () => { mountedRef.current = false; tourTokenRef.current++; convIdRef.current++ }
   }, [])
 
-  // v10.16 — réactions : l'élève a fini → bref sourire ; réponse longue à venir → regard pensif
+  // v10.18 — réactions du partenaire, déclenchées par les états réels de l'appel (expressions + gestes)
+  /** Expression et/ou geste pendant `ms`, puis retour au repos (annulé par la réaction suivante). */
+  function react(next: { mood?: string | null; pose?: string | null }, ms: number) {
+    const tok = ++reactTokenRef.current
+    if (next.mood !== undefined) setMood(next.mood)
+    if (next.pose !== undefined) setPose(next.pose)
+    window.setTimeout(() => { if (tok === reactTokenRef.current) { setMood(null); setPose(null) } }, ms)
+  }
   useEffect(() => {
     const prev = prevStatusRef.current
     prevStatusRef.current = status
-    if (!partner) { setMood(null); return }
+    if (!partner || view !== 'chat') { reactTokenRef.current++; setMood(null); setPose(null); return }
+    const list = turnsRef.current
+    const lastUser = [...list].reverse().find(t => t.role === 'user')
+    const lastModel = [...list].reverse().find(t => t.role === 'model')
     if (status === 'thinking') {
-      if (prev === 'listening' || prev === 'idle') setMood('smile')
-      const t = window.setTimeout(() => setMood('think'), 900)
+      // L'élève a fini : bref sourire (ou empathie), puis regard pensif, puis main au menton si ça dure
+      reactTokenRef.current++
+      setPose(null)
+      setMood(m => (m === 'empathy' ? m : 'smile'))
+      const t1 = window.setTimeout(() => setMood(m => (m === 'empathy' ? m : 'think')), 900)
+      const t2 = window.setTimeout(() => { setMood(null); setPose('chin') }, 2600)
+      return () => { window.clearTimeout(t1); window.clearTimeout(t2) }
+    }
+    if (status === 'listening') {
+      // Écoute : visage attentif ; main sur la joue seulement si l'élève parle longtemps
+      reactTokenRef.current++
+      setMood(null); setPose(null)
+      const t = window.setTimeout(() => setPose('cheek'), 7000)
       return () => window.clearTimeout(t)
     }
-    setMood(m => (m === 'think' ? null : m))
-    if (status === 'speaking') setMood(null)
-  }, [status, partner])
-  // Premier bonjour : sourire bref quand le partenaire a fini sa première phrase
+    if (status === 'speaking') { reactTokenRef.current++; setMood(null); setPose(null); return }
+    // Fin de la réplique du partenaire : petite réaction adaptée, puis repos
+    if (prev === 'speaking' && lastModel && list[list.length - 1]?.id === lastModel.id) {
+      // Une seule réaction par réplique du partenaire (pas après les phrases de Dodo, l'aide, la réécoute…)
+      if (offerBilan || reactedIdRef.current === lastModel.id) return
+      reactedIdRef.current = lastModel.id
+      const en = lastModel.en
+      let k = ''; let r: { mood?: string; pose?: string } = {}; let ms = 1200
+      if (/your turn|what about you|and you\?/i.test(en)) { k = 'palm'; r = { pose: 'palm' }; ms = 1600 }
+      else if (lastModel.mood === 'giggling') { k = Math.random() < 0.3 ? 'wink' : 'laugh'; r = { mood: k } }
+      else if (lastModel.mood === 'excited') { k = 'bigsmile'; r = { mood: k }; ms = 1300 }
+      else if (lastUser && /\b(and you|what about you|you\?)/i.test(lastUser.en)) { k = 'chest'; r = { pose: 'chest' }; ms = 1300 }
+      else if (/\?\s*$/.test(en)) { k = 'brow'; r = { mood: 'brow' } }
+      else if (lastModel.mood === 'cheerful' || lastModel.mood === 'warm') { k = 'smile'; r = { mood: 'smile' }; ms = 1100 }
+      // Pas deux fois la même réaction de suite ; paume et sourcil espacés d'au moins 4 tours
+      const n = list.length
+      if (!k || k === lastReactRef.current.k || ((k === 'brow' || k === 'palm') && n - lastReactRef.current.n < 4 && lastReactRef.current.n > 0)) return
+      lastReactRef.current = { k, n }
+      react(r, ms)
+      return
+    }
+    if (prev === 'thinking') { reactTokenRef.current++; setMood(null); setPose(null) }
+  }, [status, partner, view, offerBilan])
+  // Arrivée dans l'appel : salut de la main (pendant la consigne de Dodo), puis repos
   useEffect(() => {
-    if (!partner || partnerTalking || turns.length !== 1) return
-    setMood('smile')
-    const t = window.setTimeout(() => setMood(m => (m === 'smile' ? null : m)), 1400)
-    return () => window.clearTimeout(t)
-  }, [partnerTalking, partner, turns.length])
+    if (!partner || view !== 'chat' || turns.length !== 0) return
+    reactedIdRef.current = null; lastReactRef.current = { k: '', n: 0 }
+    react({ pose: 'wave' }, 2000)
+  }, [partner, view, turns.length])
 
   // v10.16 — préférence mains libres ; appli mise en arrière-plan : on coupe tout, puis micro en pause
   useEffect(() => {
@@ -779,7 +827,7 @@ function TutorInner({ onStuck }: { onStuck: (v: boolean) => void }) {
     try { if (p) localStorage.setItem(partnerKey(), p.id) } catch {}
     setPartner(p)
     activePartnerRef.current = p
-    if (p) { ensureAudioCtx(); autoPausedRef.current = false; setAutoPaused(false) }   // geste de démarrage de l'appel : débloque l'écoute mains libres
+    if (p) { ensureAudioCtx(); autoPausedRef.current = false; setAutoPaused(false); preloadFace(p.id) }   // geste de démarrage de l'appel : débloque l'écoute mains libres
     if (!hasLangPref()) { openLangChoice(scene, p); return }
     startChat(scene, [], p)
   }
@@ -991,13 +1039,14 @@ function TutorInner({ onStuck }: { onStuck: (v: boolean) => void }) {
     const next = [...turnsRef.current, userTurn]
     setTurns(next)
     setStatus('thinking')
+    if (activePartnerRef.current && SAD.test(clean)) { setPose(null); setMood('empathy') }   // compatit à CETTE phrase
     checkSentence(userTurn, prevModel)          // vérification silencieuse, en parallèle
     try {
       const data = await callTutor({ action: 'reply', messages: historyFor(next), learned })
       if (convId !== convIdRef.current) return
       if (latRef.current && !latRef.current.reply) latRef.current.reply = Date.now()
       autoPausedRef.current = false; setAutoPaused(false); autoMissRef.current = 0
-      const t: Turn = { id: newId(), role: 'model', en: data.replyEn, fr: data.replyFr, showFr: isFr() && reader !== 'oral' }
+      const t: Turn = { id: newId(), role: 'model', en: data.replyEn, fr: data.replyFr, mood: data.mood, showFr: isFr() && reader !== 'oral' }
       setTurns(prev => [...prev, t])
       sendingRef.current = false
       setStatus(s => (s === 'thinking' ? 'idle' : s))
@@ -1315,6 +1364,7 @@ function TutorInner({ onStuck }: { onStuck: (v: boolean) => void }) {
       setOfferBilan(true)
       say([{ text: 'Thanks for the chat! Would you like a quick summary?', lang: 'en-GB' },
         guide('Tu veux un petit bilan ? Pouce en haut pour oui, pouce en bas pour non.', 'Thumbs up for yes, thumbs down for no.')], { force: true })
+        .then(done => { if (done) window.setTimeout(() => react({ pose: 'wave' }, 2000), 50) })   // au revoir de la main
       return
     }
     if (accepted) {
@@ -1949,7 +1999,7 @@ function TutorInner({ onStuck }: { onStuck: (v: boolean) => void }) {
       {/* Appel plein écran avec le partenaire */}
       {call && partner && (
         <div className="absolute inset-0 rounded-3xl overflow-hidden" style={{ background: partner.bg }}>
-          <TalkingFace key={partner.id} id={partner.id} name={partner.name} bg={partner.bg} talking={partnerTalking} onWordRef={onWordRef} mood={mood} />
+          <TalkingFace key={partner.id} id={partner.id} name={partner.name} bg={partner.bg} talking={partnerTalking} onWordRef={onWordRef} mood={mood} pose={pose} />
           {status === 'speaking' && !offerBilan && (
             <button onClick={() => startMic()} className="absolute inset-0 w-full h-full cursor-pointer" aria-label={`Prendre la parole (couper ${partner.name})`} />
           )}
