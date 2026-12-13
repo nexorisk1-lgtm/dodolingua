@@ -91,6 +91,8 @@ export interface SpeakOptions {
   /** v10.8 — voix précise (partenaire de conversation) et hauteur */
   voice?: SpeechSynthesisVoice | null
   pitch?: number
+  /** v10.12 — repère de mot (animation de la bouche), si le navigateur le fournit */
+  onboundary?: () => void
 }
 
 export function speak(text: string, voiceName?: string | null, optsOrRate: SpeakOptions | number = 1) {
@@ -157,6 +159,7 @@ export function speak(text: string, voiceName?: string | null, optsOrRate: Speak
   u.rate = opts.rate ?? 1
   u.pitch = opts.pitch ?? 1
   if (opts.onstart) u.onstart = () => opts.onstart?.()
+  if (opts.onboundary) u.onboundary = () => opts.onboundary?.()
   if (opts.onend) {
     // v10.0 — onend peut ne jamais arriver (iOS, annulation) : on garantit un
     // seul appel, soit à la fin, soit en cas d'erreur.
@@ -976,4 +979,4 @@ function levenshtein(a: string, b: string): number {
  *
  *  Auto-vérif appliquée : 12 spot-checks SQL passés, idempotence wrap_en
  *  validée, renumérotation L11 sans conflit. */
-export const TTS_VERSION = 'v10.11'
+export const TTS_VERSION = 'v10.12'
