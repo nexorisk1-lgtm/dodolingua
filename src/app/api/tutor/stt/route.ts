@@ -51,7 +51,7 @@ export async function POST(req: NextRequest) {
   const out = new FormData()
   out.append('file', audio, `speech.${ext}`)
   out.append('model', 'whisper-large-v3-turbo')
-  out.append('language', 'en')
+  if (form?.get('anyLang') !== '1') out.append('language', 'en')
   out.append('response_format', 'verbose_json')
   out.append('temperature', '0')
   if (prompt) out.append('prompt', prompt)

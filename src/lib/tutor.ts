@@ -192,6 +192,9 @@ export const FREE_SCENES: TutorScene[] = [
   { id: 'libre', emoji: '💬', label: 'Discuter librement', say: 'Discuter librement. Parle avec moi du sujet que tu veux.', drill: false,
     openerEn: 'What would you like to talk about?', openerFr: 'De quoi veux-tu parler ?',
     brief: 'Free friendly conversation about the learner\'s day, family, hobbies and plans.' },
+  { id: 'devoirs', emoji: '📚', label: 'Aide aux devoirs', say: 'Aide aux devoirs. Dodo est ton professeur d\'anglais : il t\'aide à comprendre ta leçon et tes exercices.', drill: false,
+    openerEn: 'Hello! What is your English homework about today?', openerFr: 'Bonjour ! Sur quoi porte ton devoir d\'anglais aujourd\'hui ?',
+    brief: 'HOMEWORK HELP: you are a patient private English teacher helping a school or university student with their ENGLISH homework or lesson. First ask what the lesson or exercise is about (they may read it to you). Explain ONE idea at a time, very simply, with one short example, then ask the student to try. Never just give the full answers of an exercise: guide step by step and check their answer. If the student is lost, explain the idea simply in replyEn; replyFr is its faithful French translation, so the explanation is also clear in French. The student may speak French: answer the question, then go back to English. Only English homework: for another subject, kindly say you can only help with English.' },
   { id: 'surprise', emoji: '🎲', label: 'Surprends-moi', say: 'Surprends-moi. Dodo choisit un sujet pour toi, au hasard.', drill: false,
     brief: 'SURPRISE ROLE-PLAY: pick ONE everyday situation yourself (a bakery, a bus, a pharmacy, a hotel desk, a lost phone...). In your first line, say very briefly who you are and where we are, then ask the first question.' },
 ]

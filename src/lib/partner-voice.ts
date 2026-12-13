@@ -56,6 +56,8 @@ export function assignPartnerVoices(): Record<string, PartnerVoice | null> {
       || quality(b) - quality(a))
     const v = ranked[0]
     const g = genderScore(v, p.gender)
+    // Pas de substitution silencieuse : une voix d'homme pour Emma (ou l'inverse) = indisponible
+    if (g < 0) { out[p.id] = null; continue }
     const reused = used.has(v.voiceURI)
     // Hauteur modifiée seulement si la voix est partagée ou de genre inconnu
     const pitch = g === 2 && !reused ? 1 : g === 0 || reused ? (p.gender === 'f' ? 1.1 : 0.9) : 1
@@ -63,6 +65,14 @@ export function assignPartnerVoices(): Record<string, PartnerVoice | null> {
     out[p.id] = { voice: v, kind: p.voice, pitch, rate: p.rate }
   }
   return out
+}
+
+const NAME_RE = new RegExp(FEMALE.source.replace('female|woman|', '') + '|' + MALE.source.replace('male|man|', ''), 'i')
+
+/** Prénom de la voix du téléphone (ex. « Daniel »), ou '' si le nom est technique. */
+export function voiceLabel(pv: PartnerVoice | null | undefined): string {
+  const m = pv?.voice.name.match(NAME_RE)
+  return m ? m[0][0].toUpperCase() + m[0].slice(1).toLowerCase() : ''
 }
 
 export function partnerAvailable(p: Partner, map: Record<string, PartnerVoice | null>) {

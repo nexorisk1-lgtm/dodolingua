@@ -48,11 +48,20 @@ export async function POST(req: NextRequest) {
   if (!ACTIONS.includes(action)) return NextResponse.json({ error: 'action inconnue' }, { status: 400 })
   const baseScene = getScene(body.sceneId)
   // Partenaire seulement pour « Discuter librement » et « Surprends-moi »
-  const partner = baseScene.drill === false ? getPartner(body.partnerId) : null
+  const partner = baseScene.drill === false && baseScene.id !== 'devoirs' ? getPartner(body.partnerId) : null
   // Avec un partenaire, « Surprends-moi » = un sujet surprise entre amis (pas un jeu de rôle)
   let scene = partner && baseScene.id === 'surprise'
     ? { ...baseScene, brief: 'SURPRISE TOPIC between friends: pick ONE light everyday topic adapted to the level (weekend, food, weather, a trip, music, animals, a film, the park...), different from the previous one if given. In your first line, greet the learner by name, announce the topic in a few words and ask ONE easy question about it.' }
     : baseScene
+  // Aide aux devoirs : on adapte le professeur au niveau scolaire
+  const LEVEL_EN: Record<string, string> = {
+    primaire: 'a primary school child in France (age 6 to 11, beginner English): tiny sentences, lots of encouragement, games',
+    college: 'a French middle school student (collège, age 11 to 15, English level A1 to A2)',
+    lycee: 'a French high school student (lycée, age 15 to 18, English level A2 to B1, may prepare the baccalauréat)',
+    universite: 'a university student (English level B1 to B2, may need help with texts, essays or presentations)',
+  }
+  const lvl = typeof body.schoolLevel === 'string' && Object.prototype.hasOwnProperty.call(LEVEL_EN, body.schoolLevel) ? LEVEL_EN[body.schoolLevel] : null
+  if (scene.id === 'devoirs' && lvl) scene = { ...scene, brief: `${scene.brief} The student is ${lvl}. Adapt your words and explanations to that age.` }
   // « Autre sujet » : on évite de reproposer le précédent
   const previous = cleanLine(body.previous, 200)
   if (previous && scene.id === 'surprise') scene = { ...scene, brief: `${scene.brief} The previous topic started with: "${previous}". Choose a DIFFERENT topic.` }

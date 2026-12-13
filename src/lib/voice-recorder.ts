@@ -150,11 +150,12 @@ export class VoiceRecorder {
 
 /** Envoie l'audio au serveur et renvoie le texte transcrit ('' si rien).
  *  expected : phrase à répéter (atelier) ; context : dernière réplique de Dodo. */
-export async function transcribe(blob: Blob, hint: { expected?: string; context?: string } = {}): Promise<{ text: string; unsure: boolean }> {
+export async function transcribe(blob: Blob, hint: { expected?: string; context?: string; anyLang?: boolean } = {}): Promise<{ text: string; unsure: boolean }> {
   const fd = new FormData()
   fd.append('audio', blob, 'speech')
   if (hint.expected) fd.append('expected', hint.expected)
   if (hint.context) fd.append('context', hint.context)
+  if (hint.anyLang) fd.append('anyLang', '1')   // aide aux devoirs : l'élève peut parler français
   const res = await fetch('/api/tutor/stt', { method: 'POST', body: fd })
   const data = await res.json().catch(() => ({}))
   if (!res.ok) throw new Error(data.error || 'Je n\'ai pas pu comprendre. Réessaie.')
