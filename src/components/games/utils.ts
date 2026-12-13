@@ -88,6 +88,9 @@ export interface SpeakOptions {
   /** v10.0 — callbacks de cycle de vie (utilisés par le tuteur vocal) */
   onstart?: () => void
   onend?: () => void
+  /** v10.8 — voix précise (partenaire de conversation) et hauteur */
+  voice?: SpeechSynthesisVoice | null
+  pitch?: number
 }
 
 export function speak(text: string, voiceName?: string | null, optsOrRate: SpeakOptions | number = 1) {
@@ -128,7 +131,9 @@ export function speak(text: string, voiceName?: string | null, optsOrRate: Speak
   // que speakSequence(). Avant : speak() prenait la 1ère voix EN trouvée (souvent
   // une voix de qualité inférieure) → l'utilisatrice entendait 2 voix EN différentes
   // entre le 🔊 d'une option et la validation de la bonne réponse.
-  if (opts.lang) {
+  if (opts.voice) {
+    u.voice = opts.voice; u.lang = opts.voice.lang
+  } else if (opts.lang) {
     const langPrefix = opts.lang.split('-')[0]
     const best = langPrefix === 'fr' ? getBestFrVoice() : getBestVoice('en')
     if (best) { u.voice = best; u.lang = best.lang }
@@ -150,7 +155,7 @@ export function speak(text: string, voiceName?: string | null, optsOrRate: Speak
   }
 
   u.rate = opts.rate ?? 1
-  u.pitch = 1
+  u.pitch = opts.pitch ?? 1
   if (opts.onstart) u.onstart = () => opts.onstart?.()
   if (opts.onend) {
     // v10.0 — onend peut ne jamais arriver (iOS, annulation) : on garantit un
@@ -971,4 +976,4 @@ function levenshtein(a: string, b: string): number {
  *
  *  Auto-vérif appliquée : 12 spot-checks SQL passés, idempotence wrap_en
  *  validée, renumérotation L11 sans conflit. */
-export const TTS_VERSION = 'v10.7'
+export const TTS_VERSION = 'v10.8'

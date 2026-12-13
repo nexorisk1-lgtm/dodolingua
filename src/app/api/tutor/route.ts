@@ -14,6 +14,7 @@ import { createClient } from '@/lib/supabase/server'
 import { askGroq, type GroqMessage } from '@/lib/groq'
 import { askGemini } from '@/lib/gemini'
 import { buildTutorPrompt, cleanLine, getScene, parseJsonLoose, type TutorAction } from '@/lib/tutor'
+import { getPartner } from '@/lib/partners'
 
 const DAILY_LIMIT = 300
 const ACTIONS: TutorAction[] = ['start', 'reply', 'help', 'feedback', 'phrases', 'review']
@@ -45,7 +46,16 @@ export async function POST(req: NextRequest) {
   const body = await req.json().catch(() => ({}))
   const action = body.action as TutorAction
   if (!ACTIONS.includes(action)) return NextResponse.json({ error: 'action inconnue' }, { status: 400 })
-  const scene = getScene(body.sceneId)
+  const baseScene = getScene(body.sceneId)
+  // Partenaire seulement pour « Discuter librement » et « Surprends-moi »
+  const partner = baseScene.drill === false ? getPartner(body.partnerId) : null
+  // Avec un partenaire, « Surprends-moi » = un sujet surprise entre amis (pas un jeu de rôle)
+  let scene = partner && baseScene.id === 'surprise'
+    ? { ...baseScene, brief: 'SURPRISE TOPIC between friends: pick ONE light everyday topic adapted to the level (weekend, food, weather, a trip, music, animals, a film, the park...), different from the previous one if given. In your first line, greet the learner by name, announce the topic in a few words and ask ONE easy question about it.' }
+    : baseScene
+  // « Autre sujet » : on évite de reproposer le précédent
+  const previous = cleanLine(body.previous, 200)
+  if (previous && scene.id === 'surprise') scene = { ...scene, brief: `${scene.brief} The previous topic started with: "${previous}". Choose a DIFFERENT topic.` }
 
   // Historique : 20 derniers tours max, textes bornés
   const history: GroqMessage[] = (Array.isArray(body.messages) ? body.messages : [])
@@ -103,7 +113,7 @@ export async function POST(req: NextRequest) {
 
   const learned: string[] = (Array.isArray(body.learned) ? body.learned : [])
     .map((x: unknown) => cleanLine(x, 120)).filter(Boolean).slice(0, 8)
-  const systemPrompt = buildTutorPrompt({ action, scene, cefr, name, learned })
+  const systemPrompt = buildTutorPrompt({ action, scene, cefr, name, learned, partner })
 
   // Messages envoyés au modèle selon l'action
   let messages: GroqMessage[]

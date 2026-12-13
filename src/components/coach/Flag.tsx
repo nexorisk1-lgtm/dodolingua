@@ -21,3 +21,28 @@ export function FlagFR({ size = 28 }: { size?: number }) {
     </svg>
   )
 }
+export function FlagUS({ size = 28 }: { size?: number }) {
+  return (
+    <svg viewBox="0 0 19 10" width={size} height={(size * 10) / 19} aria-hidden className="rounded-sm shadow-sm inline-block">
+      <rect width="19" height="10" fill="#fff" />
+      {[0, 2, 4, 6, 8].map(y => <rect key={y} y={y * (10 / 13) * 1.3} width="19" height={10 / 13} fill="#B22234" />)}
+      <rect width="7.6" height="5.4" fill="#3C3B6E" />
+      {[1.2, 3.2, 5.2].map(x => [1.2, 2.7, 4.2].map(y => <circle key={`${x}-${y}`} cx={x + (y === 2.7 ? 1 : 0)} cy={y} r="0.45" fill="#fff" />))}
+    </svg>
+  )
+}
+export function FlagScot({ size = 28 }: { size?: number }) {
+  return (
+    <svg viewBox="0 0 5 3" width={size} height={(size * 3) / 5} aria-hidden className="rounded-sm shadow-sm inline-block">
+      <rect width="5" height="3" fill="#005EB8" />
+      <path d="M0,0 L5,3 M5,0 L0,3" stroke="#fff" strokeWidth="0.6" />
+    </svg>
+  )
+}
+export function FlagNG({ size = 28 }: { size?: number }) {
+  return (
+    <svg viewBox="0 0 3 2" width={size} height={(size * 2) / 3} aria-hidden className="rounded-sm shadow-sm inline-block">
+      <rect width="1" height="2" fill="#008751" /><rect x="1" width="1" height="2" fill="#fff" /><rect x="2" width="1" height="2" fill="#008751" />
+    </svg>
+  )
+}

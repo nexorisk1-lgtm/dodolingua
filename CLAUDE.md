@@ -31,7 +31,8 @@ Le micro ne peut pas être testé dans le navigateur de test : le dire, et deman
 
 ## 3. Règles produit
 
-- Anglais britannique uniquement tant que l'anglais n'est pas stabilisé.
+- Anglais britannique par défaut (Dodo, cours, situations). Exception décidée par Raïssa le 13/12 : dans Discuter / Surprends-moi, des partenaires à d'autres accents (américain, écossais, nigérian…) sont autorisés ; l'accent annoncé = la voix réellement entendue.
+- Partenaires de conversation : personnages fictifs, présentés comme « amis inventés par l'application » ; jamais présentés comme de vraies personnes.
 - Contenu « minimum vital » : phrases ≤ 6 mots, essentielles (`src/lib/tutor-content.ts`).
 - Corrections : jamais de jargon grammatical ; ponctuation ignorée (voix).
 - Révisions : le coach PROPOSE, l'élève accepte ou non.

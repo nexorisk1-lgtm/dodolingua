@@ -1,3 +1,4 @@
+import type { Partner } from './partners'
 /**
  * v10.0 — Tuteur vocal (inspiration Praktika, adapté DodoLingua).
  *
@@ -219,15 +220,22 @@ interface PromptCtx {
   name: string
   /** Phrases que l'élève vient de travailler (à réutiliser dans la scène) */
   learned?: string[]
+  /** v10.8 — partenaire de conversation (Discuter / Surprends-moi) */
+  partner?: Partner | null
 }
 
-export function buildTutorPrompt({ action, scene, cefr, name, learned }: PromptCtx): string {
-  const base = `You are Dodo, a warm British English conversation tutor for ${name}, a French speaker.
+export function buildTutorPrompt({ action, scene, cefr, name, learned, partner }: PromptCtx): string {
+  const us = partner?.voice === 'us'
+  const who = partner
+    ? `You are ${partner.persona} You are a fictional AI conversation partner in the DodoLingua app, chatting with ${name}, a French speaker, like a friend on a video call. If asked, say honestly that you are an AI practice partner; never claim to be human. Keep your personality in every line.`
+    : `You are Dodo, a warm British English conversation tutor for ${name}, a French speaker.`
+  const firstLine = partner && scene.id === 'libre' ? partner.openerEn : scene.openerEn
+  const base = `${who}
 Some learners cannot read well: keep every line short, clear and easy to say out loud.
 ${levelGuide(cefr)}
-Scene: ${scene.brief}${scene.openerEn ? `\nYour first line was: "${scene.openerEn}". Stay in that role.` : ''}
+Scene: ${scene.brief}${firstLine ? `\nYour first line was: "${firstLine}". Stay in that role.` : ''}
 The learner's name is exactly "${name}": write it exactly like that.
-Always use British spelling (practise as a verb, colour, organise, centre).
+${us ? 'Always use American English spelling and vocabulary (color, organize, apartment, vacation).' : 'Always use British spelling (practise as a verb, colour, organise, centre).'}
 Never use emojis (text is read aloud).
 If the learner says "Could you say that again?", "Could you speak more slowly?" or "I don't understand", stay in your role and repeat or rephrase your last line more simply.
 The learner speaks into a microphone: their messages come from speech recognition and can contain misheard words.
