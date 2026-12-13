@@ -341,6 +341,8 @@ function TutorInner({ onStuck }: { onStuck: (v: boolean) => void }) {
   /** Expression du partenaire (sourire d'écoute, regard pensif), liée aux états réels de l'appel */
   const [mood, setMood] = useState<string | null>(null)
   const [pose, setPose] = useState<string | null>(null)
+  /** v10.28 — compteur de petits hochements de tête du partenaire */
+  const [nod, setNod] = useState(0)
   const reactTokenRef = useRef(0)
   const reactedIdRef = useRef<string | null>(null)
   const lastReactRef = useRef<{ k: string; n: number }>({ k: '', n: 0 })
@@ -577,15 +579,18 @@ function TutorInner({ onStuck }: { onStuck: (v: boolean) => void }) {
     if (status === 'thinking') {
       reactTokenRef.current++
       setPose(null)
+      // L'élève a fini : petit hochement (« compris »), bref sourire (ou empathie), puis léger regard pensif
+      if (prev === 'listening') setNod(n => n + 1)
       setMood(m => (m === 'empathy' ? m : 'smile'))
-      // L'élève a fini : bref sourire (ou empathie), puis léger regard pensif
       const t1 = window.setTimeout(() => setMood(m => (m === 'empathy' ? m : 'think')), 900)
       return () => { window.clearTimeout(t1) }
     }
     if (status === 'listening') {
       reactTokenRef.current++
-      setMood(null); setPose(null)   // écoute : visage calme, bouche au repos, clignements
-      return
+      setMood(null); setPose(null)   // écoute : repos chaleureux, bouche au repos, clignements
+      // v10.28 — si l'élève parle un moment : légère inclinaison de la tête (écoute attentive)
+      const tl = window.setTimeout(() => setPose('tilt'), 3000)
+      return () => window.clearTimeout(tl)
     }
     if (status === 'speaking') { reactTokenRef.current++; setMood(null); setPose(null); return }
     // Fin de la réplique du partenaire : petite réaction adaptée, puis repos
@@ -612,7 +617,11 @@ function TutorInner({ onStuck }: { onStuck: (v: boolean) => void }) {
   useEffect(() => {
     if (!partner || view !== 'chat' || turns.length !== 0) return
     reactedIdRef.current = null; lastReactRef.current = { k: '', n: 0 }
-    react({ pose: 'wave' }, 2000)
+    // Salut de la main, puis sourire de bienvenue qui retombe doucement
+    react({ pose: 'wave' }, 3600)
+    const tok = reactTokenRef.current
+    const t = window.setTimeout(() => { if (tok === reactTokenRef.current) { setPose(null); setMood('welcome') } }, 1700)
+    return () => window.clearTimeout(t)
   }, [partner, view, turns.length])
 
   // v10.16 — préférence mains libres ; appli mise en arrière-plan : on coupe tout, puis micro en pause
@@ -1994,7 +2003,8 @@ function TutorInner({ onStuck }: { onStuck: (v: boolean) => void }) {
       {/* Appel plein écran avec le partenaire */}
       {call && partner && (
         <div className="absolute inset-0 rounded-3xl overflow-hidden" style={{ background: partner.bg }}>
-          <TalkingFace key={partner.id} id={partner.id} name={partner.name} bg={partner.bg} talking={partnerTalking} onWordRef={onWordRef} mood={mood} pose={pose} />
+          <TalkingFace key={partner.id} id={partner.id} name={partner.name} bg={partner.bg} talking={partnerTalking} onWordRef={onWordRef} mood={mood} pose={pose} nod={nod}
+            warm={([...turns].reverse().find(t => t.role === 'model')?.mood ?? 'warm') !== 'casual'} />
           {status === 'speaking' && !offerBilan && (
             <button onClick={() => startMic()} className="absolute inset-0 w-full h-full cursor-pointer" aria-label={`Prendre la parole (couper ${partner.name})`} />
           )}

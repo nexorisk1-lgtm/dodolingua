@@ -27,9 +27,10 @@ export const FACE_ANIM: Record<string, FaceAnim> = {
   // v10.21 — Emma refaite (ChatGPT, 7 images) : parole, clignement, sourire léger, regard pensif, salut
   emma: { mouth: { x: 33, y: 44, w: 38, h: 14 }, eyes: { x: 13, y: 30, w: 78, h: 13.5 },
     expr: { smile: { x: 16, y: 17, w: 70, h: 51 }, think: { x: 16, y: 17, w: 70, h: 51 } }, poses: ['wave'] },
-  // v10.22 — Daniel refait (ChatGPT, 7 images), même méthode qu'Emma
+  // v10.28 — Daniel 11 images : repos chaleureux (portrait), sourire de bienvenue, sourire en parlant, écoute inclinée
   daniel: { mouth: { x: 34.9, y: 38.2, w: 33, h: 11.9 }, eyes: { x: 17.1, y: 25.7, w: 68.6, h: 13.4 },
-    expr: { smile: { x: 18.4, y: 12.9, w: 66, h: 44.5 }, think: { x: 18.4, y: 12.9, w: 66, h: 44.5 } }, poses: ['wave'] },
+    expr: { smile: { x: 18.4, y: 12.9, w: 66, h: 44.5 }, think: { x: 18.4, y: 12.9, w: 66, h: 44.5 },
+      welcome: { x: 18.4, y: 12.9, w: 66, h: 44.5 }, talksmile: { x: 18.4, y: 12.9, w: 66, h: 44.5 } }, poses: ['wave', 'tilt'] },
   maya: { mouth: { x: 34.6, y: 46.8, w: 33, h: 11.9 }, eyes: { x: 16.8, y: 33.9, w: 68.6, h: 13.4 },
     expr: { smile: { x: 18.1, y: 21.5, w: 66, h: 44.5 }, think: { x: 18.1, y: 21.5, w: 66, h: 44.5 } }, poses: ['wave'] },
   alex: { mouth: { x: 33.8, y: 40.2, w: 33, h: 11.8 }, eyes: { x: 16, y: 26.5, w: 68.6, h: 13.4 },
@@ -44,7 +45,7 @@ export const FACE_ANIM: Record<string, FaceAnim> = {
 
 const BASE = `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/partners`
 /** Version du jeu d'images (à incrémenter à chaque nouvel envoi : portrait + calques ensemble) */
-const V = 'v10'
+const V = 'v11'
 const url = (id: string, k?: string) => `${BASE}/${id}${k ? `-${k}` : ''}.jpg?v=${V}`
 
 const loaded = new Map<string, Promise<boolean>>()
@@ -65,7 +66,11 @@ export function preloadFace(id: string) {
   }, 1500)
 }
 
-export function TalkingFace({ id, name, bg, talking, onWordRef, mood = null, pose = null }: {
+export function TalkingFace({ id, name, bg, talking, onWordRef, mood = null, pose = null, warm = false, nod = 0 }: {
+  /** réplique chaleureuse : le sourire reste pendant l'articulation (si les images existent) */
+  warm?: boolean
+  /** compteur : chaque incrément = un petit hochement de tête */
+  nod?: number
   /** geste du moment (image entière), seulement quand le partenaire ne parle pas */
   pose?: string | null
   /** expression du moment, déclenchée par l'état réel de l'appel */
@@ -152,6 +157,8 @@ export function TalkingFace({ id, name, bg, talking, onWordRef, mood = null, pos
   }, [anim, reduce])
 
   const showPose = !reduce && !!(pose && anim?.poses?.includes(pose) && ok[pose] && !talking)
+  // Sourire en parlant : visage souriant bouche fermée / bouche ouverte, à la place des bouches neutres
+  const warmTalk = !!(talking && warm && anim?.expr?.talksmile && ok.talksmile && ok.smile)
   const maskAt = (r: Rect) => {
     const m = 'radial-gradient(ellipse 50% 50% at 50% 50%, #000 70%, transparent 100%)'
     const pos = `${r.w >= 100 ? 0 : (r.x / (100 - r.w)) * 100}% ${r.h >= 100 ? 0 : (r.y / (100 - r.h)) * 100}%`
@@ -172,11 +179,18 @@ export function TalkingFace({ id, name, bg, talking, onWordRef, mood = null, pos
         // Image fixe : seuls la bouche et les yeux bougent (plus d'effet « panneau » qui penche)
         <div className="absolute" style={{ width: size.w, height: size.h, left: size.left, top: size.top,
           ...(size.sides ? { WebkitMaskImage: 'linear-gradient(90deg, transparent 0, #000 12%, #000 88%, transparent 100%)', maskImage: 'linear-gradient(90deg, transparent 0, #000 12%, #000 88%, transparent 100%)' } : {}) }}>
+          <style>{`@keyframes dodoBreath{0%,100%{transform:scale(1)}50%{transform:scale(1.006)}}
+            @keyframes dodoNod{0%,100%{transform:translateY(0)}30%{transform:translateY(0.9%)}60%{transform:translateY(0.1%)}80%{transform:translateY(0.4%)}}`}</style>
+          {/* Respiration très légère (buste) et petit hochement : tout le portrait bouge ensemble, rien ne se dédouble */}
+          <div className="absolute inset-0" style={reduce ? undefined : { animation: 'dodoBreath 4.6s ease-in-out infinite', transformOrigin: '50% 100%' }}>
+          <div key={nod} className="absolute inset-0" style={reduce || !nod ? undefined : { animation: 'dodoNod 700ms ease-in-out 1' }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={url(id)} alt="" aria-hidden draggable={false} onError={() => setBroken(true)} className="absolute inset-0 w-full h-full select-none" />
-          {!broken && anim && layer(anim.mouth, url(id, 'open'), !!ok.open && mouth === 'open')}
-          {!broken && anim && layer(anim.mouth, url(id, 'oh'), !!ok.oh && mouth === 'oh')}
-          {!broken && anim?.expr && Object.entries(anim.expr).map(([k, r]) => (
+          {!broken && anim && layer(anim.mouth, url(id, 'open'), !!ok.open && mouth === 'open' && !warmTalk)}
+          {!broken && anim && layer(anim.mouth, url(id, 'oh'), !!ok.oh && mouth === 'oh' && !warmTalk)}
+          {!broken && anim?.expr?.smile && anim.expr.talksmile && ok.smile && layer(anim.expr.smile, url(id, 'smile'), warmTalk && mouth === 'rest')}
+          {!broken && anim?.expr?.talksmile && ok.talksmile && layer(anim.expr.talksmile, url(id, 'talksmile'), warmTalk && mouth !== 'rest')}
+          {!broken && anim?.expr && Object.entries(anim.expr).filter(([k]) => k !== 'talksmile').map(([k, r]) => (
             <Fragment key={k}>{ok[k] && layer(r, url(id, k), mood === k && !talking && !showPose, 220)}</Fragment>
           ))}
           {!broken && anim && layer(anim.eyes, url(id, 'blink'), !!ok.blink && blink && !talking && !showPose && !(mood && anim.expr?.[mood] && ok[mood]))}
@@ -184,8 +198,10 @@ export function TalkingFace({ id, name, bg, talking, onWordRef, mood = null, pos
           {!broken && !reduce && anim?.poses?.filter(k => ok[k]).map(k => (
             // eslint-disable-next-line @next/next/no-img-element
             <img key={k} src={url(id, k)} alt="" aria-hidden draggable={false} className="absolute inset-0 w-full h-full select-none pointer-events-none"
-              style={{ opacity: ok[k] && pose === k && !talking ? 1 : 0, transition: reduce ? undefined : 'opacity 180ms ease' }} />
+              style={{ opacity: ok[k] && pose === k && !talking ? 1 : 0, transition: reduce ? undefined : `opacity ${k === 'tilt' ? 260 : 180}ms ease` }} />
           ))}
+          </div>
+          </div>
         </div>
       )}
       {broken && <div aria-hidden className="absolute inset-0 flex items-center justify-center text-white font-display font-bold text-8xl">{name[0]}</div>}
