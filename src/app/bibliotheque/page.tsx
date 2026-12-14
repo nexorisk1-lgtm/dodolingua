@@ -1,6 +1,7 @@
 /**
  * v3.27.0 — Page Bibliothèque (avec carrousels flèches + badges Lu)
  */
+import Link from 'next/link'
 import { createClient } from '@/lib/supabase/server'
 import { Container } from '@/components/ui/Container'
 import { Card } from '@/components/ui/Card'
@@ -69,6 +70,17 @@ export default async function BibliothequePage() {
           Lis des histoires courtes adaptées à ton niveau. Clique sur un mot pour sa traduction, écoute l'audio, et complète les exercices à la fin.
         </p>
       </Card>
+
+      {/* v10.41 — Entrée « S'entraîner » (shadowing) */}
+      <Link href="/bibliotheque/entrainement" aria-label="S'entraîner à parler : écoute une phrase, puis répète-la"
+        className="flex items-center gap-4 px-5 py-4 rounded-2xl bg-emerald-600 text-white shadow-lg active:scale-[0.98]">
+        <span className="text-4xl">🗣️</span>
+        <span className="flex-1">
+          <span className="block font-extrabold text-lg">S&apos;entraîner à parler</span>
+          <span className="block text-xs opacity-90">Écoute une phrase, puis répète-la · sans micro</span>
+        </span>
+        <span className="text-2xl">›</span>
+      </Link>
 
       {orderedLevels.map(level => {
         const bks = byLevel[level] || []

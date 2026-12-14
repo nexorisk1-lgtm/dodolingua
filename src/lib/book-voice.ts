@@ -59,3 +59,96 @@ export function beep(freq = 880, ms = 150): void {
     o.start(t); o.stop(t + ms / 1000 + 0.02)
   } catch {}
 }
+
+/**
+ * v10.41 — Dit UNE phrase anglaise avec l'accent choisi. Fin fiable :
+ * onend, ou filet de sécurité si l'appareil oublie de la signaler.
+ * Renvoie une fonction pour annuler (n'appelle plus aucun rappel ensuite).
+ */
+export function speakEn(text: string, o: {
+  accent: BookAccent; rate: number
+  onstart?: () => void; onend?: (ms: number) => void; onerror?: () => void
+}): () => void {
+  let dead = false, t0 = 0, finished = false
+  let watch: number | undefined
+  const synth = typeof window !== 'undefined' ? window.speechSynthesis : null
+  if (!synth) { o.onerror?.(); return () => {} }
+  const u = new SpeechSynthesisUtterance(text)
+  const v = pickBookVoice(o.accent)
+  if (v) { u.voice = v; u.lang = v.lang } else u.lang = o.accent === 'gb' ? 'en-GB' : 'en-US'
+  u.rate = o.rate
+  const finish = () => {
+    if (finished) return
+    finished = true; window.clearTimeout(watch)
+    if (!dead) o.onend?.(t0 ? Date.now() - t0 : 0)
+  }
+  u.onstart = () => { if (!dead) { t0 = Date.now(); o.onstart?.() } }
+  u.onend = finish
+  u.onerror = (e: any) => {
+    if (dead || e?.error === 'interrupted' || e?.error === 'canceled') return
+    finished = true; window.clearTimeout(watch); o.onerror?.()
+  }
+  ;(window as any).__dodoUtter = u   // évite que Chrome « oublie » la phrase
+  const n = text.split(/\s+/).length
+  watch = window.setTimeout(() => {
+    if (dead || finished) return
+    if (!t0) { finished = true; o.onerror?.(); return }
+    finish()
+  }, (n * 700) / o.rate + 6000)
+  const go = () => { if (!dead) synth.speak(u) }
+  if (synth.speaking || synth.pending) { synth.cancel(); markCancel(); window.setTimeout(go, 120) }
+  else if (justCancelled()) window.setTimeout(go, 120)   // iPhone : couper puis parler aussitôt avale la phrase
+  else go()
+  return () => { dead = true; window.clearTimeout(watch) }
+}
+
+/** Consigne en français. then() est appelé à la fin (ou après un délai de secours). */
+export function speakFrThen(text: string, then?: () => void): () => void {
+  let dead = false, done = false
+  const synth = typeof window !== 'undefined' ? window.speechSynthesis : null
+  const fin = () => { if (done || dead) return; done = true; then?.() }
+  if (!synth) { fin(); return () => {} }
+  const u = new SpeechSynthesisUtterance(text)
+  const v = synth.getVoices().find(x => x.lang.toLowerCase().startsWith('fr') && /premium|enhanced|amélior/i.test(x.name))
+    || synth.getVoices().find(x => x.lang.toLowerCase().startsWith('fr-fr'))
+    || synth.getVoices().find(x => x.lang.toLowerCase().startsWith('fr'))
+  if (v) u.voice = v
+  u.lang = v?.lang || 'fr-FR'
+  u.onend = fin
+  u.onerror = fin
+  ;(window as any).__dodoUtterFr = u
+  const safety = window.setTimeout(fin, text.length * 85 + 2500)
+  const go = () => { if (!dead) synth.speak(u) }
+  if (synth.speaking || synth.pending) { synth.cancel(); markCancel(); window.setTimeout(go, 120) }
+  else if (justCancelled()) window.setTimeout(go, 120)
+  else go()
+  return () => { dead = true; window.clearTimeout(safety) }
+}
+
+let lastCancel = 0
+function markCancel() { lastCancel = Date.now() }
+function justCancelled() { return Date.now() - lastCancel < 150 }
+export function stopAllSpeech(): void { try { window.speechSynthesis?.cancel(); markCancel() } catch {} }
+
+const ACCENT_KEY = 'dodo_book_accent'
+const RATE_KEY = 'dodo_book_rate'
+export function loadVoicePrefs(): { accent: BookAccent; rate: number | null } {
+  try {
+    const a = localStorage.getItem(ACCENT_KEY)
+    const r = localStorage.getItem(RATE_KEY)
+    return { accent: a === 'us' ? 'us' : 'gb', rate: r ? parseFloat(r) || 1 : null }
+  } catch { return { accent: 'gb', rate: null } }
+}
+export function saveVoicePrefs(p: { accent?: BookAccent; rate?: number }): void {
+  try {
+    if (p.accent) localStorage.setItem(ACCENT_KEY, p.accent)
+    if (p.rate) localStorage.setItem(RATE_KEY, String(p.rate))
+  } catch {}
+}
+/** Nom lisible de la voix réellement utilisée (ex. « Daniel · britannique ») */
+export function voiceLabel(accent: BookAccent): string {
+  const v = pickBookVoice(accent)
+  if (!v) return accent === 'gb' ? 'voix britannique indisponible' : 'voix américaine indisponible'
+  const name = v.name.replace(/\s*\(.*\)\s*/, '').replace(/^(Microsoft|Google)\s+/i, '')
+  return `${name} · ${v.lang.toLowerCase().includes('gb') ? 'britannique' : 'américain'}`
+}

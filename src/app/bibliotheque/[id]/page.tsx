@@ -11,9 +11,10 @@ export const revalidate = 0
 
 interface Props {
   params: { id: string }
+  searchParams?: { page?: string }
 }
 
-export default async function ReaderPage({ params }: Props) {
+export default async function ReaderPage({ params, searchParams }: Props) {
   const supabase = createClient()
   const { data: { user } } = await supabase.auth.getUser()
   if (!user) redirect('/auth')
@@ -34,5 +35,6 @@ export default async function ReaderPage({ params }: Props) {
     .eq('book_id', book.id)
     .maybeSingle()
 
-  return <BookReader book={book as any} initialProgress={progress as any} />
+  const back = parseInt(searchParams?.page || '', 10)
+  return <BookReader book={book as any} initialProgress={progress as any} startPage={Number.isFinite(back) ? back : undefined} />
 }

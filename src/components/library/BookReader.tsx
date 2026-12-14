@@ -10,7 +10,8 @@
 import { useState, useEffect, useRef, useCallback, useMemo } from 'react'
 import Link from 'next/link'
 import { speak, unlockSpeech } from '@/components/games/utils'
-import { pickBookVoice, hasBookAccent, unlockBeep, beep, type BookAccent } from '@/lib/book-voice'
+import { pickBookVoice, hasBookAccent, unlockBeep, beep, voiceLabel, stopAllSpeech, type BookAccent } from '@/lib/book-voice'
+import { isPilot } from '@/lib/shadow'
 import { fetchReadingMode } from '@/lib/reading-mode'
 import { TutorTour, type TourStep } from '@/components/coach/TutorTour'
 
@@ -22,7 +23,7 @@ interface Book {
   cover_url: string | null; word_count: number | null; estimated_minutes: number | null
 }
 interface Progress { status: string; progress_pct: number; last_page: number; saved_words: any[] }
-interface Props { book: Book; initialProgress: Progress | null }
+interface Props { book: Book; initialProgress: Progress | null; startPage?: number }
 
 function chunkPages(content: string[], perPage = 2): string[][] {
   const pages: string[][] = []
@@ -48,13 +49,13 @@ function scoreTranscript(original: string, transcript: string): { score: number;
   return { score, matched, missed }
 }
 
-export function BookReader({ book, initialProgress }: Props) {
+export function BookReader({ book, initialProgress, startPage }: Props) {
   const contentPages = chunkPages(book.content, 2)
   // Ajout d'une page "discussion" avant "end"
   const pages: string[] = ['cover', ...contentPages.map((_, i) => `content-${i}`), 'questions', 'cloze', 'speaking', 'discussion', 'end']
   const totalPages = pages.length
 
-  const [page, setPage] = useState(initialProgress?.last_page || 0)
+  const [page, setPage] = useState(Math.max(0, Math.min(totalPages - 1, startPage ?? initialProgress?.last_page ?? 0)))
   const [savedWords, setSavedWords] = useState<any[]>(initialProgress?.saved_words || [])
   const [translation, setTranslation] = useState<{ word: string; fr: string | null; loading: boolean; context: string } | null>(null)
   const [showVocab, setShowVocab] = useState(false)
@@ -135,6 +136,9 @@ export function BookReader({ book, initialProgress }: Props) {
   const autoRef = useRef(true); autoRef.current = autoPages
   const followRef = useRef(true); followRef.current = follow
   const tourTok = useRef(0)
+  const [sentMenu, setSentMenu] = useState<null | { key: string; si: number | undefined; text: string }>(null)
+  const [showOptions, setShowOptions] = useState(false)
+  const oralTransRef = useRef<string | null>(null)
   const pageEndRef = useRef<number | null>(null)
   const [nextHint, setNextHint] = useState(false)
   const hintSaid = useRef(false)
@@ -310,7 +314,7 @@ export function BookReader({ book, initialProgress }: Props) {
   const pauseVoice = () => {
     sessRef.current++
     clearTimers()
-    try { window.speechSynthesis?.cancel() } catch {}
+    stopAllSpeech()
     setPlaying(false); setTurn(null); setWord(null)
   }
   /** Position de départ : la phrase en cours si elle est sur cette page, sinon le début de la page */
@@ -387,20 +391,26 @@ export function BookReader({ book, initialProgress }: Props) {
   const onUserScroll = () => { if (playing && follow) setFollow(false) }
 
   // Visites « projecteur » (dites à voix haute, avancent toutes seules)
+  const pilot = isPilot(book.id)
+  // Mode oral : la traduction demandée est dite dès qu'elle arrive
+  useEffect(() => {
+    const k = oralTransRef.current
+    if (!k) return
+    const t = sentenceTrans[k]
+    if (t && t !== '⏳') { oralTransRef.current = null; pauseVoice(); sayFr(t) }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [sentenceTrans])
   const COVER_TOUR: TourStep[] = [
-    { target: 'bk-listen', title: 'Écouter', say: "Le bouton lecture : l'histoire se lit toute seule, et les pages avancent toutes seules." },
-    { target: 'bk-read', title: 'Lire seul', say: 'Le livre : tu lis à ton rythme. Le haut-parleur à côté d\'une phrase la fait entendre.' },
-    { target: 'bk-shadow', title: 'Répéter', say: 'La bouche : tu écoutes une phrase, puis tu la répètes à voix haute.' },
+    { target: 'bk-listen', title: 'Écouter', say: "Le grand bouton bleu : l'histoire se lit toute seule, et les pages tournent toutes seules." },
+    ...(pilot ? [{ target: 'bk-train', title: "S'entraîner", say: "Le bouton vert : t'entraîner à parler. Tu écoutes une phrase, puis tu la répètes." }] : []),
+    { target: 'bk-cover', title: 'Lire seul', say: "L'image du livre : touche-la pour lire seul, à ton rythme." },
   ]
   const BAR_TOUR: TourStep[] = [
-    { target: 'bk-play', title: 'Lecture', say: 'Ici, tu lances ou tu mets en pause.' },
-    { target: 'bk-replay', title: 'Encore', say: 'Les flèches qui tournent : réécouter la même phrase.' },
-    { target: 'bk-next', title: 'Suite', say: 'Ici, la phrase suivante. À gauche, la phrase d\'avant.' },
-    { target: 'bk-mode', title: 'Mode', say: 'Le casque : écouter l\'histoire. La bouche : répéter les phrases.' },
-    { target: 'bk-speed', title: 'Vitesse', say: 'La tortue : plus lentement. Le lapin : vitesse normale.' },
-    { target: 'bk-accent', title: 'Accent', say: 'Le drapeau : accent anglais, ou accent américain.' },
-    { target: 'bk-hide', title: 'Cacher', say: 'L\'œil : cacher le texte, pour s\'entraîner seulement avec les oreilles.' },
-    { target: 'bk-opt', title: 'Option', say: 'Ce dernier bouton : en mode écouter, les pages avancent seules ou non. En mode répéter, tu répètes après la voix, ou en même temps.' },
+    { target: 'bk-play', title: 'Lecture', say: "Le gros bouton : écouter l'histoire, ou faire pause." },
+    { target: 'bk-pages', title: 'Pages', say: "Les flèches : la page d'avant, et la page d'après." },
+    { target: 'bk-sentence', title: 'Phrase', say: 'Touche une phrase pour l\'écouter, ou pour la traduire.' },
+    { target: 'bk-options', title: 'Options', say: pilot ? "La roue : la vitesse, l'accent, la traduction, cacher le texte, et t'entraîner à parler." : "La roue : la vitesse, l'accent, la traduction, et cacher le texte." },
+    { target: 'bk-exit', title: 'Quitter', say: 'La croix, en haut : quitter le livre.' },
   ]
   const tourGo = (steps: TourStep[], i: number | null) => {
     const tok = ++tourTok.current
@@ -660,6 +670,12 @@ export function BookReader({ book, initialProgress }: Props) {
     }
   }
 
+  const renderPlain = (text: string, isActive: boolean) => {
+    if (isActive && word && word.s >= 0 && word.s < text.length) {
+      return (<>{text.slice(0, word.s)}<span className="bg-amber-400 rounded px-0.5">{text.slice(word.s, Math.min(word.e, text.length))}</span>{text.slice(Math.min(word.e, text.length))}</>)
+    }
+    return text
+  }
   const renderSeg = (text: string, si: number | undefined, isActive: boolean) => {
     if (isActive && word && word.s >= 0 && word.s < text.length) {
       return (<>{renderClickable(text.slice(0, word.s), text)}<span className="bg-amber-400 rounded px-0.5">{text.slice(word.s, Math.min(word.e, text.length))}</span>{renderClickable(text.slice(Math.min(word.e, text.length)), text)}</>)
@@ -684,12 +700,17 @@ export function BookReader({ book, initialProgress }: Props) {
     <div className="fixed inset-0 bg-gradient-to-b from-amber-50 to-orange-50 flex flex-col z-50"
          onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
       <header className="bg-white/90 backdrop-blur border-b border-amber-200 px-4 py-3 flex items-center gap-3">
-        <Link href="/bibliotheque" onClick={() => { stopAudio(); stopRecording() }} className="text-2xl text-primary-700 hover:text-primary-900">←</Link>
+        <Link data-tour="bk-exit" href="/bibliotheque" onClick={() => { stopAudio(); stopRecording() }} aria-label="Quitter le livre"
+          className="w-11 h-11 rounded-full bg-gray-100 flex items-center justify-center text-xl text-primary-700">✕</Link>
         <div className="flex-1 min-w-0">
           <div className="text-[10px] text-gray-500 uppercase font-bold">{book.level} · {book.number}</div>
           <div className="text-sm font-bold text-primary-900 truncate">{book.title}</div>
         </div>
-        <div className="text-xs text-gray-500">{page + 1}/{totalPages}</div>
+        {!currentType?.startsWith('content-') && <div className="text-xs text-gray-500">{page + 1}/{totalPages}</div>}
+        {(currentType === 'cover' || currentType?.startsWith('content-')) && (
+          <button onClick={() => tourGo(currentType === 'cover' ? COVER_TOUR : BAR_TOUR, 0)} aria-label="Écouter l'aide"
+            className={`w-11 h-11 rounded-full bg-blue-100 text-xl ${oral && currentType === 'cover' ? 'animate-pulse' : ''}`}>❓</button>
+        )}
       </header>
       <div className="h-1 bg-amber-100">
         <div className="h-full bg-amber-500 transition-all" style={{ width: `${progressPct}%` }} />
@@ -697,12 +718,16 @@ export function BookReader({ book, initialProgress }: Props) {
 
       <main className="flex-1 overflow-y-auto px-6 py-8" onTouchMove={onUserScroll} onWheel={onUserScroll}>
         <div className="max-w-2xl mx-auto">
-          {/* COVER — v10.40 : trois choix, présentés à voix haute */}
+          {/* COVER — v10.41 : deux grandes actions ; l'image = lire seul */}
           {currentType === 'cover' && (
             <div className="flex flex-col items-center text-center">
               {book.cover_url && (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={book.cover_url} alt={book.title} className="w-48 rounded-2xl shadow-2xl mb-5" />
+                <button data-tour="bk-cover" onClick={() => { stopAudio(); goTo(firstContentPage) }} aria-label="Lire seul"
+                  className="mb-4 rounded-2xl active:scale-[0.98]">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={book.cover_url} alt="" className="w-44 rounded-2xl shadow-2xl" />
+                  <span className="block mt-1 text-xs font-bold text-primary-700">📖 Lire seul</span>
+                </button>
               )}
               <div className="flex items-center gap-2 mb-1">
                 <h1 className="text-3xl font-extrabold text-primary-900">{book.title}</h1>
@@ -711,18 +736,13 @@ export function BookReader({ book, initialProgress }: Props) {
                   {isPlaying ? '⏹️' : '🔊'}
                 </button>
               </div>
-              <div className="text-sm text-gray-600 mb-4">{book.level} · {book.estimated_minutes} min · {book.word_count} mots</div>
-
-              <button onClick={() => tourGo(COVER_TOUR, 0)} aria-label="Écouter les choix"
-                className={`mb-4 px-4 py-2 min-h-[44px] rounded-full bg-white border-2 border-blue-300 text-blue-800 font-bold text-sm ${oral ? 'animate-pulse' : ''}`}>
-                🔊 Écouter les choix
-              </button>
+              <div className="text-sm text-gray-600 mb-5">{book.level} · {book.estimated_minutes} min · {book.word_count} mots</div>
 
               <div className="w-full max-w-sm space-y-3">
-                <button data-tour="bk-listen" onClick={() => startListen(resumeIdx ?? 0)} aria-label={resumeIdx ? "Reprendre l'écoute" : 'Écouter le livre'}
+                <button data-tour="bk-listen" onClick={() => startListen(resumeIdx ?? 0)} aria-label={resumeIdx ? "Reprendre l'histoire" : "Écouter l'histoire"}
                   className="w-full flex items-center gap-4 px-5 py-4 rounded-2xl bg-primary-700 text-white shadow-lg active:scale-[0.98]">
                   <span className="text-4xl">▶️</span>
-                  <span className="text-left"><span className="block font-extrabold text-lg">{resumeIdx ? 'Reprendre' : 'Écouter le livre'}</span>
+                  <span className="text-left"><span className="block font-extrabold text-lg">{resumeIdx ? 'Reprendre' : "Écouter l'histoire"}</span>
                     <span className="block text-xs opacity-80">Les pages avancent toutes seules</span></span>
                 </button>
                 {resumeIdx ? (
@@ -731,77 +751,54 @@ export function BookReader({ book, initialProgress }: Props) {
                     ⏮️ Depuis le début
                   </button>
                 ) : null}
-                <button data-tour="bk-read" onClick={() => { stopAudio(); setKind('listen'); goTo(firstContentPage) }} aria-label="Lire seul"
-                  className="w-full flex items-center gap-4 px-5 py-4 rounded-2xl bg-white text-primary-900 shadow border-2 border-amber-300 active:scale-[0.98]">
-                  <span className="text-4xl">📖</span>
-                  <span className="text-left"><span className="block font-extrabold text-lg">Lire seul</span>
-                    <span className="block text-xs text-gray-500">À ton rythme · 🔊 sur chaque phrase</span></span>
-                </button>
-                <button data-tour="bk-shadow" onClick={() => { if (beginner && !localStorage.getItem('dodo_book_rate')) { setRate(0.75); rateRef.current = 0.75 } startShadow(resumeIdx ?? 0, true) }} aria-label="Répéter les phrases"
-                  className="w-full flex items-center gap-4 px-5 py-4 rounded-2xl bg-emerald-600 text-white shadow-lg active:scale-[0.98]">
-                  <span className="text-4xl">🗣️</span>
-                  <span className="text-left"><span className="block font-extrabold text-lg">Répéter les phrases</span>
-                    <span className="block text-xs opacity-80">Écoute, puis parle comme la voix</span></span>
-                </button>
+                {pilot && (
+                  <Link data-tour="bk-train" href={`/bibliotheque/entrainement/${book.id}?from=${page}`} onClick={() => stopAudio()} aria-label="S'entraîner à parler avec ce livre"
+                    className="w-full flex items-center gap-4 px-5 py-4 rounded-2xl bg-emerald-600 text-white shadow-lg active:scale-[0.98]">
+                    <span className="text-4xl">🗣️</span>
+                    <span className="text-left"><span className="block font-extrabold text-lg">S&apos;entraîner</span>
+                      <span className="block text-xs opacity-80">Écoute une phrase, puis répète-la</span></span>
+                  </Link>
+                )}
               </div>
 
               {book.vocab.length > 0 && (
                 <button onClick={() => setShowVocab(true)}
-                  className="mt-5 px-4 py-2 min-h-[44px] bg-amber-500 text-white rounded-lg text-sm font-bold hover:bg-amber-600">
-                  📚 Vocabulaire clé ({book.vocab.length})
+                  className="mt-5 px-4 py-2 min-h-[44px] bg-amber-100 text-amber-900 rounded-lg text-sm font-bold">
+                  📚 Vocabulaire ({book.vocab.length})
                 </button>
               )}
             </div>
           )}
 
-          {/* CONTENT — v10.40 : phrase surlignée pendant la lecture + barre de lecture */}
+          {/* CONTENT — v10.41 : texte seul ; toucher une phrase = l'écouter ou la traduire */}
           {currentType?.startsWith('content-') && (() => {
             const idx = parseInt(currentType.split('-')[1])
             const paras = contentPages[idx] || []
+            let firstOnPage = true
             return (
-              <div className="pb-48">
-                <div className="mb-4 flex justify-center">
-                  <button onClick={toggleAllTranslation}
-                    className={`px-4 py-2 min-h-[44px] rounded-full text-xs font-bold transition ${
-                      transMode === 'all'
-                        ? 'bg-amber-500 text-white shadow-md'
-                        : 'bg-white text-amber-700 border border-amber-300 hover:bg-amber-50'
-                    }`}>
-                    {transMode === 'all' ? '🇫🇷 Toutes les traductions affichées' : '🇫🇷 Tout traduire'}
-                  </button>
-                </div>
-
+              <div className="pb-32">
                 <div className="space-y-6">
                   {paras.map((para, paraI) => {
                     const sentences = splitSentences(para)
                     return (
-                      <div key={paraI} className="space-y-2">
+                      <div key={paraI} className="space-y-1">
                         {sentences.map((sent, sentI) => {
                           const key = `${idx}-${paraI}-${sentI}`
                           const si = segByKey[key]
-                          const isActive = si !== undefined && si === active && (playing || turn !== null || kind === 'shadow')
+                          const isActive = si !== undefined && si === active && playing
                           const isOpen = openSentences[key]
+                          const tourAttr = firstOnPage ? { 'data-tour': 'bk-sentence' } : {}
+                          firstOnPage = false
                           return (
                             <div key={sentI} data-seg={si}>
-                              <div className={`flex items-start gap-2 rounded-xl transition-colors ${isActive ? 'bg-yellow-200 border-l-4 border-amber-500 -ml-2 pl-2 py-1' : ''}`}>
-                                <p className={`flex-1 text-lg leading-relaxed text-primary-900 whitespace-pre-line ${hideText && !isOpen ? 'blur-[7px] select-none' : ''}`}>
+                              <button {...tourAttr} onClick={() => { setSentMenu({ key, si, text: sent }); if (oral && si !== undefined) playOne(si) }}
+                                aria-label={`Phrase : ${sent}. Toucher pour l'écouter ou la traduire`}
+                                className={`w-full text-left rounded-xl px-2 py-1 transition-colors ${isActive ? 'bg-yellow-200 border-l-4 border-amber-500' : 'active:bg-amber-100'} ${sentMenu?.key === key ? 'ring-2 ring-blue-400' : ''}`}>
+                                <span className={`text-lg leading-relaxed text-primary-900 whitespace-pre-line ${hideText && !isOpen ? 'blur-[7px] select-none' : ''}`}>
                                   {isActive && <span aria-hidden className="mr-1">🔊</span>}
-                                  {renderSeg(sent, si, isActive)}
-                                </p>
-                                <div className="shrink-0 flex flex-col gap-1">
-                                  <button onClick={() => si !== undefined && playOne(si)} aria-label="Écouter cette phrase"
-                                    className="w-11 h-11 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center text-lg active:bg-blue-200">
-                                    🔊
-                                  </button>
-                                  <button onClick={() => toggleSentence(key, sent)}
-                                    className={`w-11 h-11 rounded-full flex items-center justify-center font-bold text-sm transition ${
-                                      isOpen ? 'bg-amber-500 text-white' : 'bg-amber-100 text-amber-700'
-                                    }`}
-                                    aria-label={isOpen ? 'Cacher la traduction' : 'Voir la traduction'}>
-                                    {isOpen ? '−' : '🇫🇷'}
-                                  </button>
-                                </div>
-                              </div>
+                                  {renderPlain(sent, isActive)}
+                                </span>
+                              </button>
                               {isOpen && (
                                 <div className="mt-1 ml-3 pl-3 border-l-2 border-amber-300 text-sm text-amber-800 italic">
                                   {sentenceTrans[key] || '⏳'}
@@ -1069,56 +1066,80 @@ export function BookReader({ book, initialProgress }: Props) {
         </div>
       </main>
 
-      {/* v10.40 — Barre de lecture (même place sur toutes les pages du récit) */}
+      {/* v10.41 — Barre de lecture simplifiée : page ◀ · ▶/⏸ · page ▶ · options */}
       {currentType?.startsWith('content-') && (
-        <div className="absolute left-0 right-0 bottom-[64px] px-3 pb-2 z-10 pointer-events-none">
-          <div className="max-w-2xl mx-auto pointer-events-auto bg-white/95 backdrop-blur rounded-2xl shadow-xl border border-amber-200 p-2">
-            {turn && (
-              <div className={`mb-2 text-center font-extrabold rounded-xl py-2 animate-pulse ${turn === 'you' ? 'bg-emerald-500 text-white' : 'bg-emerald-100 text-emerald-800'}`}>
-                {turn === 'you' ? '🗣️ À toi ! Répète' : '🗣️👥 Parle avec la voix'}
-              </div>
-            )}
+        <div className="absolute left-0 right-0 bottom-0 px-3 pb-3 z-10 pointer-events-none">
+          <div className="max-w-2xl mx-auto pointer-events-auto">
             {audioErr && (
-              <button onClick={() => { setAudioErr(false); kind === 'shadow' ? startShadow(curRef.current) : startListen(curRef.current) }}
+              <button onClick={() => { setAudioErr(false); startListen(curRef.current) }}
                 aria-label="Le son ne marche pas : réessayer"
-                className="mb-2 w-full min-h-[44px] rounded-xl bg-red-100 text-red-800 font-bold text-sm">
+                className="mb-2 w-full min-h-[44px] rounded-xl bg-red-100 text-red-800 font-bold text-sm shadow">
                 ⚠️🔇 Pas de son — 🔁 Réessayer
               </button>
             )}
-            <div className="flex items-center justify-center gap-3">
-              <button data-tour="bk-prev" onClick={() => jump(-1)} aria-label="Phrase précédente" className="w-12 h-12 rounded-full bg-amber-100 text-xl">⏮️</button>
-              <button data-tour="bk-replay" onClick={() => jump(0)} aria-label="Réécouter la phrase" className="w-12 h-12 rounded-full bg-amber-100 text-xl">🔁</button>
-              <button data-tour="bk-play" onClick={playPause} aria-label={playing ? 'Pause' : (kind === 'shadow' ? 'Commencer à répéter' : 'Écouter')}
-                className={`w-16 h-16 rounded-full text-3xl text-white shadow-lg ${kind === 'shadow' ? 'bg-emerald-600' : 'bg-primary-700'}`}>
-                {playing ? '⏸️' : '▶️'}
-              </button>
-              <button data-tour="bk-next" onClick={() => jump(1)} aria-label="Phrase suivante" className={`w-12 h-12 rounded-full text-xl ${nextHint && !playing ? 'bg-emerald-400 animate-pulse ring-4 ring-emerald-200' : 'bg-amber-100'}`}>⏭️</button>
-              <button onClick={() => tourGo(BAR_TOUR, 0)} aria-label="Explication des boutons" className="w-12 h-12 rounded-full bg-blue-100 text-xl">❓</button>
-            </div>
-            <div className="mt-2 flex items-center justify-center gap-1.5 flex-wrap">
-              <div className="flex rounded-full bg-gray-100 p-0.5">
-                <button data-tour="bk-mode" onClick={() => switchKind('listen')} aria-label="Mode écouter l'histoire" aria-pressed={kind === 'listen'}
-                  className={`px-3 min-h-[44px] rounded-full text-sm font-bold ${kind === 'listen' ? 'bg-primary-700 text-white' : 'text-gray-600'}`}>🎧 Écouter</button>
-                <button onClick={() => switchKind('shadow')} aria-label="Mode répéter les phrases" aria-pressed={kind === 'shadow'}
-                  className={`px-3 min-h-[44px] rounded-full text-sm font-bold ${kind === 'shadow' ? 'bg-emerald-600 text-white' : 'text-gray-600'}`}>🗣️ Répéter</button>
+            {showOptions && (
+              <div className="mb-2 p-3 bg-white rounded-2xl shadow-xl border border-amber-200 flex flex-wrap gap-2 justify-center">
+                <button onClick={toggleRate} aria-label={rate === 1 ? 'Vitesse normale. Toucher pour ralentir' : 'Vitesse lente. Toucher pour vitesse normale'}
+                  className={`min-h-[44px] px-3 rounded-full text-sm font-bold ${rate === 1 ? 'bg-gray-100' : 'bg-amber-200'}`}>{rate === 1 ? '🐇 Normal' : '🐢 Lent'}</button>
+                <button onClick={toggleAccent} aria-label={`Accent : ${voiceLabel(accent)}. Toucher pour changer`}
+                  className="min-h-[44px] px-3 rounded-full bg-gray-100 text-sm font-bold">{accent === 'gb' ? '🇬🇧' : '🇺🇸'} {voiceLabel(accent)}</button>
+                <button onClick={toggleAllTranslation} aria-pressed={transMode === 'all'} aria-label={transMode === 'all' ? 'Cacher les traductions' : 'Tout traduire en français'}
+                  className={`min-h-[44px] px-3 rounded-full text-sm font-bold ${transMode === 'all' ? 'bg-amber-500 text-white' : 'bg-gray-100'}`}>🇫🇷 {transMode === 'all' ? 'Traductions affichées' : 'Tout traduire'}</button>
+                <button onClick={() => { const v = !hideText; setHideText(v); if (!playing) sayFr(v ? 'Le texte est caché.' : 'Le texte est affiché.') }} aria-pressed={hideText} aria-label={hideText ? 'Montrer le texte' : 'Cacher le texte'}
+                  className={`min-h-[44px] px-3 rounded-full text-sm font-bold ${hideText ? 'bg-amber-200' : 'bg-gray-100'}`}>{hideText ? '🙈 Texte caché' : '👁️ Texte affiché'}</button>
+                <button onClick={toggleAutoPages} aria-label={autoPages ? 'Les pages avancent seules. Toucher pour arrêter à chaque page' : 'Arrêt à chaque page. Toucher pour enchaîner les pages'}
+                  className={`min-h-[44px] px-3 rounded-full text-sm font-bold ${autoPages ? 'bg-primary-100 text-primary-800' : 'bg-gray-100 text-gray-500'}`}>{autoPages ? '📄➡️📄 Pages seules' : '📄⏸️ Arrêt à chaque page'}</button>
+                {pilot && (
+                  <Link href={`/bibliotheque/entrainement/${book.id}?from=${page}`} onClick={() => stopAudio()} aria-label="S'entraîner à parler avec ce livre"
+                    className="min-h-[44px] px-3 rounded-full bg-emerald-600 text-white text-sm font-bold flex items-center">🗣️ S&apos;entraîner</Link>
+                )}
               </div>
-              <button data-tour="bk-speed" onClick={toggleRate} aria-label={rate === 1 ? 'Vitesse normale. Toucher pour ralentir' : 'Vitesse lente. Toucher pour vitesse normale'}
-                className={`min-w-[44px] min-h-[44px] px-2 rounded-full text-xl ${rate === 1 ? 'bg-gray-100' : 'bg-amber-200'}`}>{rate === 1 ? '🐇' : '🐢'}</button>
-              <button data-tour="bk-accent" onClick={toggleAccent} aria-label={accent === 'gb' ? 'Accent britannique. Toucher pour accent américain' : 'Accent américain. Toucher pour accent britannique'}
-                className="min-w-[44px] min-h-[44px] px-2 rounded-full bg-gray-100 text-xl">{accent === 'gb' ? '🇬🇧' : '🇺🇸'}</button>
-              <button data-tour="bk-hide" onClick={() => setHideText(h => !h)} aria-label={hideText ? 'Montrer le texte' : 'Cacher le texte'} aria-pressed={hideText}
-                className={`min-w-[44px] min-h-[44px] px-2 rounded-full text-xl ${hideText ? 'bg-amber-200' : 'bg-gray-100'}`}>{hideText ? '🙈' : '👁️'}</button>
-              {kind === 'shadow' ? (
-                <button data-tour="bk-opt" onClick={toggleSub} aria-label={shadowSub === 'after' ? 'Répéter après la voix. Toucher pour parler avec la voix' : 'Parler avec la voix. Toucher pour répéter après la voix'}
-                  className="min-h-[44px] px-3 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">
-                  {shadowSub === 'after' ? '🔊➡️🗣️ Après' : '🔊🗣️ Avec'}
-                </button>
-              ) : (
-                <button data-tour="bk-opt" onClick={toggleAutoPages} aria-label={autoPages ? 'Les pages avancent seules. Toucher pour arrêter à chaque page' : "Arrêt à chaque page. Toucher pour enchaîner les pages"}
-                  className={`min-h-[44px] px-3 rounded-full text-xs font-bold ${autoPages ? 'bg-primary-100 text-primary-800' : 'bg-gray-100 text-gray-500'}`}>
-                  {autoPages ? '📄➡️📄' : '📄⏸️'}
-                </button>
-              )}
+            )}
+            <div className="bg-white/95 backdrop-blur rounded-2xl shadow-xl border border-amber-200 p-2 flex items-center justify-between">
+              <div data-tour="bk-pages" className="flex items-center gap-1">
+              <button onClick={goPrev} aria-label="Page précédente" className="w-14 h-14 rounded-full bg-amber-100 text-2xl">⬅️</button>
+              <div className="flex flex-col items-center">
+                <button data-tour="bk-play" onClick={playPause} aria-label={playing ? 'Pause' : 'Écouter'}
+                  className="w-16 h-16 rounded-full text-3xl text-white shadow-lg bg-primary-700">{playing ? '⏸️' : '▶️'}</button>
+                <span className="text-[11px] text-gray-500 mt-0.5" aria-label={`Page ${page} sur ${contentPages.length}`}>{page}/{contentPages.length}</span>
+              </div>
+              <button onClick={goNext} aria-label="Page suivante" className="w-14 h-14 rounded-full bg-amber-100 text-2xl">➡️</button>
+              </div>
+              <button data-tour="bk-options" onClick={() => setShowOptions(o => !o)} aria-label="Options : vitesse, accent, traduction, texte" aria-expanded={showOptions}
+                className={`w-14 h-14 rounded-full text-2xl ${showOptions ? 'bg-primary-100' : 'bg-gray-100'}`}>⚙️</button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* v10.41 — Toucher une phrase : l'écouter, la traduire, ou un mot */}
+      {sentMenu && (
+        <div className="fixed inset-0 z-[58] flex items-end justify-center bg-black/20" onClick={() => setSentMenu(null)}>
+          <div className="w-full max-w-2xl bg-white rounded-t-3xl p-4 shadow-2xl" onClick={e => e.stopPropagation()}>
+            <div className="flex items-start gap-2 mb-3">
+              <div className="flex-1 text-lg font-bold text-primary-900">{sentMenu.text}</div>
+              <button onClick={() => setSentMenu(null)} aria-label="Fermer" className="w-11 h-11 rounded-full bg-gray-100 text-xl">✕</button>
+            </div>
+            <div className="grid grid-cols-2 gap-2">
+              <button onClick={() => { if (sentMenu.si !== undefined) playOne(sentMenu.si) }} aria-label="Écouter cette phrase"
+                className="min-h-[56px] rounded-2xl bg-blue-500 text-white font-bold"><span className="text-xl">🔊</span> Écouter</button>
+              <button onClick={() => { oralTransRef.current = oral ? sentMenu.key : null; fetchSentence(sentMenu.key, sentMenu.text); if (oral && sentenceTrans[sentMenu.key] && sentenceTrans[sentMenu.key] !== '⏳') { pauseVoice(); sayFr(sentenceTrans[sentMenu.key]) } }} aria-label="Traduire cette phrase"
+                className="min-h-[56px] rounded-2xl bg-amber-500 text-white font-bold"><span className="text-xl">🇫🇷</span> Traduire</button>
+            </div>
+            {sentenceTrans[sentMenu.key] && (
+              <div className="mt-3 p-3 rounded-xl bg-amber-50 text-amber-900 italic flex items-start gap-2">
+                <span className="flex-1">{sentenceTrans[sentMenu.key]}</span>
+                {sentenceTrans[sentMenu.key] !== '⏳' && (
+                  <button onClick={() => { pauseVoice(); sayFr(sentenceTrans[sentMenu.key]) }} aria-label="Écouter la traduction" className="w-11 h-11 rounded-full bg-amber-100 not-italic">🔊</button>
+                )}
+              </div>
+            )}
+            <div className="mt-3 text-xs text-gray-500 mb-1">📖 Un mot :</div>
+            <div className="flex flex-wrap gap-1.5">
+              {sentMenu.text.split(/\s+/).map(w => w.replace(/[^a-zA-ZÀ-ÿ'’-]/g, '')).filter(Boolean).map((w, i) => (
+                <button key={i} onClick={() => { const ctx = sentMenu.text; setSentMenu(null); handleWordClick(w, ctx) }}
+                  className="min-h-[44px] px-3 rounded-full bg-gray-100 text-primary-900 text-sm font-bold">{w}</button>
+              ))}
             </div>
           </div>
         </div>
@@ -1151,7 +1172,7 @@ export function BookReader({ book, initialProgress }: Props) {
         <TutorTour steps={tour.steps} index={tour.i} onGo={(i) => tourGo(tour.steps, i)} onReplay={() => tourGo(tour.steps, tour.i)} />
       )}
 
-      <footer className="bg-white/90 backdrop-blur border-t border-amber-200 px-4 py-3 flex items-center justify-between">
+      <footer className={`bg-white/90 backdrop-blur border-t border-amber-200 px-4 py-3 flex items-center justify-between ${currentType?.startsWith('content-') ? 'hidden' : ''}`}>
         <button onClick={goPrev} disabled={page === 0}
           className="px-4 py-2 rounded-lg bg-amber-100 text-amber-900 font-bold disabled:opacity-30 hover:bg-amber-200">
           ← Précédent
