@@ -1159,8 +1159,18 @@ function TutorInner({ onStuck }: { onStuck: (v: boolean) => void }) {
       // v10.36 — la correction vient de la même réponse de l'IA (« fix ») : plus d'attente d'une 2e vérification
       let fixSeg: Seg[] = []
       let fixCard: { wrong: string; right: string } | null = null
-      const fixTxt = typeof data.fix === 'string' ? data.fix.trim() : ''
-      if (activePartnerRef.current && fixTxt && fixTxt.toLowerCase() !== 'null') {
+      let fixTxt = typeof data.fix === 'string' ? data.fix.trim() : ''
+      if (fixTxt.toLowerCase() === 'null') fixTxt = ''
+      // L'IA de la conversation laisse parfois passer une faute : on regarde aussi la vérification séparée
+      // (lancée en même temps, presque toujours déjà prête) — attente courte, 1,2 s au plus
+      if (activePartnerRef.current && !fixTxt) {
+        for (let i = 0; i < 8 && turnsRef.current.find(x => x.id === userTurn.id)?.fb?.state === 'checking'; i++) await new Promise(r => setTimeout(r, 150))
+        if (convId !== convIdRef.current) return
+        const fb = turnsRef.current.find(x => x.id === userTurn.id)?.fb
+        const d = fb?.state === 'ready' ? fb.data : undefined
+        if (d && !d.ok && !d.tip && d.betterEn) fixTxt = d.betterEn.trim()
+      }
+      if (activePartnerRef.current && fixTxt) {
         const words = (x: string): string[] => x.toLowerCase().match(/[a-z']+/g) || []
         const a = words(clean), b = words(fixTxt)
         const common = a.filter(w => b.includes(w)).length
