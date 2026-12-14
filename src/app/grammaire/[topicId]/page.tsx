@@ -56,7 +56,7 @@ export default function GrammarTopicPage() {
   const [nextId, setNextId] = useState<string | null>(null)   // v10.48 — leçon suivante (même niveau)
   useEffect(() => {
     if (phase !== 'done') return
-    const t = setTimeout(() => void speakSequence([{ text: nextId ? 'Bravo ! Leçon terminée ! Le bouton bleu : passer à la leçon suivante. Les flèches : refaire la leçon.' : 'Bravo ! Leçon terminée ! Le bouton bleu : choisir une autre leçon. Les flèches : refaire la leçon.', lang: 'fr-FR' }], 1), 400)
+    const t = setTimeout(() => void speakSequence([{ text: nextId ? 'Bravo ! Leçon terminée ! Le bouton bleu : la leçon suivante. Le bouton gris : refaire la leçon.' : 'Bravo ! Leçon terminée ! Le bouton bleu : choisir une autre leçon. Le bouton gris : refaire la leçon.', lang: 'fr-FR' }], 1), 400)
     return () => clearTimeout(t)
   }, [phase, nextId])
   // v9.82 — Bouton "Stop" : Chrome a un bug qui reprend la lecture après pause()

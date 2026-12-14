@@ -1,6 +1,6 @@
 'use client'
 import { useState, useMemo, useEffect, useRef } from 'react'
-import { VoiceRecorder, recorderSupported } from '@/lib/voice-recorder'
+import { VoiceRecorder, recorderSupported, transcribe } from '@/lib/voice-recorder'
 import { getAudioCtx, unlockBeep, beep } from '@/lib/book-voice'
 import { speak, speakSequence, stopSpeaking, wasManuallyStopped, blockAutoNext, autoNextToken, TTS_VERSION, isEnglishToken, toDisplay, type SequenceSegment } from '@/components/games/utils'
 
@@ -556,6 +556,48 @@ function StepRoleExplanation({ step, onContinue, rate }: { step: StepV6; onConti
 // 🔊 lit la phrase, l'utilisateur la répète après. Pas d'évaluation stricte.
 // ============================================================================
 
+// v10.49 — Vérification de la phrase dite (transcription) : contractions dépliées,
+// ponctuation et majuscules ignorées, chiffres en lettres, prénom accepté tel qu'entendu.
+const NUM_WORDS = ['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen','twenty']
+function normSay(t: string): string {
+  return (' ' + t.toLowerCase().replace(/[’‘`]/g, "'") + ' ')
+    .replace(/\b(\d{1,2})\b/g, (_, n) => NUM_WORDS[+n] || n)
+    .replace(/\bi'm\b/g, 'i am').replace(/\b(\w+)'re\b/g, '$1 are').replace(/\b(he|she|it|that|what|where|who|there)'s\b/g, '$1 is')
+    .replace(/\bcan't\b/g, 'cannot').replace(/\bwon't\b/g, 'will not').replace(/\b(\w+)n't\b/g, '$1 not').replace(/\bcannot\b/g, 'can not')
+    .replace(/[^a-z' ]/g, ' ').replace(/\s+/g, ' ').trim()
+}
+/** true si la phrase entendue contient la phrase attendue ; `name` (prénom) : n'importe quel mot à sa place */
+function saidRight(heard: string, expected: string, name?: string): boolean {
+  const h = normSay(heard)
+  if (!h) return false
+  const parts = (name ? expected.split(name) : [expected]).map(normSay).filter(Boolean)
+  let at = 0
+  for (const p of parts) { const i = (' ' + h + ' ').indexOf(' ' + p + ' ', at); if (i < 0) return false; at = i + p.length }
+  return true
+}
+/** Joue un enregistrement par le son déjà débloqué (pas besoin d'un nouveau toucher sur iPhone) */
+async function playBlob(blob: Blob, fallback: HTMLAudioElement | null): Promise<void> {
+  const ctx = getAudioCtx()
+  try {
+    if (!ctx || ctx.state !== 'running') throw new Error('ctx')
+    const buf = await ctx.decodeAudioData(await blob.arrayBuffer())
+    await new Promise<void>(done => {
+      const src = ctx.createBufferSource(); src.buffer = buf; src.connect(ctx.destination)
+      src.onended = () => done(); src.start()
+      setTimeout(done, buf.duration * 1000 + 800)
+    })
+  } catch {
+    if (!fallback) return
+    const url = URL.createObjectURL(blob)
+    await new Promise<void>(done => {
+      fallback.onended = () => done(); fallback.onerror = () => done()
+      setTimeout(done, 15000)
+      fallback.src = url; fallback.play().catch(() => done())
+    })
+    URL.revokeObjectURL(url)
+  }
+}
+
 function StepRepeat({ step, onContinue, rate, userName }: { step: StepV6; onContinue: () => void; rate: number; userName?: string }) {
   // v10.47 — 3 modes : 'repeat' (écoute puis répète), 'say' (« Dis-le en anglais » : le
   // français seulement, le modèle vient APRÈS), 'answer' (« Réponds à Dodo » : question,
@@ -571,7 +613,9 @@ function StepRepeat({ step, onContinue, rate, userName }: { step: StepV6; onCont
   // v10.45 — Refonte oral-first : plus de reconnaissance vocale du navigateur (interdite,
   // ne marche pas sur iPhone). On enregistre la voix SUR LE TÉLÉPHONE (rien n'est envoyé),
   // puis on fait entendre « Toi » puis le modèle. Pas de score : pour tous, enfants compris.
-  type Ph = 'intro' | 'ready' | 'rec' | 'mine' | 'model' | 'done'
+  type Ph = 'intro' | 'ready' | 'rec' | 'mine' | 'wrong' | 'model' | 'done'
+  const tries = useRef(0)
+  const [heard, setHeard] = useState('')
   const [ph, setPh] = useState<Ph>('intro')
   const [shown, setShown] = useState(mode === 'repeat')   // en « dis-le » / « réponds », l'anglais est caché jusqu'à la réponse
   const [level, setLevel] = useState(0)
@@ -665,19 +709,45 @@ function StepRepeat({ step, onContinue, rate, userName }: { step: StepV6; onCont
       void speakSequence([{ text: "Je n'ai rien entendu. Touche le micro, et parle un peu plus fort.", lang: 'fr-FR' }], rate)
       return
     }
-    // v10.48 — Plus de « Toi » / « Et Dodo » (jugé bizarre) : « Bravo ! », et en « dis-le » /
-    // « réponds », la bonne phrase est montrée et dite pour vérifier.
-    setPh('model'); setShown(true)
-    await speakSequence([
-      { text: 'Bravo !', lang: 'fr-FR', pauseAfter: 300 },
-      ...(mode !== 'repeat' && c.audio_full ? [{ text: 'La réponse :', lang: 'fr-FR' as const, pauseAfter: 200 }, { text: c.audio_full, lang: 'en-GB' as const, pauseAfter: 0 }] : []),
-    ], rate)
+    // v10.49 (décision de Raïssa) : on réécoute SA voix, puis Dodo dit si c'est juste.
+    // Vérification par transcription (même service que le coach). 2 essais, puis on continue.
+    const check = transcribe(res.blob, { expected: c.audio_full }).catch(() => null)
+    setPh('mine')
+    await playBlob(res.blob, playerRef.current)
+    if (!alive.current) return
+    const tr = await Promise.race([check, new Promise<null>(r => setTimeout(() => r(null), 7000))])
+    if (!alive.current) return
+    const expected = c.audio_full || ''
+    const ok = !tr || !tr.text || tr.unsure ? null : saidRight(tr.text, expected, (raw.audio_full || '').includes('{name}') ? first : undefined)
+    setHeard(tr?.text || '')
+    setShown(true)
+    if (ok === false && tries.current < 1) {
+      tries.current++
+      setPh('wrong')
+      await speakSequence([
+        { text: 'Presque ! Écoute bien :', lang: 'fr-FR', pauseAfter: 300 },
+        { text: expected, lang: 'en-GB', pauseAfter: 600 },
+        { text: 'À toi, encore une fois !', lang: 'fr-FR', pauseAfter: 0 },
+      ], rate)
+      if (!alive.current) return
+      void record(true)
+      return
+    }
+    setPh(ok === false ? 'wrong' : 'model')
+    await speakSequence(ok === true
+      ? [{ text: 'Bravo, c\'est juste !', lang: 'fr-FR' }]
+      : ok === false
+      ? [{ text: 'Ce n\'est pas encore ça. On dit :', lang: 'fr-FR', pauseAfter: 300 }, { text: expected, lang: 'en-GB', pauseAfter: 500 }, { text: 'Ce n\'est pas grave, on continue.', lang: 'fr-FR' }]
+      : [{ text: 'Bien !', lang: 'fr-FR', pauseAfter: 300 }, ...(mode !== 'repeat' && expected ? [{ text: 'La réponse :', lang: 'fr-FR' as const, pauseAfter: 200 }, { text: expected, lang: 'en-GB' as const }] : [])],
+      rate)
     if (!alive.current) return
     setPh('done')
     setTimeout(() => { if (alive.current) onContinue() }, 1200)
   }
 
   const big = ph === 'rec' ? { i: '👂', t: "Je t'écoute…", c: 'bg-red-500 text-white animate-pulse scale-105' }
+    : ph === 'mine' ? { i: '🙂', t: 'Ta voix', c: 'bg-purple-200 text-purple-900' }
+    : ph === 'wrong' ? { i: '🤏', t: 'Presque !', c: 'bg-orange-300 text-orange-950' }
     : ph === 'model' ? { i: '🎉', t: 'Bravo !', c: 'bg-green-400 text-white' }
     : ph === 'done' ? { i: '✅', t: 'Bravo !', c: 'bg-green-500 text-white' }
     : { i: '🎤', t: ph === 'intro' ? 'Écoute…' : 'Touche et parle', c: ph === 'ready' ? 'bg-amber-400 text-amber-950 animate-pulse' : 'bg-amber-200 text-amber-900' }
@@ -697,7 +767,7 @@ function StepRepeat({ step, onContinue, rate, userName }: { step: StepV6; onCont
         </div>
       )}
       {c.audio_full && shown && (
-        <button onClick={replayModel} disabled={ph === 'rec' || ph === 'mine' || ph === 'model' || ph === 'done'} aria-label="Réécouter la phrase"
+        <button onClick={replayModel} disabled={ph === 'rec' || ph === 'mine' || ph === 'wrong' || ph === 'model' || ph === 'done'} aria-label="Réécouter la phrase"
           className="w-full bg-primary-50 hover:bg-primary-100 active:bg-primary-200 rounded-2xl p-5 transition-colors border-2 border-primary-200">
           <div className="flex items-center justify-center gap-3 mb-2">
             <span className="text-4xl">🔊</span>
@@ -706,10 +776,13 @@ function StepRepeat({ step, onContinue, rate, userName }: { step: StepV6; onCont
           {c.audio_fr && <div className="text-sm italic text-gray-600 mt-1">→ {toDisplay(c.audio_fr)}</div>}
         </button>
       )}
+      {(ph === 'wrong' || (ph === 'done' && tries.current > 0)) && heard && (
+        <div className="text-center text-lg font-bold text-orange-800 bg-orange-50 rounded-xl p-3 border-2 border-orange-200">❌ {heard}</div>
+      )}
 
       {canRec ? (
         <div className="flex flex-col items-center gap-2 py-2">
-          <button onClick={() => void record()} disabled={ph === 'intro' || ph === 'mine' || ph === 'model' || ph === 'done'}
+          <button onClick={() => void record()} disabled={ph === 'intro' || ph === 'mine' || ph === 'wrong' || ph === 'model' || ph === 'done'}
             aria-label={ph === 'rec' ? "Je t'écoute (touche pour arrêter)" : 'Toucher le micro et dire la phrase'}
             className={`w-36 h-36 rounded-full flex flex-col items-center justify-center shadow-lg transition-all ${big.c}`}>
             <span className="text-6xl">{big.i}</span>
