@@ -17,6 +17,9 @@ export interface GeminiOptions {
 }
 
 export async function askGemini(messages: GeminiMessage[], opts: GeminiOptions = {}): Promise<string> {
+  // v10.38 — Gemini désactivé (décision de Raïssa, 14/12) : l'offre gratuite peut réutiliser les échanges
+  // et exclut les applis utilisées par des mineurs. Les appelants ont tous un repli (texte brut, erreur polie).
+  if (process.env.GEMINI_ENABLED !== '1') throw new Error('Gemini désactivé')
   const apiKey = process.env.GEMINI_API_KEY
   if (!apiKey) throw new Error('GEMINI_API_KEY non défini — voir .env.local')
 

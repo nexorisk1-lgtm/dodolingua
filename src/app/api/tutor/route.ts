@@ -34,11 +34,14 @@ async function ask(messagesIn: GroqMessage[], systemPrompt: string, temperature:
     ? [{ role: 'user' as const, text: '(start)' }, ...messagesIn]
     : messagesIn
   try {
-    const raw = await askGroq(messages, { systemPrompt, temperature, maxOutputTokens: 400, json: true })
+    // v10.38 — la vérification des phrases passe d'abord par le petit modèle (quota séparé) :
+    // le grand modèle garde son quota pour les réponses des partenaires
+    const fast = action === 'feedback'
+    const raw = await askGroq(messages, { systemPrompt, temperature, maxOutputTokens: 400, json: true, fast })
     const parsed = parseJsonLoose(raw)
     if (parsed) return { parsed, provider: 'groq' }
     // 2e essai sans le mode JSON strict, avec un rappel du format
-    const raw2 = await askGroq(messages, { systemPrompt: `${systemPrompt}\nReply with the JSON object ONLY.`, temperature: 0.3, maxOutputTokens: 400 })
+    const raw2 = await askGroq(messages, { systemPrompt: `${systemPrompt}\nReply with the JSON object ONLY.`, temperature: 0.3, maxOutputTokens: 400, fast })
     const parsed2 = parseJsonLoose(raw2)
     if (parsed2) return { parsed: parsed2, provider: 'groq' }
     // Dernier filet (conversation seulement) : on récupère la réplique plutôt qu'une panne
@@ -49,10 +52,10 @@ async function ask(messagesIn: GroqMessage[], systemPrompt: string, temperature:
     throw new Error('JSON invalide (groq)')
   } catch (eGroq: any) {
     console.error('[tutor] groq fail:', eGroq?.message?.slice(0, 300))
-    const raw = await askGemini(messages, { systemPrompt, temperature, maxOutputTokens: 600 })
-    const parsed = parseJsonLoose(raw)
-    if (parsed) return { parsed, provider: 'gemini' }
-    throw new Error('JSON invalide (gemini)')
+    // v10.38 — plus de secours Gemini : son offre gratuite peut réutiliser les échanges pour améliorer
+    // ses produits et exclut les applis utilisées par des mineurs (décision de Raïssa : pas d'entraînement
+    // sur nos données). Le secours prévu est Cloudflare Workers AI (à brancher).
+    throw eGroq
   }
 }
 
