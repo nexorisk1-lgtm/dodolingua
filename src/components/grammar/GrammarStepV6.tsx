@@ -597,18 +597,24 @@ function StepRoleExplanation({ step, onContinue, rate }: { step: StepV6; onConti
 // 🔊 lit la phrase, l'utilisateur la répète après. Pas d'évaluation stricte.
 // ============================================================================
 
-function StepRepeat({ step, onContinue, rate }: { step: StepV6; onContinue: () => void; rate: number }) {
-  const c = step.content_json as {
-    audio_intro?: string;
-    audio_full?: string;
-    audio_fr?: string;
-    media?: { emoji?: string };
+function StepRepeat({ step, onContinue, rate, userName }: { step: StepV6; onContinue: () => void; rate: number; userName?: string }) {
+  // v10.47 — 3 modes : 'repeat' (écoute puis répète), 'say' (« Dis-le en anglais » : le
+  // français seulement, le modèle vient APRÈS), 'answer' (« Réponds à Dodo » : question,
+  // l'élève répond, puis la réponse modèle). {name} = prénom de l'élève (« Ma phrase à moi »).
+  const first = (userName || '').trim().split(/\s+/)[0] || 'Sam'
+  const fill = (t?: string) => t?.replace(/\{name\}/g, first)
+  const raw = step.content_json as {
+    audio_intro?: string; audio_full?: string; audio_fr?: string; media?: { emoji?: string }
+    mode?: 'repeat' | 'say' | 'answer'; question_en?: string; question_fr?: string
   }
+  const c = { ...raw, audio_full: fill(raw.audio_full), audio_fr: fill(raw.audio_fr), audio_intro: fill(raw.audio_intro) }
+  const mode = raw.mode || 'repeat'
   // v10.45 — Refonte oral-first : plus de reconnaissance vocale du navigateur (interdite,
   // ne marche pas sur iPhone). On enregistre la voix SUR LE TÉLÉPHONE (rien n'est envoyé),
   // puis on fait entendre « Toi » puis le modèle. Pas de score : pour tous, enfants compris.
   type Ph = 'intro' | 'ready' | 'rec' | 'mine' | 'model' | 'done'
   const [ph, setPh] = useState<Ph>('intro')
+  const [shown, setShown] = useState(mode === 'repeat')   // en « dis-le » / « réponds », l'anglais est caché jusqu'à la réponse
   const [level, setLevel] = useState(0)
   const recRef = useRef<VoiceRecorder | null>(null)
   const playerRef = useRef<HTMLAudioElement | null>(null)
@@ -618,6 +624,19 @@ function StepRepeat({ step, onContinue, rate }: { step: StepV6; onContinue: () =
 
   const segments: SequenceSegment[] = useMemo(() => {
     const segs: SequenceSegment[] = []
+    if (mode === 'say') {
+      segs.push({ text: c.audio_intro || 'Dis-le en anglais :', lang: 'fr-FR', pauseAfter: 400 })
+      if (c.audio_fr) segs.push({ text: c.audio_fr, lang: 'fr-FR', pauseAfter: 800 })
+      segs.push({ text: canRec ? 'À toi ! Touche le micro, et dis-le en anglais.' : 'À toi ! Dis-le en anglais.', lang: 'fr-FR', pauseAfter: 0 })
+      return segs
+    }
+    if (mode === 'answer') {
+      segs.push({ text: c.audio_intro || 'Réponds à Dodo.', lang: 'fr-FR', pauseAfter: 500 })
+      if (raw.question_en) segs.push({ text: raw.question_en, lang: 'en-GB', pauseAfter: 400 })
+      if (raw.question_fr) segs.push({ text: raw.question_fr, lang: 'fr-FR', pauseAfter: 800 })
+      segs.push({ text: canRec ? 'À toi ! Touche le micro, et réponds.' : 'À toi ! Réponds.', lang: 'fr-FR', pauseAfter: 0 })
+      return segs
+    }
     const intro = c.audio_intro && !/^flashcard\.?$/i.test(c.audio_intro.trim()) ? c.audio_intro : 'Écoute, puis répète.'
     segs.push({ text: intro, lang: 'fr-FR', pauseAfter: 800 })
     if (c.audio_full) segs.push({ text: c.audio_full, lang: 'en-GB', pauseAfter: 600 })
@@ -633,8 +652,12 @@ function StepRepeat({ step, onContinue, rate }: { step: StepV6; onContinue: () =
       await speakSequence(segments, rate)
       if (!alive.current) return
       setPh('ready')
-      // Sans micro possible : on laisse le temps de répéter, puis on avance seul
-      if (!canRec) setTimeout(() => { if (alive.current && !wasManuallyStopped()) onContinue() }, 4500)
+      // Sans micro possible : on laisse le temps de parler ; en « dis-le » / « réponds », on donne ensuite le modèle
+      if (!canRec) setTimeout(async () => {
+        if (!alive.current) return
+        if (mode !== 'repeat' && c.audio_full) { setPh('model'); setShown(true); await speakSequence([{ text: c.audio_full, lang: 'en-GB' }], rate) }
+        if (alive.current) onContinue()
+      }, 4500)
     }, 300)
     return () => {
       alive.current = false; clearTimeout(t); stopSpeaking()
@@ -689,9 +712,9 @@ function StepRepeat({ step, onContinue, rate }: { step: StepV6; onContinue: () =
       pl.play().catch(() => done())
     })
     if (!alive.current) return
-    setPh('model')
+    setPh('model'); setShown(true)
     await speakSequence([
-      { text: 'Et le modèle :', lang: 'fr-FR', pauseAfter: 300 },
+      { text: 'Et Dodo :', lang: 'fr-FR', pauseAfter: 300 },
       ...(c.audio_full ? [{ text: c.audio_full, lang: 'en-GB' as const, pauseAfter: 500 }] : []),
       { text: 'Bravo !', lang: 'fr-FR', pauseAfter: 0 },
     ], rate)
@@ -711,7 +734,16 @@ function StepRepeat({ step, onContinue, rate }: { step: StepV6; onContinue: () =
       <StepHeader icon="" label="Répète à voix haute" />
       {c.media?.emoji && <div className="text-center text-5xl">{c.media.emoji}</div>}
 
-      {c.audio_full && (
+      {mode !== 'repeat' && !shown && (
+        <div className="w-full bg-amber-50 rounded-2xl p-5 border-2 border-amber-200 text-center">
+          <div className="text-xs font-bold uppercase text-amber-700 mb-1">{mode === 'say' ? '🇫🇷 ➡️ 🇬🇧 Dis-le en anglais' : '🦤 Réponds à Dodo'}</div>
+          {mode === 'answer' && raw.question_en && (
+            <button onClick={() => { stopSpeaking(); blockAutoNext(); speak(raw.question_en!) }} aria-label="Réécouter la question" className="text-2xl font-extrabold text-primary-900">🔊 {raw.question_en}</button>
+          )}
+          {mode === 'say' && c.audio_fr && <div className="text-2xl font-extrabold text-primary-900">{toDisplay(c.audio_fr)}</div>}
+        </div>
+      )}
+      {c.audio_full && shown && (
         <button onClick={replayModel} disabled={ph === 'rec' || ph === 'mine' || ph === 'model' || ph === 'done'} aria-label="Réécouter la phrase"
           className="w-full bg-primary-50 hover:bg-primary-100 active:bg-primary-200 rounded-2xl p-5 transition-colors border-2 border-primary-200">
           <div className="flex items-center justify-center gap-3 mb-2">
@@ -1069,6 +1101,7 @@ function StepRecognition({
 }: { step: StepV6; onContinue: (correct: boolean) => void; rate: number }) {
   const c = step.content_json as {
     audio_intro?: string; context_fr?: string; question_fr?: string; audio_full?: string;
+    listen_en?: string; hide_text?: boolean;   // v10.47 — écoute sans texte : phrase dite 2 fois, jamais affichée
     options?: { text: string; correct: boolean; explanation_fr?: string }[];
     media?: { emoji?: string };
     // v9.105 — Explication post-erreur (Raïssa : "marteler la règle"). Affiché + lu
@@ -1099,6 +1132,7 @@ function StepRecognition({
     const segs: SequenceSegment[] = []
     if (c.audio_intro && !/haut-parleur|clique/i.test(c.audio_intro)) segs.push({ text: c.audio_intro, lang: 'fr-FR', pauseAfter: 600 })
     if (c.context_fr) segs.push({ text: c.context_fr, lang: 'fr-FR', pauseAfter: 500 })
+    if (c.listen_en) { segs.push({ text: 'Écoute bien.', lang: 'fr-FR', pauseAfter: 300 }); segs.push({ text: c.listen_en, lang: 'en-GB', pauseAfter: 700 }); segs.push({ text: c.listen_en, lang: 'en-GB', pauseAfter: 600 }) }
     if (c.question_fr) segs.push({ text: c.question_fr.replace(/\bclique\b/gi, 'touche'), lang: 'fr-FR', pauseAfter: 600 })
     if (!c.audio_intro && !c.context_fr && !c.question_fr) segs.push({ text: 'Écoute, et choisis la bonne phrase.', lang: 'fr-FR', pauseAfter: 600 })
     options.forEach((o, i) => {
@@ -1162,6 +1196,12 @@ function StepRecognition({
       <div className="text-center space-y-2 py-2">
         {c.media?.emoji && <div className="text-5xl">{c.media.emoji}</div>}
         {c.context_fr && <MixedText text={c.context_fr} className="text-lg font-semibold text-primary-900 block" />}
+        {c.listen_en && (
+          <button onClick={() => { stopSpeaking(); blockAutoNext(); speak(c.listen_en!) }} aria-label="Réécouter la phrase"
+            className="mx-auto flex items-center gap-2 px-5 min-h-[56px] rounded-full bg-blue-100 text-blue-900 font-bold text-lg">
+            🔊 {c.hide_text === false ? c.listen_en : '👂 • • •'}
+          </button>
+        )}
         {c.question_fr && (
           <MixedText text={c.question_fr.replace(/\bclique\b/gi, 'touche')} className={`block ${c.context_fr ? 'text-sm text-gray-500 italic mt-1' : 'text-lg font-semibold text-primary-900'}`} />
         )}
@@ -2008,7 +2048,7 @@ function StepContractionsIntro({ step, onContinue, rate }: { step: StepV6; onCon
       <StepHeader icon="🔗" label="Les contractions" onReplay={replay} />
       <div className="bg-purple-50 border-2 border-purple-200 rounded-xl p-4 space-y-3">
         {trans.map((t, i) => (
-          <button key={i} onClick={() => { void speakSequence([
+          <button key={i} onClick={() => { stopSpeaking(); blockAutoNext(); void speakSequence([
             { text: t.full, lang: 'en-GB', pauseAfter: 500 },
             { text: t.short, lang: 'en-GB' },
           ], rate) }}
@@ -2123,7 +2163,7 @@ export function GrammarStepV6({ step, onContinue, onBack, isLast, canGoBack, mod
     <div className="space-y-4">
       {step.type === 'intro' && <StepIntro step={step} onContinue={() => handleContinue()} rate={rate} />}
       {step.type === 'role_explanation' && <StepRoleExplanation step={step} onContinue={() => handleContinue()} rate={rate} />}
-      {step.type === 'repeat' && <StepRepeat step={step} onContinue={() => handleContinue()} rate={rate} />}
+      {step.type === 'repeat' && <StepRepeat step={step} onContinue={() => handleContinue()} rate={rate} userName={userName} />}
       {step.type === 'dialog' && <StepDialog step={step} onContinue={() => handleContinue()} rate={rate} />}
       {step.type === 'validation_final' && <StepValidationFinal step={step} onContinue={() => handleContinue()} rate={rate} userName={userName} topicTitle={topicTitle} />}
       {step.type === 'immersion' && <StepImmersion step={step} onContinue={() => handleContinue()} rate={rate} />}
