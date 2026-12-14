@@ -623,7 +623,7 @@ function __notifySpeaking(s: boolean) {
 export function cleanForSpeech(text: string, lang: 'fr-FR' | 'en-GB'): string {
   let t = text.replace(/\*\*/g, '')
   t = t.replace(/\bflash-?cards?\b\s*:?/gi, '')
-  t = t.replace(/\b[A-ZÀ-ÖØ-Þ]{2,}\b/g, (m) => /^(OK|UK|USA|TV|DJ)$/.test(m) ? m : m.toLowerCase())
+  t = t.replace(/(?<![\p{L}])[A-ZÀ-ÖØ-Þ]{2,}(?![\p{L}])/gu, (m) => /^(OK|UK|USA|TV|DJ|BBC|ID|CD|DVD|PE)$/.test(m) ? m : m.toLowerCase())
   t = t.replace(/(^|[\s(«"'])([B-HJ-XZ])(?=[\s).,!?;:»"']|$)/g, (_, p, l) => p + l.toLowerCase())
   if (lang === 'fr-FR') t = t.replace(/(^|[\s(])A(?=[\s).,!?;:]|$)/g, '$1a')
   t = t.replace(/\s*[→←↔]\s*/g, ', ').replace(/[()\[\]«»"“”]/g, ' ')
