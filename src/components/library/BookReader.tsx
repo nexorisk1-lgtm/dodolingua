@@ -779,7 +779,7 @@ export function BookReader({ book, initialProgress }: Props) {
                         {sentences.map((sent, sentI) => {
                           const key = `${idx}-${paraI}-${sentI}`
                           const si = segByKey[key]
-                          const isActive = si !== undefined && si === active && (playing || turn !== null)
+                          const isActive = si !== undefined && si === active && (playing || turn !== null || kind === 'shadow')
                           const isOpen = openSentences[key]
                           return (
                             <div key={sentI} data-seg={si}>
