@@ -113,7 +113,7 @@ function detectOptionLang(text: string): 'fr-FR' | 'en-GB' {
   // Si jamais un texte contient des accents FR, on respecte le FR.
   if (/[éèêëàâäîïôöùûüçÿœæ]/i.test(text)) return 'fr-FR'
   // v10.48 — Options en français sans accent (« Ils sont contents », « Elle ») : mots qui n'existent pas en anglais
-  if (/(^|[^a-z])(il|ils|elle|elles|moi|toi|nous|vous|sont|suis|est|je|tu|ne|pas)([^a-z']|$)/i.test(text)) return 'fr-FR'
+  if (/(^|[^a-z])(il|ils|elle|elles|moi|toi|nous|vous|eux|sont|suis|est|je|tu|ne|pas|les|des|ces|le|la|un|une|du|mon|ma|mes|ton|ta|son|sa|ses|leur|leurs|et|ou|au|aux|oui|non)([^a-z']|$)/i.test(text)) return 'fr-FR'
   return 'en-GB'
 }
 
