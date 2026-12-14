@@ -599,6 +599,10 @@ let __sequenceId = 0
 let __manualStop = false
 export function wasManuallyStopped(): boolean { return __manualStop }
 export function resetManualStop(): void { __manualStop = false }
+// v10.45 — Jeton d'avance automatique : un toucher de l'élève l'invalide (indépendant de speakSequence)
+let __autoNextTok = 0
+export function blockAutoNext(): void { __autoNextTok++ }
+export function autoNextToken(): number { return __autoNextTok }
 
 // v8.0 — Helper d'écoute "est-ce que le TTS est en train de parler"
 // Permet aux composants UI de verrouiller "Suivant" pendant la lecture.
@@ -979,4 +983,4 @@ function levenshtein(a: string, b: string): number {
  *
  *  Auto-vérif appliquée : 12 spot-checks SQL passés, idempotence wrap_en
  *  validée, renumérotation L11 sans conflit. */
-export const TTS_VERSION = 'v10.44'
+export const TTS_VERSION = 'v10.45'

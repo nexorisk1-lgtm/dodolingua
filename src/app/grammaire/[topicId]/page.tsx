@@ -9,7 +9,7 @@ import { GrammarLesson } from '@/components/grammar/GrammarLesson'
 import { GrammarExercise, type GrammarExerciseData } from '@/components/grammar/GrammarExercise'
 import { GrammarStep, type Step } from '@/components/grammar/GrammarStep'
 import { GrammarStepV6, type StepV6 } from '@/components/grammar/GrammarStepV6'
-import { stopSpeaking } from '@/components/games/utils'
+import { stopSpeaking, speakSequence, unlockSpeech, blockAutoNext } from '@/components/games/utils'
 
 interface Topic {
   id: string
@@ -47,6 +47,14 @@ export default function GrammarTopicPage() {
   const [bestStreak, setBestStreak] = useState(0)
   // v9.9 — Bouton "Réécouter" → remount du step via replayKey
   const [replayKey, setReplayKey] = useState(0)
+  // v10.45 — Un toucher « ▶️ Commencer » débloque le son (iPhone) avant la 1re étape
+  const [started, setStarted] = useState(false)
+  const [helping, setHelping] = useState(false)   // pendant l'aide, l'étape est mise de côté
+  useEffect(() => {
+    if (phase !== 'done') return
+    const t = setTimeout(() => void speakSequence([{ text: 'Bravo ! Leçon terminée. Le bouton bleu : refaire. La maison : autres leçons.', lang: 'fr-FR' }], 1), 400)
+    return () => clearTimeout(t)
+  }, [phase])
   // v9.82 — Bouton "Stop" : Chrome a un bug qui reprend la lecture après pause()
   // donc on fait un vrai stop avec stopSpeaking() (cancel + invalide la sequence)
   // L'utilisateur peut ensuite cliquer "Réécouter" pour relancer depuis le début.
@@ -172,14 +180,10 @@ export default function GrammarTopicPage() {
     <Container className="max-w-md py-6 space-y-4">
       {/* v5.11 — Header avec retour + reprendre plus tard (cohérent avec le parcours vocabulaire) */}
       <div className="flex items-center justify-between gap-2">
-        <Button size="sm" variant="ghost" onClick={() => router.push('/dashboard')}>
-          ← Retour
-        </Button>
-        <button
-          onClick={pauseAndReturnHome}
-          className="text-sm text-gray-600 hover:text-primary-700 underline">
-          💾 Reprendre plus tard
-        </button>
+        <button onClick={() => { stopSpeaking(); void pauseAndReturnHome() }} aria-label="Quitter (ta place est gardée)"
+          className="w-11 h-11 rounded-full bg-gray-100 text-xl flex items-center justify-center">✕</button>
+        <button onClick={() => { unlockSpeech(); blockAutoNext(); setHelping(true); stopSpeaking(); void speakSequence([{ text: "Écoute la voix. Quand c'est à toi, touche le gros bouton. Les flèches qui tournent : réécouter. La croix, en haut : quitter, ta place est gardée.", lang: 'fr-FR' }], 1).then(() => { setHelping(false); setReplayKey(k => k + 1) }) }}
+          aria-label="Écouter l'aide" className="w-11 h-11 rounded-full bg-blue-100 text-xl">❓</button>
       </div>
 
       {/* Bandeau niveau + emoji + titre */}
@@ -208,22 +212,27 @@ export default function GrammarTopicPage() {
       {/* V6 — Routage selon lesson_format_version :
           - 'v6' (refonte 13 étapes) → GrammarStepV6 (clic=audio, tap-to-build, code couleur)
           - 'v5' ou null → GrammarStep ancien (compat ascendante pour 278 topics non migrés) */}
-      {phase === 'steps' && steps[stepIdx] && topic.lesson_format_version === 'v6' && (
+      {phase === 'steps' && steps[stepIdx] && topic.lesson_format_version === 'v6' && !started && (
+        <Card className="text-center space-y-4 py-8">
+          <div className="text-6xl">{topic.emoji || '📘'}</div>
+          <button onClick={() => { unlockSpeech(); setStarted(true) }} aria-label="Commencer la leçon"
+            className="w-full min-h-[80px] rounded-3xl bg-primary-700 text-white text-2xl font-extrabold shadow-lg animate-pulse">
+            ▶️ Commencer
+          </button>
+        </Card>
+      )}
+      {phase === 'steps' && steps[stepIdx] && topic.lesson_format_version === 'v6' && started && helping && (
+        <Card className="text-center py-10 text-5xl" aria-label="Aide en cours">❓🔊</Card>
+      )}
+      {phase === 'steps' && steps[stepIdx] && topic.lesson_format_version === 'v6' && started && !helping && (
         <Card>
           <div className="flex justify-end gap-2 mb-2">
             <button
-              onClick={stopAudio}
-              className="text-xs font-semibold text-amber-700 hover:text-white bg-amber-50 hover:bg-amber-500 px-3 py-1 rounded-full"
-              aria-label="Arrêter l'audio"
-            >
-              ⏹ Stop
-            </button>
-            <button
               onClick={() => { stopSpeaking(); setReplayKey(k => k + 1); }}
-              className="text-xs font-semibold text-primary-700 hover:text-primary-900 bg-primary-50 hover:bg-primary-100 px-3 py-1 rounded-full"
-              aria-label="Réécouter la question"
+              className="w-12 h-12 rounded-full bg-primary-50 text-2xl"
+              aria-label="Réécouter"
             >
-              🔁 Réécouter
+              🔁
             </button>
           </div>
           <GrammarStepV6
@@ -335,13 +344,12 @@ export default function GrammarTopicPage() {
               : 'Tu peux revoir la leçon et réessayer.'}
           </p>
           <div className="flex gap-2 pt-2">
-            <Button block variant="ghost" onClick={() => router.push('/grammaire')}>← Autres leçons</Button>
-            <Button block onClick={() => {
+            <button onClick={() => router.push('/grammaire')} aria-label="Autres leçons"
+              className="flex-1 min-h-[64px] rounded-2xl bg-gray-100 font-bold"><span className="block text-2xl">🏠</span>Autres leçons</button>
+            <button onClick={() => {
               setStepIdx(0); setExoIdx(0); setScore({correct:0,total:0}); setStreak(0); setBestStreak(0)
               setPhase(steps.length > 0 ? 'steps' : 'lesson')
-            }}>
-              Refaire
-            </Button>
+            }} aria-label="Refaire la leçon" className="flex-1 min-h-[64px] rounded-2xl bg-primary-700 text-white font-bold"><span className="block text-2xl">🔁</span>Refaire</button>
           </div>
         </Card>
       )}

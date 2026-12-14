@@ -1,11 +1,13 @@
 'use client'
 import { useState, useMemo, useEffect, useRef } from 'react'
-import { speak, speakSequence, stopSpeaking, wasManuallyStopped, TTS_VERSION, recognizeSpeech, isEnglishToken, toDisplay, type SequenceSegment } from '@/components/games/utils'
+import { VoiceRecorder, recorderSupported } from '@/lib/voice-recorder'
+import { speak, speakSequence, stopSpeaking, wasManuallyStopped, blockAutoNext, autoNextToken, TTS_VERSION, isEnglishToken, toDisplay, type SequenceSegment } from '@/components/games/utils'
 
 // v9.89 — Helper : tout clic utilisateur sur un bouton audio doit annuler l'auto-next
 // pour que la page ne change pas pendant que la personne écoute. Sinon : frustration.
 function userPlay(text: string, opts?: { lang?: 'fr-FR' | 'en-GB' }) {
   stopSpeaking() // set __manualStop = true → useAutoIntroWithAutoNext skip onContinue
+  blockAutoNext()
   speak(text, null, opts ? { lang: opts.lang } : {})
 }
 
@@ -179,14 +181,16 @@ function useAutoIntroWithAutoNext(
 ) {
   useEffect(() => {
     let cancelled = false
+    const tok = autoNextToken()
     const run = async () => {
       if (segments.length > 0) await speakSequence(segments, rate, onSegmentStart)
+      if (tok !== autoNextToken()) return   // l'élève a touché quelque chose : pas d'avance automatique
       // v9.83 — Si user a cliqué ⏹ Stop pendant la lecture, on annule l'auto-next.
       // v9.89 — Délai augmenté de 2s → 5s pour laisser le temps de cliquer un exemple
       //         et l'écouter sans que la page change automatiquement.
       if (!cancelled && !wasManuallyStopped()) {
         setTimeout(() => {
-          if (!cancelled && !wasManuallyStopped()) onContinue()
+          if (!cancelled && !wasManuallyStopped() && tok === autoNextToken()) onContinue()
         }, 5000)
       }
     }
@@ -498,7 +502,7 @@ function StepIntro({ step, onContinue, rate }: { step: StepV6; onContinue: () =>
       </div>
       <button onClick={onContinue}
         className="w-full p-4 bg-primary-700 text-white rounded-xl font-bold hover:bg-primary-900 text-xl flex items-center justify-center gap-2">
-        Suivant <span className="text-2xl">→</span>
+        <span className="text-2xl">➡️</span> Suivant
       </button>
     </div>
   )
@@ -582,7 +586,7 @@ function StepRoleExplanation({ step, onContinue, rate }: { step: StepV6; onConti
 
       <button onClick={onContinue}
         className="w-full p-4 bg-primary-700 text-white rounded-xl font-bold hover:bg-primary-900 text-lg">
-        Suivant →
+        <span className="text-2xl">➡️</span> Suivant
       </button>
     </div>
   )
@@ -600,219 +604,143 @@ function StepRepeat({ step, onContinue, rate }: { step: StepV6; onContinue: () =
     audio_fr?: string;
     media?: { emoji?: string };
   }
+  // v10.45 — Refonte oral-first : plus de reconnaissance vocale du navigateur (interdite,
+  // ne marche pas sur iPhone). On enregistre la voix SUR LE TÉLÉPHONE (rien n'est envoyé),
+  // puis on fait entendre « Toi » puis le modèle. Pas de score : pour tous, enfants compris.
+  type Ph = 'intro' | 'ready' | 'rec' | 'mine' | 'model' | 'done'
+  const [ph, setPh] = useState<Ph>('intro')
+  const [level, setLevel] = useState(0)
+  const recRef = useRef<VoiceRecorder | null>(null)
+  const playerRef = useRef<HTMLAudioElement | null>(null)
+  const urlRef = useRef<string | null>(null)
+  const alive = useRef(true)
+  const canRec = typeof window !== 'undefined' && recorderSupported()
 
-  // v7.5 — Refonte UX : gros bouton micro central + écouter séparé + guide vocal + feedback 3 essais
-  const [recording, setRecording] = useState(false)
-  const [attempt, setAttempt] = useState(0)
-  const [lastResult, setLastResult] = useState<{ transcript: string; similarity: number; unsupported?: boolean } | null>(null)
-  // v8.9 — Capture audio de la voix utilisateur pour permettre la réécoute
-  const [recordedBlob, setRecordedBlob] = useState<Blob | null>(null)
-  const mediaRecorderRef = useRef<MediaRecorder | null>(null)
-  const audioChunksRef = useRef<Blob[]>([])
-  const MAX_ATTEMPTS = 3
-  const SUCCESS_THRESHOLD = 0.7  // v8.9 — abaissé de 0.75 à 0.7 (plus tolérant)
-
-  // v8.5 — Intro vocale enrichie : intro + modèle EN + "veut dire" + traduction FR.
-  // Avant v8.5, on entendait "I am" immédiatement suivi de "Je suis" sans transition,
-  // ce qui était bizarre. Ajout d'un segment "veut dire" entre les deux pour
-  // clarifier le lien sémantique (et la voix FR Thomas prend le relais naturellement).
   const segments: SequenceSegment[] = useMemo(() => {
     const segs: SequenceSegment[] = []
-    if (c.audio_intro) segs.push({ text: c.audio_intro, lang: 'fr-FR', pauseAfter: 1200 })
+    const intro = c.audio_intro && !/^flashcard\.?$/i.test(c.audio_intro.trim()) ? c.audio_intro : 'Écoute, puis répète.'
+    segs.push({ text: intro, lang: 'fr-FR', pauseAfter: 800 })
     if (c.audio_full) segs.push({ text: c.audio_full, lang: 'en-GB', pauseAfter: 600 })
-    // v9.85 — Plus de "veut dire" injecté par le code : créait un doublon avec audio_fr
-    // qui commençait souvent par "Ça veut dire :". L'audio_fr doit être autosuffisant.
-    if (c.audio_fr) segs.push({ text: c.audio_fr, lang: 'fr-FR', pauseAfter: 1000 })
-    segs.push({ text: 'À toi de parler. Appuie sur le micro pour parler.', lang: 'fr-FR', pauseAfter: 0 })
+    if (c.audio_fr) segs.push({ text: c.audio_fr, lang: 'fr-FR', pauseAfter: 800 })
+    segs.push({ text: canRec ? 'À toi ! Touche le micro, et dis la phrase.' : 'À toi ! Dis la phrase.', lang: 'fr-FR', pauseAfter: 0 })
     return segs
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
-  useAutoIntro(segments, rate)
-  const replayModel = () => c.audio_full && speak(c.audio_full)
 
-  async function startRecording() {
-    if (!c.audio_full || recording) return
-    // v8.10 — Stop immédiat du TTS quand l'utilisateur clique sur le micro.
-    // Avant, la voix continuait à parler ("À toi de parler...") et il fallait
-    // attendre la fin avant que l'enregistrement démarre vraiment.
+  useEffect(() => {
+    alive.current = true
+    const t = setTimeout(async () => {
+      await speakSequence(segments, rate)
+      if (!alive.current) return
+      setPh('ready')
+      // Sans micro possible : on laisse le temps de répéter, puis on avance seul
+      if (!canRec) setTimeout(() => { if (alive.current && !wasManuallyStopped()) onContinue() }, 4500)
+    }, 300)
+    return () => {
+      alive.current = false; clearTimeout(t); stopSpeaking()
+      try { (navigator as any).audioSession.type = 'playback' } catch {}
+      try { recRef.current?.stop(true) } catch {}
+      try { playerRef.current?.pause() } catch {}
+      if (urlRef.current) URL.revokeObjectURL(urlRef.current)
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
+  const replayModel = () => { if (c.audio_full) { stopSpeaking(); speak(c.audio_full) } }
+
+  async function record() {
+    if (ph === 'rec') { recRef.current?.stop(); return }
     stopSpeaking()
-    setRecording(true)
-    setLastResult(null)
-    setRecordedBlob(null)
-    // v8.9 — Capture audio en parallèle pour permettre la réécoute de sa voix
-    audioChunksRef.current = []
-    let stream: MediaStream | null = null
+    // iPhone : débloquer le lecteur pendant le toucher pour pouvoir rejouer ensuite
     try {
-      // v8.10 — Contraintes audio Chrome : réduction de bruit + écho + AGC.
-      // Filtre la TV, les parasites ambiants, réduit l'écho des haut-parleurs Mac.
-      stream = await navigator.mediaDevices.getUserMedia({
-        audio: {
-          noiseSuppression: true,
-          echoCancellation: true,
-          autoGainControl: true,
-        }
-      })
-      const mr = new MediaRecorder(stream)
-      mediaRecorderRef.current = mr
-      mr.ondataavailable = (e) => { if (e.data.size > 0) audioChunksRef.current.push(e.data) }
-      mr.onstop = () => {
-        if (audioChunksRef.current.length > 0) {
-          const blob = new Blob(audioChunksRef.current, { type: mr.mimeType || 'audio/webm' })
-          setRecordedBlob(blob)
-        }
-        stream?.getTracks().forEach(t => t.stop())
-      }
-      mr.start()
-    } catch {
-      // Si on ne peut pas capturer (permission, navigateur), on continue sans replay
-      stream?.getTracks().forEach(t => t.stop())
+      if (!playerRef.current) playerRef.current = new Audio()
+      playerRef.current.src = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA='
+      playerRef.current.play().catch(() => {})
+    } catch {}
+    try { (navigator as any).audioSession.type = 'play-and-record' } catch {}
+    const rec = new VoiceRecorder({ silenceMs: 1300, noSpeechMs: 6000, maxMs: 12000, onLevel: setLevel })
+    recRef.current = rec
+    setPh('rec')
+    try { await rec.start() } catch {
+      try { (navigator as any).audioSession.type = 'playback' } catch {}
+      if (!alive.current) return
+      setPh('ready')
+      await speakSequence([{ text: "Le micro n'est pas autorisé. Ce n'est pas grave : dis la phrase à voix haute, puis touche la flèche.", lang: 'fr-FR' }], rate)
+      return
     }
-    // v8.0 — Timeout de sécurité 8s : si le micro ne reçoit rien (silencieux,
-    // pas de permission, etc.), on ne reste pas bloqué indéfiniment.
-    let timedOut = false
-    const safetyTimeout = setTimeout(() => {
-      timedOut = true
-      setRecording(false)
-      try { mediaRecorderRef.current?.stop() } catch {}
-      void speakSequence([{ text: 'Je n\'ai rien entendu. Appuie à nouveau ou continue.', lang: 'fr-FR' }], rate)
-    }, 8000)
-    try {
-      const result = await recognizeSpeech(c.audio_full, 'en-US')
-      // v8.9 — Stop le MediaRecorder à la fin de la reconnaissance pour finaliser le blob
-      try { mediaRecorderRef.current?.stop() } catch {}
-      clearTimeout(safetyTimeout)
-      if (timedOut) return
-      setLastResult(result)
-      const nextAttempt = attempt + 1
-      setAttempt(nextAttempt)
-      if (result.unsupported) return
-      const success = result.similarity >= SUCCESS_THRESHOLD
-      // v8.12 — Feedback vocal : on AWAIT la fin du speakSequence avant onContinue
-      // pour ne plus couper "Bravo, tu as bien dit !" en cours de phrase.
-      if (success) {
-        await speakSequence([{ text: 'Bravo, tu as bien dit !', lang: 'fr-FR' }], rate)
-        setTimeout(() => onContinue(), 600)
-      } else if (nextAttempt < MAX_ATTEMPTS) {
-        const msg = nextAttempt === 1
-          ? 'Essaye encore une fois.'
-          : 'Dernière fois, écoute bien le modèle.'
-        void speakSequence([
-          { text: msg, lang: 'fr-FR', pauseAfter: 600 },
-          ...(c.audio_full ? [{ text: c.audio_full, lang: 'en-GB' as const }] : []),
-        ], rate)
-      } else {
-        // v8.12 — 3e échec : on AWAIT aussi pour que "On reverra ça plus tard" soit complet
-        await speakSequence([{ text: 'On reverra ça plus tard. On continue.', lang: 'fr-FR' }], rate)
-        setTimeout(() => onContinue(), 600)
-      }
-    } finally {
-      clearTimeout(safetyTimeout)
-      if (!timedOut) setRecording(false)
+    const res = await rec.done
+    recRef.current = null; setLevel(0)
+    if (!alive.current) return
+    try { (navigator as any).audioSession.type = 'playback' } catch {}
+    if (!res.blob || !res.hadSpeech) {
+      setPh('ready')
+      void speakSequence([{ text: "Je n'ai rien entendu. Touche le micro, et parle un peu plus fort.", lang: 'fr-FR' }], rate)
+      return
     }
+    if (urlRef.current) URL.revokeObjectURL(urlRef.current)
+    const url = URL.createObjectURL(res.blob); urlRef.current = url
+    // Toi, puis le modèle
+    setPh('mine')
+    await new Promise<void>(done => {
+      const pl = playerRef.current || (playerRef.current = new Audio())
+      pl.onended = () => done(); pl.onerror = () => done()
+      setTimeout(done, 15000)   // filet : iPhone qui n'annonce pas la fin
+      pl.src = url
+      pl.play().catch(() => done())
+    })
+    if (!alive.current) return
+    setPh('model')
+    await speakSequence([
+      { text: 'Et le modèle :', lang: 'fr-FR', pauseAfter: 300 },
+      ...(c.audio_full ? [{ text: c.audio_full, lang: 'en-GB' as const, pauseAfter: 500 }] : []),
+      { text: 'Bravo !', lang: 'fr-FR', pauseAfter: 0 },
+    ], rate)
+    if (!alive.current) return
+    setPh('done')
+    setTimeout(() => { if (alive.current) onContinue() }, 1500)
   }
 
-  const isSuccess = lastResult && !lastResult.unsupported && lastResult.similarity >= SUCCESS_THRESHOLD
-  const isFail = lastResult && !lastResult.unsupported && lastResult.similarity < SUCCESS_THRESHOLD
-  const exhausted = attempt >= MAX_ATTEMPTS
-  const remaining = Math.max(0, MAX_ATTEMPTS - attempt)
+  const big = ph === 'rec' ? { i: '⏹️', t: "J'ai fini", c: 'bg-red-500 text-white animate-pulse scale-105' }
+    : ph === 'mine' ? { i: '🙂', t: 'Toi', c: 'bg-purple-200 text-purple-900' }
+    : ph === 'model' ? { i: '🦤', t: 'Dodo', c: 'bg-blue-200 text-blue-900' }
+    : ph === 'done' ? { i: '✅', t: 'Bravo !', c: 'bg-green-500 text-white' }
+    : { i: '🎤', t: ph === 'intro' ? 'Écoute…' : 'Touche et parle', c: ph === 'ready' ? 'bg-amber-400 text-amber-950 animate-pulse' : 'bg-amber-200 text-amber-900' }
 
   return (
     <div className="space-y-5">
-      {/* v9.92 — Aucune icône dans le header Repeat. RÈGLE : pas de doublon micro.
-          Ne JAMAIS remettre 🎤 ni 🗣️ ici. */}
       <StepHeader icon="" label="Répète à voix haute" />
-
-      {/* Emoji contextuel */}
       {c.media?.emoji && <div className="text-center text-5xl">{c.media.emoji}</div>}
 
-      {/* Modèle à imiter — bouton dédié "Écouter le modèle" */}
       {c.audio_full && (
-        <button onClick={replayModel}
+        <button onClick={replayModel} disabled={ph === 'rec' || ph === 'mine' || ph === 'model' || ph === 'done'} aria-label="Réécouter la phrase"
           className="w-full bg-primary-50 hover:bg-primary-100 active:bg-primary-200 rounded-2xl p-5 transition-colors border-2 border-primary-200">
           <div className="flex items-center justify-center gap-3 mb-2">
             <span className="text-4xl">🔊</span>
-            <span className="text-sm font-bold uppercase text-primary-700 tracking-wider">Écouter le modèle</span>
           </div>
           <div className="text-2xl font-extrabold text-primary-900 leading-tight">{c.audio_full}</div>
           {c.audio_fr && <div className="text-sm italic text-gray-600 mt-1">→ {toDisplay(c.audio_fr)}</div>}
         </button>
       )}
 
-      {/* Compteur d'essais */}
-      {attempt > 0 && !isSuccess && !exhausted && (
-        <div className="text-center text-sm font-semibold text-gray-600">
-          Essai {attempt} sur {MAX_ATTEMPTS} · il te reste {remaining} essai{remaining > 1 ? 's' : ''}
+      {canRec ? (
+        <div className="flex flex-col items-center gap-2 py-2">
+          <button onClick={record} disabled={ph === 'intro' || ph === 'mine' || ph === 'model' || ph === 'done'}
+            aria-label={ph === 'rec' ? "J'ai fini de parler" : 'Toucher le micro et dire la phrase'}
+            className={`w-36 h-36 rounded-full flex flex-col items-center justify-center shadow-lg transition-all ${big.c}`}>
+            <span className="text-6xl">{big.i}</span>
+            <span className="text-sm font-bold">{big.t}</span>
+          </button>
+          {ph === 'rec' && <div className="h-2 w-40 rounded-full bg-red-100 overflow-hidden"><div className="h-full bg-red-500 transition-all" style={{ width: `${Math.round(level * 100)}%` }} /></div>}
         </div>
+      ) : (
+        <div className="text-center text-6xl py-4" aria-label="À toi de répéter">🗣️</div>
       )}
 
-      {/* GROS BOUTON MICRO CENTRAL */}
-      <div className="flex flex-col items-center gap-3 py-2">
-        <button
-          onClick={startRecording}
-          disabled={recording || !!isSuccess || exhausted}
-          aria-label="Appuie pour parler"
-          className={`w-36 h-36 rounded-full flex items-center justify-center text-6xl shadow-lg transition-all ${
-            recording ? 'bg-red-500 text-white animate-pulse scale-110' :
-            isSuccess ? 'bg-green-500 text-white' :
-            exhausted ? 'bg-gray-300 text-gray-500' :
-            'bg-amber-400 hover:bg-amber-500 active:scale-95 text-amber-950'
-          }`}>
-          {recording ? '🎙️' : isSuccess ? '✓' : exhausted ? '⏭️' : '🎤'}
-        </button>
-        <div className={`text-lg font-bold ${
-          recording ? 'text-red-600' :
-          isSuccess ? 'text-green-700' :
-          exhausted ? 'text-gray-500' :
-          'text-amber-800'
-        }`}>
-          {recording ? 'Je t’écoute…' :
-           isSuccess ? 'Bravo !' :
-           exhausted ? 'On reverra ça plus tard' :
-           attempt === 0 ? 'Appuie pour parler' : 'Réessaye'}
-        </div>
+      {/* Passer : icône constante, en bas à droite */}
+      <div className="flex justify-end">
+        <button onClick={() => { stopSpeaking(); try { recRef.current?.stop(true) } catch {}; onContinue() }} aria-label="Passer à la suite"
+          className="w-14 h-14 rounded-full bg-gray-100 text-2xl">⏭️</button>
       </div>
-
-      {/* Feedback résultat */}
-      {lastResult?.unsupported && (
-        <div className="bg-blue-50 border-l-4 border-blue-400 p-3 rounded-r-lg text-sm">
-          🎧 Ton navigateur ne supporte pas l&apos;enregistrement. Sur Chrome ou Edge, tu pourras répéter et obtenir un score.
-        </div>
-      )}
-      {lastResult && !lastResult.unsupported && (
-        <div className={`border-l-4 p-3 rounded-r-lg ${isSuccess ? 'border-green-500 bg-green-50' : 'border-amber-400 bg-amber-50'}`}>
-          <div className="text-xs uppercase font-bold text-gray-500 mb-1">Ce que j&apos;ai entendu :</div>
-          <div className="text-lg font-bold text-gray-900">{lastResult.transcript || '(rien entendu)'}</div>
-          <div className="text-sm mt-1">
-            Score : <span className={`font-bold ${isSuccess ? 'text-green-700' : 'text-amber-700'}`}>{Math.round(lastResult.similarity * 100)}%</span>
-          </div>
-          {/* v8.9 — Bouton pour réécouter sa propre voix (si capture audio dispo) */}
-          {recordedBlob && (
-            <button onClick={() => {
-              const url = URL.createObjectURL(recordedBlob)
-              const audio = new Audio(url)
-              audio.play().catch(() => {})
-              audio.onended = () => URL.revokeObjectURL(url)
-            }}
-              className="mt-2 inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-white border-2 border-primary-300 text-primary-700 font-bold hover:bg-primary-50 text-sm">
-              🎧 Écouter ma voix
-            </button>
-          )}
-          {isFail && !exhausted && (
-            <div className="text-xs text-gray-600 mt-2">Réécoute le modèle, puis réessaye.</div>
-          )}
-        </div>
-      )}
-
-      {/* v8.4 — Bouton "Continuer" TOUJOURS visible quand pas en succès.
-          Avant v8.4, il fallait avoir essayé au moins 1 fois pour le voir.
-          Problème : si le micro ne capte rien (silence, bruit ambiant, micro défaillant),
-          l'utilisateur restait bloqué sans pouvoir avancer. */}
-      {!isSuccess && (
-        <button onClick={onContinue}
-          className="w-full p-3 bg-white border-2 border-primary-300 text-primary-700 rounded-xl font-bold hover:bg-primary-50">
-          → Continuer sans répéter
-        </button>
-      )}
     </div>
   )
 }
@@ -834,8 +762,11 @@ function StepDialog({ step, onContinue, rate }: { step: StepV6; onContinue: () =
     answer_neg_en_full?: string;
     answer_neg_fr?: string;
     answer_neg_tokens?: ColorToken[];
+    context_fr?: string; context_emoji?: string;
   }
   const answerTokens = c.answer_tokens || []
+  // v10.45 — Étiquettes selon le sens réel (oui / non), pas selon l'ordre des champs
+  const isNo = (t: string) => /^\s*no\b/i.test(t)
   const answerFull = c.answer_en_full || answerTokens.map(t => t.text).join(' ')
   const answerNegTokens = c.answer_neg_tokens || []
   const answerNegFull = c.answer_neg_en_full || answerNegTokens.map(t => t.text).join(' ')
@@ -843,6 +774,7 @@ function StepDialog({ step, onContinue, rate }: { step: StepV6; onContinue: () =
   const segments: SequenceSegment[] = useMemo(() => {
     const segs: SequenceSegment[] = []
     if (c.audio_intro) segs.push({ text: c.audio_intro, lang: 'fr-FR', pauseAfter: 1000 })
+    if (c.context_fr) segs.push({ text: c.context_fr, lang: 'fr-FR', pauseAfter: 600 })
     if (c.question_en) segs.push({ text: c.question_en, lang: 'en-GB', pauseAfter: 400 })
     // v9.97 — Lecture de la traduction FR de la question (immersion + accessibilité illettrés)
     if (c.question_fr) segs.push({ text: c.question_fr, lang: 'fr-FR', pauseAfter: 600 })
@@ -866,6 +798,12 @@ function StepDialog({ step, onContinue, rate }: { step: StepV6; onContinue: () =
   return (
     <div className="space-y-5">
       <StepHeader icon="💬" label="Mini-dialogue" onReplay={replay} />
+      {(c.context_emoji || c.context_fr) && (
+        <div className="text-center">
+          {c.context_emoji && <div className="text-5xl">{c.context_emoji}</div>}
+          {c.context_fr && <MixedText text={c.context_fr} className="text-base font-semibold text-primary-900 block" />}
+        </div>
+      )}
 
       {/* Question */}
       {c.question_en && (
@@ -892,7 +830,7 @@ function StepDialog({ step, onContinue, rate }: { step: StepV6; onContinue: () =
           <div className="flex items-center gap-3">
             <span className="text-2xl">🔊</span>
             <div className="flex-1">
-              <div className="text-xs uppercase font-bold text-green-700 tracking-wide">Réponse positive</div>
+              <div className="text-xs uppercase font-bold text-green-700 tracking-wide">{isNo(answerFull) ? '👎 Non' : '👍 Oui'}</div>
               <div className="flex flex-wrap items-center gap-1.5 mt-2">
                 {answerTokens.map((t, i) => <TokenChip key={i} token={t} />)}
               </div>
@@ -909,7 +847,7 @@ function StepDialog({ step, onContinue, rate }: { step: StepV6; onContinue: () =
           <div className="flex items-center gap-3">
             <span className="text-2xl">🔊</span>
             <div className="flex-1">
-              <div className="text-xs uppercase font-bold text-red-700 tracking-wide">Ou bien (autre proposition de réponse)</div>
+              <div className="text-xs uppercase font-bold text-red-700 tracking-wide">{isNo(answerNegFull) ? '👎 Non' : '👍 Oui'}</div>
               {answerNegTokens.length > 0 ? (
                 <div className="flex flex-wrap items-center gap-1.5 mt-2">
                   {answerNegTokens.map((t, i) => <TokenChip key={i} token={t} />)}
@@ -956,7 +894,7 @@ function StepValidationFinal({ step, onContinue, rate, userName, topicTitle }: {
     // en voix EN. Pour cela on l'entoure de **xxx** que speakSequence parse pour
     // basculer en voix anglaise sur la portion concernée.
     if (firstName && topicTitle) {
-      segs.push({ text: `Bravo ${firstName}, tu as terminé ton cours sur **${topicTitle}**.`, lang: 'fr-FR', pauseAfter: 1200 })
+      segs.push({ text: `Bravo ${firstName}, tu as terminé ton cours : ${topicTitle}.`, lang: 'fr-FR', pauseAfter: 1200 })
     } else if (firstName) {
       segs.push({ text: `Bravo ${firstName}, tu as terminé ce cours.`, lang: 'fr-FR', pauseAfter: 1200 })
     } else if (c.audio_intro) {
@@ -973,7 +911,7 @@ function StepValidationFinal({ step, onContinue, rate, userName, topicTitle }: {
     return segs
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [firstName, topicTitle])
-  useAutoIntro(segments, rate)
+  useAutoIntroWithAutoNext(segments, rate, onContinue)
 
   return (
     <div className="space-y-5 text-center">
@@ -1003,7 +941,7 @@ function StepValidationFinal({ step, onContinue, rate, userName, topicTitle }: {
           Le parcours est géré au niveau supérieur. */}
       <button onClick={onContinue}
         className="w-full p-4 bg-primary-700 text-white rounded-xl font-bold hover:bg-primary-900 text-lg">
-        Terminer la leçon →
+        <span className="text-2xl">✅</span> Terminer
       </button>
     </div>
   )
@@ -1051,7 +989,7 @@ function StepImmersion({ step, onContinue, rate }: { step: StepV6; onContinue: (
       </div>
       <button onClick={onContinue}
         className="w-full p-4 bg-primary-700 text-white rounded-xl font-semibold hover:bg-primary-900 text-lg">
-        Suivant →
+        <span className="text-2xl">➡️</span> Suivant
       </button>
     </div>
   )
@@ -1116,7 +1054,7 @@ function StepDiscoverText({ step, onContinue, rate }: { step: StepV6; onContinue
       </div>
       <button onClick={onContinue}
         className="w-full p-4 bg-primary-700 text-white rounded-xl font-semibold hover:bg-primary-900 text-lg">
-        Suivant →
+        <span className="text-2xl">➡️</span> Suivant
       </button>
     </div>
   )
@@ -1143,46 +1081,68 @@ function StepRecognition({
   const [picked, setPicked] = useState<number | null>(null)
   const [shown, setShown] = useState<'idle' | 'wrong'>('idle')
 
-  // v9.85 — Refonte ACCESSIBILITÉ ILLETTRÉS : ne JAMAIS lire la bonne réponse en EN
-  // automatiquement. Sinon les illettrés sont défavorisés (ils ne peuvent pas associer
-  // la voix EN à une option sans lire). Maintenant : audio_intro + question_fr seulement.
-  // L'utilisateur clique 🔊 sur chaque option pour entendre, puis clique l'option pour valider.
+  // v10.45 — Oral-first : chaque option a une couleur fixe (🟦 🟩 🟨 🟪). À l'ouverture,
+  // la consigne puis CHAQUE option sont dites (« Bleu : … »), avec surbrillance.
+  // Toucher une option = l'entendre et la choisir ; le gros ✅ valide.
+  const COLORS = [
+    { dot: '🟦', name: 'Bleu', cls: 'border-blue-400 bg-blue-50' },
+    { dot: '🟩', name: 'Vert', cls: 'border-green-400 bg-green-50' },
+    { dot: '🟨', name: 'Jaune', cls: 'border-yellow-400 bg-yellow-50' },
+    { dot: '🟪', name: 'Violet', cls: 'border-purple-400 bg-purple-50' },
+  ]
+  const [reading, setReading] = useState<number | null>(null)
+  const [sel, setSel] = useState<number | null>(null)
+  const attemptRef = useRef(0)
+  const aliveR = useRef(true)
+  useEffect(() => { aliveR.current = true; return () => { aliveR.current = false } }, [])
   const segments: SequenceSegment[] = useMemo(() => {
     const segs: SequenceSegment[] = []
-    if (c.audio_intro) segs.push({ text: c.audio_intro, lang: 'fr-FR', pauseAfter: 1000 })
-    // v9.91 — Lecture audio : contexte (gros à l'écran) PUIS question (petit gris)
-    if (c.context_fr) segs.push({ text: c.context_fr, lang: 'fr-FR', pauseAfter: 600 })
-    if (c.question_fr) segs.push({ text: c.question_fr, lang: 'fr-FR', pauseAfter: 800 })
+    if (c.audio_intro) segs.push({ text: c.audio_intro, lang: 'fr-FR', pauseAfter: 600 })
+    if (c.context_fr) segs.push({ text: c.context_fr, lang: 'fr-FR', pauseAfter: 500 })
+    if (c.question_fr) segs.push({ text: c.question_fr.replace(/\bclique\b/gi, 'touche'), lang: 'fr-FR', pauseAfter: 600 })
+    if (!c.audio_intro && !c.context_fr && !c.question_fr) segs.push({ text: 'Écoute, et choisis la bonne phrase.', lang: 'fr-FR', pauseAfter: 600 })
+    options.forEach((o, i) => {
+      segs.push({ text: COLORS[i % 4].name + ' :', lang: 'fr-FR', pauseAfter: 200 })
+      segs.push({ text: o.text, lang: detectOptionLang(o.text), pauseAfter: 700 })
+    })
+    segs.push({ text: 'Touche la bonne couleur, puis le bouton vert.', lang: 'fr-FR', pauseAfter: 0 })
     return segs
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
-  useAutoIntro(segments, rate)
-  const replay = () => void speakSequence(segments, rate)
+  // Index de l'option en cours de lecture → surbrillance
+  const optStart = segments.length - 1 - options.length * 2
+  useAutoIntro(segments, rate, (idx) => {
+    const k = idx - optStart
+    setReading(k >= 0 && k < options.length * 2 ? Math.floor(k / 2) : null)
+  })
+  const replay = () => void speakSequence(segments, rate, (idx) => {
+    const k = idx - optStart
+    setReading(k >= 0 && k < options.length * 2 ? Math.floor(k / 2) : null)
+  })
 
-  // v9.85 — Bouton 🔊 sur chaque option : lit l'option en EN sans valider
-  function listenOption(idx: number, e: React.MouseEvent) {
-    e.stopPropagation()  // empêche le clic d'être traité comme une sélection
-    const lang = detectOptionLang(options[idx].text)
-    speak(options[idx].text, null, { lang })
+  function choose(idx: number) {
+    if (picked !== null && options[picked].correct) return
+    stopSpeaking(); blockAutoNext(); setReading(null); attemptRef.current++
+    setSel(idx); setShown('idle'); setPicked(null)
+    speak(options[idx].text, null, { lang: detectOptionLang(options[idx].text) })
   }
 
   async function pick(idx: number) {
     if (picked !== null && options[picked].correct) return // déjà gagné, ignore
+    stopSpeaking(); setReading(null)
+    const att = ++attemptRef.current
     setPicked(idx)
     const lang = detectOptionLang(options[idx].text)
     if (options[idx].correct) {
-      await speakSequence([{ text: options[idx].text, lang }], rate)
-      setTimeout(() => onContinue(true), 500)
+      await speakSequence([{ text: 'Bravo !', lang: 'fr-FR', pauseAfter: 200 }, { text: options[idx].text, lang }], rate)
+      setTimeout(() => { if (aliveR.current && att === attemptRef.current) onContinue(true) }, 500)
     } else {
-      // v9.105 — Mauvaise réponse : lire "Pas tout à fait. La bonne réponse est X. Pourquoi ? [explication]"
-      // v9.110 — On AWAIT le speakSequence : l'affichage de l'explication reste visible
-      // tant que la voix parle (Raïssa : "l'affichage dure 1s mais la voix continue").
       const correctOpt = options.find(o => o.correct)
+      const ci = correctOpt ? options.indexOf(correctOpt) : -1
       const explanation = options[idx].explanation_fr || c.explanation_fr
       const correctLang = correctOpt ? detectOptionLang(correctOpt.text) : 'en-GB'
       const segs: SequenceSegment[] = [
-        { text: options[idx].text, lang, pauseAfter: 400 },
-        { text: 'Pas tout à fait. La bonne réponse est :', lang: 'fr-FR', pauseAfter: 400 },
+        { text: 'Pas tout à fait. La bonne réponse, c\'est ' + (ci >= 0 ? COLORS[ci % 4].name.toLowerCase() : '') + ' :', lang: 'fr-FR', pauseAfter: 400 },
       ]
       if (correctOpt) segs.push({ text: correctOpt.text, lang: correctLang, pauseAfter: 600 })
       if (explanation) {
@@ -1190,66 +1150,54 @@ function StepRecognition({
         segs.push({ text: explanation, lang: 'fr-FR', pauseAfter: 600 })
       }
       setShown('wrong')
-      // v9.110 — AWAIT : reset uniquement APRÈS que toute la séquence audio est finie.
-      // Avant : timer fixe 5.5s, l'affichage disparaissait avant la fin du speech.
       await speakSequence(segs, rate)
-      // Petite pause supplémentaire pour laisser lire l'explication à l'écran
-      setTimeout(() => { setPicked(null); setShown('idle') }, 800)
+      setTimeout(() => { if (att === attemptRef.current) { setPicked(null); setSel(null); setShown('idle') } }, 800)
     }
   }
 
+  const correctIdx = options.findIndex(o => o.correct)
   return (
     <div className="space-y-5">
-      <StepHeader icon="🎯" label="Reconnaissance" onReplay={replay} />
-      <div className="text-center space-y-2 py-3">
+      <StepHeader icon="🎯" label="Choisis la bonne phrase" onReplay={replay} />
+      <div className="text-center space-y-2 py-2">
         {c.media?.emoji && <div className="text-5xl">{c.media.emoji}</div>}
-        {/* v9.91 — Contexte affiché GROS au-dessus de la question */}
-        {c.context_fr && (
-          <MixedText text={c.context_fr} className="text-lg font-semibold text-primary-900 block" />
-        )}
-        {/* v9.91 — Question affichée en PETIT GRIS en dessous (séparation visuelle nette) */}
+        {c.context_fr && <MixedText text={c.context_fr} className="text-lg font-semibold text-primary-900 block" />}
         {c.question_fr && (
-          <MixedText text={c.question_fr} className={`block ${c.context_fr ? 'text-sm text-gray-500 italic mt-1' : 'text-lg font-semibold text-primary-900'}`} />
+          <MixedText text={c.question_fr.replace(/\bclique\b/gi, 'touche')} className={`block ${c.context_fr ? 'text-sm text-gray-500 italic mt-1' : 'text-lg font-semibold text-primary-900'}`} />
         )}
-        {/* v9.85 — Le bouton "Réécouter la bonne réponse" est retiré : il révélait la
-            réponse aux illettrés qui ne pouvaient pas lire. Pour réécouter, utilisez
-            le bouton 🔊 à côté de chaque option ci-dessous. */}
       </div>
       <div className="space-y-2">
         {options.map((opt, idx) => {
+          const col = COLORS[idx % 4]
           const isPicked = picked === idx
           const isWrong = isPicked && shown === 'wrong'
           const isCorrect = isPicked && opt.correct
+          const showGood = shown === 'wrong' && idx === correctIdx
           return (
-            <div key={idx} className="flex items-stretch gap-2">
-              {/* v9.85 — Haut-parleur cliquable : permet d'écouter l'option en EN
-                  sans la valider. Indispensable pour les illettrés. */}
-              <button onClick={(e) => listenOption(idx, e)} aria-label="Écouter cette option"
-                className="flex-none w-12 rounded-xl border-2 border-primary-200 bg-primary-50 hover:bg-primary-100 text-xl flex items-center justify-center">
-                🔊
-              </button>
-              <button
-                onClick={() => pick(idx)}
-                disabled={isCorrect}
-                className={`flex-1 p-4 rounded-xl border-2 font-bold text-lg transition-all ${
-                  isCorrect ? 'border-ok bg-green-50 text-ok' :
-                  isWrong ? 'border-warn bg-red-50 text-warn animate-shake' :
-                  'border-rule bg-white hover:bg-primary-50 hover:border-primary-300'
-                }`}>
-                {opt.text}
-              </button>
-            </div>
+            <button key={idx} onClick={() => choose(idx)} disabled={isCorrect}
+              aria-label={`${col.name} : ${opt.text}`} aria-pressed={sel === idx}
+              className={`w-full flex items-center gap-3 p-4 rounded-2xl border-4 font-bold text-lg text-left transition-all ${col.cls} ${
+                isCorrect ? 'ring-4 ring-green-500' : isWrong ? 'ring-4 ring-red-500 animate-shake' : showGood ? 'ring-4 ring-green-400' :
+                sel === idx ? 'ring-4 ring-primary-500 scale-[1.02]' : reading === idx ? 'ring-4 ring-amber-400' : ''}`}>
+              <span className="text-3xl shrink-0">{col.dot}</span>
+              <span className="flex-1">{opt.text}</span>
+              {reading === idx && <span aria-hidden>🔊</span>}
+              {isCorrect && <span aria-hidden>✅</span>}
+            </button>
           )
         })}
       </div>
-      {/* v9.105 — Affichage de l'explication après mauvaise réponse */}
       {shown === 'wrong' && picked !== null && (options[picked].explanation_fr || c.explanation_fr) && (
         <div className="bg-yellow-50 border-l-4 border-warn p-3 rounded-r-lg text-sm">
-          <div className="font-bold text-warn mb-1">✗ Pas tout à fait. Pourquoi ?</div>
+          <div className="font-bold text-warn mb-1">✗ Pourquoi ?</div>
           <MixedText text={options[picked].explanation_fr || c.explanation_fr || ''} className="text-gray-700" />
         </div>
       )}
-      <div className="text-xs text-center text-gray-400">Tape une réponse — l&apos;audio se déclenche automatiquement</div>
+      <button onClick={() => sel !== null && pick(sel)} disabled={sel === null || (picked !== null && options[picked].correct)}
+        aria-label="Valider ma réponse"
+        className={`w-full min-h-[64px] rounded-2xl text-white text-xl font-extrabold shadow-lg ${sel === null ? 'bg-gray-300' : 'bg-green-600 animate-pulse'}`}>
+        ✅ Valider
+      </button>
     </div>
   )
 }
@@ -1277,19 +1225,28 @@ function StepPattern({ step, onContinue, rate }: { step: StepV6; onContinue: () 
   const introSegments: SequenceSegment[] = useMemo(() => {
     const segs: SequenceSegment[] = []
     if (c.audio_intro) segs.push({ text: c.audio_intro, lang: 'fr-FR' as const, pauseAfter: 600 })
+    // v10.45 — Oral-first : chaque ligne est lue (anglais puis français) avec surbrillance,
+    // puis la note, puis avance automatique. Toucher une ligne arrête l'avance automatique.
+    rows.forEach(r => {
+      segs.push({ text: [r.subject, r.verb, r.marker].filter(Boolean).join(' '), lang: 'en-GB' as const, pauseAfter: 250 })
+      segs.push({ text: r.fr, lang: 'fr-FR' as const, pauseAfter: 500 })
+    })
     if (c.note_fr) segs.push({ text: c.note_fr, lang: 'fr-FR' as const, pauseAfter: 0 })
     return segs
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
-  useAutoIntro(introSegments, rate)
-  const replay = () => void speakSequence(introSegments, rate)
+  const [hl, setHl] = useState<number | null>(null)
+  const rowStart = c.audio_intro ? 1 : 0
+  const onSeg = (idx: number) => { const k = idx - rowStart; setHl(k >= 0 && k < rows.length * 2 ? Math.floor(k / 2) : null) }
+  useAutoIntroWithAutoNext(introSegments, rate, onContinue, onSeg)
+  const replay = () => void speakSequence(introSegments, rate, onSeg)
 
   // v9.93 — Au clic d'une ligne : EN ("I am") puis FR ("je suis") pour bilingue
   // v9.94 — r.verb peut être vide (pour les pronoms seuls), dans ce cas on ne lit
   //         que subject + fr.
   // v9.112 — r.marker optionnel (négation, particule). Inclus dans le texte EN lu.
   function playRow(r: { subject: string; verb: string; marker?: string; fr: string }) {
-    stopSpeaking()
+    stopSpeaking(); blockAutoNext()
     const parts = [r.subject, r.verb, r.marker].filter(Boolean)
     const enText = parts.join(' ')
     void speakSequence([
@@ -1305,7 +1262,7 @@ function StepPattern({ step, onContinue, rate }: { step: StepV6; onContinue: () 
         {rows.map((r, i) => (
           <button key={i}
             onClick={() => playRow(r)}
-            className="w-full flex items-center gap-3 p-3 bg-white rounded-lg border border-gray-200 hover:border-primary-300 hover:bg-primary-50 transition-colors">
+            className={`w-full flex items-center gap-3 p-3 rounded-lg border transition-colors ${hl === i ? 'bg-yellow-100 border-amber-400 ring-2 ring-amber-300' : 'bg-white border-gray-200 hover:border-primary-300 hover:bg-primary-50'}`}>
             <TokenChip token={{ text: r.subject, color: r.subject_color || 'blue' }} />
             {/* v9.94 — Chip verb conditionnel : pour les patterns sans paire (ex: pronoms seuls). */}
             {r.verb && (
@@ -1335,7 +1292,7 @@ function StepPattern({ step, onContinue, rate }: { step: StepV6; onContinue: () 
       )}
       <button onClick={onContinue}
         className="w-full p-4 bg-primary-700 text-white rounded-xl font-semibold hover:bg-primary-900 text-lg">
-        Suivant →
+        <span className="text-2xl">➡️</span> Suivant
       </button>
     </div>
   )
@@ -1699,10 +1656,12 @@ function StepTapBuild({ step, onContinue, rate }: { step: StepV6; onContinue: (c
   )
   const [picked, setPicked] = useState<typeof allTokens>([])
   const [feedback, setFeedback] = useState<boolean | null>(null)
+  const aliveT = useRef(true)
+  useEffect(() => { aliveT.current = true; return () => { aliveT.current = false } }, [])
 
   const segments: SequenceSegment[] = useMemo(() => {
     const segs: SequenceSegment[] = []
-    if (c.audio_intro) segs.push({ text: c.audio_intro, lang: 'fr-FR', pauseAfter: 1200 })
+    segs.push({ text: c.audio_intro || 'Touche les mots dans l\'ordre pour dire :', lang: 'fr-FR', pauseAfter: 600 })
     if (c.audio_target_fr) segs.push({ text: c.audio_target_fr, lang: 'fr-FR' })
     return segs
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -1710,22 +1669,32 @@ function StepTapBuild({ step, onContinue, rate }: { step: StepV6; onContinue: (c
   useAutoIntro(segments, rate)
 
   function pickToken(t: typeof allTokens[number]) {
-    if (feedback !== null) return
+    if (feedback !== null || picked.length >= expected.length) return
     speak(t.text)
     setPicked([...picked, t])
   }
   function unpickToken(t: typeof allTokens[number]) {
     if (feedback !== null) return
+    speak(t.text)
     setPicked(picked.filter(p => p._idx !== t._idx))
   }
+  // v10.45 — Validation automatique quand tous les mots sont posés (plus de « Valider » écrit)
+  useEffect(() => {
+    if (feedback === null && expected.length > 0 && picked.length === expected.length) {
+      const t = setTimeout(() => validate(), 700)
+      return () => clearTimeout(t)
+    }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [picked])
   function validate() {
     const userText = picked.map(p => p.text).join(' ').toLowerCase().replace(/[.,]/g, '').trim()
     const expectedText = expected.map(p => p.text).join(' ').toLowerCase().replace(/[.,]/g, '').trim()
     const ok = userText === expectedText
     setFeedback(ok)
-    if (ok && c.audio_target) speak(c.audio_target)
-    // v8.21 — Auto-next après bonne réponse
-    if (ok) setTimeout(() => onContinue(true), 1800)
+    if (ok) {
+      void speakSequence([{ text: 'Bravo !', lang: 'fr-FR', pauseAfter: 200 }, ...(c.audio_target ? [{ text: c.audio_target, lang: 'en-GB' as const }] : [])], rate)
+        .then(() => setTimeout(() => { if (aliveT.current) onContinue(true) }, 900))
+    }
     // v9.105 — Mauvaise composition : lire "Pas tout à fait. La bonne réponse est X. Pourquoi ? [explication]"
     if (!ok) {
       const segs: SequenceSegment[] = [
@@ -1755,7 +1724,7 @@ function StepTapBuild({ step, onContinue, rate }: { step: StepV6; onContinue: (c
 
       {/* Zone de construction */}
       <div className="min-h-[68px] p-3 border-2 border-dashed border-primary-300 rounded-xl flex flex-wrap gap-2 items-center justify-center">
-        {picked.length === 0 && <span className="text-gray-400 text-sm">Tape les mots dans l&apos;ordre</span>}
+        {picked.length === 0 && <span className="text-gray-400 text-sm" aria-hidden>👆 …</span>}
         {picked.map(t => (
           <button key={t._idx} onClick={() => unpickToken(t)}
             className={`rounded-lg border-2 font-bold text-lg px-3 py-1.5 ${colorClass(t.color)}`}>
@@ -1781,11 +1750,10 @@ function StepTapBuild({ step, onContinue, rate }: { step: StepV6; onContinue: (c
         })}
       </div>
 
-      {feedback === null && (
-        <button onClick={validate} disabled={picked.length === 0}
-          className="w-full p-4 bg-primary-700 text-white rounded-xl font-bold hover:bg-primary-900 text-lg disabled:opacity-50">
-          Valider
-        </button>
+      {feedback === null && picked.length > 0 && (
+        <div className="flex justify-center">
+          <button onClick={() => setPicked([])} aria-label="Effacer et recommencer" className="w-14 h-14 rounded-full bg-gray-100 text-2xl">↩️</button>
+        </div>
       )}
 
       {feedback !== null && (
@@ -1810,15 +1778,13 @@ function StepTapBuild({ step, onContinue, rate }: { step: StepV6; onContinue: (c
           )}
           <div className="flex gap-2">
             {!feedback && (
-              <button onClick={reset}
-                className="flex-1 p-3 border-2 border-primary-700 text-primary-700 rounded-xl font-bold">
-                Recommencer
-              </button>
+              <button onClick={reset} aria-label="Recommencer"
+                className="flex-1 min-h-[56px] p-3 border-2 border-primary-700 text-primary-700 rounded-xl font-bold"><span className="text-2xl">↩️</span> Recommencer</button>
             )}
-            <button onClick={() => onContinue(feedback)}
-              className="flex-1 p-3 bg-primary-700 text-white rounded-xl font-bold">
-              Continuer →
-            </button>
+            {!feedback && (
+              <button onClick={() => onContinue(feedback)} aria-label="Continuer"
+                className="flex-1 min-h-[56px] p-3 bg-primary-700 text-white rounded-xl font-bold"><span className="text-2xl">➡️</span> Continuer</button>
+            )}
           </div>
         </div>
       )}
@@ -2062,7 +2028,7 @@ function StepContractionsIntro({ step, onContinue, rate }: { step: StepV6; onCon
       )}
       <button onClick={onContinue}
         className="w-full p-4 bg-primary-700 text-white rounded-xl font-bold hover:bg-primary-900 text-lg">
-        Suivant →
+        <span className="text-2xl">➡️</span> Suivant
       </button>
     </div>
   )
