@@ -615,6 +615,7 @@ function StepRepeat({ step, onContinue, rate, userName }: { step: StepV6; onCont
   // puis on fait entendre « Toi » puis le modèle. Pas de score : pour tous, enfants compris.
   type Ph = 'intro' | 'ready' | 'rec' | 'mine' | 'wrong' | 'model' | 'done'
   const tries = useRef(0)
+  const [failed, setFailed] = useState(false)
   const [heard, setHeard] = useState('')
   const [ph, setPh] = useState<Ph>('intro')
   const [shown, setShown] = useState(mode === 'repeat')   // en « dis-le » / « réponds », l'anglais est caché jusqu'à la réponse
@@ -733,6 +734,7 @@ function StepRepeat({ step, onContinue, rate, userName }: { step: StepV6; onCont
       void record(true)
       return
     }
+    setFailed(ok === false)
     setPh(ok === false ? 'wrong' : 'model')
     await speakSequence(ok === true
       ? [{ text: 'Bravo, c\'est juste !', lang: 'fr-FR' }]
@@ -749,7 +751,7 @@ function StepRepeat({ step, onContinue, rate, userName }: { step: StepV6; onCont
     : ph === 'mine' ? { i: '🙂', t: 'Ta voix', c: 'bg-purple-200 text-purple-900' }
     : ph === 'wrong' ? { i: '🤏', t: 'Presque !', c: 'bg-orange-300 text-orange-950' }
     : ph === 'model' ? { i: '🎉', t: 'Bravo !', c: 'bg-green-400 text-white' }
-    : ph === 'done' ? { i: '✅', t: 'Bravo !', c: 'bg-green-500 text-white' }
+    : ph === 'done' ? (failed ? { i: '➡️', t: 'On continue', c: 'bg-blue-200 text-blue-900' } : { i: '✅', t: 'Bravo !', c: 'bg-green-500 text-white' })
     : { i: '🎤', t: ph === 'intro' ? 'Écoute…' : 'Touche et parle', c: ph === 'ready' ? 'bg-amber-400 text-amber-950 animate-pulse' : 'bg-amber-200 text-amber-900' }
 
   return (
