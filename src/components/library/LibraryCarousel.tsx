@@ -44,18 +44,18 @@ export function LibraryCarousel({ books, progressMap }: Props) {
       {/* Flèche gauche */}
       {showLeft && (
         <button onClick={() => scroll('left')}
-          className="absolute left-0 top-1/2 -translate-y-1/2 z-10 w-9 h-9 rounded-full bg-white shadow-lg border border-gray-200 flex items-center justify-center text-primary-700 hover:bg-primary-50 hover:scale-110 transition"
-          aria-label="Précédent">
-          ◀
+          className="absolute left-0 top-1/2 -translate-y-1/2 z-10 w-11 h-11 rounded-full bg-white shadow-lg border border-gray-200 flex items-center justify-center text-primary-700 hover:bg-primary-50 hover:scale-110 transition"
+          aria-label="Livres précédents">
+          ⬅️
         </button>
       )}
 
       {/* Flèche droite */}
       {showRight && (
         <button onClick={() => scroll('right')}
-          className="absolute right-0 top-1/2 -translate-y-1/2 z-10 w-9 h-9 rounded-full bg-white shadow-lg border border-gray-200 flex items-center justify-center text-primary-700 hover:bg-primary-50 hover:scale-110 transition"
-          aria-label="Suivant">
-          ▶
+          className="absolute right-0 top-1/2 -translate-y-1/2 z-10 w-11 h-11 rounded-full bg-white shadow-lg border border-gray-200 flex items-center justify-center text-primary-700 hover:bg-primary-50 hover:scale-110 transition"
+          aria-label="Livres suivants">
+          ➡️
         </button>
       )}
 

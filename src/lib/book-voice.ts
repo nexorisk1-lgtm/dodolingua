@@ -46,6 +46,8 @@ export function unlockBeep(): void {
     if (ctx && ctx.state === 'suspended') ctx.resume()
   } catch {}
 }
+export function getAudioCtx(): AudioContext | null { return ctx }
+export const levelWord = (lvl: string) => /^A1/.test(lvl) ? 'très facile' : /^A2/.test(lvl) ? 'facile' : /^B1/.test(lvl) ? 'moyen' : /^B2/.test(lvl) ? 'assez difficile' : 'difficile'
 export function beep(freq = 880, ms = 150): void {
   try {
     if (!ctx) return
@@ -68,6 +70,7 @@ export function beep(freq = 880, ms = 150): void {
 export function speakEn(text: string, o: {
   accent: BookAccent; rate: number
   onstart?: () => void; onend?: (ms: number) => void; onerror?: () => void
+  onboundary?: (charIndex: number) => void
 }): () => void {
   let dead = false, t0 = 0, finished = false
   let watch: number | undefined
@@ -83,6 +86,7 @@ export function speakEn(text: string, o: {
     if (!dead) o.onend?.(t0 ? Date.now() - t0 : 0)
   }
   u.onstart = () => { if (!dead) { t0 = Date.now(); o.onstart?.() } }
+  u.onboundary = (e: any) => { if (!dead && (!e?.name || e.name === 'word')) o.onboundary?.(e.charIndex ?? 0) }
   u.onend = finish
   u.onerror = (e: any) => {
     if (dead || e?.error === 'interrupted' || e?.error === 'canceled') return

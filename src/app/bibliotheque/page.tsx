@@ -6,6 +6,7 @@ import { createClient } from '@/lib/supabase/server'
 import { Container } from '@/components/ui/Container'
 import { Card } from '@/components/ui/Card'
 import { LibraryCarousel } from '@/components/library/LibraryCarousel'
+import { OralEntry } from '@/components/library/OralEntry'
 
 export const dynamic = 'force-dynamic'
 export const revalidate = 0
@@ -56,7 +57,7 @@ export default async function BibliothequePage() {
         <div className="flex items-center justify-between">
           <div>
             <div className="text-xs text-gray-500">Ta bibliothèque</div>
-            <h1 className="text-xl font-bold text-primary-900">📚 Mini-histoires</h1>
+            <h1 className="text-xl font-bold text-primary-900">📚 Lecture</h1>
           </div>
           <div className="text-right">
             <div className="text-2xl">📖</div>
@@ -71,13 +72,21 @@ export default async function BibliothequePage() {
         </p>
       </Card>
 
-      {/* v10.41 — Entrée « S'entraîner » (shadowing) */}
-      <Link href="/bibliotheque/entrainement" aria-label="S'entraîner à parler : écoute une phrase, puis répète-la"
+      {/* v10.43 — Explication orale de l'écran (non-lecteurs) */}
+      <OralEntry label="Écouter l'explication"
+        intro="La lecture. Ici, tu écoutes des histoires en anglais."
+        steps={[
+          { target: 'lib-mine', title: 'Tes livres', say: "Les livres avec l'étoile sont pour toi. Touche une image pour écouter l'histoire. Les flèches font défiler les livres." },
+          { target: 'lib-shadow', title: 'Shadowing', say: "Le bouton vert : le shadowing. C'est l'écho : tu écoutes une phrase, tu la répètes, et tu t'enregistres." },
+        ]} />
+
+      {/* v10.41 — Entrée Shadowing */}
+      <Link data-tour="lib-shadow" href="/bibliotheque/entrainement" aria-label="Shadowing : écoute une phrase, répète-la, enregistre-toi"
         className="flex items-center gap-4 px-5 py-4 rounded-2xl bg-emerald-600 text-white shadow-lg active:scale-[0.98]">
         <span className="text-4xl">🗣️</span>
         <span className="flex-1">
-          <span className="block font-extrabold text-lg">S&apos;entraîner à parler</span>
-          <span className="block text-xs opacity-90">Écoute une phrase, puis répète-la · sans micro</span>
+          <span className="block font-extrabold text-lg">Shadowing</span>
+          <span className="block text-xs opacity-90">Écoute, répète comme un karaoké, enregistre-toi</span>
         </span>
         <span className="text-2xl">›</span>
       </Link>
@@ -87,7 +96,7 @@ export default async function BibliothequePage() {
         const isUserLevel = level === userLevel
         const levelCompleted = bks.filter(b => progressMap[b.id]?.status === 'completed').length
         return (
-          <section key={level}>
+          <section key={level} {...(isUserLevel ? { 'data-tour': 'lib-mine' } : {})}>
             <div className="flex items-center justify-between mb-3 px-1">
               <h2 className={`text-sm font-bold ${isUserLevel ? 'text-primary-700' : 'text-gray-700'}`}>
                 {isUserLevel && '⭐ '}{LEVEL_LABELS[level] || level}
