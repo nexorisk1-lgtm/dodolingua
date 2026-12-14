@@ -1689,6 +1689,7 @@ function StepTapBuild({ step, onContinue, rate }: { step: StepV6; onContinue: (c
   const [picked, setPicked] = useState<typeof allTokens>([])
   const [feedback, setFeedback] = useState<boolean | null>(null)
   const aliveT = useRef(true)
+  const wrongCount = useRef(0)
   useEffect(() => { aliveT.current = true; return () => { aliveT.current = false } }, [])
 
   const segments: SequenceSegment[] = useMemo(() => {
@@ -1737,7 +1738,16 @@ function StepTapBuild({ step, onContinue, rate }: { step: StepV6; onContinue: (c
         segs.push({ text: 'Pourquoi ?', lang: 'fr-FR', pauseAfter: 300 })
         segs.push({ text: c.explanation_fr, lang: 'fr-FR', pauseAfter: 600 })
       }
-      void speakSequence(segs, rate)
+      // v10.50 — Non-lecteur : rien ne doit attendre un bouton écrit. 1re erreur : « Essaie encore ! »
+      // et les mots reviennent tout seuls ; 2e erreur : on continue tout seul.
+      const second = wrongCount.current >= 1
+      wrongCount.current++
+      segs.push(second ? { text: 'On continue.', lang: 'fr-FR' } : { text: 'Essaie encore !', lang: 'fr-FR' })
+      const tok = autoNextToken()
+      void speakSequence(segs, rate).then(() => setTimeout(() => {
+        if (!aliveT.current || tok !== autoNextToken()) return
+        if (second) onContinue(false); else reset()
+      }, 900))
     }
   }
   function reset() {
@@ -1810,11 +1820,11 @@ function StepTapBuild({ step, onContinue, rate }: { step: StepV6; onContinue: (c
           )}
           <div className="flex gap-2">
             {!feedback && (
-              <button onClick={reset} aria-label="Recommencer"
+              <button onClick={() => { blockAutoNext(); stopSpeaking(); reset() }} aria-label="Recommencer"
                 className="flex-1 min-h-[56px] p-3 border-2 border-primary-700 text-primary-700 rounded-xl font-bold"><span className="text-2xl">↩️</span> Recommencer</button>
             )}
             {!feedback && (
-              <button onClick={() => onContinue(feedback)} aria-label="Continuer"
+              <button onClick={() => { blockAutoNext(); stopSpeaking(); onContinue(feedback) }} aria-label="Continuer"
                 className="flex-1 min-h-[56px] p-3 bg-primary-700 text-white rounded-xl font-bold"><span className="text-2xl">➡️</span> Continuer</button>
             )}
           </div>
