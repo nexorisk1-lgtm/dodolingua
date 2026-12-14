@@ -206,7 +206,11 @@ export function TalkingFace({ id, name, bg, talking, onWordRef, mood = null, pos
       t = window.setTimeout(step, 95 + Math.random() * 70)
     }
     step()
-    return () => { alive = false; window.clearTimeout(t); visemeTimers.current.forEach(x => window.clearTimeout(x)); visemeTimers.current = []; visemeUntil.current = 0; setMouth('rest') }
+    return () => {
+      // Réplique entière sans repère de mot (autre voix, voix réseau…) : on ne compte plus sur les repères
+      if (talking && !wordsThisTurn.current) boundarySeen = false
+      alive = false; window.clearTimeout(t); visemeTimers.current.forEach(x => window.clearTimeout(x)); visemeTimers.current = []; visemeUntil.current = 0; setMouth('rest')
+    }
   }, [anim, talking, reduce])
 
   // Petit hochement de tête (sans recréer les images)

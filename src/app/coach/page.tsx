@@ -1158,14 +1158,25 @@ function TutorInner({ onStuck }: { onStuck: (v: boolean) => void }) {
       autoPausedRef.current = false; setAutoPaused(false); autoMissRef.current = 0
       // v10.36 — la correction vient de la même réponse de l'IA (« fix ») : plus d'attente d'une 2e vérification
       let fixSeg: Seg[] = []
-      if (activePartnerRef.current && data.fix) {
-        const bag = (x: string) => x.toLowerCase().match(/[a-z']+/g)?.sort().join(' ') || ''
-        if (bag(data.fix) !== bag(clean)) {
-          if (callFixTimerRef.current) window.clearTimeout(callFixTimerRef.current)
-          setCallFix({ wrong: clean, right: data.fix })
-          callFixTimerRef.current = window.setTimeout(() => setCallFix(null), 4500)
-          fixSeg = [{ text: `Oh, you mean: ${data.fix}`, lang: 'en-GB', mood: 'friendly' }]
+      let fixCard: { wrong: string; right: string } | null = null
+      const fixTxt = typeof data.fix === 'string' ? data.fix.trim() : ''
+      if (activePartnerRef.current && fixTxt && fixTxt.toLowerCase() !== 'null') {
+        const words = (x: string) => x.toLowerCase().match(/[a-z']+/g) || []
+        const a = words(clean), b = words(fixTxt)
+        const common = a.filter(w => b.includes(w)).length
+        const looksFrench = /[àâçéèêëîïôûùüœ]/i.test(clean) || /\b(je|tu|il|elle|nous|vous|est|suis|pas|et|le|la|les|des|une|oui|non)\b/i.test(clean)
+        // Pas une vraie correction : mêmes mots déplacés, phrase en français, ou phrase presque entièrement différente
+        if (!looksFrench && a.length && a.slice().sort().join(' ') !== b.slice().sort().join(' ') && common / a.length >= 0.5) {
+          fixCard = { wrong: clean, right: fixTxt }
+          fixSeg = [{ text: `Oh, you mean: ${fixTxt}`, lang: 'en-GB', mood: 'friendly' }]
         }
+      }
+      // La carte s'affiche seulement quand la correction est vraiment dite (règle des deux parcours)
+      const showFix = () => {
+        if (!fixCard) return
+        if (callFixTimerRef.current) window.clearTimeout(callFixTimerRef.current)
+        setCallFix(fixCard)
+        callFixTimerRef.current = window.setTimeout(() => setCallFix(null), 4500)
       }
       const t: Turn = { id: newId(), role: 'model', en: data.replyEn, fr: data.replyFr, mood: data.mood, showFr: isFr() && reader !== 'oral' }
       setTurns(prev => [...prev, t])
@@ -1176,7 +1187,8 @@ function TutorInner({ onStuck }: { onStuck: (v: boolean) => void }) {
         while (correctionBusyRef.current) await new Promise(r => setTimeout(r, 300))
         if (convId !== convIdRef.current || endedRef.current === convId) return
         endedRef.current = convId
-        const fin = await say([{ text: t.en, lang: 'en-GB', mood: data.mood }, ...(isFr() && (reader === 'oral' || activePartnerRef.current) && t.fr ? [{ text: t.fr, lang: 'fr-FR' as const }] : [])])
+        showFix()
+        const fin = await say([...fixSeg, { text: t.en, lang: 'en-GB', mood: data.mood }, ...(isFr() && (reader === 'oral' || activePartnerRef.current) && t.fr ? [{ text: t.fr, lang: 'fr-FR' as const }] : [])])
         if (!fin || convId !== convIdRef.current) return
         if (activePartnerRef.current) { finishChat(); return }
         setSceneDone(true)
@@ -1186,6 +1198,7 @@ function TutorInner({ onStuck }: { onStuck: (v: boolean) => void }) {
       }
       // Une correction est en train d'être lue : on ne la coupe pas ; elle relira la question ensuite
       if (correctionBusyRef.current) return
+      showFix()
       const done = await say([...fixSeg, { text: t.en, lang: 'en-GB', mood: data.mood }, ...(isFr() && (reader === 'oral' || activePartnerRef.current) && t.fr ? [{ text: t.fr, lang: 'fr-FR' as const }] : [])])
       if (done && reader === 'oral' && !activePartnerRef.current) {
         const mine = turnsRef.current.find(x => x.id === userTurn.id)
