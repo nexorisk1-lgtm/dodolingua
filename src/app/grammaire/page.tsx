@@ -41,6 +41,7 @@ export default function GrammairePage() {
 
   // v10.46 — les brouillons (draft_*) ne sont visibles que par lien direct
   const filtered = topics.filter(t => t.level === level && !t.id.startsWith('draft_'))
+  const draftIds = new Set(topics.filter(t => t.id.startsWith('draft_')).map(t => t.id))
 
   return (
     <Container className="max-w-md py-6">
@@ -70,7 +71,8 @@ export default function GrammairePage() {
       ) : (
         <div className="space-y-2">
           {filtered.map(t => (
-            <Link key={t.id} href={`/grammaire/${t.id}`}>
+            <div key={t.id}>
+            <Link href={`/grammaire/${t.id}`}>
               <Card className="hover:bg-primary-50 cursor-pointer">
                 <div className="flex items-center gap-3">
                   <div className="text-2xl">{t.emoji || '📘'}</div>
@@ -84,6 +86,14 @@ export default function GrammairePage() {
                 </div>
               </Card>
             </Link>
+            {/* v10.52 — Nouvelle version en attente de validation par Raïssa */}
+            {draftIds.has('draft_' + t.id) && (
+              <Link href={`/grammaire/draft_${t.id}`} aria-label="Nouvelle version à vérifier"
+                className="ml-10 mt-1 mb-2 inline-flex items-center gap-1 px-3 min-h-[44px] rounded-full bg-amber-100 text-amber-900 text-sm font-bold">
+                🆕 Nouvelle version à vérifier →
+              </Link>
+            )}
+            </div>
           ))}
           {filtered.length === 0 && (
             <Card>Aucune leçon pour ce niveau.</Card>
