@@ -78,6 +78,9 @@ export async function askGroq(messages: GroqMessage[], opts: GroqOptions = {}): 
     }
     const data = await res.json()
     const content: string = data?.choices?.[0]?.message?.content || ''
+    // v10.38 — mesure de la consommation (le quota gratuit se compte en jetons par jour)
+    const u = data?.usage
+    if (u) console.log(`[groq-usage] ${model} in=${u.prompt_tokens} out=${u.completion_tokens} total=${u.total_tokens}`)
     // v10.0 — une réponse vide est une ERREUR (déclenche le modèle de secours)
     if (!content.trim()) throw new Error(`Groq ${model}: réponse vide`)
     return content
