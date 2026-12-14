@@ -7,8 +7,12 @@
  */
 'use client'
 
-import { useState, useEffect, useRef, useCallback } from 'react'
+import { useState, useEffect, useRef, useCallback, useMemo } from 'react'
 import Link from 'next/link'
+import { speak, unlockSpeech } from '@/components/games/utils'
+import { pickBookVoice, hasBookAccent, unlockBeep, beep, type BookAccent } from '@/lib/book-voice'
+import { fetchReadingMode } from '@/lib/reading-mode'
+import { TutorTour, type TourStep } from '@/components/coach/TutorTour'
 
 interface Book {
   id: string; level: string; number: number; title: string
@@ -82,6 +86,335 @@ export function BookReader({ book, initialProgress }: Props) {
   const currentType = pages[page]
   const progressPct = Math.round((page / (totalPages - 1)) * 100)
 
+  // ───────── v10.40 — Moteur de lecture des livres (une phrase à la fois) ─────────
+  // Avant : toute la page partait en une seule fois → le surlignage ne suivait que le
+  // 1er paragraphe (puis plus rien), et iPhone perdait parfois le fil. Maintenant :
+  // une phrase = un son ; la phrase est surlignée quand sa lecture COMMENCE.
+  type Seg = { key: string; page: number; text: string }
+  const segs: Seg[] = useMemo(() => {
+    const out: Seg[] = []
+    contentPages.forEach((paras, idx) => paras.forEach((para, pi) =>
+      splitSentences(para).forEach((s, si) => out.push({ key: `${idx}-${pi}-${si}`, page: idx + 1, text: s }))))
+    return out
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [book.id])
+  const segByKey = useMemo(() => {
+    const m: Record<string, number> = {}
+    segs.forEach((s, i) => { m[s.key] = i })
+    return m
+  }, [segs])
+  const posKey = `dodo_book_pos_${book.id}`
+
+  const [kind, setKind] = useState<'listen' | 'shadow'>('listen')
+  const [playing, setPlaying] = useState(false)
+  const [active, setActive] = useState<number | null>(null)
+  const [word, setWord] = useState<{ s: number; e: number } | null>(null)
+  const [turn, setTurn] = useState<null | 'you' | 'with'>(null)
+  const [storyEnd, setStoryEnd] = useState(false)
+  const [rate, setRate] = useState(1)
+  const [accent, setAccent] = useState<BookAccent>('gb')
+  const [usOk, setUsOk] = useState(true)
+  const [shadowSub, setShadowSub] = useState<'after' | 'with'>('after')
+  const [autoPages, setAutoPages] = useState(true)
+  const [hideText, setHideText] = useState(false)
+  const [audioErr, setAudioErr] = useState(false)
+  const [follow, setFollow] = useState(true)
+  const [resumeIdx, setResumeIdx] = useState<number | null>(null)
+  const [oral, setOral] = useState(false)
+  const [tour, setTour] = useState<{ steps: TourStep[]; i: number } | null>(null)
+
+  const sessRef = useRef(0)
+  const curRef = useRef(0)
+  const pageRef = useRef(page)
+  const autoPageRef = useRef(false)
+  const timerRef = useRef<number | undefined>(undefined)
+  const watchRef = useRef<number | undefined>(undefined)
+  const rateRef = useRef(1); rateRef.current = rate
+  const accentRef = useRef<BookAccent>('gb'); accentRef.current = accent
+  const subRef = useRef<'after' | 'with'>('after'); subRef.current = shadowSub
+  const autoRef = useRef(true); autoRef.current = autoPages
+  const followRef = useRef(true); followRef.current = follow
+  const tourTok = useRef(0)
+  const pageEndRef = useRef<number | null>(null)
+  const [nextHint, setNextHint] = useState(false)
+  const hintSaid = useRef(false)
+  const introDone = useRef<Record<string, boolean>>({})
+  const segUtter = useRef<SpeechSynthesisUtterance | null>(null)
+  pageRef.current = page
+
+  const beginner = /^A[12]/.test(book.level)
+
+  // Préférences (par appareil) + position sauvegardée + mode « ne sait pas lire »
+  useEffect(() => {
+    try {
+      const r = localStorage.getItem('dodo_book_rate')
+      if (r) setRate(parseFloat(r) || 1)
+      const a = localStorage.getItem('dodo_book_accent')
+      if (a === 'us' || a === 'gb') setAccent(a)
+      const sub = localStorage.getItem('dodo_book_shadow')
+      setShadowSub(sub === 'with' || sub === 'after' ? sub : (beginner ? 'after' : 'with'))
+      if (localStorage.getItem('dodo_book_autopages') === '0') setAutoPages(false)
+      const p = parseInt(localStorage.getItem(posKey) || '', 10)
+      if (p > 0 && p < segs.length) { setResumeIdx(p); curRef.current = p }
+    } catch {}
+    const checkVoices = () => {
+      setUsOk(hasBookAccent('us'))
+      // L'accent annoncé = la voix entendue : sans voix américaine, retour au britannique
+      if ((window.speechSynthesis?.getVoices() || []).length && !hasBookAccent(accentRef.current)) { setAccent('gb'); accentRef.current = 'gb' }
+    }
+    checkVoices()
+    window.speechSynthesis?.addEventListener?.('voiceschanged', checkVoices)
+    fetchReadingMode().then(m => { if (m === 'oral') setOral(true) })
+    return () => { window.speechSynthesis?.removeEventListener?.('voiceschanged', checkVoices) }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [book.id])
+
+  const savePos = (i: number) => { setResumeIdx(i > 0 ? i : null); try { localStorage.setItem(posKey, String(i)) } catch {} }
+  const clearTimers = () => { window.clearTimeout(timerRef.current); window.clearTimeout(watchRef.current) }
+
+  /** Consigne en français (dite), puis suite éventuelle */
+  const sayFr = (text: string, then?: () => void) => {
+    let done = false
+    const fin = () => { if (done) return; done = true; then?.() }
+    const synth = typeof window !== 'undefined' ? window.speechSynthesis : null
+    const go = () => speak(text, null, { lang: 'fr-FR', rate: 1, onend: fin })
+    // iPhone : couper puis parler aussitôt peut avaler la phrase
+    if (synth && (synth.speaking || synth.pending)) { synth.cancel(); window.setTimeout(go, 120) } else go()
+    if (then) timerRef.current = window.setTimeout(fin, text.length * 85 + 2500)
+  }
+
+  const ensurePage = (i: number) => {
+    const p = segs[i]?.page
+    if (p !== undefined && p !== pageRef.current) {
+      autoPageRef.current = true
+      pageRef.current = p
+      setPage(p)
+    }
+  }
+
+  /** Lit UNE phrase. done(ms) = fin confirmée (ms = durée réelle de la phrase). */
+  const speakSeg = (i: number, sess: number, done: (ms: number) => void) => {
+    const seg = segs[i]
+    if (!seg || typeof window === 'undefined' || !window.speechSynthesis) { setAudioErr(true); setPlaying(false); return }
+    const synth = window.speechSynthesis
+    const u = new SpeechSynthesisUtterance(seg.text)
+    const v = pickBookVoice(accentRef.current)
+    if (v) { u.voice = v; u.lang = v.lang } else u.lang = accentRef.current === 'gb' ? 'en-GB' : 'en-US'
+    u.rate = rateRef.current
+    let t0 = 0, finished = false
+    const finish = () => {
+      if (finished) return
+      finished = true
+      window.clearTimeout(watchRef.current)
+      if (sess !== sessRef.current) return
+      setWord(null)
+      done(t0 ? Date.now() - t0 : 0)
+    }
+    u.onstart = () => {
+      if (sess !== sessRef.current) return
+      t0 = Date.now(); setActive(i); setWord(null); setAudioErr(false)
+    }
+    u.onboundary = (e: any) => {
+      if (sess !== sessRef.current || (e.name && e.name !== 'word')) return
+      const st = e.charIndex ?? 0
+      const m = seg.text.slice(st).match(/^\S+/)
+      setWord({ s: st, e: st + (m ? m[0].length : 1) })
+    }
+    u.onend = finish
+    u.onerror = (e: any) => {
+      if (sess !== sessRef.current || e?.error === 'interrupted' || e?.error === 'canceled') return
+      finished = true; clearTimers(); setPlaying(false); setTurn(null); setAudioErr(true)
+    }
+    segUtter.current = u   // garde une référence (sinon Chrome peut perdre la fin)
+    curRef.current = i
+    // Filet de sécurité : si l'appareil « oublie » de signaler la fin
+    const words = seg.text.split(/\s+/).length
+    window.clearTimeout(watchRef.current)
+    watchRef.current = window.setTimeout(() => {
+      if (sess !== sessRef.current || finished) return
+      if (!t0) { finished = true; setPlaying(false); setTurn(null); setAudioErr(true); return }
+      finish()
+    }, (words * 700) / rateRef.current + 6000)
+    const go = () => { if (sess === sessRef.current) synth.speak(u) }
+    if (synth.speaking || synth.pending) { synth.cancel(); window.setTimeout(go, 80) } else go()
+  }
+
+  const startListen = (i: number) => {
+    unlockSpeech(); unlockBeep()
+    pageEndRef.current = null; setNextHint(false); setUsOk(hasBookAccent('us'))
+    const sess = ++sessRef.current
+    clearTimers(); setTour(null)
+    setKind('listen'); setStoryEnd(false); setPlaying(true); setTurn(null); setAudioErr(false)
+    setFollow(true)
+    stepListen(Math.max(0, Math.min(i, segs.length - 1)), sess)
+  }
+  const stepListen = (i: number, sess: number) => {
+    if (sess !== sessRef.current) return
+    if (i >= segs.length) {
+      setPlaying(false); setStoryEnd(true); savePos(0); setResumeIdx(null)
+      sayFr("Fin de l'histoire.")
+      return
+    }
+    curRef.current = i; ensurePage(i); savePos(i)
+    speakSeg(i, sess, () => {
+      const n = i + 1
+      if (n < segs.length && segs[n].page !== segs[i].page && !autoRef.current) {
+        curRef.current = n; pageEndRef.current = n; setPlaying(false)   // fin de page : attend un geste
+        sayFr('Touche lecture pour la suite.'); return
+      }
+      timerRef.current = window.setTimeout(() => stepListen(n, sess),
+        n < segs.length && segs[n].page !== segs[i].page ? 450 : 150)
+    })
+  }
+
+  const startShadow = (i: number, intro = false) => {
+    unlockSpeech(); unlockBeep()
+    pageEndRef.current = null; setNextHint(false); setUsOk(hasBookAccent('us'))
+    const sess = ++sessRef.current
+    clearTimers(); setTour(null)
+    i = Math.max(0, Math.min(i, segs.length - 1))
+    setKind('shadow'); setStoryEnd(false); setPlaying(true); setTurn(null); setAudioErr(false)
+    setFollow(true)
+    curRef.current = i; ensurePage(i); setActive(i); savePos(i)
+    const run = () => { if (sess === sessRef.current) shadowOnce(i, sess) }
+    const k = 'sh-' + subRef.current
+    if (intro || !introDone.current[k]) {
+      introDone.current[k] = true
+      sayFr(subRef.current === 'after'
+        ? 'Écoute la phrase. Après le bip, répète-la.'
+        : "Après le bip, parle en même temps que la voix, juste un peu après elle.", run)
+    } else run()
+  }
+  const shadowOnce = (i: number, sess: number) => {
+    if (subRef.current === 'with') {
+      beep(880, 120)
+      timerRef.current = window.setTimeout(() => {
+        if (sess !== sessRef.current) return
+        setTurn('with')
+        speakSeg(i, sess, () => { setTurn(null); setPlaying(false) })
+      }, 450)
+      return
+    }
+    setTurn(null)
+    speakSeg(i, sess, (ms) => {
+      beep(880, 150); setTurn('you')
+      const gap = Math.min(12000, Math.max(2000, (ms || 1800) * 1.4 + 800))
+      timerRef.current = window.setTimeout(() => {
+        if (sess !== sessRef.current) return
+        setTurn(null); setPlaying(false); beep(523, 110); setNextHint(true)
+        if (!hintSaid.current) { hintSaid.current = true; sayFr('Touche la flèche pour la phrase suivante.') }
+      }, gap)
+    })
+  }
+
+  const pauseVoice = () => {
+    sessRef.current++
+    clearTimers()
+    try { window.speechSynthesis?.cancel() } catch {}
+    setPlaying(false); setTurn(null); setWord(null)
+  }
+  /** Position de départ : la phrase en cours si elle est sur cette page, sinon le début de la page */
+  const startIdx = (): number => {
+    if (pageEndRef.current !== null) return pageEndRef.current
+    const c = curRef.current
+    if (segs[c]?.page === page) return c
+    const f = segs.findIndex(s => s.page === page)
+    return f >= 0 ? f : 0
+  }
+  const playPause = () => {
+    if (playing) { pauseVoice(); return }
+    if (kind === 'shadow') startShadow(startIdx()); else startListen(startIdx())
+  }
+  const jump = (d: number) => {
+    const pe = pageEndRef.current
+    const i = pe !== null ? Math.max(0, Math.min(segs.length - 1, d > 0 ? pe : pe - 1 + d))
+      : Math.max(0, Math.min(segs.length - 1, (playing || segs[curRef.current]?.page === page ? curRef.current : startIdx()) + d))
+    if (kind === 'shadow') startShadow(i); else startListen(i)
+  }
+  /** Rejoue la phrase en cours avec le nouveau réglage (vitesse / accent) */
+  const restartIfPlaying = () => {
+    if (!playing) return
+    window.setTimeout(() => { if (kind === 'shadow') startShadow(curRef.current); else startListen(curRef.current) }, 30)
+  }
+  const toggleRate = () => {
+    const r = rate === 1 ? 0.75 : 1
+    setRate(r); rateRef.current = r
+    try { localStorage.setItem('dodo_book_rate', String(r)) } catch {}
+    restartIfPlaying()
+  }
+  const toggleAccent = () => {
+    const a: BookAccent = accent === 'gb' && usOk ? 'us' : 'gb'
+    setAccent(a); accentRef.current = a
+    try { localStorage.setItem('dodo_book_accent', a) } catch {}
+    if (!playing) {
+      // Fait entendre la nouvelle voix tout de suite
+      const v = pickBookVoice(a)
+      speak(a === 'gb' ? 'British English.' : 'American English.', null, { voice: v, lang: a === 'gb' ? 'en-GB' : 'en-US' })
+    } else restartIfPlaying()
+  }
+  const toggleSub = () => {
+    const s = shadowSub === 'after' ? 'with' : 'after'
+    setShadowSub(s); subRef.current = s
+    try { localStorage.setItem('dodo_book_shadow', s) } catch {}
+    pauseVoice()
+    sayFr(s === 'after' ? 'Après la voix : écoute, puis répète.' : 'Avec la voix : parle en même temps.')
+  }
+  const toggleAutoPages = () => {
+    const v = !autoPages
+    setAutoPages(v); autoRef.current = v
+    try { localStorage.setItem('dodo_book_autopages', v ? '1' : '0') } catch {}
+    sayFr(v ? 'Les pages avancent toutes seules.' : "L'histoire s'arrête à chaque fin de page.")
+  }
+  const switchKind = (k: 'listen' | 'shadow') => {
+    if (k === kind) return
+    pauseVoice(); setKind(k)
+    sayFr(k === 'listen' ? "Écouter : l'histoire se lit toute seule." : 'Répéter : écoute une phrase, puis dis-la.')
+  }
+  /** Lire seul : une seule phrase, à la demande */
+  const playOne = (i: number) => {
+    unlockSpeech()
+    const sess = ++sessRef.current
+    clearTimers(); setPlaying(true); setTurn(null); setAudioErr(false)
+    speakSeg(i, sess, () => setPlaying(false))
+  }
+
+  // Suit la phrase lue à l'écran
+  useEffect(() => {
+    if (active === null || !followRef.current) return
+    const el = document.querySelector(`[data-seg="${active}"]`) as HTMLElement | null
+    el?.scrollIntoView({ block: 'center', behavior: 'smooth' })
+  }, [active, page])
+  const onUserScroll = () => { if (playing && follow) setFollow(false) }
+
+  // Visites « projecteur » (dites à voix haute, avancent toutes seules)
+  const COVER_TOUR: TourStep[] = [
+    { target: 'bk-listen', title: 'Écouter', say: "Le bouton lecture : l'histoire se lit toute seule, et les pages avancent toutes seules." },
+    { target: 'bk-read', title: 'Lire seul', say: 'Le livre : tu lis à ton rythme. Le haut-parleur à côté d\'une phrase la fait entendre.' },
+    { target: 'bk-shadow', title: 'Répéter', say: 'La bouche : tu écoutes une phrase, puis tu la répètes à voix haute.' },
+  ]
+  const BAR_TOUR: TourStep[] = [
+    { target: 'bk-play', title: 'Lecture', say: 'Ici, tu lances ou tu mets en pause.' },
+    { target: 'bk-replay', title: 'Encore', say: 'Les flèches qui tournent : réécouter la même phrase.' },
+    { target: 'bk-next', title: 'Suite', say: 'Ici, la phrase suivante. À gauche, la phrase d\'avant.' },
+    { target: 'bk-mode', title: 'Mode', say: 'Le casque : écouter l\'histoire. La bouche : répéter les phrases.' },
+    { target: 'bk-speed', title: 'Vitesse', say: 'La tortue : plus lentement. Le lapin : vitesse normale.' },
+    { target: 'bk-accent', title: 'Accent', say: 'Le drapeau : accent anglais, ou accent américain.' },
+    { target: 'bk-hide', title: 'Cacher', say: 'L\'œil : cacher le texte, pour s\'entraîner seulement avec les oreilles.' },
+    { target: 'bk-opt', title: 'Option', say: 'Ce dernier bouton : en mode écouter, les pages avancent seules ou non. En mode répéter, tu répètes après la voix, ou en même temps.' },
+  ]
+  const tourGo = (steps: TourStep[], i: number | null) => {
+    const tok = ++tourTok.current
+    if (i === null || i >= steps.length) { setTour(null); try { window.speechSynthesis?.cancel() } catch {}; return }
+    pauseVoice(); unlockSpeech(); unlockBeep()
+    setTour({ steps, i })
+    sayFr(steps[i].say, () => {
+      if (tourTok.current === tok) timerRef.current = window.setTimeout(() => { if (tourTok.current === tok) tourGo(steps, i + 1) }, 800)
+    })
+  }
+
+  const firstContentPage = 1
+  const questionsPage = pages.indexOf('questions')
+
   const saveProgress = useCallback(async (pageNum: number, status: 'reading' | 'completed' = 'reading') => {
     const pct = Math.round((pageNum / (totalPages - 1)) * 100)
     try {
@@ -94,9 +427,15 @@ export function BookReader({ book, initialProgress }: Props) {
 
   useEffect(() => {
     if (page > 0) saveProgress(page, page === totalPages - 1 ? 'completed' : 'reading')
-    stopAudio()
-    stopRecording()
   }, [page, saveProgress, totalPages])
+
+  useEffect(() => {
+    // v10.40 — changement de page fait par la lecture continue : on ne coupe pas le son
+    if (autoPageRef.current) autoPageRef.current = false
+    else stopAudio()
+    stopRecording()
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [page])
 
   useEffect(() => { return () => { stopAudio(); stopRecording() } }, [])
 
@@ -137,8 +476,12 @@ export function BookReader({ book, initialProgress }: Props) {
   }, [currentType, book.id, discussionQuestions, discussionLoading])
 
   const stopAudio = () => {
+    sessRef.current++
+    tourTok.current++
+    clearTimers()
     if (typeof window !== 'undefined' && 'speechSynthesis' in window) window.speechSynthesis.cancel()
     utterRef.current = null
+    setPlaying(false); setTurn(null); setWord(null)
     setIsPlaying(false)
     setHighlightPos(null)
   }
@@ -151,8 +494,18 @@ export function BookReader({ book, initialProgress }: Props) {
     setRecording(null)
   }
 
-  const goPrev = () => setPage(p => Math.max(0, p - 1))
-  const goNext = () => setPage(p => Math.min(totalPages - 1, p + 1))
+  /** v10.40 — Changer de page pendant l'écoute : l'histoire reprend au début de la nouvelle page */
+  const goTo = (p: number) => {
+    p = Math.max(0, Math.min(totalPages - 1, p))
+    if (p === page) return
+    const listening = playing && kind === 'listen'
+    const first = segs.findIndex(s => s.page === p)
+    setStoryEnd(false)
+    if (listening && first >= 0) { autoPageRef.current = true; pageRef.current = p; setPage(p); startListen(first); return }
+    setPage(p)
+  }
+  const goPrev = () => goTo(page - 1)
+  const goNext = () => goTo(page + 1)
 
   const touchStart = useRef<number | null>(null)
   const onTouchStart = (e: React.TouchEvent) => { touchStart.current = e.touches[0].clientX }
@@ -234,7 +587,8 @@ export function BookReader({ book, initialProgress }: Props) {
     stopAudio()
     setIsPlaying(true)
     const utter = new SpeechSynthesisUtterance(text)
-    utter.lang = 'en-US'
+    const bv = pickBookVoice(accentRef.current)
+    if (bv) { utter.voice = bv; utter.lang = bv.lang } else utter.lang = accentRef.current === 'gb' ? 'en-GB' : 'en-US'
     utter.rate = speed
     utter.onboundary = (event: any) => {
       if (event.name === 'word' || event.charIndex !== undefined) {
@@ -306,18 +660,9 @@ export function BookReader({ book, initialProgress }: Props) {
     }
   }
 
-  const renderSentence = (text: string, paraIdx: number, charOffset: number) => {
-    if (highlightPos && highlightPos.paraIdx === paraIdx) {
-      const localStart = highlightPos.charStart - charOffset
-      const localEnd = highlightPos.charEnd - charOffset
-      if (localStart >= 0 && localStart < text.length) {
-        const before = text.slice(0, localStart)
-        const word = text.slice(localStart, Math.min(localEnd, text.length))
-        const after = text.slice(Math.min(localEnd, text.length))
-        return (
-          <>{renderClickable(before, text)}<span className="bg-yellow-300 rounded px-1 transition-colors">{word}</span>{renderClickable(after, text)}</>
-        )
-      }
+  const renderSeg = (text: string, si: number | undefined, isActive: boolean) => {
+    if (isActive && word && word.s >= 0 && word.s < text.length) {
+      return (<>{renderClickable(text.slice(0, word.s), text)}<span className="bg-amber-400 rounded px-0.5">{text.slice(word.s, Math.min(word.e, text.length))}</span>{renderClickable(text.slice(Math.min(word.e, text.length)), text)}</>)
     }
     return renderClickable(text, text)
   }
@@ -350,51 +695,74 @@ export function BookReader({ book, initialProgress }: Props) {
         <div className="h-full bg-amber-500 transition-all" style={{ width: `${progressPct}%` }} />
       </div>
 
-      <main className="flex-1 overflow-y-auto px-6 py-8">
+      <main className="flex-1 overflow-y-auto px-6 py-8" onTouchMove={onUserScroll} onWheel={onUserScroll}>
         <div className="max-w-2xl mx-auto">
-          {/* COVER */}
+          {/* COVER — v10.40 : trois choix, présentés à voix haute */}
           {currentType === 'cover' && (
             <div className="flex flex-col items-center text-center">
               {book.cover_url && (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={book.cover_url} alt={book.title} className="w-56 rounded-2xl shadow-2xl mb-6" />
+                <img src={book.cover_url} alt={book.title} className="w-48 rounded-2xl shadow-2xl mb-5" />
               )}
-              <h1 className="text-3xl font-extrabold text-primary-900 mb-2">{book.title}</h1>
+              <div className="flex items-center gap-2 mb-1">
+                <h1 className="text-3xl font-extrabold text-primary-900">{book.title}</h1>
+                <button onClick={() => (isPlaying ? stopAudio() : speakText(book.title, -1, 0.9))}
+                  aria-label="Écouter le titre" className="shrink-0 w-11 h-11 rounded-full bg-blue-100 text-xl">
+                  {isPlaying ? '⏹️' : '🔊'}
+                </button>
+              </div>
               <div className="text-sm text-gray-600 mb-4">{book.level} · {book.estimated_minutes} min · {book.word_count} mots</div>
-              {!isPlaying ? (
-                <button onClick={() => speakText(book.title, -1, 0.9)}
-                  className="mb-3 px-4 py-2 bg-blue-100 text-blue-800 rounded-lg text-sm font-bold hover:bg-blue-200">
-                  🔊 Écouter le titre
+
+              <button onClick={() => tourGo(COVER_TOUR, 0)} aria-label="Écouter les choix"
+                className={`mb-4 px-4 py-2 min-h-[44px] rounded-full bg-white border-2 border-blue-300 text-blue-800 font-bold text-sm ${oral ? 'animate-pulse' : ''}`}>
+                🔊 Écouter les choix
+              </button>
+
+              <div className="w-full max-w-sm space-y-3">
+                <button data-tour="bk-listen" onClick={() => startListen(resumeIdx ?? 0)} aria-label={resumeIdx ? "Reprendre l'écoute" : 'Écouter le livre'}
+                  className="w-full flex items-center gap-4 px-5 py-4 rounded-2xl bg-primary-700 text-white shadow-lg active:scale-[0.98]">
+                  <span className="text-4xl">▶️</span>
+                  <span className="text-left"><span className="block font-extrabold text-lg">{resumeIdx ? 'Reprendre' : 'Écouter le livre'}</span>
+                    <span className="block text-xs opacity-80">Les pages avancent toutes seules</span></span>
                 </button>
-              ) : (
-                <button onClick={stopAudio}
-                  className="mb-3 px-4 py-2 bg-red-500 text-white rounded-lg text-sm font-bold hover:bg-red-600 animate-pulse">
-                  ⏹️ Arrêter
+                {resumeIdx ? (
+                  <button onClick={() => startListen(0)} aria-label="Écouter depuis le début"
+                    className="w-full py-2 min-h-[44px] rounded-xl bg-white text-primary-800 text-sm font-bold border border-primary-200">
+                    ⏮️ Depuis le début
+                  </button>
+                ) : null}
+                <button data-tour="bk-read" onClick={() => { stopAudio(); setKind('listen'); goTo(firstContentPage) }} aria-label="Lire seul"
+                  className="w-full flex items-center gap-4 px-5 py-4 rounded-2xl bg-white text-primary-900 shadow border-2 border-amber-300 active:scale-[0.98]">
+                  <span className="text-4xl">📖</span>
+                  <span className="text-left"><span className="block font-extrabold text-lg">Lire seul</span>
+                    <span className="block text-xs text-gray-500">À ton rythme · 🔊 sur chaque phrase</span></span>
                 </button>
-              )}
+                <button data-tour="bk-shadow" onClick={() => { if (beginner && !localStorage.getItem('dodo_book_rate')) { setRate(0.75); rateRef.current = 0.75 } startShadow(resumeIdx ?? 0, true) }} aria-label="Répéter les phrases"
+                  className="w-full flex items-center gap-4 px-5 py-4 rounded-2xl bg-emerald-600 text-white shadow-lg active:scale-[0.98]">
+                  <span className="text-4xl">🗣️</span>
+                  <span className="text-left"><span className="block font-extrabold text-lg">Répéter les phrases</span>
+                    <span className="block text-xs opacity-80">Écoute, puis parle comme la voix</span></span>
+                </button>
+              </div>
+
               {book.vocab.length > 0 && (
                 <button onClick={() => setShowVocab(true)}
-                  className="mt-2 px-4 py-2 bg-amber-500 text-white rounded-lg text-sm font-bold hover:bg-amber-600">
-                  📚 Voir le vocabulaire clé ({book.vocab.length})
+                  className="mt-5 px-4 py-2 min-h-[44px] bg-amber-500 text-white rounded-lg text-sm font-bold hover:bg-amber-600">
+                  📚 Vocabulaire clé ({book.vocab.length})
                 </button>
               )}
-              <button onClick={goNext}
-                className="mt-6 px-6 py-3 bg-primary-700 text-white rounded-xl font-bold shadow-lg hover:bg-primary-800">
-                Commencer la lecture →
-              </button>
             </div>
           )}
 
-          {/* CONTENT — phrase par phrase + toggle "tout traduire" */}
+          {/* CONTENT — v10.40 : phrase surlignée pendant la lecture + barre de lecture */}
           {currentType?.startsWith('content-') && (() => {
             const idx = parseInt(currentType.split('-')[1])
             const paras = contentPages[idx] || []
             return (
-              <div>
-                {/* Toggle mode traduction */}
+              <div className="pb-48">
                 <div className="mb-4 flex justify-center">
                   <button onClick={toggleAllTranslation}
-                    className={`px-4 py-2 rounded-full text-xs font-bold transition ${
+                    className={`px-4 py-2 min-h-[44px] rounded-full text-xs font-bold transition ${
                       transMode === 'all'
                         ? 'bg-amber-500 text-white shadow-md'
                         : 'bg-white text-amber-700 border border-amber-300 hover:bg-amber-50'
@@ -410,21 +778,29 @@ export function BookReader({ book, initialProgress }: Props) {
                       <div key={paraI} className="space-y-2">
                         {sentences.map((sent, sentI) => {
                           const key = `${idx}-${paraI}-${sentI}`
-                          const charOffset = sentences.slice(0, sentI).join(' ').length + (sentI > 0 ? 1 : 0)
+                          const si = segByKey[key]
+                          const isActive = si !== undefined && si === active && (playing || turn !== null)
                           const isOpen = openSentences[key]
                           return (
-                            <div key={sentI}>
-                              <div className="flex items-start gap-2">
-                                <p className="flex-1 text-lg leading-relaxed text-primary-900 whitespace-pre-line">
-                                  {renderSentence(sent, paraI, charOffset)}
+                            <div key={sentI} data-seg={si}>
+                              <div className={`flex items-start gap-2 rounded-xl transition-colors ${isActive ? 'bg-yellow-200 border-l-4 border-amber-500 -ml-2 pl-2 py-1' : ''}`}>
+                                <p className={`flex-1 text-lg leading-relaxed text-primary-900 whitespace-pre-line ${hideText && !isOpen ? 'blur-[7px] select-none' : ''}`}>
+                                  {isActive && <span aria-hidden className="mr-1">🔊</span>}
+                                  {renderSeg(sent, si, isActive)}
                                 </p>
-                                <button onClick={() => toggleSentence(key, sent)}
-                                  className={`shrink-0 mt-1.5 w-7 h-7 rounded-full flex items-center justify-center font-bold text-sm transition ${
-                                    isOpen ? 'bg-amber-500 text-white hover:bg-amber-600' : 'bg-amber-100 text-amber-700 hover:bg-amber-200'
-                                  }`}
-                                  aria-label={isOpen ? 'Cacher' : 'Voir traduction'}>
-                                  {isOpen ? '−' : '+'}
-                                </button>
+                                <div className="shrink-0 flex flex-col gap-1">
+                                  <button onClick={() => si !== undefined && playOne(si)} aria-label="Écouter cette phrase"
+                                    className="w-11 h-11 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center text-lg active:bg-blue-200">
+                                    🔊
+                                  </button>
+                                  <button onClick={() => toggleSentence(key, sent)}
+                                    className={`w-11 h-11 rounded-full flex items-center justify-center font-bold text-sm transition ${
+                                      isOpen ? 'bg-amber-500 text-white' : 'bg-amber-100 text-amber-700'
+                                    }`}
+                                    aria-label={isOpen ? 'Cacher la traduction' : 'Voir la traduction'}>
+                                    {isOpen ? '−' : '🇫🇷'}
+                                  </button>
+                                </div>
                               </div>
                               {isOpen && (
                                 <div className="mt-1 ml-3 pl-3 border-l-2 border-amber-300 text-sm text-amber-800 italic">
@@ -437,26 +813,6 @@ export function BookReader({ book, initialProgress }: Props) {
                       </div>
                     )
                   })}
-                </div>
-
-                <div className="mt-6 flex flex-wrap gap-2 justify-center sticky bottom-2 bg-white/80 backdrop-blur p-2 rounded-lg shadow-sm">
-                  {!isPlaying ? (
-                    <>
-                      <button onClick={() => speakText(paras.join(' '), 0, 1)}
-                        className="px-3 py-2 bg-blue-500 text-white rounded-lg text-xs font-bold hover:bg-blue-600">
-                        🔊 Écouter
-                      </button>
-                      <button onClick={() => speakText(paras.join(' '), 0, 0.6)}
-                        className="px-3 py-2 bg-blue-100 text-blue-700 rounded-lg text-xs font-bold hover:bg-blue-200">
-                        🐢 Lent
-                      </button>
-                    </>
-                  ) : (
-                    <button onClick={stopAudio}
-                      className="px-4 py-2 bg-red-500 text-white rounded-lg text-xs font-bold hover:bg-red-600 animate-pulse">
-                      ⏹️ Stop
-                    </button>
-                  )}
                 </div>
               </div>
             )
@@ -712,6 +1068,88 @@ export function BookReader({ book, initialProgress }: Props) {
           )}
         </div>
       </main>
+
+      {/* v10.40 — Barre de lecture (même place sur toutes les pages du récit) */}
+      {currentType?.startsWith('content-') && (
+        <div className="absolute left-0 right-0 bottom-[64px] px-3 pb-2 z-10 pointer-events-none">
+          <div className="max-w-2xl mx-auto pointer-events-auto bg-white/95 backdrop-blur rounded-2xl shadow-xl border border-amber-200 p-2">
+            {turn && (
+              <div className={`mb-2 text-center font-extrabold rounded-xl py-2 animate-pulse ${turn === 'you' ? 'bg-emerald-500 text-white' : 'bg-emerald-100 text-emerald-800'}`}>
+                {turn === 'you' ? '🗣️ À toi ! Répète' : '🗣️👥 Parle avec la voix'}
+              </div>
+            )}
+            {audioErr && (
+              <button onClick={() => { setAudioErr(false); kind === 'shadow' ? startShadow(curRef.current) : startListen(curRef.current) }}
+                aria-label="Le son ne marche pas : réessayer"
+                className="mb-2 w-full min-h-[44px] rounded-xl bg-red-100 text-red-800 font-bold text-sm">
+                ⚠️🔇 Pas de son — 🔁 Réessayer
+              </button>
+            )}
+            <div className="flex items-center justify-center gap-3">
+              <button data-tour="bk-prev" onClick={() => jump(-1)} aria-label="Phrase précédente" className="w-12 h-12 rounded-full bg-amber-100 text-xl">⏮️</button>
+              <button data-tour="bk-replay" onClick={() => jump(0)} aria-label="Réécouter la phrase" className="w-12 h-12 rounded-full bg-amber-100 text-xl">🔁</button>
+              <button data-tour="bk-play" onClick={playPause} aria-label={playing ? 'Pause' : (kind === 'shadow' ? 'Commencer à répéter' : 'Écouter')}
+                className={`w-16 h-16 rounded-full text-3xl text-white shadow-lg ${kind === 'shadow' ? 'bg-emerald-600' : 'bg-primary-700'}`}>
+                {playing ? '⏸️' : '▶️'}
+              </button>
+              <button data-tour="bk-next" onClick={() => jump(1)} aria-label="Phrase suivante" className={`w-12 h-12 rounded-full text-xl ${nextHint && !playing ? 'bg-emerald-400 animate-pulse ring-4 ring-emerald-200' : 'bg-amber-100'}`}>⏭️</button>
+              <button onClick={() => tourGo(BAR_TOUR, 0)} aria-label="Explication des boutons" className="w-12 h-12 rounded-full bg-blue-100 text-xl">❓</button>
+            </div>
+            <div className="mt-2 flex items-center justify-center gap-1.5 flex-wrap">
+              <div className="flex rounded-full bg-gray-100 p-0.5">
+                <button data-tour="bk-mode" onClick={() => switchKind('listen')} aria-label="Mode écouter l'histoire" aria-pressed={kind === 'listen'}
+                  className={`px-3 min-h-[44px] rounded-full text-sm font-bold ${kind === 'listen' ? 'bg-primary-700 text-white' : 'text-gray-600'}`}>🎧 Écouter</button>
+                <button onClick={() => switchKind('shadow')} aria-label="Mode répéter les phrases" aria-pressed={kind === 'shadow'}
+                  className={`px-3 min-h-[44px] rounded-full text-sm font-bold ${kind === 'shadow' ? 'bg-emerald-600 text-white' : 'text-gray-600'}`}>🗣️ Répéter</button>
+              </div>
+              <button data-tour="bk-speed" onClick={toggleRate} aria-label={rate === 1 ? 'Vitesse normale. Toucher pour ralentir' : 'Vitesse lente. Toucher pour vitesse normale'}
+                className={`min-w-[44px] min-h-[44px] px-2 rounded-full text-xl ${rate === 1 ? 'bg-gray-100' : 'bg-amber-200'}`}>{rate === 1 ? '🐇' : '🐢'}</button>
+              <button data-tour="bk-accent" onClick={toggleAccent} aria-label={accent === 'gb' ? 'Accent britannique. Toucher pour accent américain' : 'Accent américain. Toucher pour accent britannique'}
+                className="min-w-[44px] min-h-[44px] px-2 rounded-full bg-gray-100 text-xl">{accent === 'gb' ? '🇬🇧' : '🇺🇸'}</button>
+              <button data-tour="bk-hide" onClick={() => setHideText(h => !h)} aria-label={hideText ? 'Montrer le texte' : 'Cacher le texte'} aria-pressed={hideText}
+                className={`min-w-[44px] min-h-[44px] px-2 rounded-full text-xl ${hideText ? 'bg-amber-200' : 'bg-gray-100'}`}>{hideText ? '🙈' : '👁️'}</button>
+              {kind === 'shadow' ? (
+                <button data-tour="bk-opt" onClick={toggleSub} aria-label={shadowSub === 'after' ? 'Répéter après la voix. Toucher pour parler avec la voix' : 'Parler avec la voix. Toucher pour répéter après la voix'}
+                  className="min-h-[44px] px-3 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">
+                  {shadowSub === 'after' ? '🔊➡️🗣️ Après' : '🔊🗣️ Avec'}
+                </button>
+              ) : (
+                <button data-tour="bk-opt" onClick={toggleAutoPages} aria-label={autoPages ? 'Les pages avancent seules. Toucher pour arrêter à chaque page' : "Arrêt à chaque page. Toucher pour enchaîner les pages"}
+                  className={`min-h-[44px] px-3 rounded-full text-xs font-bold ${autoPages ? 'bg-primary-100 text-primary-800' : 'bg-gray-100 text-gray-500'}`}>
+                  {autoPages ? '📄➡️📄' : '📄⏸️'}
+                </button>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {!follow && playing && (
+        <button onClick={() => { setFollow(true); followRef.current = true; document.querySelector(`[data-seg="${active}"]`)?.scrollIntoView({ block: 'center', behavior: 'smooth' }) }}
+          aria-label="Revenir à la phrase lue"
+          className="absolute right-4 top-24 z-20 px-4 min-h-[44px] rounded-full bg-primary-700 text-white font-bold shadow-lg">
+          🎯 Revenir à l'écoute
+        </button>
+      )}
+
+      {storyEnd && (
+        <div className="fixed inset-0 bg-black/40 z-[55] flex items-center justify-center p-6">
+          <div className="bg-white rounded-3xl p-6 max-w-sm w-full text-center shadow-2xl">
+            <div className="text-5xl mb-2">🎉</div>
+            <div className="text-xl font-extrabold text-primary-900 mb-4">Fin de l'histoire</div>
+            <div className="flex gap-3">
+              <button onClick={() => startListen(0)} aria-label="Réécouter l'histoire"
+                className="flex-1 py-3 rounded-2xl bg-amber-100 text-amber-900 font-bold"><span className="block text-3xl">🔁</span>Réécouter</button>
+              <button onClick={() => { setStoryEnd(false); goTo(questionsPage) }} aria-label="Continuer"
+                className="flex-1 py-3 rounded-2xl bg-primary-700 text-white font-bold"><span className="block text-3xl">✅</span>Continuer</button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {tour && tour.steps[tour.i] && (
+        <TutorTour steps={tour.steps} index={tour.i} onGo={(i) => tourGo(tour.steps, i)} onReplay={() => tourGo(tour.steps, tour.i)} />
+      )}
 
       <footer className="bg-white/90 backdrop-blur border-t border-amber-200 px-4 py-3 flex items-center justify-between">
         <button onClick={goPrev} disabled={page === 0}
