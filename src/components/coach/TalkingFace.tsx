@@ -45,6 +45,8 @@ export const FACE_ANIM: Record<string, FaceAnim> = {
 
 const BASE = `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/partners`
 /** Version du jeu d'images (à incrémenter à chaque nouvel envoi : portrait + calques ensemble) */
+/** cet appareil fournit-il les repères de mots de la voix ? (appris au premier mot reçu) */
+let boundarySeen = false
 const V = 'v15'
 const url = (id: string, k?: string) => `${BASE}/${id}${k ? `-${k}` : ''}.jpg?v=${V}`
 
@@ -143,6 +145,7 @@ export function TalkingFace({ id, name, bg, talking, onWordRef, mood = null, pos
   useEffect(() => {
     onWordRef.current = (word?: string, rate?: number) => {
       lastWord.current = Date.now(); wordsThisTurn.current = true
+      if (word) boundarySeen = true
       if (word) playWord(word, rate)
     }
     return () => { onWordRef.current = null }
@@ -184,8 +187,14 @@ export function TalkingFace({ id, name, bg, talking, onWordRef, mood = null, pos
     if (!anim || !talking || reduce) { setMouth('rest'); return }
     let alive = true
     let t: number
+    const startedAt = Date.now()
     const step = () => {
       if (!alive) return
+      // v10.36 — la voix du téléphone met ~0,7 s à sortir : bouche fermée jusqu'au premier mot réellement prononcé
+      // (repères de mots) ; sans repères sur cet appareil, petite attente fixe avant de bouger
+      if (!wordsThisTurn.current && Date.now() - startedAt < (boundarySeen ? 2500 : 650)) {
+        setMouth('rest'); t = window.setTimeout(step, 60); return
+      }
       // Repères de mots disponibles : on ne bouge que juste après un mot (sinon pause → bouche fermée)
       const sinceWord = Date.now() - lastWord.current
       const words = wordsThisTurn.current

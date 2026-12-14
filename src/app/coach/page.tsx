@@ -120,7 +120,7 @@ const PENDING_BILAN_KEY = 'dodo_pending_bilan'   // v10.31 — appel quitté d'u
 const pendingKey = () => `${PENDING_BILAN_KEY}_${currentUserId() || 'anon'}`
 const RATE_KEY = 'dodo_tutor_rate'
 /** v10.16 — mains libres : silence toléré avant l'envoi (débutant qui cherche ses mots) */
-const HF_SILENCE_MS = 1800
+const HF_SILENCE_MS = 1400   // v10.36 — fin de tour plus rapide (était 1,8 s)
 /** Phrase de l'élève qui appelle de l'empathie (le partenaire compatit au lieu de sourire) */
 const SAD = /\b(tired|sick|sad|bad|not (?:good|great|well)|difficult|hard|worried|stressed|ill|hurt|lonely|bored|upset|angry)\b/i
 /** Mains libres : sans parole pendant ce délai, le micro se met en pause (sans message) */
@@ -1156,20 +1156,15 @@ function TutorInner({ onStuck }: { onStuck: (v: boolean) => void }) {
       if (convId !== convIdRef.current) return
       if (latRef.current && !latRef.current.reply) latRef.current.reply = Date.now()
       autoPausedRef.current = false; setAutoPaused(false); autoMissRef.current = 0
-      // v10.30 — appel avec un partenaire : il corrige gentiment la phrase (une seule, la plus utile), comme un ami
+      // v10.36 — la correction vient de la même réponse de l'IA (« fix ») : plus d'attente d'une 2e vérification
       let fixSeg: Seg[] = []
-      if (activePartnerRef.current) {
-        for (let i = 0; i < 12 && turnsRef.current.find(x => x.id === userTurn.id)?.fb?.state === 'checking'; i++) await new Promise(r => setTimeout(r, 150))
-        if (convId !== convIdRef.current) return
-        const fb = turnsRef.current.find(x => x.id === userTurn.id)?.fb
-        const d = fb?.state === 'ready' ? fb.data : undefined
-        // Garde-fou : mêmes mots dans un autre ordre = simple style, pas une faute → pas de correction pendant l'appel
+      if (activePartnerRef.current && data.fix) {
         const bag = (x: string) => x.toLowerCase().match(/[a-z']+/g)?.sort().join(' ') || ''
-        if (d && !d.ok && !d.tip && d.betterEn && bag(d.betterEn) !== bag(d.original)) {
+        if (bag(data.fix) !== bag(clean)) {
           if (callFixTimerRef.current) window.clearTimeout(callFixTimerRef.current)
-          setCallFix({ wrong: d.original, right: d.betterEn })
+          setCallFix({ wrong: clean, right: data.fix })
           callFixTimerRef.current = window.setTimeout(() => setCallFix(null), 4500)
-          fixSeg = [{ text: `Oh, you mean: ${d.betterEn}`, lang: 'en-GB', mood: 'friendly' }]
+          fixSeg = [{ text: `Oh, you mean: ${data.fix}`, lang: 'en-GB', mood: 'friendly' }]
         }
       }
       const t: Turn = { id: newId(), role: 'model', en: data.replyEn, fr: data.replyFr, mood: data.mood, showFr: isFr() && reader !== 'oral' }
@@ -2178,7 +2173,10 @@ function TutorInner({ onStuck }: { onStuck: (v: boolean) => void }) {
               say([{ text: on ? 'Mains libres : le micro s\'ouvre tout seul quand ' + partner.name + ' a fini de parler.' : 'Micro coupé. Touche le gros micro pour parler.', lang: 'fr-FR' }], { force: true })
             }} data-tour="handsfree"
             className={`absolute top-3 right-[4.25rem] w-12 h-12 rounded-full text-xl shadow ${handsFree ? 'bg-white/90' : 'bg-gray-700 text-white'}`}
-            aria-label={handsFree ? 'Mains libres activé. Toucher pour couper le micro automatique' : 'Micro automatique coupé. Toucher pour le rétablir'}>{handsFree ? '🎙️' : '🔇'}</button>
+            aria-label={handsFree ? 'Mains libres activé. Toucher pour couper le micro automatique' : 'Micro automatique coupé. Toucher pour le rétablir'}>
+            {/* v10.36 — un micro (et non un haut-parleur barré) : le seul haut-parleur de l'écran est la voix, en haut */}
+            <span className="relative inline-block">🎙️{!handsFree && <span aria-hidden className="absolute left-1/2 top-1/2 w-7 h-[3px] bg-red-500 rounded -translate-x-1/2 -translate-y-1/2 rotate-45" />}</span>
+          </button>
           <button onClick={() => setShowHistory(h => !h)} data-tour="history"
             className={`absolute top-3 right-3 w-12 h-12 rounded-full text-xl shadow ${showHistory ? 'bg-primary-700 text-white' : 'bg-white/90'}`}
             aria-label={showHistory ? 'Masquer la conversation écrite' : 'Voir toute la conversation écrite'}>💬</button>
@@ -2210,7 +2208,7 @@ function TutorInner({ onStuck }: { onStuck: (v: boolean) => void }) {
             </div>
             <div className="flex gap-2 mt-1">
               <button data-tour={t.id === firstModelId ? 'replay' : undefined} onClick={() => { silence(); say([{ text: t.en, lang: 'en-GB' }], { force: true }) }}
-                className="text-xs px-3 py-1.5 rounded-full bg-primary-50 text-primary-900 font-semibold">🔊 Réécouter</button>
+                className="text-xs px-3 py-1.5 rounded-full bg-primary-50 text-primary-900 font-semibold">🔁 Réécouter</button>
               {t.fr && isFr() && (
                 <button data-tour={t.id === firstModelId ? 'translate' : undefined} onClick={() => toggleFr(t)}
                   className={`text-xs px-3 py-1.5 rounded-full font-semibold ${t.showFr ? 'bg-primary-700 text-white' : 'bg-primary-50 text-primary-900'}`}>🇫🇷 Traduire</button>
@@ -2332,7 +2330,7 @@ function TutorInner({ onStuck }: { onStuck: (v: boolean) => void }) {
         {/* Aides rapides (icônes + voix) */}
         <div className="flex items-center justify-center gap-3">
           <button data-tour="replay" onClick={() => replayLast(false)} disabled={tourStep === null && !turns.some(t => t.role === 'model')}
-            className="w-12 h-12 rounded-full bg-primary-50 text-xl disabled:opacity-40" aria-label={`Réécouter la dernière phrase de ${who}`}>🔊</button>
+            className="w-12 h-12 rounded-full bg-primary-50 text-xl disabled:opacity-40" aria-label={`Réécouter la dernière phrase de ${who}`}>🔁</button>
           <button data-tour="slow" onClick={() => replayLast(true)} disabled={tourStep === null && !turns.some(t => t.role === 'model')}
             className="w-12 h-12 rounded-full bg-primary-50 text-xl disabled:opacity-40" aria-label="Réécouter plus lentement">🐢</button>
           {call && (

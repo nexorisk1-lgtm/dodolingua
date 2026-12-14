@@ -218,7 +218,8 @@ export async function POST(req: NextRequest) {
     }
     const MOODS = ['cheerful', 'warm', 'friendly', 'excited', 'casual', 'giggling']
     const mood = partner && MOODS.includes(p.mood) ? p.mood : undefined
-    return NextResponse.json({ replyEn, replyFr, intent, ...(mood ? { mood } : {}) })
+    const fix = partner && typeof p.fix === 'string' ? cleanLine(p.fix, 300) : ''
+    return NextResponse.json({ replyEn, replyFr, intent, ...(mood ? { mood } : {}), ...(fix ? { fix } : {}) })
   }
 
   if (action === 'phrases') {

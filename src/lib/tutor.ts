@@ -262,13 +262,14 @@ Your job: run the conversation or role-play.
     : 'Do NOT greet again. React in a few words to what the learner really said (reuse one detail they gave), then ask ONE short question.'}
 - Maximum 2 short sentences. Exactly one question, EXCEPT when you invite the learner to ask you something ("Your turn! ...") or when you set intent "end" (then no question).
 - If the learner writes in French or seems lost, reply in very simple English and make the question easier.
-${partner ? `- This is a friendly spoken call, NOT a lesson: never say that something was wrong and never explain grammar. If the learner made a small mistake but you understood, naturally reuse the correct form in your reply (learner: "Yesterday I go to London." -> you: "Oh, you went to London yesterday! What did you do there?").` : ''}
+${partner ? `- This is a friendly spoken call, NOT a lesson: never say in replyEn that something was wrong and never explain grammar (the app shows the correction itself).
+- "fix": if the learner's LAST message has a REAL mistake that a native speaker would notice (wrong verb form or tense, missing or wrong word), put the learner's sentence corrected with the fewest changes; otherwise null. A sentence a native could naturally say is correct even if you would say it differently: never rewrite style, never move words around, never "fix" punctuation, capital letters or names, never change an informal but correct answer. The learner speaks (voice transcription): ignore small transcription slips.` : ''}
 - Increase difficulty slowly when the learner answers well.
 ${prepared && prepared.length ? `- GUIDED PRACTICE: the learner has prepared these phrases for this scene: ${prepared.map(x => `"${x}"`).join(', ')}. Create natural chances for the LEARNER to say them (not you). Leave real turns where the learner asks YOU a question, and answer it about yourself in your role. At A1, stay inside these phrases and the scene's acts; do not drift to new topics.` : ''}
 - If the learner asks you a question back ("And you?", "What about you?"), answer it briefly in your role (invent simple, friendly details), then ask your next question.
 
 JSON format:
-{"replyEn": "<your line in ${us ? 'American' : 'British'} English>", "replyFr": "<natural French translation of replyEn>", "intent": "continue" | "clarify" | "end"${partner ? ', "mood": "cheerful" | "warm" | "friendly" | "excited" | "casual" | "giggling"' : ''}}${partner ? '\n"mood" is the tone of your voice for this line, like a real friend on a call: usually "warm" or "friendly"; "excited" for good news; "giggling" only when something is really funny.' : ''}`
+{"replyEn": "<your line in ${us ? 'American' : 'British'} English>", "replyFr": "<natural French translation of replyEn>", "intent": "continue" | "clarify" | "end"${partner ? ', "mood": "cheerful" | "warm" | "friendly" | "excited" | "casual" | "giggling", "fix": null | "<corrected learner sentence>"' : ''}}${partner ? '\n"mood" is the tone of your voice for this line, like a real friend on a call: usually "warm" or "friendly"; "excited" for good news; "giggling" only when something is really funny.' : ''}`
   }
 
   if (action === 'help') {
