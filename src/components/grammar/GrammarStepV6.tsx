@@ -577,6 +577,10 @@ function saidRight(heard: string, expected: string, name?: string): boolean {
 }
 /** Joue un enregistrement par le son déjà débloqué (pas besoin d'un nouveau toucher sur iPhone) */
 async function playBlob(blob: Blob, fallback: HTMLAudioElement | null): Promise<void> {
+  // filet : certains navigateurs ne finissent jamais de décoder / lire → on n'attend pas plus de 13 s
+  return Promise.race([playBlobInner(blob, fallback), new Promise<void>(r => setTimeout(r, 13000))])
+}
+async function playBlobInner(blob: Blob, fallback: HTMLAudioElement | null): Promise<void> {
   const ctx = getAudioCtx()
   try {
     if (!ctx || ctx.state !== 'running') throw new Error('ctx')
