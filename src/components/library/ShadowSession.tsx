@@ -47,6 +47,9 @@ export function ShadowSession({ book, items, returnHref, returnLabel }: Props) {
   const [usOk, setUsOk] = useState(true)
   const [tour, setTour] = useState<{ steps: TourStep[]; i: number } | null>(null)
   const [oral, setOral] = useState(false)
+  const [talk, setTalk] = useState(true)          // consignes parlées à chaque tour
+  const talkRef = useRef(true); talkRef.current = talk
+  const youEnd = useRef<null | (() => void)>(null) // « J'ai fini » pendant « À toi »
 
   const run = useRef(0)              // invalide les rappels d'une action précédente
   const cancel = useRef<() => void>(() => {})
@@ -64,6 +67,7 @@ export function ShadowSession({ book, items, returnHref, returnLabel }: Props) {
     setUsOk(okUs)
     setAccent(p.accent === 'us' && !okUs && (window.speechSynthesis?.getVoices().length || 0) > 0 ? 'gb' : p.accent)
     if (p.rate) setRate(p.rate)
+    try { if (localStorage.getItem('dodo_shadow_talk') === '0') setTalk(false) } catch {}
     try {
       const s = JSON.parse(localStorage.getItem(saveKey) || 'null')
       if (s && s.idx >= 0 && s.idx < items.length) { setIdx(s.idx); setStep(s.step === 'with' || s.step === 'next' ? s.step : 'repeat') }
@@ -113,6 +117,13 @@ export function ShadowSession({ book, items, returnHref, returnLabel }: Props) {
     cancel.current = speakFrThen(text, () => { if (run.current === r) then?.() })
   }
 
+  /** Petite consigne de tour (« Écoute. », « À toi ! »…) si les consignes parlées sont activées */
+  function cue(text: string, r: number, then: () => void) {
+    if (!talkRef.current) { then(); return }
+    setPhase('intro')
+    cancel.current = speakFrThen(text, () => { if (run.current === r) then() })
+  }
+
   function playModel(text: string, r: number, ph: Phase, done: (ms: number) => void) {
     setPhase(ph); setErr(false)
     cancel.current = speakEn(text, {
@@ -127,16 +138,30 @@ export function ShadowSession({ book, items, returnHref, returnLabel }: Props) {
     if (!item) return
     gesture(); stopNow()
     const r = run.current
-    introOnce('repeat', 'Écoute la phrase. Après le bip, répète-la.', r, () => {
-      playModel(item.text, r, 'model', (ms) => {
-        beep(880, 150); setPhase('you')
-        const gap = Math.min(10000, Math.max(2000, (ms || 1800) * 1.4 + 800))
-        timer.current = window.setTimeout(() => {
+    const intro = !introSaid.current.repeat
+    introOnce('repeat', 'Écoute la phrase. Après le bip, répète-la. Quand tu as fini, touche le bouton vert.', r, () => {
+      const play = () => playModel(item.text, r, 'model', (ms) => {
+        beep(880, 150)
+        const endYou = () => {
           if (run.current !== r) return
+          cancel.current(); cancel.current = () => {}
+          youEnd.current = null
+          window.clearTimeout(timer.current)
           beep(523, 110); setPhase('idle'); setStep('with')
-          sayFr('Maintenant, avec la voix.')
-        }, gap)
+          if (talkRef.current) sayFr('Bien. Maintenant, avec la voix.')
+        }
+        // « À toi » commence dès le bip : le bouton devient tout de suite « J'ai répété »
+        setPhase('you'); youEnd.current = endYou
+        const startYou = () => {
+          if (run.current !== r || youEnd.current !== endYou) return
+          // Temps pour répéter (plus large en A1) — « J'ai fini » l'arrête plus tôt
+          const gap = Math.min(14000, Math.max(2500, (ms || 1800) * (beginner ? 2 : 1.4) + 1000))
+          timer.current = window.setTimeout(endYou, gap)
+        }
+        if (talkRef.current) cancel.current = speakFrThen('À toi !', () => { if (run.current === r) startYou() })
+        else startYou()
       })
+      if (intro) play(); else cue('Écoute.', r, play)
     })
   }
   // Étape 2 : parle avec la voix
@@ -144,16 +169,18 @@ export function ShadowSession({ book, items, returnHref, returnLabel }: Props) {
     if (!item) return
     gesture(); stopNow()
     const r = run.current
-    introOnce('with', 'Après le bip, parle en même temps que la voix, comme son écho.', r, () => {
+    const intro = !introSaid.current.with
+    introOnce('with', 'Après le bip, parle en même temps que la voix, comme son écho.', r, () => intro ? go() : cue('Avec la voix !', r, go))
+    function go() {
       beep(880, 120)
       timer.current = window.setTimeout(() => {
         if (run.current !== r) return
         playModel(item.text, r, 'with', () => {
           setPhase('idle'); setStep('next')
-          sayFr(idx < items.length - 1 ? 'Bravo ! Phrase suivante ?' : 'Bravo ! Tu as fini les phrases.')
+          sayFr(idx < items.length - 1 ? 'Bravo ! Touche le bouton bleu pour la phrase suivante.' : 'Bravo ! Touche le bouton bleu pour terminer.')
         })
       }, 450)
-    })
+    }
   }
   function goNextItem() {
     stopNow(); setShowFr(false)
@@ -162,9 +189,10 @@ export function ShadowSession({ book, items, returnHref, returnLabel }: Props) {
   }
   function finishSession() {
     stopNow(); setFinished(true); setRecall(null)
-    sayFr('Bravo, la séance est finie ! En bonus, tu peux redire les phrases de mémoire. Ou revenir.')
+    sayFr(returnLabel === 'livre' ? 'Bravo, la séance est finie ! En bonus, le bouton violet : redire les phrases de mémoire. Le bouton bleu : revenir au livre.' : 'Bravo, la séance est finie ! En bonus, le bouton violet : redire les phrases de mémoire. Le bouton bleu : revenir aux entraînements.')
   }
   function mainAction() {
+    if (phase === 'you' && youEnd.current && !recall) { youEnd.current(); return }
     if (phase !== 'idle') { stopNow(); return }
     if (step === 'repeat') doRepeat()
     else if (step === 'with') doWith()
@@ -176,7 +204,7 @@ export function ShadowSession({ book, items, returnHref, returnLabel }: Props) {
   }
   function skip() {
     stopNow()
-    if (step === 'repeat') { setStep('with'); sayFr('Avec la voix.') }
+    if (step === 'repeat') { setStep('with'); sayFr('On passe à : avec la voix.') }
     else goNextItem()
   }
 
@@ -224,27 +252,34 @@ export function ShadowSession({ book, items, returnHref, returnLabel }: Props) {
   function exit() { stopNow(); setTour(null); router.push(returnHref) }
 
   // Aide vocale « projecteur »
-  const TOUR: TourStep[] = [
-    { target: 'sh-main', title: 'Gros bouton', say: 'Le gros bouton : il fait la prochaine étape. Écouter puis répéter, puis parler avec la voix, puis la phrase suivante.' },
-    { target: 'sh-again', title: 'Encore', say: 'Les flèches qui tournent : encore une fois la même chose.' },
-    { target: 'sh-skip', title: 'Passer', say: 'Ici : passer à la suite.' },
-    { target: 'sh-options', title: 'Options', say: 'La roue : la vitesse, l\'accent, et cacher le texte.' },
+  const TOUR: TourStep[] = finished && recall ? [
+    { target: 'sh-main', title: 'Bouton violet', say: "Le bouton violet : écouter l'indice en français. Quand tu as dit la phrase, touche-le pour entendre la réponse. Puis la phrase suivante." },
+    { target: 'sh-again', title: 'Encore', say: 'Les flèches qui tournent : réécouter.' },
+    { target: 'sh-skip', title: 'Suivante', say: 'Ici : la phrase suivante.' },
+    { target: 'sh-exit', title: 'Quitter', say: 'La croix : revenir.' },
+  ] : [
+    { target: 'sh-main', title: 'Gros bouton', say: "Le gros bouton : il fait l'étape suivante. Écouter puis répéter, puis parler avec la voix, puis la phrase suivante. Quand il clignote en vert, touche-le quand tu as fini de répéter." },
+    { target: 'sh-again', title: 'Encore', say: 'Les flèches qui tournent : réécouter la phrase, et refaire.' },
+    { target: 'sh-skip', title: 'Passer', say: step === 'repeat' ? "Ici : passer directement à l'étape avec la voix." : 'Ici : passer à la phrase suivante.' },
+    { target: 'sh-options', title: 'Options', say: "La roue : la vitesse, l'accent, cacher le texte, et les consignes parlées." },
     { target: 'sh-exit', title: 'Quitter', say: `La croix : revenir. ${returnLabel === 'livre' ? 'Tu retrouves ta page du livre.' : ''}` },
   ]
   const tourTok = useRef(0)
   function tourGo(i: number | null) {
     const tok = ++tourTok.current
-    if (i === null || i >= TOUR.length) { setTour(null); stopNow(); return }
+    const steps = TOUR.filter(t => document.querySelector(`[data-tour="${t.target}"]`))
+    if (i === null || i >= steps.length) { setTour(null); stopNow(); return }
     gesture(); stopNow(); setOptions(false)
-    setTour({ steps: TOUR, i })
-    cancel.current = speakFrThen(TOUR[i].say, () => {
+    setTour({ steps, i })
+    cancel.current = speakFrThen(steps[i].say, () => {
       if (tourTok.current === tok) timer.current = window.setTimeout(() => { if (tourTok.current === tok) tourGo(i + 1) }, 800)
     })
   }
 
   // ───────── Affichage ─────────
   const busy = phase !== 'idle'
-  const mainLabel = busy ? { icon: '⏹️', text: 'Arrêter' }
+  const mainLabel = phase === 'you' && !recall ? { icon: '✅', text: "J'ai répété" }
+    : busy ? { icon: '⏹️', text: 'Arrêter' }
     : step === 'repeat' ? { icon: '🔊', text: 'Écoute, puis répète' }
     : step === 'with' ? { icon: '👥', text: 'Parle avec la voix' }
     : idx < items.length - 1 ? { icon: '➡️', text: 'Phrase suivante' } : { icon: '🏁', text: 'Terminer' }
@@ -260,7 +295,8 @@ export function ShadowSession({ book, items, returnHref, returnLabel }: Props) {
     <div className={`rounded-3xl p-6 min-h-[110px] flex items-center justify-center text-center shadow-inner border-4 transition-colors ${
       phase === 'model' || phase === 'with' ? 'bg-yellow-100 border-amber-400' : phase === 'you' ? 'bg-emerald-50 border-emerald-400' : 'bg-white border-transparent'}`}>
       {masked
-        ? <span className="text-4xl tracking-widest text-gray-300" aria-label="Texte caché">🙈 • • •</span>
+        ? <span className="text-5xl" aria-label={phase === 'model' ? 'Écoute' : phase === 'you' ? 'À toi' : phase === 'with' ? 'Avec la voix' : 'Texte caché'}>
+            {phase === 'model' || phase === 'hint' ? '👂' : phase === 'you' ? '🗣️' : phase === 'with' ? '👥' : '🙈'}<span className="text-gray-300 text-3xl tracking-widest"> • • •</span></span>
         : <span className="text-2xl sm:text-3xl font-bold text-primary-900 leading-snug">{text}</span>}
     </div>
   )
@@ -285,6 +321,9 @@ export function ShadowSession({ book, items, returnHref, returnLabel }: Props) {
             className={`min-h-[44px] px-3 rounded-full font-bold text-sm ${rate === 1 ? 'bg-gray-100' : 'bg-amber-200'}`}>{rate === 1 ? '🐇 Normal' : '🐢 Lent'}</button>
           <button onClick={toggleAccent} aria-label={`Accent : ${voiceLabel(accent)}. Toucher pour changer`}
             className="min-h-[44px] px-3 rounded-full bg-gray-100 font-bold text-sm">{accent === 'gb' ? '🇬🇧' : '🇺🇸'} {voiceLabel(accent)}</button>
+          <button onClick={() => { const v = !talk; setTalk(v); try { localStorage.setItem('dodo_shadow_talk', v ? '1' : '0') } catch {}; stopNow(); sayFr(v ? 'Je te dis quand écouter et quand parler.' : 'Seulement le bip.') }}
+            aria-pressed={talk} aria-label={talk ? 'Consignes parlées : oui. Toucher pour seulement le bip' : 'Seulement le bip. Toucher pour les consignes parlées'}
+            className={`min-h-[44px] px-3 rounded-full font-bold text-sm ${talk ? 'bg-emerald-100 text-emerald-800' : 'bg-gray-100'}`}>{talk ? '🗣️ Consignes parlées' : '🔔 Bip seulement'}</button>
           <button onClick={toggleHide} aria-pressed={hideText} aria-label={hideText ? 'Montrer le texte' : 'Cacher le texte'}
             className={`min-h-[44px] px-3 rounded-full font-bold text-sm ${hideText ? 'bg-amber-200' : 'bg-gray-100'}`}>{hideText ? '🙈 Texte caché' : '👁️ Texte affiché'}</button>
         </div>
@@ -310,15 +349,15 @@ export function ShadowSession({ book, items, returnHref, returnLabel }: Props) {
               {item.fr && (
                 <div className="text-center">
                   <button onClick={() => { gesture(); stopNow(); setShowFr(true); sayFr(item.fr!) }} aria-label="Écouter le sens en français"
-                    className="min-h-[44px] px-4 rounded-full bg-amber-100 text-amber-900 text-sm font-bold">🇫🇷 En français</button>
+                    className="min-h-[44px] px-4 rounded-full bg-amber-100 text-amber-900 text-sm font-bold">🇫🇷 Écouter en français</button>
                   {showFr && <div className="mt-1 text-sm italic text-amber-800">{item.fr}</div>}
                 </div>
               )}
 
               {/* Étapes de l'extrait */}
               <div className="flex justify-center gap-2 text-xs font-bold">
-                <span className={`px-3 py-1.5 rounded-full ${step === 'repeat' ? 'bg-primary-700 text-white' : 'bg-emerald-100 text-emerald-800'}`}>{step === 'repeat' ? '1' : '✓'} 🔊➡️🗣️</span>
-                <span className={`px-3 py-1.5 rounded-full ${step === 'with' ? 'bg-primary-700 text-white' : step === 'next' ? 'bg-emerald-100 text-emerald-800' : 'bg-gray-100 text-gray-500'}`}>{step === 'next' ? '✓' : '2'} 👥</span>
+                <span className={`px-3 py-1.5 rounded-full ${step === 'repeat' ? 'bg-primary-700 text-white' : 'bg-emerald-100 text-emerald-800'}`}>{step === 'repeat' ? '1' : '✓'} 🔊➡️🗣️ Écoute et répète</span>
+                <span className={`px-3 py-1.5 rounded-full ${step === 'with' ? 'bg-primary-700 text-white' : step === 'next' ? 'bg-emerald-100 text-emerald-800' : 'bg-gray-100 text-gray-500'}`}>{step === 'next' ? '✓' : '2'} 👥 Avec la voix</span>
               </div>
 
               <div className="min-h-[48px]" aria-live="polite">
@@ -338,8 +377,8 @@ export function ShadowSession({ book, items, returnHref, returnLabel }: Props) {
                 className="w-full min-h-[64px] rounded-2xl bg-purple-600 text-white font-extrabold text-lg shadow-lg">🧠 Redire de mémoire <span className="block text-xs font-normal opacity-80">Bonus · facultatif</span></button>
               <button onClick={() => { stopNow(); setFinished(false); setIdx(0); setStep('repeat') }} aria-label="Recommencer la séance"
                 className="w-full min-h-[52px] rounded-2xl bg-amber-100 text-amber-900 font-bold">🔁 Recommencer</button>
-              <button onClick={exit} aria-label={returnLabel === 'livre' ? 'Revenir au livre' : 'Revenir aux séances'}
-                className="w-full min-h-[52px] rounded-2xl bg-primary-700 text-white font-bold">{returnLabel === 'livre' ? '📖 Revenir au livre' : '📚 Revenir'}</button>
+              <button onClick={exit} aria-label={returnLabel === 'livre' ? 'Revenir au livre' : 'Revenir aux entraînements'}
+                className="w-full min-h-[52px] rounded-2xl bg-primary-700 text-white font-bold">{returnLabel === 'livre' ? '📖 Revenir au livre' : '📚 Revenir aux entraînements'}</button>
             </div>
           )}
 
@@ -364,26 +403,38 @@ export function ShadowSession({ book, items, returnHref, returnLabel }: Props) {
           <div className="max-w-md mx-auto space-y-2">
             {!finished ? (
               <button data-tour="sh-main" onClick={mainAction} aria-label={mainLabel.text}
-                className={`w-full min-h-[72px] rounded-3xl text-white text-xl font-extrabold shadow-lg active:scale-[0.98] ${busy ? 'bg-gray-500' : step === 'next' ? 'bg-primary-700' : 'bg-emerald-600'}`}>
+                className={`w-full min-h-[72px] rounded-3xl text-white text-xl font-extrabold shadow-lg active:scale-[0.98] ${phase === 'you' ? 'bg-emerald-600 animate-pulse' : busy ? 'bg-gray-500' : step === 'next' ? 'bg-primary-700' : 'bg-emerald-600'}`}>
                 <span className="text-3xl mr-2">{mainLabel.icon}</span>{mainLabel.text}
               </button>
             ) : (
               <button data-tour="sh-main" onClick={() => {
+                if (phase === 'you') {   // « J'ai dit » : on donne la réponse tout de suite
+                  window.clearTimeout(timer.current)
+                  const r = run.current, i = recall!.i
+                  setRecall({ i, revealed: true })
+                  playModel(items[i].text, r, 'model', () => setPhase('idle'))
+                  return
+                }
                 if (busy) { stopNow(); return }
                 if (!recall!.revealed) recallPlay(recall!.i)
                 else if (recall!.i < items.length - 1) recallPlay(recall!.i + 1)
-                else { setRecall(null); sayFr('Bravo !') }
-              }} aria-label={busy ? 'Arrêter' : !recall!.revealed ? "Écouter l'indice" : recall!.i < items.length - 1 ? 'Phrase suivante' : 'Terminer'}
+                else { stopNow(); setRecall(null); sayFr('Bonus terminé. Bravo !') }
+              }} aria-label={phase === 'you' ? "J'ai dit la phrase : écouter la réponse" : busy ? 'Arrêter' : !recall!.revealed ? "Écouter l'indice" : recall!.i < items.length - 1 ? 'Phrase suivante' : 'Terminer'}
                 className={`w-full min-h-[72px] rounded-3xl text-white text-xl font-extrabold shadow-lg ${busy ? 'bg-gray-500' : 'bg-purple-600'}`}>
-                <span className="text-3xl mr-2">{busy ? '⏹️' : !recall!.revealed ? '🇫🇷' : recall!.i < items.length - 1 ? '➡️' : '🏁'}</span>
-                {busy ? 'Arrêter' : !recall!.revealed ? "Écouter l'indice" : recall!.i < items.length - 1 ? 'Phrase suivante' : 'Terminer'}
+                <span className="text-3xl mr-2">{phase === 'you' ? '✅' : busy ? '⏹️' : !recall!.revealed ? '🇫🇷' : recall!.i < items.length - 1 ? '➡️' : '🏁'}</span>
+                {phase === 'you' ? "J'ai dit" : busy ? 'Arrêter' : !recall!.revealed ? "Écouter l'indice" : recall!.i < items.length - 1 ? 'Phrase suivante' : 'Terminer'}
               </button>
             )}
             <div className="flex gap-2">
-              <button data-tour="sh-again" onClick={() => (finished && recall ? recallPlay(recall.i) : again())} aria-label="Encore une fois"
+              <button data-tour="sh-again" onClick={() => {
+                if (finished && recall) {
+                  if (recall.revealed) { gesture(); stopNow(); const r = run.current; playModel(items[recall.i].text, r, 'model', () => setPhase('idle')) }
+                  else recallPlay(recall.i)
+                } else again()
+              }} aria-label={finished && recall?.revealed ? 'Réécouter la phrase en anglais' : 'Réécouter la phrase'}
                 className="flex-1 min-h-[52px] rounded-2xl bg-amber-100 text-amber-900 font-bold"><span className="text-xl">🔁</span> Encore</button>
-              <button data-tour="sh-skip" onClick={() => (finished && recall ? (recall.i < items.length - 1 ? recallPlay(recall.i + 1) : (stopNow(), setRecall(null))) : skip())} aria-label="Passer à la suite"
-                className="flex-1 min-h-[52px] rounded-2xl bg-gray-100 text-gray-700 font-bold"><span className="text-xl">⏭️</span> Passer</button>
+              {(finished || step !== 'next') && <button data-tour="sh-skip" onClick={() => (finished && recall ? (recall.i < items.length - 1 ? recallPlay(recall.i + 1) : (stopNow(), setRecall(null), sayFr('Bonus terminé. Bravo !'))) : skip())} aria-label={finished ? 'Phrase suivante' : step === 'repeat' ? 'Passer à : avec la voix' : 'Passer à la phrase suivante'}
+                className="flex-1 min-h-[52px] rounded-2xl bg-gray-100 text-gray-700 font-bold"><span className="text-xl">⏭️</span> {finished ? 'Suivante' : step === 'repeat' ? 'Étape 2' : 'Phrase suivante'}</button>}
             </div>
           </div>
         </div>

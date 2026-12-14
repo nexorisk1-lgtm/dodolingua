@@ -17,7 +17,7 @@ export function ShadowPicker({ books }: { books: B[] }) {
     fetchReadingMode().then(m => { if (m === 'oral') speakFrThen("S'entraîner à parler. Touche une histoire pour commencer.") })
     return () => stopAllSpeech()
   }, [books])
-  const help = () => { unlockSpeech(); speakFrThen("S'entraîner à parler. Choisis une histoire. Tu écoutes une phrase, puis tu la répètes. Si tu débutes, prends la première, niveau A1.") }
+  const help = () => { unlockSpeech(); speakFrThen(`Choisis un livre. Tu écoutes une phrase, et tu la redis. Pour débuter, prends le premier livre, en haut${books[0] ? ` : ${books[0].title}, niveau ${books[0].level}` : ''}.`) }
   return (
     <div className="min-h-screen bg-gradient-to-b from-emerald-50 to-amber-50 px-4 py-4 pb-28">
       <div className="max-w-md mx-auto">

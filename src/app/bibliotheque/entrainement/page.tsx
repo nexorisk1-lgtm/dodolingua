@@ -11,6 +11,6 @@ export default async function ShadowHome() {
   const { data: { user } } = await supabase.auth.getUser()
   if (!user) redirect('/auth')
   const { data } = await supabase.from('books').select('id,title,level,cover_url').in('id', PILOT_IDS)
-  const books = [...(data || [])].sort((a: any, b: any) => String(a.level).localeCompare(String(b.level)))
+  const books = [...(data || [])].sort((a: any, b: any) => String(a.level).localeCompare(String(b.level)) || String(a.title).localeCompare(String(b.title)))
   return <ShadowPicker books={books as any} />
 }
