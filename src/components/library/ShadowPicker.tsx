@@ -2,7 +2,7 @@
 /** v10.41 — Choix de la séance « S'entraîner » (couvertures + aide dite à voix haute) */
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
-import { speakFrThen, stopAllSpeech, levelWord } from '@/lib/book-voice'
+import { speakFrThen, stopAllSpeech, levelWord, unlockBeep } from '@/lib/book-voice'
 import { unlockSpeech } from '@/components/games/utils'
 import { fetchReadingMode } from '@/lib/reading-mode'
 
@@ -31,7 +31,7 @@ export function ShadowPicker({ books }: { books: B[] }) {
         <div className="space-y-3">
           {books.map(b => (
             <div key={b.id} className="flex items-center gap-2">
-            <Link href={`/bibliotheque/entrainement/${b.id}`} aria-label={`${b.title}, niveau ${b.level}${resume[b.id] ? ', reprendre' : ''}`}
+            <Link href={`/bibliotheque/entrainement/${b.id}`} onClick={() => { stopAllSpeech(); unlockSpeech(); unlockBeep() }} aria-label={`${b.title}, niveau ${b.level}${resume[b.id] ? ', reprendre' : ''}`}
               className="flex-1 flex items-center gap-4 p-3 bg-white rounded-2xl shadow active:scale-[0.98]">
               {b.cover_url
                 // eslint-disable-next-line @next/next/no-img-element

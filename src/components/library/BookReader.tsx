@@ -767,7 +767,7 @@ export function BookReader({ book, initialProgress, startPage }: Props) {
                   </button>
                 ) : null}
                 {pilot && (
-                  <Link data-tour="bk-train" href={`/bibliotheque/entrainement/${book.id}?from=${page}`} onClick={() => stopAudio()} aria-label="Shadowing avec ce livre"
+                  <Link data-tour="bk-train" href={`/bibliotheque/entrainement/${book.id}?from=${page}`} onClick={() => { stopAudio(); unlockSpeech(); unlockBeep() }} aria-label="Shadowing avec ce livre"
                     className="w-full flex items-center gap-4 px-5 py-4 rounded-2xl bg-emerald-600 text-white shadow-lg active:scale-[0.98]">
                     <span className="text-4xl">🗣️</span>
                     <span className="text-left"><span className="block font-extrabold text-lg">Shadowing</span>
@@ -1105,7 +1105,7 @@ export function BookReader({ book, initialProgress, startPage }: Props) {
                 <button onClick={toggleAutoPages} aria-label={autoPages ? 'Les pages avancent seules. Toucher pour arrêter à chaque page' : 'Arrêt à chaque page. Toucher pour enchaîner les pages'}
                   className={`min-h-[44px] px-3 rounded-full text-sm font-bold ${autoPages ? 'bg-primary-100 text-primary-800' : 'bg-gray-100 text-gray-500'}`}>{autoPages ? '📄➡️📄 Pages seules' : '📄⏸️ Arrêt à chaque page'}</button>
                 {pilot && (
-                  <Link href={`/bibliotheque/entrainement/${book.id}?from=${page}`} onClick={() => stopAudio()} aria-label="Shadowing avec ce livre"
+                  <Link href={`/bibliotheque/entrainement/${book.id}?from=${page}`} onClick={() => { stopAudio(); unlockSpeech(); unlockBeep() }} aria-label="Shadowing avec ce livre"
                     className="min-h-[44px] px-3 rounded-full bg-emerald-600 text-white text-sm font-bold flex items-center">🗣️ Shadowing</Link>
                 )}
               </div>
@@ -1175,7 +1175,7 @@ export function BookReader({ book, initialProgress, startPage }: Props) {
             <div className="text-xl font-extrabold text-primary-900 mb-4">Fin de l&apos;histoire</div>
             <div className="space-y-3">
               {pilot && (
-                <Link href={`/bibliotheque/entrainement/${book.id}?from=${page}`} onClick={() => stopAudio()} aria-label="Shadowing avec ce livre"
+                <Link href={`/bibliotheque/entrainement/${book.id}?from=${page}`} onClick={() => { stopAudio(); unlockSpeech(); unlockBeep() }} aria-label="Shadowing avec ce livre"
                   className="flex items-center justify-center gap-2 w-full min-h-[72px] rounded-2xl bg-emerald-600 text-white font-extrabold text-lg"><span className="text-3xl">🗣️</span>Shadowing</Link>
               )}
               <button onClick={() => startListen(0)} aria-label="Réécouter l'histoire"

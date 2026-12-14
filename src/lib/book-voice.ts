@@ -67,6 +67,10 @@ export function beep(freq = 880, ms = 150): void {
  * onend, ou filet de sécurité si l'appareil oublie de la signaler.
  * Renvoie une fonction pour annuler (n'appelle plus aucun rappel ensuite).
  */
+/** Heure du dernier son réellement démarré (pour savoir si le téléphone a bloqué le son) */
+let lastSoundStart = 0
+export function soundStartedSince(t: number): boolean { return lastSoundStart >= t }
+
 export function speakEn(text: string, o: {
   accent: BookAccent; rate: number
   onstart?: () => void; onend?: (ms: number) => void; onerror?: () => void
@@ -85,7 +89,7 @@ export function speakEn(text: string, o: {
     finished = true; window.clearTimeout(watch)
     if (!dead) o.onend?.(t0 ? Date.now() - t0 : 0)
   }
-  u.onstart = () => { if (!dead) { t0 = Date.now(); o.onstart?.() } }
+  u.onstart = () => { lastSoundStart = Date.now(); if (!dead) { t0 = Date.now(); o.onstart?.() } }
   u.onboundary = (e: any) => { if (!dead && (!e?.name || e.name === 'word')) o.onboundary?.(e.charIndex ?? 0) }
   u.onend = finish
   u.onerror = (e: any) => {
@@ -118,6 +122,7 @@ export function speakFrThen(text: string, then?: () => void): () => void {
     || synth.getVoices().find(x => x.lang.toLowerCase().startsWith('fr'))
   if (v) u.voice = v
   u.lang = v?.lang || 'fr-FR'
+  u.onstart = () => { lastSoundStart = Date.now() }
   u.onend = fin
   u.onerror = fin
   ;(window as any).__dodoUtterFr = u

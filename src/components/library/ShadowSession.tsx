@@ -12,7 +12,7 @@ import { useRouter } from 'next/navigation'
 import { TutorTour, type TourStep } from '@/components/coach/TutorTour'
 import { unlockSpeech } from '@/components/games/utils'
 import {
-  speakEn, speakFrThen, stopAllSpeech, beep, unlockBeep, hasBookAccent, getAudioCtx,
+  speakEn, speakFrThen, stopAllSpeech, beep, unlockBeep, hasBookAccent, getAudioCtx, soundStartedSince,
   loadVoicePrefs, saveVoicePrefs, voiceLabel, type BookAccent,
 } from '@/lib/book-voice'
 import type { ShadowItem } from '@/lib/shadow'
@@ -62,8 +62,13 @@ export function ShadowSession({ book, items, returnHref, returnLabel }: Props) {
   const [myUrl, setMyUrl] = useState<string | null>(null)
   const [level, setLevel] = useState(0)
   const [canRecOk, setCanRecOk] = useState(false)
+  const [needTap, setNeedTap] = useState(false)   // le téléphone a bloqué le son : un toucher le relance
+  const guard = useRef<number | undefined>(undefined)
+  const tourOn = useRef(false)
+  const started = useRef(false)                   // la séance a déjà été lancée une fois
   const micDenied = useRef(false)
   const canRec = canRecOk && !micDenied.current
+  const canRecRef = useRef(false); canRecRef.current = canRec
 
   const run = useRef(0)              // invalide les rappels d'une action précédente
   const cancel = useRef<() => void>(() => {})
@@ -88,14 +93,16 @@ export function ShadowSession({ book, items, returnHref, returnLabel }: Props) {
     setCanRecOk(recorderSupported())
     try {
       const s = JSON.parse(localStorage.getItem(saveKey) || 'null')
-      if (s && s.idx >= 0 && s.idx < items.length) { setIdx(s.idx); setStep(s.step === 'with' || s.step === 'next' || s.step === 'rec' ? s.step : 'repeat') }
+      if (s && s.idx >= 0 && s.idx < items.length) { setIdx(s.idx); setStep(s.step === 'next' || s.step === 'rec' ? 'next' : 'repeat') }
     } catch {}
     fetchReadingMode().then(m => {
       if (m !== 'oral') return
       setOral(true)
-      // Non-lecteur : consigne d'accueil (si l'appareil autorise le son sans toucher)
-      try { if (!localStorage.getItem('dodo_shadow_hello')) { localStorage.setItem('dodo_shadow_hello', '1'); speakFrThen('Touche le gros bouton vert pour commencer. Le point d\'interrogation explique les boutons.') } } catch {}
     })
+    // Démarrage automatique : le toucher qui a ouvert la séance a débloqué le son
+    let restoredIdx = 0, restoredNext = false
+    try { const s2 = JSON.parse(localStorage.getItem(saveKey) || 'null'); if (s2 && s2.idx >= 0 && s2.idx < items.length) { restoredIdx = s2.idx; restoredNext = s2.step === 'next' || s2.step === 'rec' } } catch {}
+    const auto = window.setTimeout(() => { if (!restoredNext && items[restoredIdx] && !started.current && !tourOn.current) doRepeat(items[restoredIdx], true) }, 500)
     const onV = () => {
       setUsOk(hasBookAccent('us'))
       // Accent annoncé = voix entendue : sans voix de cet accent, retour au britannique
@@ -103,7 +110,7 @@ export function ShadowSession({ book, items, returnHref, returnLabel }: Props) {
     }
     onV()
     window.speechSynthesis?.addEventListener?.('voiceschanged', onV)
-    return () => { window.speechSynthesis?.removeEventListener?.('voiceschanged', onV); stopNow() }
+    return () => { window.clearTimeout(auto); window.speechSynthesis?.removeEventListener?.('voiceschanged', onV); stopNow() }
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [book.id])
 
@@ -117,6 +124,7 @@ export function ShadowSession({ book, items, returnHref, returnLabel }: Props) {
 
   function stopNow() {
     run.current++
+    window.clearTimeout(guard.current)
     window.clearInterval(kTimer.current); setKw(-1)
     try { recRef.current?.stop(true) } catch {}
     recRef.current = null
@@ -195,10 +203,22 @@ export function ShadowSession({ book, items, returnHref, returnLabel }: Props) {
   }
 
   // Étape 1 : écoute, puis répète
-  function doRepeat() {
-    if (!item) return
-    gesture(); stopNow()
+  /** Si aucun son ne part (téléphone qui bloque), on montre un seul gros bouton « Lancer le son » */
+  function armGuard(r: number) {
+    const t = Date.now()
+    window.clearTimeout(guard.current)
+    guard.current = window.setTimeout(() => {
+      if (run.current === r && !soundStartedSince(t)) { stopNow(); setNeedTap(true) }
+    }, 2600)
+  }
+
+  function doRepeat(it: ShadowItem | undefined = item, auto = false) {
+    if (!it) return
+    if (!auto) gesture()
+    stopNow(); setNeedTap(false); setStep('repeat'); started.current = true
     const r = run.current
+    armGuard(r)
+    const item = it
     const intro = !introSaid.current.repeat
     introOnce('repeat', 'Écoute la phrase. Après le bip, répète-la. Quand tu as fini, touche le bouton vert.', r, () => {
       const play = () => playModel(item.text, r, 'model', (ms) => {
@@ -208,8 +228,8 @@ export function ShadowSession({ book, items, returnHref, returnLabel }: Props) {
           cancel.current(); cancel.current = () => {}
           youEnd.current = null
           window.clearTimeout(timer.current)
-          beep(523, 110); setPhase('idle'); setStep('with')
-          if (talkRef.current) sayFr('Bien. Maintenant, avec la voix.')
+          beep(523, 110)
+          doWith(item, true)   // enchaîne tout seul : parler avec la voix
         }
         // « À toi » commence dès le bip : le bouton devient tout de suite « J'ai répété »
         setPhase('you'); youEnd.current = endYou
@@ -219,34 +239,38 @@ export function ShadowSession({ book, items, returnHref, returnLabel }: Props) {
           const gap = Math.min(14000, Math.max(2500, (ms || 1800) * (beginner ? 2 : 1.4) + 1000))
           timer.current = window.setTimeout(endYou, gap)
         }
-        if (talkRef.current) cancel.current = speakFrThen('À toi !', () => { if (run.current === r) startYou() })
+        if (talkRef.current) cancel.current = speakFrThen('À toi. Redis la phrase.', () => { if (run.current === r) startYou() })
         else startYou()
       })
       if (intro) play(); else cue('Écoute.', r, play)
     })
   }
   // Étape 2 : parle avec la voix
-  function doWith() {
-    if (!item) return
-    gesture(); stopNow()
+  function doWith(it: ShadowItem | undefined = item, chained = false) {
+    if (!it) return
+    if (!chained) gesture()
+    stopNow(); setNeedTap(false); setStep('with')
     const r = run.current
+    armGuard(r)
+    const item = it
     const intro = !introSaid.current.with
-    introOnce('with', 'Après le bip, parle en même temps que la voix, comme son écho.', r, () => intro ? go() : cue('Avec la voix !', r, go))
+    introOnce('with', 'Maintenant, parle presque en même temps que moi, comme mon écho. Prêt ?', r, () => intro ? go() : cue('Avec moi, maintenant.', r, go))
     function go() {
       beep(880, 120)
       timer.current = window.setTimeout(() => {
         if (run.current !== r) return
         playModel(item.text, r, 'with', () => {
-          setPhase('idle')
-          if (canRec) { setStep('rec'); sayFr('Bravo ! Maintenant, enregistre-toi : touche le micro, et dis la phrase. Quand tu as fini, touche le bouton rouge.') }
-          else { setStep('next'); sayFr(idx < items.length - 1 ? 'Bravo ! Touche le bouton bleu pour la phrase suivante.' : 'Bravo ! Touche le bouton bleu pour terminer.') }
+          setPhase('idle'); setStep('next')
+          window.clearTimeout(guard.current)
+          const last = items.indexOf(item) >= items.length - 1
+          sayFr(!last ? (canRecRef.current ? 'Bravo ! Le bouton bleu : la phrase suivante. Les flèches : encore. Le micro : enregistre-toi.' : 'Bravo ! Le bouton bleu : la phrase suivante. Les flèches : encore.') : 'Bravo ! Le bouton bleu : terminer. Les flèches : encore.')
         })
-      }, 450)
+      }, 700)
     }
   }
   function goNextItem() {
     stopNow(); setShowFr(false); setMyUrl(null)
-    if (idx < items.length - 1) { setIdx(idx + 1); setStep('repeat'); sayFr('Phrase suivante.') }
+    if (idx < items.length - 1) { setIdx(idx + 1); doRepeat(items[idx + 1]) }
     else finishSession()
   }
   function finishSession() {
@@ -254,19 +278,23 @@ export function ShadowSession({ book, items, returnHref, returnLabel }: Props) {
     sayFr(returnLabel === 'livre' ? 'Bravo, la séance est finie ! Le bouton violet : le bonus de mémoire. Le jaune : recommencer. Le bleu : revenir au livre.' : 'Bravo, la séance est finie ! Le bouton violet : le bonus de mémoire. Le jaune : recommencer. Le bleu : choisir un autre livre.')
   }
   function mainAction() {
+    if (needTap) {
+      // Vrai déblocage dans le toucher (iPhone) : une phrase vide + le son des bips
+      try { window.speechSynthesis.speak(new SpeechSynthesisUtterance(' ')) } catch {}
+      try { getAudioCtx()?.resume() } catch {}
+      if (step === 'with') doWith(); else doRepeat(); return
+    }
     if (phase === 'you' && youEnd.current && !recall) { youEnd.current(); return }
     if (phase === 'rec') { recRef.current?.stop(); return }     // « J'ai fini » : on garde l'enregistrement
     if (phase !== 'idle') { stopNow(); return }
     if (step === 'repeat') doRepeat()
     else if (step === 'with') doWith()
-    else if (step === 'rec') doRec()
     else goNextItem()
   }
   // « Encore » = refaire la même étape : la dernière faite (ou celle en cours)
   function again() {
-    if (step === 'next' && myUrl) compare(myUrl)
-    else if (step === 'next' || step === 'rec') { setStep('with'); doWith() }
-    else { setStep('repeat'); doRepeat() }
+    if (step === 'repeat') doRepeat()
+    else doWith()
   }
 
   // Étape 3 : s'enregistrer, puis comparer (ma voix → la voix modèle). Rien ne quitte le téléphone.
@@ -337,12 +365,7 @@ export function ShadowSession({ book, items, returnHref, returnLabel }: Props) {
     }
     cue('Toi, puis Dodo.', r, playMine)
   }
-  function skip() {
-    stopNow()
-    if (step === 'repeat') { setStep('with'); sayFr('On passe à : avec la voix.') }
-    else if (step === 'with' && canRec) { setStep('rec'); sayFr("On passe à : t'enregistrer.") }
-    else goNextItem()
-  }
+
 
   // Bonus : redire de mémoire (indice en français → à toi → réponse)
   function recallPlay(i: number) {
@@ -398,7 +421,8 @@ export function ShadowSession({ book, items, returnHref, returnLabel }: Props) {
     { target: 'sh-skip', title: 'Suivante', say: 'Ici : la phrase suivante.' },
     { target: 'sh-exit', title: 'Quitter', say: 'La croix : revenir.' },
   ] : [
-    { target: 'sh-main', title: 'Gros bouton', say: "Le gros bouton : il fait l'étape suivante. Écouter puis répéter, puis parler avec la voix, puis t'enregistrer et comparer, puis la phrase suivante. Quand il clignote en vert, touche-le quand tu as fini de répéter." },
+    { target: 'sh-main', title: 'Gros bouton', say: "Tout s'enchaîne tout seul : écoute, à toi, puis avec la voix. Quand le gros bouton clignote en vert, touche-le quand tu as fini de répéter. À la fin, il passe à la phrase suivante." },
+    { target: 'sh-rec', title: 'Micro', say: "Le micro : si tu veux, enregistre-toi, puis compare ta voix avec Dodo." },
     { target: 'sh-again', title: 'Encore', say: 'Les flèches qui tournent : réécouter la phrase, et refaire.' },
     { target: 'sh-skip', title: 'Passer', say: step === 'repeat' ? "Ici : passer directement à l'étape avec la voix." : step === 'with' && canRec ? "Ici : passer à l'étape où tu t'enregistres." : 'Ici : passer à la phrase suivante.' },
     { target: 'sh-options', title: 'Options', say: "La roue : la vitesse, l'accent, cacher le texte, et les consignes parlées." },
@@ -408,7 +432,8 @@ export function ShadowSession({ book, items, returnHref, returnLabel }: Props) {
   function tourGo(i: number | null) {
     const tok = ++tourTok.current
     const steps = TOUR.filter(t => document.querySelector(`[data-tour="${t.target}"]`))
-    if (i === null || i >= steps.length) { setTour(null); stopNow(); return }
+    if (i === null || i >= steps.length) { tourOn.current = false; setTour(null); stopNow(); return }
+    tourOn.current = true
     gesture(); stopNow(); setOptions(false)
     setTour({ steps, i })
     cancel.current = speakFrThen(steps[i].say, () => {
@@ -418,12 +443,12 @@ export function ShadowSession({ book, items, returnHref, returnLabel }: Props) {
 
   // ───────── Affichage ─────────
   const busy = phase !== 'idle'
-  const mainLabel = phase === 'you' && !recall ? { icon: '✅', text: "J'ai répété" }
+  const mainLabel = needTap ? { icon: '▶️', text: 'Lancer le son' }
+    : phase === 'you' && !recall ? { icon: '✅', text: "J'ai répété" }
     : phase === 'rec' ? { icon: '⏹️', text: "J'ai fini" }
     : busy ? { icon: '⏹️', text: 'Arrêter' }
-    : step === 'repeat' ? { icon: '🔊', text: 'Écoute, puis répète' }
-    : step === 'with' ? { icon: '👥', text: 'Parle avec la voix' }
-    : step === 'rec' ? { icon: '🎙️', text: 'Enregistre-toi' }
+    : step === 'repeat' ? { icon: '▶️', text: started.current ? 'Reprendre' : 'Démarrer' }
+    : step === 'with' ? { icon: '▶️', text: 'Reprendre' }
     : idx < items.length - 1 ? { icon: '➡️', text: 'Phrase suivante' } : { icon: '🏁', text: 'Terminer' }
 
   const banner = phase === 'model' && myUrl && step === 'next' ? { t: '🦤 Dodo', c: 'bg-blue-100 text-blue-900' }
@@ -434,6 +459,8 @@ export function ShadowSession({ book, items, returnHref, returnLabel }: Props) {
     : phase === 'rec' ? { t: '🎙️ Je t\'écoute… dis la phrase', c: 'bg-red-500 text-white animate-pulse' }
     : phase === 'mine' ? { t: '🙂 Toi', c: 'bg-purple-100 text-purple-900' }
     : phase === 'intro' ? { t: '👂 Consigne…', c: 'bg-gray-100 text-gray-700' }
+    : needTap ? { t: '🔇 ▶️', c: 'bg-red-100 text-red-800' }
+    : step === 'next' && !finished ? { t: '✅ Bravo !', c: 'bg-emerald-100 text-emerald-800' }
     : null
 
   const textBox = (text: string, masked: boolean) => (
@@ -509,13 +536,6 @@ export function ShadowSession({ book, items, returnHref, returnLabel }: Props) {
                 </div>
               )}
 
-              {/* Étapes de l'extrait */}
-              <div className="flex flex-wrap justify-center gap-1.5 text-xs font-bold">
-                <span className={`px-3 py-1.5 rounded-full ${step === 'repeat' ? 'bg-primary-700 text-white' : 'bg-emerald-100 text-emerald-800'}`}>{step === 'repeat' ? '1' : '✓'} 🔊➡️🗣️ Écoute et répète</span>
-                <span className={`px-3 py-1.5 rounded-full ${step === 'with' ? 'bg-primary-700 text-white' : step === 'next' || step === 'rec' ? 'bg-emerald-100 text-emerald-800' : 'bg-gray-100 text-gray-500'}`}>{step === 'next' || step === 'rec' ? '✓' : '2'} 👥 Avec la voix</span>
-                {canRec && <span className={`px-3 py-1.5 rounded-full ${step === 'rec' ? 'bg-primary-700 text-white' : step === 'next' ? 'bg-emerald-100 text-emerald-800' : 'bg-gray-100 text-gray-500'}`}>{step === 'next' ? '✓' : '3'} 🎙️ Enregistre-toi</span>}
-              </div>
-
               <div className="min-h-[48px]" aria-live="polite">
                 {banner && <div className={`text-center text-lg font-extrabold rounded-2xl py-2.5 ${banner.c}`}>{banner.t}</div>}
                 {err && !banner && (
@@ -531,7 +551,7 @@ export function ShadowSession({ book, items, returnHref, returnLabel }: Props) {
               <div className="text-2xl font-extrabold text-primary-900">Bravo !</div>
               <button data-tour="sh-bonus" onClick={() => recallPlay(0)} aria-label="Bonus : redire les phrases de mémoire"
                 className="w-full min-h-[64px] rounded-2xl bg-purple-600 text-white font-extrabold text-lg shadow-lg">🧠 Redire de mémoire <span className="block text-xs font-normal opacity-80">Bonus · facultatif</span></button>
-              <button data-tour="sh-restart" onClick={() => { stopNow(); setFinished(false); setIdx(0); setStep('repeat'); setMyUrl(null) }} aria-label="Recommencer la séance"
+              <button data-tour="sh-restart" onClick={() => { stopNow(); setFinished(false); setIdx(0); setMyUrl(null); doRepeat(items[0]) }} aria-label="Recommencer la séance"
                 className="w-full min-h-[52px] rounded-2xl bg-amber-100 text-amber-900 font-bold">🔁 Recommencer</button>
               <button data-tour="sh-back" onClick={exit} aria-label={returnLabel === 'livre' ? 'Revenir au livre' : 'Revenir au choix des livres'}
                 className="w-full min-h-[52px] rounded-2xl bg-primary-700 text-white font-bold">{returnLabel === 'livre' ? '📖 Revenir au livre' : '📚 Choisir un autre livre'}</button>
@@ -559,7 +579,7 @@ export function ShadowSession({ book, items, returnHref, returnLabel }: Props) {
           <div className="max-w-md mx-auto space-y-2">
             {!finished ? (
               <button data-tour="sh-main" onClick={mainAction} aria-label={mainLabel.text}
-                className={`w-full min-h-[72px] rounded-3xl text-white text-xl font-extrabold shadow-lg active:scale-[0.98] ${phase === 'you' ? 'bg-emerald-600 animate-pulse' : phase === 'rec' ? 'bg-red-600 animate-pulse' : busy ? 'bg-gray-500' : step === 'next' ? 'bg-primary-700' : 'bg-emerald-600'}`}>
+                className={`w-full min-h-[72px] rounded-3xl text-white text-xl font-extrabold shadow-lg active:scale-[0.98] ${needTap ? 'bg-primary-700 animate-pulse' : phase === 'you' ? 'bg-emerald-600 animate-pulse' : phase === 'rec' ? 'bg-red-600 animate-pulse' : busy ? 'bg-gray-500' : step === 'next' ? 'bg-primary-700' : 'bg-emerald-600'}`}>
                 <span className="text-3xl mr-2">{mainLabel.icon}</span>{mainLabel.text}
               </button>
             ) : (
@@ -589,8 +609,11 @@ export function ShadowSession({ book, items, returnHref, returnLabel }: Props) {
                 } else again()
               }} aria-label={finished && recall?.revealed ? 'Réécouter la phrase en anglais' : 'Réécouter la phrase'}
                 className="flex-1 min-h-[52px] rounded-2xl bg-amber-100 text-amber-900 font-bold"><span className="text-xl">🔁</span> Encore</button>
-              {(finished || step !== 'next') && <button data-tour="sh-skip" onClick={() => (finished && recall ? (recall.i < items.length - 1 ? recallPlay(recall.i + 1) : (stopNow(), setRecall(null), sayFr('Bonus terminé. Bravo !'))) : skip())} aria-label={finished ? 'Phrase suivante' : step === 'repeat' ? 'Passer à : avec la voix' : step === 'with' && canRec ? "Passer à : t'enregistrer" : 'Passer à la phrase suivante'}
-                className="flex-1 min-h-[52px] rounded-2xl bg-gray-100 text-gray-700 font-bold"><span className="text-xl">⏭️</span> {finished ? 'Suivante' : step === 'repeat' ? 'Étape 2' : step === 'with' && canRec ? 'Étape 3' : 'Phrase suivante'}</button>}
+              {finished && recall && <button data-tour="sh-skip" onClick={() => (recall.i < items.length - 1 ? recallPlay(recall.i + 1) : (stopNow(), setRecall(null), sayFr('Bonus terminé. Bravo !')))} aria-label="Phrase suivante"
+                className="flex-1 min-h-[52px] rounded-2xl bg-gray-100 text-gray-700 font-bold"><span className="text-xl">⏭️</span> Suivante</button>}
+              {!finished && step === 'next' && canRec && <button data-tour="sh-rec" onClick={() => (phase === 'rec' ? recRef.current?.stop() : doRec())}
+                aria-label="M'enregistrer, puis comparer ma voix avec Dodo"
+                className="flex-1 min-h-[52px] rounded-2xl bg-red-50 text-red-800 font-bold border border-red-200"><span className="text-xl">🎙️</span> M&apos;enregistrer</button>}
             </div>
           </div>
         </div>
