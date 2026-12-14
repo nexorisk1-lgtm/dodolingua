@@ -299,7 +299,7 @@ function StepIntro({ step, onContinue, rate }: { step: StepV6; onContinue: () =>
     audio_intro?: string;
     title_fr?: string;
     rules?: { icon: string; text_fr: string; examples_en?: string[]; examples_fr?: string[] }[];
-    formula?: { tokens: ColorToken[]; separator?: string };
+    formula?: { tokens: ColorToken[]; separator?: string; label_fr?: string };
     example?: { tokens: ColorToken[]; fr?: string; en?: string; label_fr?: string; rule_fr?: string };
     examples?: { tokens: ColorToken[]; fr?: string; en?: string; label_fr?: string; rule_fr?: string }[];
   }
@@ -383,7 +383,7 @@ function StepIntro({ step, onContinue, rate }: { step: StepV6; onContinue: () =>
       {c.formula && c.formula.tokens && c.formula.tokens.length > 0 && (
         <div data-guided-active={formulaActive ? 'true' : undefined}
           className={`bg-blue-50 rounded-xl p-4 border-2 transition-all ${formulaActive ? 'border-amber-400 ring-4 ring-amber-200' : 'border-blue-200'}`}>
-          <div className="text-xs uppercase font-bold text-blue-700 tracking-wide mb-3 text-center">{isList ? '📋 La liste' : '📐 La formule'}</div>
+          <div className="text-xs uppercase font-bold text-blue-700 tracking-wide mb-3 text-center">{c.formula.label_fr ? `💡 ${c.formula.label_fr}` : isList ? '📋 La liste' : '📐 La formule'}</div>
           <div className="flex flex-wrap items-center justify-center gap-2">
             {c.formula.tokens.map((t, i) => (
               <span key={i} className="flex items-center gap-2">
