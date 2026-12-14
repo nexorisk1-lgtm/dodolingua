@@ -10,6 +10,8 @@ import { GrammarExercise, type GrammarExerciseData } from '@/components/grammar/
 import { GrammarStep, type Step } from '@/components/grammar/GrammarStep'
 import { GrammarStepV6, type StepV6 } from '@/components/grammar/GrammarStepV6'
 import { stopSpeaking, speakSequence, unlockSpeech, blockAutoNext } from '@/components/games/utils'
+import { unlockBeep } from '@/lib/book-voice'
+import { Mascot } from '@/components/Mascot'
 
 interface Topic {
   id: string
@@ -19,6 +21,7 @@ interface Topic {
   emoji: string | null
   examples_json: { en: string; fr: string }[]
   lesson_format_version?: 'v5' | 'v6'  // V6 — flag de format
+  position?: number
 }
 
 /**
@@ -50,11 +53,12 @@ export default function GrammarTopicPage() {
   // v10.45 — Un toucher « ▶️ Commencer » débloque le son (iPhone) avant la 1re étape
   const [started, setStarted] = useState(false)
   const [helping, setHelping] = useState(false)   // pendant l'aide, l'étape est mise de côté
+  const [nextId, setNextId] = useState<string | null>(null)   // v10.48 — leçon suivante (même niveau)
   useEffect(() => {
     if (phase !== 'done') return
-    const t = setTimeout(() => void speakSequence([{ text: 'Bravo ! Leçon terminée. Le bouton bleu : refaire. La maison : autres leçons.', lang: 'fr-FR' }], 1), 400)
+    const t = setTimeout(() => void speakSequence([{ text: nextId ? 'Bravo ! Leçon terminée ! Le bouton bleu : passer à la leçon suivante. Les flèches : refaire la leçon.' : 'Bravo ! Leçon terminée ! Le bouton bleu : choisir une autre leçon. Les flèches : refaire la leçon.', lang: 'fr-FR' }], 1), 400)
     return () => clearTimeout(t)
-  }, [phase])
+  }, [phase, nextId])
   // v9.82 — Bouton "Stop" : Chrome a un bug qui reprend la lecture après pause()
   // donc on fait un vrai stop avec stopSpeaking() (cancel + invalide la sequence)
   // L'utilisateur peut ensuite cliquer "Réécouter" pour relancer depuis le début.
@@ -70,7 +74,7 @@ export default function GrammarTopicPage() {
 
       const [topicRes, stepsRes, exoRes, voiceRes, profileRes] = await Promise.all([
         supabase.from('grammar_topics')
-          .select('id, level, title_fr, rule_md, emoji, examples_json, lesson_format_version')
+          .select('id, level, title_fr, rule_md, emoji, examples_json, lesson_format_version, position')
           .eq('id', topicId).maybeSingle(),
         supabase.from('grammar_steps')
           .select('id, position, type, content_json')
@@ -85,7 +89,16 @@ export default function GrammarTopicPage() {
           .select('display_name').eq('id', user.id).maybeSingle(),
       ])
 
-      if (topicRes.data) setTopic(topicRes.data as Topic)
+      if (topicRes.data) {
+        setTopic(topicRes.data as Topic)
+        const t = topicRes.data as Topic
+        if (typeof t.position === 'number') {
+          void supabase.from('grammar_topics').select('id')
+            .eq('level', t.level).gt('position', t.position).not('id', 'like', 'draft_%')
+            .order('position').limit(1)
+            .then(({ data: nx }) => { if (nx && nx[0]) setNextId(nx[0].id as string) })
+        }
+      }
       setSteps((stepsRes.data || []) as Step[])
       setExercises((exoRes.data || []) as GrammarExerciseData[])
       if (voiceRes.data) setVoiceName(voiceRes.data.voice_name)
@@ -215,7 +228,7 @@ export default function GrammarTopicPage() {
       {phase === 'steps' && steps[stepIdx] && topic.lesson_format_version === 'v6' && !started && (
         <Card className="text-center space-y-4 py-8">
           <div className="text-6xl">{topic.emoji || '📘'}</div>
-          <button onClick={() => { unlockSpeech(); setStarted(true) }} aria-label="Commencer la leçon"
+          <button onClick={() => { unlockSpeech(); unlockBeep(); setStarted(true) }} aria-label="Commencer la leçon"
             className="w-full min-h-[80px] rounded-3xl bg-primary-700 text-white text-2xl font-extrabold shadow-lg animate-pulse">
             ▶️ Commencer
           </button>
@@ -328,11 +341,11 @@ export default function GrammarTopicPage() {
 
       {phase === 'done' && (
         <Card className="text-center space-y-3">
-          <div className="text-5xl">🎉</div>
-          <h2 className="text-xl font-bold text-primary-900">Leçon terminée !</h2>
-          <div className="text-3xl font-extrabold text-primary-700">
-            {score.correct} / {score.total}
-          </div>
+          <div className="flex justify-center"><Mascot pose="stars" size={130} animation="celebrate" /></div>
+          <h2 className="text-xl font-bold text-primary-900">🎉 Leçon terminée !</h2>
+          {score.total > 0 && (
+            <div className="text-3xl font-extrabold text-primary-700">⭐ {score.correct} / {score.total}</div>
+          )}
           {bestStreak >= 3 && (
             <div className="text-sm text-ok font-bold">Meilleure série : 🔥 {bestStreak}</div>
           )}
@@ -344,12 +357,13 @@ export default function GrammarTopicPage() {
               : 'Tu peux revoir la leçon et réessayer.'}
           </p>
           <div className="flex gap-2 pt-2">
-            <button onClick={() => router.push('/grammaire')} aria-label="Autres leçons"
-              className="flex-1 min-h-[64px] rounded-2xl bg-gray-100 font-bold"><span className="block text-2xl">🏠</span>Autres leçons</button>
             <button onClick={() => {
+              stopSpeaking()
               setStepIdx(0); setExoIdx(0); setScore({correct:0,total:0}); setStreak(0); setBestStreak(0)
               setPhase(steps.length > 0 ? 'steps' : 'lesson')
-            }} aria-label="Refaire la leçon" className="flex-1 min-h-[64px] rounded-2xl bg-primary-700 text-white font-bold"><span className="block text-2xl">🔁</span>Refaire</button>
+            }} aria-label="Refaire la leçon" className="flex-1 min-h-[72px] rounded-2xl bg-gray-100 font-bold"><span className="block text-3xl">🔁</span>Refaire la leçon</button>
+            <button onClick={() => { stopSpeaking(); router.push(nextId ? `/grammaire/${nextId}` : '/grammaire') }} aria-label={nextId ? 'Leçon suivante' : 'Autres leçons'}
+              className="flex-1 min-h-[72px] rounded-2xl bg-primary-700 text-white font-bold"><span className="block text-3xl">{nextId ? '➡️' : '🏠'}</span>{nextId ? 'Leçon suivante' : 'Autres leçons'}</button>
           </div>
         </Card>
       )}

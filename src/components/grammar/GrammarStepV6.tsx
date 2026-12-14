@@ -1,6 +1,7 @@
 'use client'
 import { useState, useMemo, useEffect, useRef } from 'react'
 import { VoiceRecorder, recorderSupported } from '@/lib/voice-recorder'
+import { getAudioCtx, unlockBeep, beep } from '@/lib/book-voice'
 import { speak, speakSequence, stopSpeaking, wasManuallyStopped, blockAutoNext, autoNextToken, TTS_VERSION, isEnglishToken, toDisplay, type SequenceSegment } from '@/components/games/utils'
 
 // v9.89 — Helper : tout clic utilisateur sur un bouton audio doit annuler l'auto-next
@@ -111,6 +112,8 @@ function detectOptionLang(text: string): 'fr-FR' | 'en-GB' {
   // → voix FR par défaut, bug visible aux yeux/oreilles des illettrés).
   // Si jamais un texte contient des accents FR, on respecte le FR.
   if (/[éèêëàâäîïôöùûüçÿœæ]/i.test(text)) return 'fr-FR'
+  // v10.48 — Options en français sans accent (« Ils sont contents », « Elle ») : mots qui n'existent pas en anglais
+  if (/(^|[^a-z])(il|ils|elle|elles|moi|toi|nous|vous|sont|suis|est|je|tu|ne|pas)([^a-z']|$)/i.test(text)) return 'fr-FR'
   return 'en-GB'
 }
 
@@ -200,6 +203,69 @@ function useAutoIntroWithAutoNext(
   }, [])
 }
 
+/** v10.48 — Lecture guidée REPRENABLE (retour de Raïssa, 14/12).
+ *  - lit les segments un par un ; `cur` = segment en cours (pour surbrillance + défilement) ;
+ *  - toucher un élément (tap) : on l'entend, puis la lecture REPREND là où elle était ;
+ *  - à la fin : avance automatique après `waitMs` (un toucher pendant l'attente la relance après). */
+function useGuidedReader(segments: SequenceSegment[], rate: number, onContinue: () => void, opts: { autoNext?: boolean; waitMs?: number } = {}) {
+  const pos = useRef(0)
+  const run = useRef(0)
+  const alive = useRef(true)
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const cb = useRef(onContinue); cb.current = onContinue
+  const [cur, setCur] = useState<number | null>(null)
+  const [reached, setReached] = useState(-1)
+  const [finished, setFinished] = useState(false)
+  const [tapping, setTapping] = useState(false)
+  const autoNext = opts.autoNext !== false
+  const waitMs = opts.waitMs ?? 3500
+
+  async function resume() {
+    const my = ++run.current
+    if (timer.current) clearTimeout(timer.current)
+    const from = pos.current
+    if (from < segments.length) {
+      await speakSequence(segments.slice(from), rate, (i) => {
+        if (my !== run.current) return
+        pos.current = from + i; setCur(from + i); setReached(r => Math.max(r, from + i))
+      })
+      if (my !== run.current || !alive.current) return
+      if (wasManuallyStopped()) { setCur(null); return }   // arrêt venu d'ailleurs : pas d'avance
+      pos.current = segments.length
+    }
+    setCur(null); setFinished(true); setReached(segments.length)
+    if (autoNext) timer.current = setTimeout(() => { if (my === run.current && alive.current && !wasManuallyStopped()) cb.current() }, waitMs)
+  }
+  async function tap(segs: SequenceSegment[]) {
+    const my = ++run.current
+    if (timer.current) clearTimeout(timer.current)
+    setTapping(true); setCur(null)
+    await speakSequence(segs, rate)
+    if (my !== run.current || !alive.current) return
+    setTapping(false)
+    await new Promise(r => setTimeout(r, 600))
+    if (my !== run.current || !alive.current) return
+    void resume()
+  }
+  function replay() { pos.current = 0; setFinished(false); setReached(-1); void resume() }
+  useEffect(() => {
+    alive.current = true
+    const t = setTimeout(() => { if (run.current === 0) void resume() }, 300)
+    return () => { alive.current = false; run.current++; clearTimeout(t); if (timer.current) clearTimeout(timer.current); stopSpeaking() }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+  // Défilement doux vers l'élément lu (seulement s'il sort de l'écran)
+  useEffect(() => {
+    if (cur === null) return
+    const r = requestAnimationFrame(() => {
+      try { document.querySelector('[data-guided-active="true"]')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }) } catch {}
+    })
+    return () => cancelAnimationFrame(r)
+  }, [cur])
+  const meta = cur !== null ? segments[cur]?.meta : undefined
+  return { cur, meta, reached, finished, tapping, tap, replay }
+}
+
 // ============================================================================
 // HEADER GÉNÉRIQUE (icône + label + bouton replay)
 // ============================================================================
@@ -230,186 +296,93 @@ function StepIntro({ step, onContinue, rate }: { step: StepV6; onContinue: () =>
     audio_intro?: string;
     title_fr?: string;
     rules?: { icon: string; text_fr: string; examples_en?: string[]; examples_fr?: string[] }[];
-    // v9.88 — Carte mentale visuelle pour les étapes de structure grammaticale.
-    // formula = la formule abstraite (Sujet + used to + verbe + info), tokens colorés.
-    // example = un exemple concret coloré + sa traduction FR + audio EN au clic.
-    // v9.106 — label_fr ajouté aussi sur `example` pour unifier le type avec `examples[]`
-    // (rétrocompatible : optionnel).
     formula?: { tokens: ColorToken[]; separator?: string };
     example?: { tokens: ColorToken[]; fr?: string; en?: string; label_fr?: string; rule_fr?: string };
-    // v9.105 — Support N exemples distincts (Raïssa : "si N exemples, N pavés séparés").
-    // Si `examples` est présent et non vide, on rend chaque entrée dans son propre pavé.
-    // Sinon fallback sur `example` singulier (rétrocompatible).
-    // v9.108 — `rule_fr` : rappel pédagogique affiché + lu après l'exemple.
     examples?: { tokens: ColorToken[]; fr?: string; en?: string; label_fr?: string; rule_fr?: string }[];
   }
   const rules = c.rules || []
-  // v9.105 — Liste effective des exemples : examples array > example singulier
-  const examplesList = (c.examples && c.examples.length > 0)
-    ? c.examples
-    : (c.example ? [c.example] : [])
-  // v9.91 — État pour la surbrillance du chip d'exemple en cours de lecture
-  const [highlightedExampleIdx, setHighlightedExampleIdx] = useState<number | null>(null)
-  // v9.92 — Surbrillance étendue : aussi sur les chips de la FORMULE pendant la lecture
-  const [highlightedFormulaIdx, setHighlightedFormulaIdx] = useState<number | null>(null)
-  // v9.105 — Surbrillance N exemples : on track quel exemple est actif (0, 1, 2…)
-  const [highlightedExIdx, setHighlightedExIdx] = useState<number | null>(null)
+  const examplesList = (c.examples && c.examples.length > 0) ? c.examples : (c.example ? [c.example] : [])
 
-  // v8.11 — Affichage progressif des rules : chaque ligne apparaît quand sa partie
-  // audio commence à être lue. Estimation : ~80ms par caractère + pause après segment.
-  const [visibleCount, setVisibleCount] = useState(0)
-
+  // v10.48 — Chaque segment porte l'élément qu'il lit (meta) : la surbrillance, l'apparition
+  // des règles et le défilement suivent la VOIX (avant : minuteries estimées, en avance sur la voix).
   const segments: SequenceSegment[] = useMemo(() => {
     const segs: SequenceSegment[] = []
     if (c.audio_intro) segs.push({ text: c.audio_intro, lang: 'fr-FR', pauseAfter: 1200 })
-
-    // v9.89 — Décomposition audio de la formule pour les illettrés.
-    // v9.92 — Chaque token de la formule a maintenant meta.formulaTokenIdx pour la surbrillance.
     if (c.formula?.tokens && c.formula.tokens.length > 0) {
-      segs.push({ text: 'On met :', lang: 'fr-FR', pauseAfter: 400 })
+      segs.push({ text: 'On met :', lang: 'fr-FR', pauseAfter: 400, meta: { formula: true } })
       c.formula.tokens.forEach((t, i) => {
-        // v9.90 — "puis" sonne mieux que "plus" en TTS (plus = "ploose" en lecture littérale)
-        if (i > 0) segs.push({ text: 'puis', lang: 'fr-FR', pauseAfter: 150 })
-        const isEN = isEnglishToken(t.text)
-        segs.push({ text: t.text, lang: isEN ? 'en-GB' : 'fr-FR', pauseAfter: 350, meta: { formulaTokenIdx: i } })
+        if (i > 0) segs.push({ text: 'puis', lang: 'fr-FR', pauseAfter: 150, meta: { formula: true } })
+        segs.push({ text: t.text, lang: isEnglishToken(t.text) ? 'en-GB' : 'fr-FR', pauseAfter: 450, meta: { formula: true, formulaTokenIdx: i } })
       })
     }
-
-    // v9.89 — Décomposition audio de l'exemple : pour chaque token EN, dire son rôle FR.
-    // v9.91 — Chaque segment de token est marqué meta.exampleTokenIdx pour la surbrillance.
-    // v9.96 — Après la décortication, l'anglais dit la phrase complète puis le français
-    //         traduit avec "ça veut dire".
-    // v9.105 — Itérer sur examplesList (N exemples distincts). Pour chaque exemple,
-    //         décomposer en chips EN + rôle FR puis phrase complète + "Ça veut dire".
-    //         Label "Premier exemple", "Deuxième exemple", "Troisième exemple" si N>1.
     if (examplesList.length > 0 && c.formula?.tokens) {
       const labels = ['Premier exemple', 'Deuxième exemple', 'Troisième exemple', 'Quatrième exemple', 'Cinquième exemple']
       examplesList.forEach((ex, exIdx) => {
         if (!ex.tokens || ex.tokens.length === 0) return
         const label = ex.label_fr || (examplesList.length > 1 ? `${labels[exIdx] || `Exemple ${exIdx + 1}`} :` : 'Par exemple :')
-        segs.push({ text: label, lang: 'fr-FR', pauseAfter: 600 })
+        segs.push({ text: label, lang: 'fr-FR', pauseAfter: 600, meta: { exampleIdx: exIdx } })
         ex.tokens.forEach((t, i) => {
-          segs.push({ text: t.text, lang: 'en-GB', pauseAfter: 250, meta: { exampleIdx: exIdx, exampleTokenIdx: i } })
+          segs.push({ text: t.text, lang: 'en-GB', pauseAfter: 300, meta: { exampleIdx: exIdx, exampleTokenIdx: i } })
           const role = c.formula!.tokens[i]
-          if (role && !isEnglishToken(role.text)) {
-            segs.push({ text: role.text, lang: 'fr-FR', pauseAfter: 400, meta: { exampleIdx: exIdx, exampleTokenIdx: i } })
-          }
+          if (role && !isEnglishToken(role.text)) segs.push({ text: role.text, lang: 'fr-FR', pauseAfter: 500, meta: { exampleIdx: exIdx, exampleTokenIdx: i } })
         })
         const fullEn = ex.en || ex.tokens.map(t => t.text).join(' ')
         if (fullEn) segs.push({ text: fullEn, lang: 'en-GB', pauseAfter: 400, meta: { exampleIdx: exIdx } })
         if (ex.fr) {
-          segs.push({ text: 'Ça veut dire :', lang: 'fr-FR', pauseAfter: 300 })
-          segs.push({ text: ex.fr, lang: 'fr-FR', pauseAfter: 800 })
+          segs.push({ text: 'Ça veut dire :', lang: 'fr-FR', pauseAfter: 300, meta: { exampleIdx: exIdx } })
+          segs.push({ text: ex.fr, lang: 'fr-FR', pauseAfter: 900, meta: { exampleIdx: exIdx } })
         }
-        // v9.108 — Rappel pédagogique après chaque exemple (parsing **xx** pour voix EN).
         if (ex.rule_fr) {
-          segs.push({ text: 'Rappel :', lang: 'fr-FR', pauseAfter: 300 })
-          segs.push({ text: ex.rule_fr, lang: 'fr-FR', pauseAfter: 800, meta: { exampleIdx: exIdx } })
+          segs.push({ text: 'Rappel :', lang: 'fr-FR', pauseAfter: 300, meta: { exampleIdx: exIdx, exRule: true } })
+          segs.push({ text: ex.rule_fr, lang: 'fr-FR', pauseAfter: 900, meta: { exampleIdx: exIdx, exRule: true } })
         }
       })
     }
-
-    rules.forEach((r) => {
-      segs.push({ text: r.text_fr, lang: 'fr-FR', pauseAfter: 500 })
-      // v9.90 — Auto-lecture des exemples EN + traductions FR de chaque rule.
-      // v9.96 — Injection de "Par exemple :" en FR entre le text_fr et les examples,
-      //         pour marquer une pause claire et éviter l'enchaînement abrupt.
+    rules.forEach((r, ri) => {
+      segs.push({ text: r.text_fr, lang: 'fr-FR', pauseAfter: 600, meta: { ruleIdx: ri } })
       if (r.examples_en && r.examples_en.length > 0) {
-        segs.push({ text: 'Par exemple :', lang: 'fr-FR', pauseAfter: 400 })
-        r.examples_en.forEach((ex, idx) => {
-          segs.push({ text: ex, lang: 'en-GB', pauseAfter: 350 })
-          if (r.examples_fr && r.examples_fr[idx]) {
-            segs.push({ text: r.examples_fr[idx], lang: 'fr-FR', pauseAfter: 800 })
-          }
+        segs.push({ text: 'Par exemple :', lang: 'fr-FR', pauseAfter: 400, meta: { ruleIdx: ri } })
+        r.examples_en.forEach((ex, k) => {
+          segs.push({ text: ex, lang: 'en-GB', pauseAfter: 400, meta: { ruleIdx: ri, ruleEx: k } })
+          if (r.examples_fr && r.examples_fr[k]) segs.push({ text: r.examples_fr[k], lang: 'fr-FR', pauseAfter: 900, meta: { ruleIdx: ri, ruleEx: k } })
         })
       }
     })
     return segs
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
-  // v9.91 — Callback pour la surbrillance : quand un segment démarre, on met l'index
-  // correspondant en évidence (formule OU exemple selon meta). v9.92 — étendue à la formule.
-  // v9.105 — Gère aussi meta.exampleIdx (quel exemple parmi N).
-  const onSegStart = (_idx: number, seg: SequenceSegment) => {
-    const formulaIdx = seg.meta?.formulaTokenIdx
-    const exampleIdx = seg.meta?.exampleTokenIdx
-    const exIdx = seg.meta?.exampleIdx
-    if (typeof formulaIdx === 'number') {
-      setHighlightedFormulaIdx(formulaIdx as number)
-      setHighlightedExampleIdx(null)
-      setHighlightedExIdx(null)
-    } else if (typeof exampleIdx === 'number') {
-      setHighlightedExampleIdx(exampleIdx as number)
-      setHighlightedFormulaIdx(null)
-      if (typeof exIdx === 'number') setHighlightedExIdx(exIdx as number)
-    } else if (typeof exIdx === 'number') {
-      // Phrase complète d'un exemple
-      setHighlightedExIdx(exIdx as number)
-      setHighlightedFormulaIdx(null)
-      setHighlightedExampleIdx(null)
-    } else {
-      setHighlightedFormulaIdx(null)
-      setHighlightedExampleIdx(null)
-      setHighlightedExIdx(null)
-    }
+  const g = useGuidedReader(segments, rate, onContinue)
+  const m = g.meta || {}
+  const hlFormula = typeof m.formulaTokenIdx === 'number' ? m.formulaTokenIdx as number : null
+  const formulaActive = !!m.formula
+  const hlEx = typeof m.exampleIdx === 'number' ? m.exampleIdx as number : null
+  const hlExTok = typeof m.exampleTokenIdx === 'number' ? m.exampleTokenIdx as number : null
+  const hlRule = typeof m.ruleIdx === 'number' ? m.ruleIdx as number : null
+  const hlRuleEx = typeof m.ruleEx === 'number' ? m.ruleEx as number : null
+  // Une règle apparaît quand la voix commence à la lire (toutes visibles à la fin)
+  let visibleRules = 0
+  if (g.finished) visibleRules = rules.length
+  else for (let i = 0; i <= Math.min(g.reached, segments.length - 1); i++) {
+    const ri = segments[i]?.meta?.ruleIdx
+    if (typeof ri === 'number') visibleRules = Math.max(visibleRules, (ri as number) + 1)
   }
-  useAutoIntroWithAutoNext(segments, rate, onContinue, onSegStart)
-
-  // v8.11 — Timers d'affichage : chaque rule apparaît quand sa partie audio démarre
-  useEffect(() => {
-    setVisibleCount(0)
-    let elapsed = 300 // délai initial avant le 1er speakSequence (voir useAutoIntro)
-    // Durée approximative du audio_intro (pause incluse)
-    const introDuration = c.audio_intro ? (c.audio_intro.length * 55) + 700 : 0
-    elapsed += introDuration
-    const timers: ReturnType<typeof setTimeout>[] = []
-    rules.forEach((r, idx) => {
-      const showAt = elapsed
-      timers.push(setTimeout(() => {
-        setVisibleCount(prev => Math.max(prev, idx + 1))
-      }, showAt))
-      // Durée estimée du segment rule = nb caractères * 70ms + pause 1000ms
-      elapsed += (r.text_fr.length * 55) + 500
-    })
-    return () => timers.forEach(t => clearTimeout(t))
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
-
-  // Bouton replay : reset l'affichage et relance audio + timers
-  const replay = () => {
-    setVisibleCount(0)
-    void speakSequence(segments, rate)
-    let elapsed = 100
-    const introDuration = c.audio_intro ? (c.audio_intro.length * 55) + 700 : 0
-    elapsed += introDuration
-    rules.forEach((r, idx) => {
-      const showAt = elapsed
-      setTimeout(() => setVisibleCount(prev => Math.max(prev, idx + 1)), showAt)
-      elapsed += (r.text_fr.length * 55) + 500
-    })
-  }
+  const tapEn = (en: string, fr?: string) => g.tap([{ text: en, lang: 'en-GB', pauseAfter: 400 }, ...(fr ? [{ text: fr, lang: 'fr-FR' as const }] : [])])
 
   return (
     <div className="space-y-5">
-      <StepHeader icon="📚" label="Pour commencer" onReplay={replay} />
+      <StepHeader icon="📚" label="Pour commencer" onReplay={g.replay} />
       {c.title_fr && (
-        <h2 className="text-2xl font-extrabold text-primary-900 text-center">
-          {/* v9.86 — Parser les **xxx** pour éviter que "**USED TO**" s'affiche avec les astérisques */}
-          <MixedText text={c.title_fr} />
-        </h2>
+        <h2 className="text-2xl font-extrabold text-primary-900 text-center"><MixedText text={c.title_fr} /></h2>
       )}
-      {/* v9.88 — Carte mentale : formule visuelle en chips colorées
-          v9.92 — Surbrillance synchronisée avec la lecture audio */}
       {c.formula && c.formula.tokens && c.formula.tokens.length > 0 && (
-        <div className="bg-blue-50 rounded-xl p-4 border-2 border-blue-200">
+        <div data-guided-active={formulaActive ? 'true' : undefined}
+          className={`bg-blue-50 rounded-xl p-4 border-2 transition-all ${formulaActive ? 'border-amber-400 ring-4 ring-amber-200' : 'border-blue-200'}`}>
           <div className="text-xs uppercase font-bold text-blue-700 tracking-wide mb-3 text-center">📐 La formule</div>
           <div className="flex flex-wrap items-center justify-center gap-2">
             {c.formula.tokens.map((t, i) => (
               <span key={i} className="flex items-center gap-2">
                 {i > 0 && <span className="text-gray-400 font-bold text-lg">{c.formula!.separator || '+'}</span>}
-                <span className={`inline-block transition-all duration-200 ${
-                  highlightedFormulaIdx === i ? 'scale-125 ring-4 ring-primary-400 ring-offset-2 rounded-lg' : ''
-                }`}>
+                <span className={`inline-block transition-all duration-200 ${hlFormula === i ? 'scale-125 ring-4 ring-amber-400 ring-offset-2 rounded-lg' : ''}`}>
                   <TokenChip token={t} />
                 </span>
               </span>
@@ -417,37 +390,25 @@ function StepIntro({ step, onContinue, rate }: { step: StepV6; onContinue: () =>
           </div>
         </div>
       )}
-      {/* v9.88 — Exemple visuel : tokens colorés cliquables pour entendre EN + traduction FR
-          v9.105 — Si `examples` array (N exemples), rend N pavés distincts.
-          Sinon fallback sur `example` singulier (rétrocompatible). */}
       {examplesList.map((ex, exIdx) => {
         if (!ex.tokens || ex.tokens.length === 0) return null
         const exEn = ex.en || ex.tokens.map(t => t.text).join(' ')
         const label = ex.label_fr || (examplesList.length > 1 ? `Exemple ${exIdx + 1}` : 'Exemple')
-        const isActive = highlightedExIdx === exIdx
+        const isActive = hlEx === exIdx
         return (
-          <div key={exIdx} className={`bg-white rounded-xl p-4 border-2 transition-all duration-200 ${
-            isActive ? 'border-primary-500 ring-2 ring-primary-300' : 'border-primary-200'
-          }`}>
+          <div key={exIdx} data-guided-active={isActive ? 'true' : undefined}
+            className={`bg-white rounded-xl p-4 border-2 transition-all duration-200 ${isActive ? 'border-amber-400 ring-4 ring-amber-200' : 'border-primary-200'}`}>
             <div className="text-xs uppercase font-bold text-primary-700 tracking-wide mb-3 text-center">✅ {label}</div>
-            <button onClick={() => userPlay(exEn, { lang: 'en-GB' })}
-              className="w-full flex flex-wrap items-center justify-center gap-2 hover:bg-primary-50 rounded-lg p-2 transition-colors">
+            <button onClick={() => tapEn(exEn, ex.fr)}
+              className="w-full flex flex-wrap items-center justify-center gap-2 hover:bg-primary-50 rounded-lg p-2 min-h-[48px] transition-colors">
               <span className="text-xl">🔊</span>
-              {ex.tokens.map((t, i) => {
-                const tokenActive = highlightedExIdx === exIdx && highlightedExampleIdx === i
-                return (
-                  <span key={i} className={`inline-block transition-all duration-200 ${
-                    tokenActive ? 'scale-125 ring-4 ring-primary-400 ring-offset-2 rounded-lg' : ''
-                  }`}>
-                    <TokenChip token={t} />
-                  </span>
-                )
-              })}
+              {ex.tokens.map((t, i) => (
+                <span key={i} className={`inline-block transition-all duration-200 ${isActive && hlExTok === i ? 'scale-125 ring-4 ring-amber-400 ring-offset-2 rounded-lg' : ''}`}>
+                  <TokenChip token={t} />
+                </span>
+              ))}
             </button>
-            {ex.fr && (
-              <div className="text-center mt-3 text-gray-700 font-semibold italic">→ {ex.fr}</div>
-            )}
-            {/* v9.108 — Rappel pédagogique sous l'exemple (rappel des règles du sujet) */}
+            {ex.fr && <div className="text-center mt-3 text-gray-700 font-semibold italic">→ {ex.fr}</div>}
             {ex.rule_fr && (
               <div className="mt-3 bg-amber-50 border-l-4 border-amber-400 p-3 rounded-r-lg text-sm">
                 <span className="font-bold text-amber-700">💡 Rappel : </span>
@@ -458,47 +419,42 @@ function StepIntro({ step, onContinue, rate }: { step: StepV6; onContinue: () =>
         )
       })}
       <div className="space-y-3">
-        {rules.slice(0, visibleCount).map((r, i) => (
-          <div key={i} className="bg-blue-50 border-l-4 border-primary-500 p-4 rounded-r-lg animate-in fade-in slide-in-from-bottom-2 duration-500">
-            <div className="flex items-start gap-3">
-              <span className="text-3xl">{r.icon}</span>
-              <div className="flex-1 space-y-2">
-                <div className="text-lg font-semibold text-primary-900 leading-snug">
-                  {toDisplay(r.text_fr).split(/(\*\*[^*]+\*\*)/).map((part, j) =>
-                    part.startsWith('**') && part.endsWith('**')
-                      ? <strong key={j} className="text-primary-700 font-extrabold">{part.slice(2, -2)}</strong>
-                      : <span key={j}>{part}</span>
+        {rules.slice(0, visibleRules).map((r, i) => {
+          const active = hlRule === i
+          return (
+            <div key={i} data-guided-active={active && hlRuleEx === null ? 'true' : undefined}
+              className={`border-l-4 p-4 rounded-r-lg animate-in fade-in slide-in-from-bottom-2 duration-500 transition-all ${active ? 'bg-yellow-50 border-amber-400 ring-2 ring-amber-300' : 'bg-blue-50 border-primary-500'}`}>
+              <div className="flex items-start gap-3">
+                <span className="text-3xl">{r.icon}</span>
+                <div className="flex-1 space-y-2">
+                  <div className="text-lg font-semibold text-primary-900 leading-snug">
+                    {toDisplay(r.text_fr).split(/(\*\*[^*]+\*\*)/).map((part, j) =>
+                      part.startsWith('**') && part.endsWith('**')
+                        ? <strong key={j} className="text-primary-700 font-extrabold">{part.slice(2, -2)}</strong>
+                        : <span key={j}>{part}</span>
+                    )}
+                  </div>
+                  {r.examples_en && r.examples_en.length > 0 && (
+                    <div className="grid grid-cols-1 gap-1.5 pt-1">
+                      {r.examples_en.map((ex, k) => {
+                        const exActive = active && hlRuleEx === k
+                        const fr = r.examples_fr && r.examples_fr.length === r.examples_en!.length ? r.examples_fr[k] : undefined
+                        return (
+                          <button key={k} onClick={() => tapEn(ex, fr)} data-guided-active={exActive ? 'true' : undefined}
+                            className={`px-3 py-2 min-h-[48px] rounded-lg border-2 flex items-center gap-2 text-left transition-all ${exActive ? 'bg-yellow-100 border-amber-400 scale-[1.02]' : 'bg-white border-red-300 hover:bg-red-50'}`}>
+                            <span className="text-red-500">🔊</span>
+                            <span className="font-extrabold text-red-700">{ex}</span>
+                            {fr && <><span className="text-gray-400">→</span><span className="font-semibold text-gray-700">{fr}</span></>}
+                          </button>
+                        )
+                      })}
+                    </div>
                   )}
                 </div>
-                {/* v6.1 — Si examples_fr est fourni, on appaire EN ↔ FR (ex: to be → être) */}
-                {r.examples_en && r.examples_en.length > 0 && r.examples_fr && r.examples_fr.length === r.examples_en.length && (
-                  <div className="grid grid-cols-1 gap-1.5 pt-1">
-                    {r.examples_en.map((ex, k) => (
-                      <button key={k} onClick={() => userPlay(ex, { lang: 'en-GB' })}
-                        className="px-3 py-2 rounded-lg bg-white border-2 border-red-300 hover:bg-red-50 flex items-center gap-2 text-left">
-                        <span className="text-red-500">🔊</span>
-                        <span className="font-extrabold text-red-700">{ex}</span>
-                        <span className="text-gray-400">→</span>
-                        <span className="font-semibold text-gray-700">{r.examples_fr![k]}</span>
-                      </button>
-                    ))}
-                  </div>
-                )}
-                {/* Sinon : juste les exemples EN en chips */}
-                {r.examples_en && r.examples_en.length > 0 && !r.examples_fr && (
-                  <div className="flex flex-wrap gap-2 pt-1">
-                    {r.examples_en.map((ex, k) => (
-                      <button key={k} onClick={() => userPlay(ex, { lang: 'en-GB' })}
-                        className="px-3 py-1.5 rounded-lg bg-white border-2 border-red-300 text-red-700 font-bold hover:bg-red-50 flex items-center gap-1.5">
-                        🔊 {ex}
-                      </button>
-                    ))}
-                  </div>
-                )}
               </div>
             </div>
-          </div>
-        ))}
+          )
+        })}
       </div>
       <button onClick={onContinue}
         className="w-full p-4 bg-primary-700 text-white rounded-xl font-bold hover:bg-primary-900 text-xl flex items-center justify-center gap-2">
@@ -627,31 +583,39 @@ function StepRepeat({ step, onContinue, rate, userName }: { step: StepV6; onCont
     if (mode === 'say') {
       segs.push({ text: c.audio_intro || 'Dis-le en anglais :', lang: 'fr-FR', pauseAfter: 400 })
       if (c.audio_fr) segs.push({ text: c.audio_fr, lang: 'fr-FR', pauseAfter: 800 })
-      segs.push({ text: canRec ? 'À toi ! Touche le micro, et dis-le en anglais.' : 'À toi ! Dis-le en anglais.', lang: 'fr-FR', pauseAfter: 0 })
+      segs.push({ text: 'À toi ! Dis-le en anglais.', lang: 'fr-FR', pauseAfter: 0 })
       return segs
     }
     if (mode === 'answer') {
       segs.push({ text: c.audio_intro || 'Réponds à Dodo.', lang: 'fr-FR', pauseAfter: 500 })
       if (raw.question_en) segs.push({ text: raw.question_en, lang: 'en-GB', pauseAfter: 400 })
       if (raw.question_fr) segs.push({ text: raw.question_fr, lang: 'fr-FR', pauseAfter: 800 })
-      segs.push({ text: canRec ? 'À toi ! Touche le micro, et réponds.' : 'À toi ! Réponds.', lang: 'fr-FR', pauseAfter: 0 })
+      segs.push({ text: 'À toi ! Réponds.', lang: 'fr-FR', pauseAfter: 0 })
       return segs
     }
     const intro = c.audio_intro && !/^flashcard\.?$/i.test(c.audio_intro.trim()) ? c.audio_intro : 'Écoute, puis répète.'
     segs.push({ text: intro, lang: 'fr-FR', pauseAfter: 800 })
     if (c.audio_full) segs.push({ text: c.audio_full, lang: 'en-GB', pauseAfter: 600 })
     if (c.audio_fr) segs.push({ text: c.audio_fr, lang: 'fr-FR', pauseAfter: 800 })
-    segs.push({ text: canRec ? 'À toi ! Touche le micro, et dis la phrase.' : 'À toi ! Dis la phrase.', lang: 'fr-FR', pauseAfter: 0 })
+    segs.push({ text: 'À toi ! Répète.', lang: 'fr-FR', pauseAfter: 0 })
     return segs
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   useEffect(() => {
     alive.current = true
+    const tok = autoNextToken()
     const t = setTimeout(async () => {
       await speakSequence(segments, rate)
       if (!alive.current) return
       setPh('ready')
+      // v10.48 — Le micro s'ouvre TOUT SEUL après « À toi ! » et se ferme quand l'élève se tait
+      // (sauf si l'élève a touché quelque chose pendant la consigne, ou si le son n'est pas prêt)
+      if (canRec) {
+        if (tok !== autoNextToken() || wasManuallyStopped()) return
+        if (getAudioCtx()?.state !== 'running') { void speakSequence([{ text: 'Touche le micro, puis parle.', lang: 'fr-FR' }], rate); return }
+        void record(true); return
+      }
       // Sans micro possible : on laisse le temps de parler ; en « dis-le » / « réponds », on donne ensuite le modèle
       if (!canRec) setTimeout(async () => {
         if (!alive.current) return
@@ -671,24 +635,22 @@ function StepRepeat({ step, onContinue, rate, userName }: { step: StepV6; onCont
 
   const replayModel = () => { if (c.audio_full) { stopSpeaking(); speak(c.audio_full) } }
 
-  async function record() {
-    if (ph === 'rec') { recRef.current?.stop(); return }
+  async function record(auto = false) {
+    if (ph === 'rec' && !auto) { recRef.current?.stop(); return }
     stopSpeaking()
-    // iPhone : débloquer le lecteur pendant le toucher pour pouvoir rejouer ensuite
-    try {
-      if (!playerRef.current) playerRef.current = new Audio()
-      playerRef.current.src = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA='
-      playerRef.current.play().catch(() => {})
-    } catch {}
-    try { (navigator as any).audioSession.type = 'play-and-record' } catch {}
-    const rec = new VoiceRecorder({ silenceMs: 1300, noSpeechMs: 6000, maxMs: 12000, onLevel: setLevel })
+    if (!auto) unlockBeep()
+    const rec = new VoiceRecorder({ silenceMs: 1300, noSpeechMs: 6000, maxMs: 12000, onLevel: setLevel, ctx: getAudioCtx() })
     recRef.current = rec
     setPh('rec')
+    beep(880, 150)   // signal sonore : « parle maintenant » (haut-parleur, avant le passage en mode micro)
+    await new Promise(r => setTimeout(r, 300))   // le bip ne doit pas être pris pour de la parole
+    if (!alive.current) return
+    try { (navigator as any).audioSession.type = 'play-and-record' } catch {}
     try { await rec.start() } catch {
       try { (navigator as any).audioSession.type = 'playback' } catch {}
       if (!alive.current) return
       setPh('ready')
-      await speakSequence([{ text: "Le micro n'est pas autorisé. Ce n'est pas grave : dis la phrase à voix haute, puis touche la flèche.", lang: 'fr-FR' }], rate)
+      await speakSequence([{ text: auto ? 'Touche le micro, puis parle.' : "Le micro n'est pas autorisé. Ce n'est pas grave : dis la phrase à voix haute, puis touche la flèche.", lang: 'fr-FR' }], rate)
       return
     }
     const res = await rec.done
@@ -700,32 +662,20 @@ function StepRepeat({ step, onContinue, rate, userName }: { step: StepV6; onCont
       void speakSequence([{ text: "Je n'ai rien entendu. Touche le micro, et parle un peu plus fort.", lang: 'fr-FR' }], rate)
       return
     }
-    if (urlRef.current) URL.revokeObjectURL(urlRef.current)
-    const url = URL.createObjectURL(res.blob); urlRef.current = url
-    // Toi, puis le modèle
-    setPh('mine')
-    await new Promise<void>(done => {
-      const pl = playerRef.current || (playerRef.current = new Audio())
-      pl.onended = () => done(); pl.onerror = () => done()
-      setTimeout(done, 15000)   // filet : iPhone qui n'annonce pas la fin
-      pl.src = url
-      pl.play().catch(() => done())
-    })
-    if (!alive.current) return
+    // v10.48 — Plus de « Toi » / « Et Dodo » (jugé bizarre) : « Bravo ! », et en « dis-le » /
+    // « réponds », la bonne phrase est montrée et dite pour vérifier.
     setPh('model'); setShown(true)
     await speakSequence([
-      { text: 'Et Dodo :', lang: 'fr-FR', pauseAfter: 300 },
-      ...(c.audio_full ? [{ text: c.audio_full, lang: 'en-GB' as const, pauseAfter: 500 }] : []),
-      { text: 'Bravo !', lang: 'fr-FR', pauseAfter: 0 },
+      { text: 'Bravo !', lang: 'fr-FR', pauseAfter: 300 },
+      ...(mode !== 'repeat' && c.audio_full ? [{ text: 'La réponse :', lang: 'fr-FR' as const, pauseAfter: 200 }, { text: c.audio_full, lang: 'en-GB' as const, pauseAfter: 0 }] : []),
     ], rate)
     if (!alive.current) return
     setPh('done')
-    setTimeout(() => { if (alive.current) onContinue() }, 1500)
+    setTimeout(() => { if (alive.current) onContinue() }, 1200)
   }
 
-  const big = ph === 'rec' ? { i: '⏹️', t: "J'ai fini", c: 'bg-red-500 text-white animate-pulse scale-105' }
-    : ph === 'mine' ? { i: '🙂', t: 'Toi', c: 'bg-purple-200 text-purple-900' }
-    : ph === 'model' ? { i: '🦤', t: 'Dodo', c: 'bg-blue-200 text-blue-900' }
+  const big = ph === 'rec' ? { i: '👂', t: "Je t'écoute…", c: 'bg-red-500 text-white animate-pulse scale-105' }
+    : ph === 'model' ? { i: '🎉', t: 'Bravo !', c: 'bg-green-400 text-white' }
     : ph === 'done' ? { i: '✅', t: 'Bravo !', c: 'bg-green-500 text-white' }
     : { i: '🎤', t: ph === 'intro' ? 'Écoute…' : 'Touche et parle', c: ph === 'ready' ? 'bg-amber-400 text-amber-950 animate-pulse' : 'bg-amber-200 text-amber-900' }
 
@@ -738,7 +688,7 @@ function StepRepeat({ step, onContinue, rate, userName }: { step: StepV6; onCont
         <div className="w-full bg-amber-50 rounded-2xl p-5 border-2 border-amber-200 text-center">
           <div className="text-xs font-bold uppercase text-amber-700 mb-1">{mode === 'say' ? '🇫🇷 ➡️ 🇬🇧 Dis-le en anglais' : '🦤 Réponds à Dodo'}</div>
           {mode === 'answer' && raw.question_en && (
-            <button onClick={() => { stopSpeaking(); blockAutoNext(); speak(raw.question_en!) }} aria-label="Réécouter la question" className="text-2xl font-extrabold text-primary-900">🔊 {raw.question_en}</button>
+            <button disabled={ph === 'rec'} onClick={() => { stopSpeaking(); blockAutoNext(); speak(raw.question_en!) }} aria-label="Réécouter la question" className="text-2xl font-extrabold text-primary-900">🔊 {raw.question_en}</button>
           )}
           {mode === 'say' && c.audio_fr && <div className="text-2xl font-extrabold text-primary-900">{toDisplay(c.audio_fr)}</div>}
         </div>
@@ -756,8 +706,8 @@ function StepRepeat({ step, onContinue, rate, userName }: { step: StepV6; onCont
 
       {canRec ? (
         <div className="flex flex-col items-center gap-2 py-2">
-          <button onClick={record} disabled={ph === 'intro' || ph === 'mine' || ph === 'model' || ph === 'done'}
-            aria-label={ph === 'rec' ? "J'ai fini de parler" : 'Toucher le micro et dire la phrase'}
+          <button onClick={() => void record()} disabled={ph === 'intro' || ph === 'mine' || ph === 'model' || ph === 'done'}
+            aria-label={ph === 'rec' ? "Je t'écoute (touche pour arrêter)" : 'Toucher le micro et dire la phrase'}
             className={`w-36 h-36 rounded-full flex flex-col items-center justify-center shadow-lg transition-all ${big.c}`}>
             <span className="text-6xl">{big.i}</span>
             <span className="text-sm font-bold">{big.t}</span>
@@ -806,96 +756,85 @@ function StepDialog({ step, onContinue, rate }: { step: StepV6; onContinue: () =
   const segments: SequenceSegment[] = useMemo(() => {
     const segs: SequenceSegment[] = []
     if (c.audio_intro) segs.push({ text: c.audio_intro, lang: 'fr-FR', pauseAfter: 1000 })
-    if (c.context_fr) segs.push({ text: c.context_fr, lang: 'fr-FR', pauseAfter: 600 })
-    if (c.question_en) segs.push({ text: c.question_en, lang: 'en-GB', pauseAfter: 400 })
-    // v9.97 — Lecture de la traduction FR de la question (immersion + accessibilité illettrés)
-    if (c.question_fr) segs.push({ text: c.question_fr, lang: 'fr-FR', pauseAfter: 600 })
-    // v9.84 — Annonce "Réponse :" avant la réponse pour bien la distinguer de la question.
-    if (answerFull) segs.push({ text: 'Réponse :', lang: 'fr-FR', pauseAfter: 300 })
-    if (answerFull) segs.push({ text: answerFull, lang: 'en-GB', pauseAfter: 400 })
-    if (c.answer_fr) segs.push({ text: c.answer_fr, lang: 'fr-FR', pauseAfter: 800 })
-    // v8.5 — Si réponse négative présente, on la joue aussi
+    if (c.context_fr) segs.push({ text: c.context_fr, lang: 'fr-FR', pauseAfter: 700, meta: { part: 'ctx' } })
+    if (c.question_en) segs.push({ text: c.question_en, lang: 'en-GB', pauseAfter: 400, meta: { part: 'q' } })
+    if (c.question_fr) segs.push({ text: c.question_fr, lang: 'fr-FR', pauseAfter: 800, meta: { part: 'q' } })
+    if (answerFull) {
+      segs.push({ text: 'Réponse :', lang: 'fr-FR', pauseAfter: 300, meta: { part: 'a' } })
+      segs.push({ text: answerFull, lang: 'en-GB', pauseAfter: 400, meta: { part: 'a', karaoke: true } })
+      if (c.answer_fr) segs.push({ text: c.answer_fr, lang: 'fr-FR', pauseAfter: 900, meta: { part: 'a' } })
+    }
     if (answerNegFull) {
-      segs.push({ text: 'ou bien :', lang: 'fr-FR', pauseAfter: 300 })
-      segs.push({ text: answerNegFull, lang: 'en-GB', pauseAfter: 400 })
-      if (c.answer_neg_fr) segs.push({ text: c.answer_neg_fr, lang: 'fr-FR' })
+      segs.push({ text: 'ou bien :', lang: 'fr-FR', pauseAfter: 300, meta: { part: 'n' } })
+      segs.push({ text: answerNegFull, lang: 'en-GB', pauseAfter: 400, meta: { part: 'n', karaoke: true } })
+      if (c.answer_neg_fr) segs.push({ text: c.answer_neg_fr, lang: 'fr-FR', meta: { part: 'n' } })
     }
     return segs
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
-  // v7.2 — Auto-next : dialog est passif (juste écoute Q/R)
-  useAutoIntroWithAutoNext(segments, rate, onContinue)
-  const replay = () => void speakSequence(segments, rate)
+  // v10.48 — Lecture guidée : la partie dite (question, 👍 oui, 👎 non) s'allume et grossit
+  const g = useGuidedReader(segments, rate, onContinue)
+  const part = g.meta?.part as string | undefined
+  const on = (p: string) => part === p
+  const box = (p: string, base: string) => `w-full rounded-xl p-4 text-left transition-all duration-300 ${base} ${on(p) ? 'ring-4 ring-amber-400 scale-[1.03] shadow-lg' : ''} ${!g.finished && part && !on(p) ? 'opacity-50' : ''}`
 
   return (
     <div className="space-y-5">
-      <StepHeader icon="💬" label="Mini-dialogue" onReplay={replay} />
+      <StepHeader icon="💬" label="Mini-dialogue" onReplay={g.replay} />
       {(c.context_emoji || c.context_fr) && (
-        <div className="text-center">
+        <div className={`text-center transition-all ${on('ctx') ? 'scale-110' : ''}`} data-guided-active={on('ctx') ? 'true' : undefined}>
           {c.context_emoji && <div className="text-5xl">{c.context_emoji}</div>}
           {c.context_fr && <MixedText text={c.context_fr} className="text-base font-semibold text-primary-900 block" />}
         </div>
       )}
-
-      {/* Question */}
       {c.question_en && (
-        <button onClick={() => speak(c.question_en!)}
-          className="w-full bg-gray-50 hover:bg-gray-100 rounded-xl p-4 text-left transition-colors">
+        <button onClick={() => void g.tap([{ text: c.question_en!, lang: 'en-GB', pauseAfter: 300 }, ...(c.question_fr ? [{ text: c.question_fr, lang: 'fr-FR' as const }] : [])])}
+          data-guided-active={on('q') ? 'true' : undefined} className={box('q', 'bg-gray-50 hover:bg-gray-100')}>
           <div className="flex items-center gap-3">
-            <span className="text-2xl">🔊</span>
+            <span className="text-2xl">❓</span>
             <div className="flex-1">
-              <div className="text-xs uppercase font-bold text-gray-500 tracking-wide">Question</div>
-              <div className="text-xl font-bold text-primary-900 mt-1">{c.question_en}</div>
-              {/* v9.97 — Traduction FR de la question affichée sous l'EN */}
-              {c.question_fr && (
-                <div className="text-sm italic text-gray-600 mt-1">→ {toDisplay(c.question_fr)}</div>
-              )}
+              <div className="text-xl font-bold text-primary-900">{c.question_en}</div>
+              {c.question_fr && <div className="text-sm italic text-gray-600 mt-1">→ {toDisplay(c.question_fr)}</div>}
             </div>
+            <span className="text-xl">🔊</span>
           </div>
         </button>
       )}
-
-      {/* Réponse positive avec tokens colorés */}
       {answerTokens.length > 0 && (
-        <button onClick={() => speak(answerFull)}
-          className="w-full bg-green-50 hover:bg-green-100 rounded-xl p-4 text-left transition-colors border-2 border-green-200">
+        <button onClick={() => void g.tap([{ text: answerFull, lang: 'en-GB', pauseAfter: 300 }, ...(c.answer_fr ? [{ text: c.answer_fr, lang: 'fr-FR' as const }] : [])])}
+          data-guided-active={on('a') ? 'true' : undefined} className={box('a', 'bg-green-50 hover:bg-green-100 border-2 border-green-200')}>
           <div className="flex items-center gap-3">
-            <span className="text-2xl">🔊</span>
+            <span className="text-3xl">{isNo(answerFull) ? '👎' : '👍'}</span>
             <div className="flex-1">
-              <div className="text-xs uppercase font-bold text-green-700 tracking-wide">{isNo(answerFull) ? '👎 Non' : '👍 Oui'}</div>
-              <div className="flex flex-wrap items-center gap-1.5 mt-2">
+              <div className="flex flex-wrap items-center gap-1.5">
                 {answerTokens.map((t, i) => <TokenChip key={i} token={t} />)}
               </div>
               {c.answer_fr && <div className="text-sm italic text-gray-700 mt-2">→ {toDisplay(c.answer_fr)}</div>}
             </div>
+            <span className="text-xl">🔊</span>
           </div>
         </button>
       )}
-
-      {/* v8.5 — Réponse négative (optionnelle, affichée si présente en BDD) */}
       {(answerNegTokens.length > 0 || answerNegFull) && (
-        <button onClick={() => speak(answerNegFull)}
-          className="w-full bg-red-50 hover:bg-red-100 rounded-xl p-4 text-left transition-colors border-2 border-red-200">
+        <button onClick={() => void g.tap([{ text: answerNegFull, lang: 'en-GB', pauseAfter: 300 }, ...(c.answer_neg_fr ? [{ text: c.answer_neg_fr, lang: 'fr-FR' as const }] : [])])}
+          data-guided-active={on('n') ? 'true' : undefined} className={box('n', 'bg-red-50 hover:bg-red-100 border-2 border-red-200')}>
           <div className="flex items-center gap-3">
-            <span className="text-2xl">🔊</span>
+            <span className="text-3xl">{isNo(answerNegFull) ? '👎' : '👍'}</span>
             <div className="flex-1">
-              <div className="text-xs uppercase font-bold text-red-700 tracking-wide">{isNo(answerNegFull) ? '👎 Non' : '👍 Oui'}</div>
               {answerNegTokens.length > 0 ? (
-                <div className="flex flex-wrap items-center gap-1.5 mt-2">
-                  {answerNegTokens.map((t, i) => <TokenChip key={i} token={t} />)}
-                </div>
+                <div className="flex flex-wrap items-center gap-1.5">{answerNegTokens.map((t, i) => <TokenChip key={i} token={t} />)}</div>
               ) : (
-                <div className="text-xl font-bold text-red-900 mt-2">{answerNegFull}</div>
+                <div className="text-xl font-bold text-red-900">{answerNegFull}</div>
               )}
               {c.answer_neg_fr && <div className="text-sm italic text-gray-700 mt-2">→ {toDisplay(c.answer_neg_fr)}</div>}
             </div>
+            <span className="text-xl">🔊</span>
           </div>
         </button>
       )}
-
       <button onClick={onContinue}
         className="w-full p-4 bg-primary-700 text-white rounded-xl font-bold hover:bg-primary-900 text-xl flex items-center justify-center gap-2">
-        Suivant <span className="text-2xl">→</span>
+        <span className="text-2xl">➡️</span> Suivant
       </button>
     </div>
   )
@@ -1139,7 +1078,7 @@ function StepRecognition({
       segs.push({ text: COLORS[i % 4].name + ' :', lang: 'fr-FR', pauseAfter: 200 })
       segs.push({ text: o.text, lang: detectOptionLang(o.text), pauseAfter: 700 })
     })
-    segs.push({ text: 'Touche la bonne couleur, puis le bouton vert.', lang: 'fr-FR', pauseAfter: 0 })
+    segs.push({ text: 'Touche la bonne couleur.', lang: 'fr-FR', pauseAfter: 0 })
     return segs
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
@@ -1154,11 +1093,12 @@ function StepRecognition({
     setReading(k >= 0 && k < options.length * 2 ? Math.floor(k / 2) : null)
   })
 
+  // v10.48 — Toucher une couleur = la choisir : on entend la phrase choisie, puis la réponse
+  // (plus de bouton « Valider » : il n'était pas dit à voix haute, retour de Raïssa).
   function choose(idx: number) {
     if (picked !== null && options[picked].correct) return
-    stopSpeaking(); blockAutoNext(); setReading(null); attemptRef.current++
-    setSel(idx); setShown('idle'); setPicked(null)
-    speak(options[idx].text, null, { lang: detectOptionLang(options[idx].text) })
+    blockAutoNext(); setSel(idx); setShown('idle')
+    void pick(idx)
   }
 
   async function pick(idx: number) {
@@ -1168,7 +1108,7 @@ function StepRecognition({
     setPicked(idx)
     const lang = detectOptionLang(options[idx].text)
     if (options[idx].correct) {
-      await speakSequence([{ text: 'Bravo !', lang: 'fr-FR', pauseAfter: 200 }, { text: options[idx].text, lang }], rate)
+      await speakSequence([{ text: options[idx].text, lang, pauseAfter: 300 }, { text: 'Bravo !', lang: 'fr-FR' }], rate)
       setTimeout(() => { if (aliveR.current && att === attemptRef.current) onContinue(true) }, 500)
     } else {
       const correctOpt = options.find(o => o.correct)
@@ -1176,6 +1116,7 @@ function StepRecognition({
       const explanation = options[idx].explanation_fr || c.explanation_fr
       const correctLang = correctOpt ? detectOptionLang(correctOpt.text) : 'en-GB'
       const segs: SequenceSegment[] = [
+        { text: options[idx].text, lang, pauseAfter: 300 },
         { text: 'Pas tout à fait. La bonne réponse, c\'est ' + (ci >= 0 ? COLORS[ci % 4].name.toLowerCase() : '') + ' :', lang: 'fr-FR', pauseAfter: 400 },
       ]
       if (correctOpt) segs.push({ text: correctOpt.text, lang: correctLang, pauseAfter: 600 })
@@ -1233,11 +1174,6 @@ function StepRecognition({
           <MixedText text={options[picked].explanation_fr || c.explanation_fr || ''} className="text-gray-700" />
         </div>
       )}
-      <button onClick={() => sel !== null && pick(sel)} disabled={sel === null || (picked !== null && options[picked].correct)}
-        aria-label="Valider ma réponse"
-        className={`w-full min-h-[64px] rounded-2xl text-white text-xl font-extrabold shadow-lg ${sel === null ? 'bg-gray-300' : 'bg-green-600 animate-pulse'}`}>
-        ✅ Valider
-      </button>
     </div>
   )
 }
@@ -1249,83 +1185,61 @@ function StepRecognition({
 function StepPattern({ step, onContinue, rate }: { step: StepV6; onContinue: () => void; rate: number }) {
   const c = step.content_json as {
     audio_intro?: string;
-    // v9.112 — `marker` optionnel : 3ème chip jaune (négation, particule, modal)
-    // pour décomposer ex: [I, am, not] au lieu de [I, am not].
-    // Couleur du `subject` configurable via `subject_color` (défaut "blue").
     pattern_rows?: { subject: string; verb: string; marker?: string; fr: string; subject_color?: 'blue' | 'yellow' | 'red' | 'green' | 'purple' }[];
     note_fr?: string;
   }
   const rows = c.pattern_rows || []
-
-  // v9.93 — Audio_intro seul, sans auto-lecture des paires (cassait la dynamique :
-  // l'utilisateur n'avait pas le temps de cliquer une ligne que la suivante était lue
-  // automatiquement et la page changeait). Maintenant : audio_intro lu, puis l'utilisateur
-  // touche chaque ligne à son rythme. Pas d'auto-next non plus.
-  // v9.111 — Si note_fr présent, on l'inclut dans l'intro après l'audio_intro.
-  const introSegments: SequenceSegment[] = useMemo(() => {
+  // v10.48 — Lecture guidée : la ligne lue est en jaune ; les lignes pas encore lues sont
+  // estompées (on sait où regarder) ; la voix attend un peu plus entre deux lignes.
+  // Toucher une ligne : on l'entend, puis la lecture reprend là où elle était.
+  const segments: SequenceSegment[] = useMemo(() => {
     const segs: SequenceSegment[] = []
-    if (c.audio_intro) segs.push({ text: c.audio_intro, lang: 'fr-FR' as const, pauseAfter: 600 })
-    // v10.45 — Oral-first : chaque ligne est lue (anglais puis français) avec surbrillance,
-    // puis la note, puis avance automatique. Toucher une ligne arrête l'avance automatique.
-    rows.forEach(r => {
-      segs.push({ text: [r.subject, r.verb, r.marker].filter(Boolean).join(' '), lang: 'en-GB' as const, pauseAfter: 250 })
-      segs.push({ text: r.fr, lang: 'fr-FR' as const, pauseAfter: 500 })
+    if (c.audio_intro) segs.push({ text: c.audio_intro, lang: 'fr-FR' as const, pauseAfter: 700 })
+    rows.forEach((r, i) => {
+      segs.push({ text: [r.subject, r.verb, r.marker].filter(Boolean).join(' '), lang: 'en-GB' as const, pauseAfter: 350, meta: { row: i } })
+      segs.push({ text: r.fr, lang: 'fr-FR' as const, pauseAfter: 900, meta: { row: i } })
     })
-    if (c.note_fr) segs.push({ text: c.note_fr, lang: 'fr-FR' as const, pauseAfter: 0 })
+    if (c.note_fr) segs.push({ text: c.note_fr, lang: 'fr-FR' as const, pauseAfter: 0, meta: { note: true } })
     return segs
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
-  const [hl, setHl] = useState<number | null>(null)
-  const rowStart = c.audio_intro ? 1 : 0
-  const onSeg = (idx: number) => { const k = idx - rowStart; setHl(k >= 0 && k < rows.length * 2 ? Math.floor(k / 2) : null) }
-  useAutoIntroWithAutoNext(introSegments, rate, onContinue, onSeg)
-  const replay = () => void speakSequence(introSegments, rate, onSeg)
+  const g = useGuidedReader(segments, rate, onContinue)
+  const hl = typeof g.meta?.row === 'number' ? g.meta.row as number : null
+  let reachedRow = -1
+  for (let i = 0; i <= Math.min(g.reached, segments.length - 1); i++) {
+    const r = segments[i]?.meta?.row
+    if (typeof r === 'number') reachedRow = Math.max(reachedRow, r as number)
+  }
+  const noteActive = !!g.meta?.note
 
-  // v9.93 — Au clic d'une ligne : EN ("I am") puis FR ("je suis") pour bilingue
-  // v9.94 — r.verb peut être vide (pour les pronoms seuls), dans ce cas on ne lit
-  //         que subject + fr.
-  // v9.112 — r.marker optionnel (négation, particule). Inclus dans le texte EN lu.
   function playRow(r: { subject: string; verb: string; marker?: string; fr: string }) {
-    stopSpeaking(); blockAutoNext()
-    const parts = [r.subject, r.verb, r.marker].filter(Boolean)
-    const enText = parts.join(' ')
-    void speakSequence([
-      { text: enText, lang: 'en-GB', pauseAfter: 400 },
-      { text: r.fr, lang: 'fr-FR' }
-    ], rate)
+    void g.tap([
+      { text: [r.subject, r.verb, r.marker].filter(Boolean).join(' '), lang: 'en-GB', pauseAfter: 400 },
+      { text: r.fr, lang: 'fr-FR' },
+    ])
   }
 
   return (
     <div className="space-y-5">
-      <StepHeader icon="📐" label="Le pattern" onReplay={replay} />
+      <StepHeader icon="📐" label="Le pattern" onReplay={g.replay} />
       <div className="bg-gray-50 rounded-xl p-3 space-y-2">
-        {rows.map((r, i) => (
-          <button key={i}
-            onClick={() => playRow(r)}
-            className={`w-full flex items-center gap-3 p-3 rounded-lg border transition-colors ${hl === i ? 'bg-yellow-100 border-amber-400 ring-2 ring-amber-300' : 'bg-white border-gray-200 hover:border-primary-300 hover:bg-primary-50'}`}>
-            <TokenChip token={{ text: r.subject, color: r.subject_color || 'blue' }} />
-            {/* v9.94 — Chip verb conditionnel : pour les patterns sans paire (ex: pronoms seuls). */}
-            {r.verb && (
-              <>
-                <span className="text-gray-400 text-xl">→</span>
-                <TokenChip token={{ text: r.verb, color: 'red' }} />
-              </>
-            )}
-            {/* v9.112 — Chip marker optionnel (négation, particule) en jaune */}
-            {r.marker && (
-              <>
-                <span className="text-gray-400 text-xl">→</span>
-                <TokenChip token={{ text: r.marker, color: 'yellow' }} />
-              </>
-            )}
-            <span className="ml-auto text-sm italic text-gray-500">{toDisplay(r.fr)}</span>
-            <span className="text-primary-500">🔊</span>
-          </button>
-        ))}
+        {rows.map((r, i) => {
+          const dim = !g.finished && i > reachedRow
+          return (
+            <button key={i} onClick={() => playRow(r)} data-guided-active={hl === i ? 'true' : undefined}
+              className={`w-full flex items-center gap-3 p-3 min-h-[56px] rounded-lg border transition-all duration-300 ${hl === i ? 'bg-yellow-100 border-amber-400 ring-4 ring-amber-300 scale-[1.02]' : 'bg-white border-gray-200 hover:border-primary-300 hover:bg-primary-50'} ${dim ? 'opacity-30' : 'opacity-100'}`}>
+              <TokenChip token={{ text: r.subject, color: r.subject_color || 'blue' }} />
+              {r.verb && (<><span className="text-gray-400 text-xl">→</span><TokenChip token={{ text: r.verb, color: 'red' }} /></>)}
+              {r.marker && (<><span className="text-gray-400 text-xl">→</span><TokenChip token={{ text: r.marker, color: 'yellow' }} /></>)}
+              <span className="ml-auto text-sm italic text-gray-500">{toDisplay(r.fr)}</span>
+              <span className="text-primary-500">🔊</span>
+            </button>
+          )
+        })}
       </div>
-      {/* v9.111 — Note pédagogique sous le pattern (ex: explication You = tu ou vous) */}
       {c.note_fr && (
-        <div className="bg-amber-50 border-l-4 border-amber-400 p-3 rounded-r-lg text-sm">
+        <div data-guided-active={noteActive ? 'true' : undefined}
+          className={`border-l-4 p-3 rounded-r-lg text-sm transition-all ${noteActive ? 'bg-yellow-100 border-amber-500 ring-2 ring-amber-300' : 'bg-amber-50 border-amber-400'} ${!g.finished && !noteActive ? 'opacity-30' : ''}`}>
           <span className="font-bold text-amber-700">💡 </span>
           <MixedText text={c.note_fr} className="text-gray-700" />
         </div>
@@ -2028,42 +1942,39 @@ function StepContractionsIntro({ step, onContinue, rate }: { step: StepV6; onCon
     explanation_fr?: string;
   }
   const trans = c.transformations || []
-
   const segments: SequenceSegment[] = useMemo(() => {
     const segs: SequenceSegment[] = []
-    if (c.audio_intro) segs.push({ text: c.audio_intro, lang: 'fr-FR', pauseAfter: 1200 })
-    trans.forEach(t => {
-      segs.push({ text: t.full, lang: 'en-GB', pauseAfter: 400 })
-      segs.push({ text: t.short, lang: 'en-GB', pauseAfter: 700 })
+    if (c.audio_intro) segs.push({ text: c.audio_intro, lang: 'fr-FR', pauseAfter: 1000 })
+    trans.forEach((t, i) => {
+      segs.push({ text: t.full, lang: 'en-GB', pauseAfter: 400, meta: { row: i, part: 'full' } })
+      segs.push({ text: t.short, lang: 'en-GB', pauseAfter: 900, meta: { row: i, part: 'short' } })
     })
+    if (c.explanation_fr) segs.push({ text: c.explanation_fr, lang: 'fr-FR', pauseAfter: 0, meta: { note: true } })
     return segs
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
-  // v7.2 — Auto-next : contractions_intro est passif (visualisation transformations)
-  useAutoIntroWithAutoNext(segments, rate, onContinue)
-  const replay = () => void speakSequence(segments, rate)
-
+  const g = useGuidedReader(segments, rate, onContinue)
+  const hl = typeof g.meta?.row === 'number' ? g.meta.row as number : null
+  const part = g.meta?.part
   return (
     <div className="space-y-5">
-      <StepHeader icon="🔗" label="Les contractions" onReplay={replay} />
+      <StepHeader icon="🔗" label="Les contractions" onReplay={g.replay} />
       <div className="bg-purple-50 border-2 border-purple-200 rounded-xl p-4 space-y-3">
         {trans.map((t, i) => (
-          <button key={i} onClick={() => { stopSpeaking(); blockAutoNext(); void speakSequence([
-            { text: t.full, lang: 'en-GB', pauseAfter: 500 },
-            { text: t.short, lang: 'en-GB' },
-          ], rate) }}
-            className="w-full flex items-center gap-2 p-2 hover:bg-white rounded-lg">
-            <TokenChip token={{ text: t.full, color: 'blue' }} />
+          <button key={i} data-guided-active={hl === i ? 'true' : undefined}
+            onClick={() => void g.tap([{ text: t.full, lang: 'en-GB', pauseAfter: 500 }, { text: t.short, lang: 'en-GB' }])}
+            className={`w-full flex items-center gap-2 p-2 min-h-[56px] rounded-lg transition-all ${hl === i ? 'bg-yellow-100 ring-4 ring-amber-300' : 'hover:bg-white'}`}>
+            <span className={`inline-block transition-transform ${hl === i && part === 'full' ? 'scale-125' : ''}`}><TokenChip token={{ text: t.full, color: 'blue' }} /></span>
             <span className="text-purple-500 text-2xl font-bold">→</span>
-            <TokenChip token={{ text: t.short, color: 'purple' }} />
+            <span className={`inline-block transition-transform ${hl === i && part === 'short' ? 'scale-125' : ''}`}><TokenChip token={{ text: t.short, color: 'purple' }} /></span>
             <span className="ml-auto text-sm italic text-gray-600">{t.fr}</span>
             <span className="text-primary-500">🔊</span>
           </button>
         ))}
       </div>
       {c.explanation_fr && (
-        <div className="bg-amber-50 border-l-4 border-amber-400 p-3 rounded-r-lg text-sm">
-          💡 {c.explanation_fr}
+        <div className={`border-l-4 p-3 rounded-r-lg text-sm ${g.meta?.note ? 'bg-yellow-100 border-amber-500' : 'bg-amber-50 border-amber-400'}`}>
+          💡 <MixedText text={c.explanation_fr} />
         </div>
       )}
       <button onClick={onContinue}
