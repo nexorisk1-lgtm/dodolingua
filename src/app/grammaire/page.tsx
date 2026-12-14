@@ -12,6 +12,7 @@ interface Topic {
   position: number
   title_fr: string
   emoji: string | null
+  harmo_status?: 'done' | 'check' | 'wip' | null
 }
 
 type Level = 'A1' | 'A2' | 'B1' | 'B2' | 'C1' | 'C2'
@@ -31,7 +32,7 @@ export default function GrammairePage() {
       const supabase = createClient()
       const { data } = await supabase
         .from('grammar_topics')
-        .select('id, level, slug, position, title_fr, emoji')
+        .select('id, level, slug, position, title_fr, emoji, harmo_status')
         .order('level').order('position')
       setTopics((data || []) as Topic[])
       setLoading(false)
@@ -44,7 +45,10 @@ export default function GrammairePage() {
   return (
     <Container className="max-w-md py-6">
       <h1 className="text-2xl font-bold text-primary-900 mb-1">📘 Grammaire</h1>
-      <p className="text-sm text-gray-600 mb-4">Choisis un niveau et entre dans une leçon. Chaque leçon contient 5 exercices.</p>
+      <p className="text-sm text-gray-600 mb-2">Choisis un niveau et entre dans une leçon.</p>
+      {/* v10.51 — Suivi de la refonte (temporaire, demandé par Raïssa) : ✅ validé, ⏳ refait, à vérifier */}
+      {(() => { const d = filtered.filter(t => t.harmo_status === 'done').length, c = filtered.filter(t => t.harmo_status === 'check' || t.harmo_status === 'wip').length
+        return (d + c) > 0 ? <div className="text-sm font-semibold text-primary-900 bg-primary-50 rounded-lg p-2 mb-4">Refonte {level} : ✅ {d} validé{d > 1 ? 's' : ''} · ⏳ {c} à vérifier · {filtered.length - d - c} à refaire</div> : null })()}
 
       {/* Onglets niveau */}
       <div className="grid grid-cols-6 gap-1 mb-4">
@@ -74,6 +78,8 @@ export default function GrammairePage() {
                     <div className="font-semibold text-primary-900">{t.title_fr}</div>
                     <div className="text-xs text-gray-500">{t.slug}</div>
                   </div>
+                  {t.harmo_status === 'done' ? <span className="text-xl" aria-label="Validé">✅</span>
+                    : t.harmo_status ? <span className="text-xl" aria-label="Refait, à vérifier">⏳</span> : null}
                   <div className="text-primary-500">→</div>
                 </div>
               </Card>

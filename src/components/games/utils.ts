@@ -615,6 +615,24 @@ function __notifySpeaking(s: boolean) {
   __speakingListeners.forEach(cb => { try { cb(s) } catch {} })
 }
 
+/** v10.51 — Nettoyage avant lecture (retours de Raïssa, 14/12) :
+ *  - mots en MAJUSCULES lus comme des mots (WHO IS → who is ; sinon la voix épelle) ;
+ *  - lettre seule (« le S ») lue comme une lettre minuscule, pas « S majuscule » ;
+ *  - parenthèses, crochets, guillemets, ponctuation en double : jamais lus ;
+ *  - « Flashcard » : vieux mot de consigne, jamais dit. */
+export function cleanForSpeech(text: string, lang: 'fr-FR' | 'en-GB'): string {
+  let t = text.replace(/\*\*/g, '')
+  t = t.replace(/\bflash-?cards?\b\s*:?/gi, '')
+  t = t.replace(/\b[A-ZÀ-ÖØ-Þ]{2,}\b/g, (m) => /^(OK|UK|USA|TV|DJ)$/.test(m) ? m : m.toLowerCase())
+  t = t.replace(/(^|[\s(«"'])([B-HJ-XZ])(?=[\s).,!?;:»"']|$)/g, (_, p, l) => p + l.toLowerCase())
+  if (lang === 'fr-FR') t = t.replace(/(^|[\s(])A(?=[\s).,!?;:]|$)/g, '$1a')
+  t = t.replace(/\s*[→←↔]\s*/g, ', ').replace(/[()\[\]«»"“”]/g, ' ')
+  t = t.replace(/\s+([.,!?;:])/g, '$1')
+  t = t.replace(/([.,!?;:])(?:\s*[.,;:])+/g, '$1')
+  t = t.replace(/^[\s.,;:]+/, '').replace(/\s{2,}/g, ' ').trim()
+  return t
+}
+
 /**
  * Lit une séquence de segments avec pauses entre chaque.
  * @param segments Liste des segments à lire
@@ -685,7 +703,7 @@ export async function speakSequence(
       if (onSegmentStart && seg._isFirstOfOrig) {
         try { onSegmentStart(seg._origIdx, segments[seg._origIdx]) } catch {}
       }
-      let cleanText = seg.text.replace(/\*\*/g, '').trim()
+      let cleanText = cleanForSpeech(seg.text, seg.lang)
       // v8.0 — Filtre ponctuation isolée (point, virgule seuls = bruit parasite)
       if (/^[.,!?;:\-\s]*$/.test(cleanText)) continue
       if (!cleanText) continue
@@ -983,4 +1001,4 @@ function levenshtein(a: string, b: string): number {
  *
  *  Auto-vérif appliquée : 12 spot-checks SQL passés, idempotence wrap_en
  *  validée, renumérotation L11 sans conflit. */
-export const TTS_VERSION = 'v10.50'
+export const TTS_VERSION = 'v10.51'

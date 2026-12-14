@@ -304,7 +304,10 @@ function StepIntro({ step, onContinue, rate }: { step: StepV6; onContinue: () =>
     examples?: { tokens: ColorToken[]; fr?: string; en?: string; label_fr?: string; rule_fr?: string }[];
   }
   const rules = c.rules || []
-  const examplesList = (c.examples && c.examples.length > 0) ? c.examples : (c.example ? [c.example] : [])
+  // v10.51 — Une « formule » qui est en fait une liste (séparateur « ou ») : « Il y a : »,
+  // titre « La liste », et pas d'exemple (retour de Raïssa : une liste n'a pas de formule).
+  const isList = (c.formula?.separator || '').trim().toLowerCase() === 'ou'
+  const examplesList = isList ? [] : (c.examples && c.examples.length > 0) ? c.examples : (c.example ? [c.example] : [])
 
   // v10.48 — Chaque segment porte l'élément qu'il lit (meta) : la surbrillance, l'apparition
   // des règles et le défilement suivent la VOIX (avant : minuteries estimées, en avance sur la voix).
@@ -312,9 +315,9 @@ function StepIntro({ step, onContinue, rate }: { step: StepV6; onContinue: () =>
     const segs: SequenceSegment[] = []
     if (c.audio_intro) segs.push({ text: c.audio_intro, lang: 'fr-FR', pauseAfter: 1200 })
     if (c.formula?.tokens && c.formula.tokens.length > 0) {
-      segs.push({ text: 'On met :', lang: 'fr-FR', pauseAfter: 400, meta: { formula: true } })
+      segs.push({ text: isList ? 'Il y a :' : 'On met :', lang: 'fr-FR', pauseAfter: 400, meta: { formula: true } })
       c.formula.tokens.forEach((t, i) => {
-        if (i > 0) segs.push({ text: 'puis', lang: 'fr-FR', pauseAfter: 150, meta: { formula: true } })
+        if (i > 0 && !isList) segs.push({ text: 'puis', lang: 'fr-FR', pauseAfter: 150, meta: { formula: true } })
         segs.push({ text: t.text, lang: isEnglishToken(t.text) ? 'en-GB' : 'fr-FR', pauseAfter: 450, meta: { formula: true, formulaTokenIdx: i } })
       })
     }
@@ -380,7 +383,7 @@ function StepIntro({ step, onContinue, rate }: { step: StepV6; onContinue: () =>
       {c.formula && c.formula.tokens && c.formula.tokens.length > 0 && (
         <div data-guided-active={formulaActive ? 'true' : undefined}
           className={`bg-blue-50 rounded-xl p-4 border-2 transition-all ${formulaActive ? 'border-amber-400 ring-4 ring-amber-200' : 'border-blue-200'}`}>
-          <div className="text-xs uppercase font-bold text-blue-700 tracking-wide mb-3 text-center">📐 La formule</div>
+          <div className="text-xs uppercase font-bold text-blue-700 tracking-wide mb-3 text-center">{isList ? '📋 La liste' : '📐 La formule'}</div>
           <div className="flex flex-wrap items-center justify-center gap-2">
             {c.formula.tokens.map((t, i) => (
               <span key={i} className="flex items-center gap-2">
@@ -645,11 +648,11 @@ function StepRepeat({ step, onContinue, rate, userName }: { step: StepV6; onCont
       segs.push({ text: 'À toi ! Réponds.', lang: 'fr-FR', pauseAfter: 0 })
       return segs
     }
-    const intro = c.audio_intro && !/^flashcard\.?$/i.test(c.audio_intro.trim()) ? c.audio_intro : 'Écoute, puis répète.'
+    const intro = c.audio_intro && !/flash-?card/i.test(c.audio_intro) ? c.audio_intro : 'Écoute, puis répète.'
     segs.push({ text: intro, lang: 'fr-FR', pauseAfter: 800 })
     if (c.audio_full) segs.push({ text: c.audio_full, lang: 'en-GB', pauseAfter: 600 })
     if (c.audio_fr) segs.push({ text: c.audio_fr, lang: 'fr-FR', pauseAfter: 800 })
-    segs.push({ text: 'À toi ! Répète.', lang: 'fr-FR', pauseAfter: 0 })
+    segs.push({ text: 'À toi !', lang: 'fr-FR', pauseAfter: 0 })
     return segs
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
@@ -665,7 +668,8 @@ function StepRepeat({ step, onContinue, rate, userName }: { step: StepV6; onCont
       // (sauf si l'élève a touché quelque chose pendant la consigne, ou si le son n'est pas prêt)
       if (canRec) {
         if (tok !== autoNextToken() || wasManuallyStopped()) return
-        if (getAudioCtx()?.state !== 'running') { void speakSequence([{ text: 'Touche le micro, puis parle.', lang: 'fr-FR' }], rate); return }
+        if (getAudioCtx()?.state !== 'running') { try { await Promise.race([getAudioCtx()?.resume(), new Promise(r => setTimeout(r, 400))]) } catch {} }
+        if (getAudioCtx()?.state !== 'running') { void speakSequence([{ text: 'Touche le micro.', lang: 'fr-FR' }], rate); return }
         void record(true); return
       }
       // Sans micro possible : on laisse le temps de parler ; en « dis-le » / « réponds », on donne ensuite le modèle
@@ -702,7 +706,7 @@ function StepRepeat({ step, onContinue, rate, userName }: { step: StepV6; onCont
       try { (navigator as any).audioSession.type = 'playback' } catch {}
       if (!alive.current) return
       setPh('ready')
-      await speakSequence([{ text: auto ? 'Touche le micro, puis parle.' : "Le micro n'est pas autorisé. Ce n'est pas grave : dis la phrase à voix haute, puis touche la flèche.", lang: 'fr-FR' }], rate)
+      await speakSequence([{ text: auto ? 'Touche le micro.' : "Le micro n'est pas autorisé. Ce n'est pas grave : dis la phrase à voix haute, puis touche la flèche.", lang: 'fr-FR' }], rate)
       return
     }
     const res = await rec.done
@@ -711,7 +715,7 @@ function StepRepeat({ step, onContinue, rate, userName }: { step: StepV6; onCont
     try { (navigator as any).audioSession.type = 'playback' } catch {}
     if (!res.blob || !res.hadSpeech) {
       setPh('ready')
-      void speakSequence([{ text: "Je n'ai rien entendu. Touche le micro, et parle un peu plus fort.", lang: 'fr-FR' }], rate)
+      void speakSequence([{ text: "Je n'ai rien entendu. Touche le micro, et parle plus fort.", lang: 'fr-FR' }], rate)
       return
     }
     // v10.49 (décision de Raïssa) : on réécoute SA voix, puis Dodo dit si c'est juste.
@@ -735,7 +739,7 @@ function StepRepeat({ step, onContinue, rate, userName }: { step: StepV6; onCont
         { text: 'À toi, encore une fois !', lang: 'fr-FR', pauseAfter: 0 },
       ], rate)
       if (!alive.current) return
-      if (getAudioCtx()?.state !== 'running') { setPh('ready'); void speakSequence([{ text: 'Touche le micro, puis parle.', lang: 'fr-FR' }], rate); return }
+      if (getAudioCtx()?.state !== 'running') { setPh('ready'); void speakSequence([{ text: 'Touche le micro.', lang: 'fr-FR' }], rate); return }
       void record(true)
       return
     }
@@ -783,8 +787,10 @@ function StepRepeat({ step, onContinue, rate, userName }: { step: StepV6; onCont
           {c.audio_fr && <div className="text-sm italic text-gray-600 mt-1">→ {toDisplay(c.audio_fr)}</div>}
         </button>
       )}
-      {(ph === 'wrong' || (ph === 'done' && tries.current > 0)) && heard && (
-        <div className="text-center text-lg font-bold text-orange-800 bg-orange-50 rounded-xl p-3 border-2 border-orange-200">❌ {heard}</div>
+      {(ph === 'wrong' || ((ph === 'done' || ph === 'model') && tries.current > 0)) && heard && (
+        failed || ph === 'wrong'
+          ? <div className="text-center text-lg font-bold text-orange-800 bg-orange-50 rounded-xl p-3 border-2 border-orange-200">❌ {heard}</div>
+          : <div className="text-center text-lg font-bold text-green-800 bg-green-50 rounded-xl p-3 border-2 border-green-300">✅ {heard}</div>
       )}
 
       {canRec ? (
@@ -1147,6 +1153,7 @@ function StepRecognition({
   ]
   const [reading, setReading] = useState<number | null>(null)
   const [sel, setSel] = useState<number | null>(null)
+  const [lastExpl, setLastExpl] = useState<string | null>(null)
   const attemptRef = useRef(0)
   const aliveR = useRef(true)
   useEffect(() => { aliveR.current = true; return () => { aliveR.current = false } }, [])
@@ -1180,7 +1187,7 @@ function StepRecognition({
   // (plus de bouton « Valider » : il n'était pas dit à voix haute, retour de Raïssa).
   function choose(idx: number) {
     if (picked !== null && options[picked].correct) return
-    blockAutoNext(); setSel(idx); setShown('idle')
+    blockAutoNext(); setSel(idx); setShown('idle'); setLastExpl(null)
     void pick(idx)
   }
 
@@ -1207,8 +1214,10 @@ function StepRecognition({
         segs.push({ text: 'Pourquoi ?', lang: 'fr-FR', pauseAfter: 300 })
         segs.push({ text: explanation, lang: 'fr-FR', pauseAfter: 600 })
       }
-      setShown('wrong')
+      segs.push({ text: 'Essaie encore !', lang: 'fr-FR', pauseAfter: 0 })
+      setShown('wrong'); setLastExpl(explanation || null)
       await speakSequence(segs, rate)
+      // v10.51 — l'explication reste affichée jusqu'au prochain choix
       setTimeout(() => { if (att === attemptRef.current) { setPicked(null); setSel(null); setShown('idle') } }, 800)
     }
   }
@@ -1251,10 +1260,10 @@ function StepRecognition({
           )
         })}
       </div>
-      {shown === 'wrong' && picked !== null && (options[picked].explanation_fr || c.explanation_fr) && (
-        <div className="bg-yellow-50 border-l-4 border-warn p-3 rounded-r-lg text-sm">
-          <div className="font-bold text-warn mb-1">✗ Pourquoi ?</div>
-          <MixedText text={options[picked].explanation_fr || c.explanation_fr || ''} className="text-gray-700" />
+      {lastExpl && (
+        <div className="bg-yellow-50 border-l-4 border-warn p-3 rounded-r-lg text-base">
+          <div className="font-bold text-warn mb-1">💡 Pourquoi ?</div>
+          <MixedText text={lastExpl} className="text-gray-700" />
         </div>
       )}
     </div>

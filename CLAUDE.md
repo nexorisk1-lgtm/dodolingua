@@ -42,6 +42,18 @@ Le micro ne peut pas être testé dans le navigateur de test : le dire, et deman
 - Cours de grammaire verrouillés (ex. `v3_a1_01_1`) : ne jamais modifier sans accord explicite de Raïssa.
 - Coût récurrent visé : ~0 € (Vercel Hobby, Supabase Free + cron keep-alive, Groq).
 
+## 3 bis. Règles de rédaction des cours (retours de Raïssa du 14/12 — à appliquer PARTOUT)
+
+- Jamais de mot anglais écrit tout en MAJUSCULES (la voix l'épelle) : « Who is », pas « WHO IS ».
+- Jamais « Flashcard » dans une consigne. Pas de jargon (« mot interrogatif », « sujet », « pronom complément »…).
+- Liste de mots ≠ formule : séparateur « ou » → affiché « La liste », dit « Il y a : », sans exemple.
+- Règle du s : « on ajoute **toujours** un s » avec he, she, it.
+- Tableaux complets : « Who am I? » avec is/are ; them = eux, elles (ils) ; you et it ne changent pas (le dire).
+- Forme courte (I'm, isn't…) seulement APRÈS l'étape « En raccourci » du cours où elle est apprise.
+- Chaque QCM a une explication courte (`explanation_fr`) : elle est dite ET reste affichée, puis « Essaie encore ! ».
+- Consignes courtes, dites une seule fois : « À toi ! », « Touche le micro. ».
+- Suivi de la refonte : colonne `grammar_topics.harmo_status` (done = ✅ validé par Raïssa, check = ⏳ refait à vérifier).
+
 ## 4. Points techniques
 
 - Micro : `src/lib/voice-recorder.ts` (MediaRecorder) + `/api/tutor/stt` (Groq Whisper). Ne pas revenir à la
