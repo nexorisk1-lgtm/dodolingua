@@ -1161,7 +1161,7 @@ function TutorInner({ onStuck }: { onStuck: (v: boolean) => void }) {
       let fixCard: { wrong: string; right: string } | null = null
       const fixTxt = typeof data.fix === 'string' ? data.fix.trim() : ''
       if (activePartnerRef.current && fixTxt && fixTxt.toLowerCase() !== 'null') {
-        const words = (x: string) => x.toLowerCase().match(/[a-z']+/g) || []
+        const words = (x: string): string[] => x.toLowerCase().match(/[a-z']+/g) || []
         const a = words(clean), b = words(fixTxt)
         const common = a.filter(w => b.includes(w)).length
         const looksFrench = /[àâçéèêëîïôûùüœ]/i.test(clean) || /\b(je|tu|il|elle|nous|vous|est|suis|pas|et|le|la|les|des|une|oui|non)\b/i.test(clean)
