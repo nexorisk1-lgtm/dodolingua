@@ -92,6 +92,7 @@ export async function GET(req: NextRequest) {
     .from('grammar_topics')
     .select('id, slug, position, title_fr, emoji')
     .eq('level', level)
+    .not('id', 'like', 'draft_%')
     .order('position', { ascending: true })
 
   if (vocabLessons.length === 0 && (!grammarTopics || grammarTopics.length === 0)) {

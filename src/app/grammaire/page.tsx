@@ -38,7 +38,8 @@ export default function GrammairePage() {
     })()
   }, [])
 
-  const filtered = topics.filter(t => t.level === level)
+  // v10.46 — les brouillons (draft_*) ne sont visibles que par lien direct
+  const filtered = topics.filter(t => t.level === level && !t.id.startsWith('draft_'))
 
   return (
     <Container className="max-w-md py-6">

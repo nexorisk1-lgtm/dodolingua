@@ -1097,7 +1097,7 @@ function StepRecognition({
   useEffect(() => { aliveR.current = true; return () => { aliveR.current = false } }, [])
   const segments: SequenceSegment[] = useMemo(() => {
     const segs: SequenceSegment[] = []
-    if (c.audio_intro) segs.push({ text: c.audio_intro, lang: 'fr-FR', pauseAfter: 600 })
+    if (c.audio_intro && !/haut-parleur|clique/i.test(c.audio_intro)) segs.push({ text: c.audio_intro, lang: 'fr-FR', pauseAfter: 600 })
     if (c.context_fr) segs.push({ text: c.context_fr, lang: 'fr-FR', pauseAfter: 500 })
     if (c.question_fr) segs.push({ text: c.question_fr.replace(/\bclique\b/gi, 'touche'), lang: 'fr-FR', pauseAfter: 600 })
     if (!c.audio_intro && !c.context_fr && !c.question_fr) segs.push({ text: 'Écoute, et choisis la bonne phrase.', lang: 'fr-FR', pauseAfter: 600 })
