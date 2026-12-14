@@ -240,6 +240,9 @@ function useGuidedReader(segments: SequenceSegment[], rate: number, onContinue: 
     const my = ++run.current
     if (timer.current) clearTimeout(timer.current)
     setTapping(true); setCur(null)
+    // reprendre au DÉBUT de l'élément interrompu (ex. « You are », pas seulement « tu es »)
+    const key = (i: number) => { const m = segments[i]?.meta; return m ? JSON.stringify([m.row, m.ruleIdx, m.ruleEx, m.part, m.exampleIdx, m.formula]) : null }
+    if (pos.current < segments.length) { const k0 = key(pos.current); if (k0) while (pos.current > 0 && key(pos.current - 1) === k0) pos.current-- }
     await speakSequence(segs, rate)
     if (my !== run.current || !alive.current) return
     setTapping(false)
