@@ -27,6 +27,7 @@ Décision de Raïssa (14/12) : elle ne doit plus servir de testeuse. 3 testeurs 
 2. **Testeur « non-lecteur »** : parcours entier en voix simulée dans le navigateur de test, en se mettant à la place de quelqu'un qui ne sait pas lire : tout est dit, rien ne bloque, rien ne dépend d'un mot écrit, on sait où regarder.
 3. **Testeur « développeur QA »** : relit le code (iPhone Safari, iPad, Android Chrome, ordinateur), courses, sons, retours en arrière.
 4. Claude corrige, `next build` sans erreur, push, puis **refait lui-même un passage complet** et note le test dans le doc projet (`plan-grammaire-a1.md` pour la grammaire, `plan-integration-tuteur-vocal.md` pour le coach).
+5 bis. **Ne toucher QUE ce que Raïssa a demandé** (règle du 14/12) : ses retours sur un cours existant = corrections ciblées dans ce cours. Ne jamais remplacer un cours par une nouvelle version sans son « oui » explicite (une question restée sans réponse n'est pas un oui).
 5. Raïssa ne teste que ce que la machine ne peut pas tester (micro, vrai son, iPhone) : au plus 1 cours par lot.
 Le micro ne peut pas être testé dans le navigateur de test : le dire, et demander à Raïssa de tester sur téléphone.
 
