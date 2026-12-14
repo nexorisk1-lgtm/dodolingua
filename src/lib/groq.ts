@@ -7,6 +7,8 @@
  * API compatible OpenAI.
  */
 
+import { cfChat, cloudflareReady } from './cloudflare-ai'
+
 const GROQ_ENDPOINT = 'https://api.groq.com/openai/v1/chat/completions'
 // v9.118 — Primaire = 120B (meilleur sur C1/C2/business), fallback = 20B (rapide, moins cher)
 const PRIMARY_MODEL = 'openai/gpt-oss-120b'     // 500 t/s, intelligent (C1/C2/pro)
@@ -91,6 +93,13 @@ export async function askGroq(messages: GroqMessage[], opts: GroqOptions = {}): 
     return await tryModel(first)
   } catch (e1) {
     // Secours sur l'autre modèle si le premier est limité ou tombe
-    return await tryModel(second)
+    try {
+      return await tryModel(second)
+    } catch (e2: any) {
+      // v10.39 — Groq saturé (limite gratuite) : relais Cloudflare Workers AI si la clé est en place
+      if (!cloudflareReady()) throw e2
+      console.warn('[groq] saturé, relais Cloudflare :', String(e2?.message || '').slice(0, 120))
+      return await cfChat(oaiMessages, { maxTokens: opts.maxOutputTokens, temperature: opts.temperature, fast: opts.fast })
+    }
   }
 }

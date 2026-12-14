@@ -10,6 +10,7 @@
  *  - context  : dernière réplique de Dodo (conversation) → aide Whisper à comprendre.
  *  - unsure   : Whisper n'est pas sûr (son faible, mots incertains) → Dodo fait répéter.
  */
+import { cfTranscribe, cloudflareReady } from '@/lib/cloudflare-ai'
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 
@@ -64,6 +65,13 @@ export async function POST(req: NextRequest) {
     })
     if (!res.ok) {
       console.error('[stt] groq', res.status, (await res.text()).slice(0, 300))
+      // v10.39 — Groq saturé : relais Cloudflare (même modèle Whisper), sans les indices de confiance
+      if (cloudflareReady()) {
+        try {
+          const text = await cfTranscribe(audio, { language: form?.get('anyLang') !== '1' ? 'en' : undefined, prompt: prompt || undefined })
+          return NextResponse.json({ text, unsure: false })
+        } catch (e: any) { console.error('[stt] cloudflare', e?.message?.slice(0, 200)) }
+      }
       return NextResponse.json({ error: 'Je n\'ai pas pu comprendre. Réessaie.' }, { status: 502 })
     }
     const data = await res.json()
