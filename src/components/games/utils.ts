@@ -628,6 +628,7 @@ export function cleanForSpeech(text: string, lang: 'fr-FR' | 'en-GB'): string {
   if (lang === 'fr-FR') t = t.replace(/(^|[\s(])A(?=[\s).,!?;:]|$)/g, '$1a')
   t = t.replace(/\s*[→←↔]\s*/g, ', ')
   // v10.54 (Raïssa) : une vraie pause autour des parenthèses et avant « ou » (sinon « il ou » → « ils ou »)
+  t = t.replace(/(\p{L})\((e|s|es)\)/gu, '$1')
   t = t.replace(/\s*\(\s*/g, ', ').replace(/\s*\)\s*/g, ', ').replace(/[\[\]«»"“”]/g, ' ')
   if (lang === 'fr-FR') t = t.replace(/([^\s,])\s+ou\s+/gi, '$1, ou ')
   t = t.replace(/\s+([.,!?;:])/g, '$1')
