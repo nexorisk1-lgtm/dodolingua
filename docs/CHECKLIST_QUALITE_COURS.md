@@ -1,0 +1,42 @@
+# Checklist qualité — cours DodoLingua (tous niveaux : A1, A2, B1…)
+
+Construite à partir des retours de Raïssa (14 et 15/12/2026). À passer AVANT de livrer un cours ou un lot :
+par le vérificateur automatique (`check_course.py`) + par un testeur « contrôleur » + par Claude.
+Un seul point rouge = le cours ne part pas.
+
+## A. Voix (vaut pour toute l'appli — réglé dans `cleanForSpeech`, à revérifier à l'oreille)
+- [ ] Aucun mot anglais tout en MAJUSCULES dans les textes (la voix épelle « W-H-O »). Écrire « Who is ».
+- [ ] Aucune lettre seule lue « S majuscule » : écrire « un s ».
+- [ ] Ponctuation jamais lue (parenthèses, virgules, points) ; une PAUSE autour des parenthèses et avant chaque « ou »
+      (sinon « il ou elle » devient « ils ou elle »). Dans les textes : « il, ou elle », « tu, ou vous ».
+- [ ] Jamais le mot « Flashcard » ; consignes courtes dites une seule fois : « À toi ! », « Touche le micro. ».
+- [ ] Phrase à répéter : le français UNE fois, AVANT l'anglais ; jamais re-dit après l'anglais.
+- [ ] Options en français lues avec la voix française (elles contiennent il/elle/les/des/un… ou un accent).
+
+## B. Contenu
+- [ ] Anglais britannique, naturel ; traductions justes ; genres variés (il / elle).
+- [ ] Tableaux complets : toutes les personnes (I, you, he, she, it, we, they) ; « Who am I? » avec is/are ;
+      them = eux, elles, ils ; dire ce qui ne change pas (« you et it ne changent pas »).
+- [ ] Règle du s : « on ajoute **toujours** un s » avec he, she, it.
+- [ ] Forme courte (we aren't, I'm…) jamais dans l'étape qui enseigne la forme longue ; seulement après « En raccourci ».
+- [ ] Une liste de mots n'est pas une formule : « La liste » / « Il y a : », sans exemple (ou titre « À ne pas confondre avec … »).
+- [ ] Notion utilisée seulement après le cours qui l'enseigne. Pas de doublon d'exercice (mêmes sujets, même phrase).
+- [ ] Chaque QCM : une seule bonne réponse, des mauvaises plausibles, une explication courte (dite ET affichée), puis « Essaie encore ! ».
+- [ ] Structure des explications : FORMAT VALIDÉ PAR RAÏSSA = celui du cours « Dire qui on est » (version initiale, 43 étapes) — ne pas en changer la forme sans son accord.
+
+## C. Parcours non-lecteur (test en voix simulée, cours entier)
+- [ ] Tout est dit ; rien n'attend un bouton écrit ; on sait où regarder (surbrillance qui suit la voix, lignes pas encore lues estompées).
+- [ ] Toucher un élément pendant la lecture : on l'entend, puis la lecture reprend et la page avance seule.
+- [ ] QCM : toucher = choisir et valider. Phrase à construire : validée dès que le NOMBRE DE MOTS est atteint (même fausse) ;
+      1re erreur « Essaie encore ! », 2e erreur on continue.
+- [ ] Micro : s'ouvre seul après « À toi ! » (bip), se ferme seul ; on réécoute SA voix ; Dodo dit « Bravo » ou « Presque » ;
+      ✅ vert si juste, ❌ orange si faux ; 2 essais.
+- [ ] Fin de leçon : Dodo + confettis ; « Le bouton bleu : la leçon suivante. Le bouton gris : refaire la leçon. »
+
+## D. Affichage (iPhone)
+- [ ] Tableaux : la traduction française a de la place (pas une colonne d'un mot par ligne).
+- [ ] Cibles ≥ 44 px ; rien ne déborde à droite.
+
+## E. Méthode
+- [ ] Ne toucher QUE ce que Raïssa a demandé ; jamais remplacer un cours sans son « oui ».
+- [ ] Nouvelle version = brouillon `draft_…` + bouton « 🆕 Nouvelle version à vérifier » ; l'ancienne n'est jamais effacée.

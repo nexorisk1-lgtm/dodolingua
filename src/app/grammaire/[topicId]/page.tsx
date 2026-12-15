@@ -12,6 +12,7 @@ import { GrammarStepV6, type StepV6 } from '@/components/grammar/GrammarStepV6'
 import { stopSpeaking, speakSequence, unlockSpeech, blockAutoNext } from '@/components/games/utils'
 import { unlockBeep } from '@/lib/book-voice'
 import { Mascot } from '@/components/Mascot'
+import { Confetti } from '@/components/ui/Confetti'
 
 interface Topic {
   id: string
@@ -341,6 +342,7 @@ export default function GrammarTopicPage() {
 
       {phase === 'done' && (
         <Card className="text-center space-y-3">
+          <Confetti />
           <div className="flex justify-center"><Mascot pose="stars" size={130} animation="celebrate" /></div>
           <h2 className="text-xl font-bold text-primary-900">🎉 Leçon terminée !</h2>
           {score.total > 0 && (

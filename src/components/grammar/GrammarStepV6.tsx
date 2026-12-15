@@ -2,6 +2,7 @@
 import { useState, useMemo, useEffect, useRef } from 'react'
 import { VoiceRecorder, recorderSupported, transcribe } from '@/lib/voice-recorder'
 import { getAudioCtx, unlockBeep, beep } from '@/lib/book-voice'
+import { Confetti } from '@/components/ui/Confetti'
 import { speak, speakSequence, stopSpeaking, wasManuallyStopped, blockAutoNext, autoNextToken, TTS_VERSION, isEnglishToken, toDisplay, type SequenceSegment } from '@/components/games/utils'
 
 // v9.89 — Helper : tout clic utilisateur sur un bouton audio doit annuler l'auto-next
@@ -649,9 +650,11 @@ function StepRepeat({ step, onContinue, rate, userName }: { step: StepV6; onCont
       return segs
     }
     const intro = c.audio_intro && !/flash-?card/i.test(c.audio_intro) ? c.audio_intro : 'Écoute, puis répète.'
-    segs.push({ text: intro, lang: 'fr-FR', pauseAfter: 800 })
-    if (c.audio_full) segs.push({ text: c.audio_full, lang: 'en-GB', pauseAfter: 600 })
-    if (c.audio_fr) segs.push({ text: c.audio_fr, lang: 'fr-FR', pauseAfter: 800 })
+    // v10.54 (Raïssa) : le français une seule fois, AVANT l'anglais ; jamais re-dit après
+    const frInIntro = !!(c.audio_fr && intro.toLowerCase().includes(c.audio_fr.toLowerCase().replace(/[.!?]$/, '')))
+    segs.push({ text: intro, lang: 'fr-FR', pauseAfter: 600 })
+    if (c.audio_fr && !frInIntro) segs.push({ text: c.audio_fr, lang: 'fr-FR', pauseAfter: 600 })
+    if (c.audio_full) segs.push({ text: c.audio_full, lang: 'en-GB', pauseAfter: 700 })
     segs.push({ text: 'À toi !', lang: 'fr-FR', pauseAfter: 0 })
     return segs
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -975,6 +978,7 @@ function StepValidationFinal({ step, onContinue, rate, userName, topicTitle }: {
 
   return (
     <div className="space-y-5 text-center">
+      <Confetti />
       {/* v8.1 — Mascotte Dodo champion (avec coupe d'or) pour fin de leçon */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src="/dodo-champion.png" alt="Dodo champion" className="w-48 h-48 mx-auto object-contain" />
@@ -1319,12 +1323,15 @@ function StepPattern({ step, onContinue, rate }: { step: StepV6; onContinue: () 
           const dim = !g.finished && i > reachedRow
           return (
             <button key={i} onClick={() => playRow(r)} data-guided-active={hl === i ? 'true' : undefined}
-              className={`w-full flex items-center gap-3 p-3 min-h-[56px] rounded-lg border transition-all duration-300 ${hl === i ? 'bg-yellow-100 border-amber-400 ring-4 ring-amber-300 scale-[1.02]' : 'bg-white border-gray-200 hover:border-primary-300 hover:bg-primary-50'} ${dim ? 'opacity-30' : 'opacity-100'}`}>
-              <TokenChip token={{ text: r.subject, color: r.subject_color || 'blue' }} />
-              {r.verb && (<><span className="text-gray-400 text-xl">→</span><TokenChip token={{ text: r.verb, color: 'red' }} /></>)}
-              {r.marker && (<><span className="text-gray-400 text-xl">→</span><TokenChip token={{ text: r.marker, color: 'yellow' }} /></>)}
-              <span className="ml-auto text-sm italic text-gray-500">{toDisplay(r.fr)}</span>
-              <span className="text-primary-500">🔊</span>
+              className={`w-full flex items-center gap-1.5 px-2 py-2 min-h-[56px] rounded-lg border transition-all duration-300 ${hl === i ? 'bg-yellow-100 border-amber-400 ring-4 ring-amber-300 scale-[1.02]' : 'bg-white border-gray-200 hover:border-primary-300 hover:bg-primary-50'} ${dim ? 'opacity-30' : 'opacity-100'}`}>
+              {/* v10.54 — mots serrés, la traduction prend toute la place restante (plus de colonne mot à mot) */}
+              <span className="shrink-0 flex items-center gap-1">
+                <TokenChip token={{ text: r.subject, color: r.subject_color || 'blue' }} />
+                {r.verb && (<><span className="text-gray-300 text-sm">→</span><TokenChip token={{ text: r.verb, color: 'red' }} /></>)}
+                {r.marker && (<><span className="text-gray-300 text-sm">→</span><TokenChip token={{ text: r.marker, color: 'yellow' }} /></>)}
+              </span>
+              <span className="flex-1 min-w-[6rem] text-right text-sm italic text-gray-600 leading-snug">{toDisplay(r.fr)}</span>
+              <span className="shrink-0 text-primary-500">🔊</span>
             </button>
           )
         })}
@@ -1686,6 +1693,8 @@ function StepListenTarget({ step, onContinue, rate }: { step: StepV6; onContinue
 // 7. TAP_BUILD — construire la phrase en cliquant sur les mots
 // ============================================================================
 
+const wordCount = (arr: { text: string }[]) => arr.reduce((n, t) => n + t.text.trim().split(/\s+/).filter(Boolean).length, 0)
+
 function StepTapBuild({ step, onContinue, rate }: { step: StepV6; onContinue: (correct: boolean) => void; rate: number }) {
   const c = step.content_json as {
     audio_intro?: string; audio_target?: string; audio_target_fr?: string;
@@ -1716,7 +1725,7 @@ function StepTapBuild({ step, onContinue, rate }: { step: StepV6; onContinue: (c
   useAutoIntro(segments, rate)
 
   function pickToken(t: typeof allTokens[number]) {
-    if (feedback !== null || picked.length >= expected.length) return
+    if (feedback !== null || wordCount(picked) >= wordCount(expected)) return
     speak(t.text)
     setPicked([...picked, t])
   }
@@ -1727,7 +1736,8 @@ function StepTapBuild({ step, onContinue, rate }: { step: StepV6; onContinue: (c
   }
   // v10.45 — Validation automatique quand tous les mots sont posés (plus de « Valider » écrit)
   useEffect(() => {
-    if (feedback === null && expected.length > 0 && picked.length === expected.length) {
+    // v10.54 — on compte les MOTS (« are not » = 2 mots) : une phrase complète mais fausse est corrigée
+    if (feedback === null && expected.length > 0 && wordCount(picked) >= wordCount(expected)) {
       const t = setTimeout(() => validate(), 700)
       return () => clearTimeout(t)
     }

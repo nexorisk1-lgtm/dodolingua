@@ -626,7 +626,10 @@ export function cleanForSpeech(text: string, lang: 'fr-FR' | 'en-GB'): string {
   t = t.replace(/(?<![\p{L}])[A-ZÀ-ÖØ-Þ]{2,}(?![\p{L}])/gu, (m) => /^(OK|UK|USA|TV|DJ|BBC|ID|CD|DVD|PE)$/.test(m) ? m : m.toLowerCase())
   t = t.replace(/(^|[\s(«"'])([B-HJ-XZ])(?=[\s).,!?;:»"']|$)/g, (_, p, l) => p + l.toLowerCase())
   if (lang === 'fr-FR') t = t.replace(/(^|[\s(])A(?=[\s).,!?;:]|$)/g, '$1a')
-  t = t.replace(/\s*[→←↔]\s*/g, ', ').replace(/[()\[\]«»"“”]/g, ' ')
+  t = t.replace(/\s*[→←↔]\s*/g, ', ')
+  // v10.54 (Raïssa) : une vraie pause autour des parenthèses et avant « ou » (sinon « il ou » → « ils ou »)
+  t = t.replace(/\s*\(\s*/g, ', ').replace(/\s*\)\s*/g, ', ').replace(/[\[\]«»"“”]/g, ' ')
+  if (lang === 'fr-FR') t = t.replace(/([^\s,])\s+ou\s+/gi, '$1, ou ')
   t = t.replace(/\s+([.,!?;:])/g, '$1')
   t = t.replace(/([.,!?;:])(?:\s*[.,;:])+/g, '$1')
   t = t.replace(/^[\s.,;:]+/, '').replace(/\s{2,}/g, ' ').trim()
@@ -1001,4 +1004,4 @@ function levenshtein(a: string, b: string): number {
  *
  *  Auto-vérif appliquée : 12 spot-checks SQL passés, idempotence wrap_en
  *  validée, renumérotation L11 sans conflit. */
-export const TTS_VERSION = 'v10.53'
+export const TTS_VERSION = 'v10.54'

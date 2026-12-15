@@ -55,6 +55,8 @@ Le micro ne peut pas être testé dans le navigateur de test : le dire, et deman
 - Consignes courtes, dites une seule fois : « À toi ! », « Touche le micro. ».
 - Suivi de la refonte : colonne `grammar_topics.harmo_status` (done = ✅ validé par Raïssa, check = ⏳ refait à vérifier).
 
+**Checklist qualité obligatoire avant toute livraison de cours : `docs/CHECKLIST_QUALITE_COURS.md`** (à compléter à chaque nouveau retour de Raïssa).
+
 ## 4. Points techniques
 
 - Micro : `src/lib/voice-recorder.ts` (MediaRecorder) + `/api/tutor/stt` (Groq Whisper). Ne pas revenir à la
