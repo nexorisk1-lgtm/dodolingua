@@ -628,8 +628,10 @@ export function cleanForSpeech(text: string, lang: 'fr-FR' | 'en-GB'): string {
   if (lang === 'fr-FR') t = t.replace(/(^|[\s(])A(?=[\s).,!?;:]|$)/g, '$1a')
   t = t.replace(/\s*[→←↔]\s*/g, ', ')
   // v10.57 — signes jamais lus : « / » → « ou », « + » → « puis », « = » / « · » → pause
-  if (lang === 'fr-FR') t = t.replace(/\s*\/\s*/g, ', ou ').replace(/\s+\+\s+/g, ', puis ')
-  else t = t.replace(/\s*\/\s*/g, ', ').replace(/\s+\+\s+/g, ', ')
+  // QA v10.58 : « / » entre chiffres (16/12, 1/2) et URL (https://) laissés tels quels
+  const slashWord = lang === 'fr-FR' ? ', ou ' : ', '
+  t = t.replace(/(^|[^\d:/])\s*\/\s*(?![\d/])/g, (_, p) => p + slashWord)
+  t = t.replace(/\s+\+\s+/g, lang === 'fr-FR' ? ', puis ' : ', ')
   t = t.replace(/\s*[=·•]\s*/g, ', ')
   // v10.54 (Raïssa) : une vraie pause autour des parenthèses et avant « ou » (sinon « il ou » → « ils ou »)
   t = t.replace(/(\p{L})\((e|s|es)\)/gu, '$1')

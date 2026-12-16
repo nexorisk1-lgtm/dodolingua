@@ -334,17 +334,20 @@ function StepIntro({ step, onContinue, rate }: { step: StepV6; onContinue: () =>
         // couvrir plusieurs mots : « the house » = le sujet).
         const ftoks = c.formula!.tokens
         let fi = 0
+        const noColor = ftoks.some(f => !f.color) || ex.tokens.some(t => !t.color)
         const roleOf = ex.tokens.map((t, i) => {
           if (ftoks.length === ex.tokens.length) return i
+          if (noColor) return i < ftoks.length ? i : -1 - i // QA v10.58 : sans couleur, pas de regroupement
           if (ftoks[fi] && ftoks[fi].color === t.color) return fi
           const j = ftoks.findIndex((f, k) => k > fi && f.color === t.color)
           if (j >= 0) { fi = j; return j }
           return fi
         })
         const withArticle = (r: string) => {
-          const plain = r.replace(/\*\*/g, '')
-          if (/^[aeiouhéèê]/i.test(plain)) return "l'" + plain
-          if (/^(négation|question|information|heure)/i.test(plain)) return 'la ' + plain
+          const plain = r.replace(/\*\*/g, '').trim()
+          if (/^(le|la|les|l'|un|une|des)\b/i.test(plain) || /^l'/i.test(plain)) return plain
+          if (/^(négation|question|phrase|réponse|personne|chose|forme|couleur|date|liste|place)/i.test(plain)) return 'la ' + plain
+          if (/^[aeiouhéèêîôâ]/i.test(plain)) return "l'" + plain
           return 'le ' + plain
         }
         let gi = 0
@@ -1183,8 +1186,8 @@ function repeatsText(a: string, b?: string): boolean {
  *  choisie à la bonne (formes courtes dépliées) et on dit ce qui ne va pas : not manquant, mot à la
  *  place d'un autre (What / Who, are / is), mot en trop ou manquant, ordre. null = rien de sûr à dire. */
 function expandEn(s: string): string[] {
-  return (' ' + s.toLowerCase().replace(/[’‘`]/g, "'") + ' ')
-    .replace(/\bcan't\b/g, 'can not').replace(/\bwon't\b/g, 'will not').replace(/n't\b/g, ' not')
+  return (' ' + s.replace(/\[\[([^\]]*?)::[^\]]*\]\]/g, '$1').toLowerCase().replace(/[’‘`]/g, "'") + ' ')
+    .replace(/\bcan't\b/g, 'can not').replace(/\bcannot\b/g, 'can not').replace(/'ll\b/g, ' will').replace(/'ve\b/g, ' have').replace(/\bwon't\b/g, 'will not').replace(/n't\b/g, ' not')
     .replace(/\bi'm\b/g, 'i am').replace(/'re\b/g, ' are').replace(/\b(he|she|it|that|what|where|who|there)'s\b/g, '$1 is')
     .replace(/[^a-z' ]/g, ' ').split(/\s+/).filter(Boolean)
 }
@@ -1193,10 +1196,13 @@ export function diagnoseEnglish(chosen: string, correct: string): string | null 
   const a = expandEn(chosen), b = expandEn(correct)
   if (/\bamn't\b/i.test(chosen.replace(/[’]/g, "'"))) return "**amn't** n'existe pas. On dit **I'm not**."
   if (!a.length || !b.length || a.join(' ') === b.join(' ')) return null
+  // QA v10.58 — différence en multiensemble (« I am am » ≠ « I am » : un mot en trop, pas « mauvais ordre »)
+  const diff = (x: string[], y: string[]) => { const rest = [...y]; return x.filter(w => { const k = rest.indexOf(w); if (k < 0) return true; rest.splice(k, 1); return false }) }
+  const missing = diff(b, a), extra = diff(a, b)
   const negA = a.includes('not'), negB = b.includes('not')
-  if (negB && !negA) return 'Il manque **not** (ne… pas) : la phrase doit dire « non ».'
-  if (!negB && negA) return 'Ici, pas de **not** : la phrase ne dit pas « non ».'
-  const missing = b.filter(w => !a.includes(w)), extra = a.filter(w => !b.includes(w))
+  // « Il manque not » seulement si c'est la seule différence (sinon une phrase pas finie serait mal expliquée)
+  if (negB && !negA && missing.every(w => w === 'not') && !extra.length) return 'Il manque **not** (ne… pas) : la phrase doit dire « non ».'
+  if (!negB && negA && extra.every(w => w === 'not') && !missing.length) return 'Ici, pas de **not** : la phrase ne dit pas « non ».'
   const PR: Record<string, string> = { i: 'je', you: 'tu, ou vous', he: 'il', she: 'elle', it: 'ça', we: 'nous', they: 'ils, ou elles' }
   const BE = ['am', 'is', 'are']
   const subj = b.find(w => PR[w])
@@ -1835,7 +1841,7 @@ function StepTapBuild({ step, onContinue, rate }: { step: StepV6; onContinue: (c
     }
     // v10.55 — phrase plus courte que prévu (ex. « I am tired » sans not) : on corrige après 5 s sans toucher
     if (feedback === null && picked.length > 0) {
-      const t = setTimeout(() => validate(), 5000)
+      const t = setTimeout(() => validate(), 8000) // QA v10.58 : 8 s (5 s coupait les petits / non-lecteurs)
       return () => clearTimeout(t)
     }
   // eslint-disable-next-line react-hooks/exhaustive-deps
