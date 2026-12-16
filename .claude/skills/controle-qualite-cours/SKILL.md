@@ -11,7 +11,7 @@ Un seul point non respecté = le cours ne part pas. Chaque nouveau retour de Ra�
 
 ## 0. Méthode
 - Ne toucher QUE ce que Raïssa a demandé. Jamais remplacer un cours sans son « oui » explicite.
-- Format validé : celui du cours « Dire qui on est » (`v3_a1_01_1`, 43 étapes). Ne pas changer la forme sans accord.
+- Format validé : la MAQUETTE de la section 6 (cours `v3_a1_01_1`, 43 étapes). Tous les cours la suivent strictement.
 - Sauvegarde avant toute modification en base (table `grammar_steps_backup_<date>_<motif>`). Pas de DELETE.
 - 3 testeurs (prof d'anglais, non-lecteur, développeur QA) PUIS Claude refait un passage complet. Raïssa ne reçoit que du testé.
 
@@ -54,6 +54,40 @@ Un seul point non respecté = le cours ne part pas. Chaque nouveau retour de Ra�
 - Micro : s'ouvre seul après « À toi ! », on réécoute sa voix, « Bravo » ou « Presque », 2 essais.
 - Fin : Dodo + confettis, « Le bouton bleu : la leçon suivante. Le bouton gris : refaire la leçon. »
 
+## 6. LA MAQUETTE (le « masque ») — obligatoire pour TOUT cours
+Référence : `v3_a1_01_1` (validé par Raïssa le 16/12). Chaque cours a EXACTEMENT 43 étapes, mêmes positions,
+mêmes types, mêmes champs JSON (copier la forme du JSON de 01_1, position par position).
+
+| Pos | Type | Rôle |
+|---|---|---|
+| 1 | intro | « Bienvenue 👋 » : 1️⃣ à quoi sert la notion, 2️⃣ ses formes, 3️⃣ la structure simple (sujet, puis verbe…, puis information), 👉 « Prêt ? On commence. » |
+| 2 | intro | « Première forme : **X** » : quand on l'utilise + « Avec le sujet, ça donne : **X Y** (traduction) » + 2 exemples |
+| 3 | discover_text | phrase-modèle décortiquée (tokens colorés + meaning_fr) |
+| 4 | intro | « Structure avec **X** » : 💡 règle + `formula` (charte : sujet + verbe … + information / adjectif / nom) + `example` |
+| 5 | repeat | « Écoute et répète » (audio_fr puis audio_full, émoji) |
+| 6–9 | idem 2–5 | deuxième forme |
+| 10–13 | idem 2–5 | troisième forme (si la notion n'a que 2 formes : la forme au pluriel, ou dans une question/négation déjà apprise, ou un 2e usage) |
+| 14–16 | intro | « Erreur fréquente » ×3 : ❌ phrase fausse, 🔍 pourquoi, ✅ la bonne phrase |
+| 17 | intro | « Attention : ne pas confondre » (qui va avec quoi) + 💡 astuce |
+| 18 | pattern | « Récap » : tableau complet (toutes les personnes) + note_fr |
+| 19 | pattern | « Récap : formes courtes » = l'étape « En raccourci ». S'il n'y a pas de forme courte : 2e tableau utile (ex. question, négation, singulier/pluriel) |
+| 20–24 | recognition | « Reconnaissance » ×5 : 3 options, 1 bonne, explanation_fr + explication par mauvaise option si le code ne la trouve pas |
+| 25–30 | tap_build | 6 phrases à construire (1re consigne « Pratiquons en construisant des phrases. Construis la phrase. », puis « Construis la phrase suivante. », la 6e « Construis la dernière phrase. »), distractors, explanation_fr, audio_target_fr |
+| 31 | dialog | mini-dialogue : question entendue (traduite) ; réponse oui/non avec ce qui est appris |
+| 32–36 | repeat | « Dis la phrase en anglais » ×5 (audio_intro = « <français>. Dis la phrase en anglais. ») |
+| 37–42 | recognition | « Quiz éclair » ×6 (phrases différentes de 20–24) |
+| 43 | validation_final | « Empreinte mentale » : audio_intro « Bravo ! Tu sais maintenant… » + 5 achievements |
+
+### Charte des mots de grammaire (décision de Raïssa)
+- Dans les formules Structure, les récaps et les règles : on garde les mots du cours validé (sujet, verbe, information, adjectif, nom, forme interrogative, « conjugué », « première personne du singulier ») — TOUJOURS suivis de l'exemple entre parenthèses : « **I** (je) ».
+- Dans les consignes, les explications des QCM et les dialogues : des mots simples.
+
+### Adapter un cours à la maquette
+- **Il manque des éléments** (cours courts, fichiers Word incomplets) : les ajouter en suivant le tableau, avec des phrases ≤ 6 mots qui n'utilisent que ce qui est déjà appris (cours précédents + ce cours).
+- **C'est trop long** (fichiers Word ChatGPT) : réduire intelligemment : garder les 3 formes les plus utiles, les 3 erreurs les plus fréquentes chez les francophones, couper les variantes rares et les explications longues ; une idée par règle.
+- **Cohérence** : ordre des notions (rien d'utilisé avant d'être appris ; seule la question du dialogue peut être nouvelle car elle est traduite), aucun doublon de phrase entre 3, 5, 20–24, 25–30, 32–36, 37–42 (sauf 32–36 qui reprennent les phrases-modèles), grammaire et traductions vérifiées par le testeur « prof ».
+- Puis passer les sections 1 à 5 de cette compétence.
+
 ## 5. Vérifications automatiques (SQL, à lancer sur les cours touchés)
 ```sql
 with s as (select topic_id, position, content_json::text t from grammar_steps where topic_id like 'v3_a1_%')
@@ -65,3 +99,11 @@ from s;
 ```
 Tout doit être à 0. La fonction SQL `dodo_fix_text(text)` corrige automatiquement majuscules, Flashcard,
 « Ils sont » → « Ils, ou elles, sont » et « forme contractée » → « forme courte ».
+
+Conformité à la maquette (doit renvoyer 0 ligne) :
+```sql
+select g.topic_id, g.position, g.type, m.type attendu from grammar_steps g
+left join grammar_steps m on m.topic_id='v3_a1_01_1' and m.position=g.position
+where g.topic_id = '<cours>' and g.type is distinct from m.type
+union all select '<cours>', null, 'nombre', count(*)::text from grammar_steps where topic_id='<cours>' having count(*)<>43;
+```
