@@ -26,7 +26,7 @@ Un seul point non respecté = le cours ne part pas. Chaque nouveau retour de Ra�
 - Phrase à répéter : le français une fois, AVANT l'anglais, jamais après.
 
 ## 2. Contenu
-- Anglais britannique, phrases ≤ 6 mots, traductions justes, genres variés (il / elle).
+- Anglais britannique, phrases ≤ 6 mots en A1 (≤ 8 en A2, ≤ 10 en B1), traductions justes, genres variés (il / elle).
 - **They = « ils, ou elles » partout**, y compris dans les traductions d'exemples : « They are ready. → Ils, ou elles, sont prêts. »
 - Pluriel toujours précisé : « Au pluriel (**you**, **we**, **they**) et avec **I** (je) ».
 - Exemples : chaque forme montre TOUTES les personnes concernées
@@ -107,3 +107,9 @@ left join grammar_steps m on m.topic_id='v3_a1_01_1' and m.position=g.position
 where g.topic_id = '<cours>' and g.type is distinct from m.type
 union all select '<cours>', null, 'nombre', count(*)::text from grammar_steps where topic_id='<cours>' having count(*)<>43;
 ```
+
+## 7. Couleurs (charte 16/12)
+bleu = sujet · rouge = verbe conjugué ou son aide (have, do, is…) · vert = information · jaune = mot-clé de la leçon (not, mot question, should, can…) · violet = 2e verbe (participe passé, verbe en ing). Pas d'orange.
+
+## 8. Cours écrits par ChatGPT
+Raïssa utilise le canevas « Canevas DodoLingua pour ChatGPT » (doc Claude). Un cours reçu de ChatGPT passe quand même toutes les sections ci-dessus avant d'entrer dans l'app.
