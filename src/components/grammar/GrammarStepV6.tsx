@@ -314,7 +314,8 @@ function StepIntro({ step, onContinue, rate }: { step: StepV6; onContinue: () =>
   // des règles et le défilement suivent la VOIX (avant : minuteries estimées, en avance sur la voix).
   const segments: SequenceSegment[] = useMemo(() => {
     const segs: SequenceSegment[] = []
-    if (c.audio_intro) segs.push({ text: c.audio_intro, lang: 'fr-FR', pauseAfter: 1200 })
+    // v10.55 — l'intro n'est pas dite si elle répète la 1re règle (Raïssa : « dit deux fois »)
+    if (c.audio_intro && !repeatsText(c.audio_intro, rules[0]?.text_fr)) segs.push({ text: c.audio_intro, lang: 'fr-FR', pauseAfter: 1200 })
     if (c.formula?.tokens && c.formula.tokens.length > 0) {
       segs.push({ text: isList ? 'Il y a :' : 'On met :', lang: 'fr-FR', pauseAfter: 400, meta: { formula: true } })
       c.formula.tokens.forEach((t, i) => {
@@ -1128,6 +1129,53 @@ function StepDiscoverText({ step, onContinue, rate }: { step: StepV6; onContinue
 // 3. RECOGNITION — MCQ avec clic = audio auto
 // ============================================================================
 
+/** v10.55 — vrai si `a` redit l'essentiel de `b` (≥ 70 % de ses mots utiles s'y trouvent). */
+function repeatsText(a: string, b?: string): boolean {
+  if (!b) return false
+  const W = (t: string) => t.toLowerCase().replace(/\*\*/g, '').replace(/[^\p{L}' ]/gu, ' ').split(/\s+/).filter(w => w.length > 2 && !['attention', 'voici', 'voyons', 'les', 'des', 'une', 'est', 'très', 'souvent'].includes(w))
+  const wa = W(a), wb = new Set(W(b))
+  return wa.length >= 3 && wa.filter(w => wb.has(w)).length / wa.length >= 0.7
+}
+
+/** v10.55 (Raïssa, 16/12) — Explication COHÉRENTE avec la réponse choisie : on compare la phrase
+ *  choisie à la bonne (formes courtes dépliées) et on dit ce qui ne va pas : not manquant, mot à la
+ *  place d'un autre (What / Who, are / is), mot en trop ou manquant, ordre. null = rien de sûr à dire. */
+function expandEn(s: string): string[] {
+  return (' ' + s.toLowerCase().replace(/[’‘`]/g, "'") + ' ')
+    .replace(/\bcan't\b/g, 'can not').replace(/\bwon't\b/g, 'will not').replace(/n't\b/g, ' not')
+    .replace(/\bi'm\b/g, 'i am').replace(/'re\b/g, ' are').replace(/\b(he|she|it|that|what|where|who|there)'s\b/g, '$1 is')
+    .replace(/[^a-z' ]/g, ' ').split(/\s+/).filter(Boolean)
+}
+const showW = (ws: string[]) => ws.map(w => w === 'i' ? 'I' : w).join(' ')
+export function diagnoseEnglish(chosen: string, correct: string): string | null {
+  const a = expandEn(chosen), b = expandEn(correct)
+  if (/\bamn't\b/i.test(chosen.replace(/[’]/g, "'"))) return "**amn't** n'existe pas. On dit **I'm not**."
+  if (!a.length || !b.length || a.join(' ') === b.join(' ')) return null
+  const negA = a.includes('not'), negB = b.includes('not')
+  if (negB && !negA) return 'Il manque **not** (ne… pas) : la phrase doit dire « non ».'
+  if (!negB && negA) return 'Ici, pas de **not** : la phrase ne dit pas « non ».'
+  const missing = b.filter(w => !a.includes(w)), extra = a.filter(w => !b.includes(w))
+  const PR: Record<string, string> = { i: 'je', you: 'tu ou vous', he: 'il', she: 'elle', it: 'ça', we: 'nous', they: 'ils, ou elles' }
+  const BE = ['am', 'is', 'are']
+  const subj = b.find(w => PR[w])
+  if (!missing.length && !extra.length) {
+    const v = b.find(w => BE.includes(w))
+    if (/\?\s*$/.test(correct) && v && subj && b.indexOf(v) < b.indexOf(subj)) return `Dans une question, on met **${v}** avant **${showW([subj])}**.`
+    return 'Les mots sont bons, mais pas dans le bon ordre.'
+  }
+  // Mauvais verbe être (She are → She is) : on rappelle avec quel sujet
+  if (missing.length === 1 && extra.length === 1 && BE.includes(missing[0]) && BE.includes(extra[0]) && subj)
+    return `Avec **${showW([subj])}** (${PR[subj]}), on dit **${missing[0]}**, pas **${extra[0]}**.`
+  if (missing.length && extra.length && missing.length <= 2 && extra.length <= 2) {
+    const QW: Record<string, string> = { who: 'qui, une personne', what: 'quoi, une chose', where: 'où', when: 'quand', why: 'pourquoi', how: 'comment', which: 'lequel' }
+    const hint = [...missing, ...extra].filter(w => QW[w]).map(w => `**${w}** = ${QW[w]}`).join(' ; ')
+    return `Ici, on dit **${showW(missing)}**, pas **${showW(extra)}**.` + (hint ? ` ${hint}.` : '')
+  }
+  if (missing.length && !extra.length) return `Il manque **${showW(missing)}**.`
+  if (!missing.length && extra.length) return `En trop : **${showW(extra)}**.`
+  return null
+}
+
 function StepRecognition({
   step, onContinue, rate,
 }: { step: StepV6; onContinue: (correct: boolean) => void; rate: number }) {
@@ -1207,7 +1255,8 @@ function StepRecognition({
     } else {
       const correctOpt = options.find(o => o.correct)
       const ci = correctOpt ? options.indexOf(correctOpt) : -1
-      const explanation = options[idx].explanation_fr || c.explanation_fr
+      const diag = detectOptionLang(options[idx].text) === 'en-GB' && correctOpt && detectOptionLang(correctOpt.text) === 'en-GB' ? diagnoseEnglish(options[idx].text, correctOpt.text) : null
+      const explanation = options[idx].explanation_fr || diag || c.explanation_fr
       const correctLang = correctOpt ? detectOptionLang(correctOpt.text) : 'en-GB'
       const segs: SequenceSegment[] = [
         { text: options[idx].text, lang, pauseAfter: 300 },
@@ -1713,6 +1762,7 @@ function StepTapBuild({ step, onContinue, rate }: { step: StepV6; onContinue: (c
   const [feedback, setFeedback] = useState<boolean | null>(null)
   const aliveT = useRef(true)
   const wrongCount = useRef(0)
+  const [why, setWhy] = useState('')
   useEffect(() => { aliveT.current = true; return () => { aliveT.current = false } }, [])
 
   const segments: SequenceSegment[] = useMemo(() => {
@@ -1741,6 +1791,11 @@ function StepTapBuild({ step, onContinue, rate }: { step: StepV6; onContinue: (c
       const t = setTimeout(() => validate(), 700)
       return () => clearTimeout(t)
     }
+    // v10.55 — phrase plus courte que prévu (ex. « I am tired » sans not) : on corrige après 5 s sans toucher
+    if (feedback === null && picked.length > 0) {
+      const t = setTimeout(() => validate(), 5000)
+      return () => clearTimeout(t)
+    }
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [picked])
   function validate() {
@@ -1758,9 +1813,11 @@ function StepTapBuild({ step, onContinue, rate }: { step: StepV6; onContinue: (c
         { text: 'Pas tout à fait. La bonne réponse est :', lang: 'fr-FR', pauseAfter: 400 },
       ]
       if (c.audio_target) segs.push({ text: c.audio_target, lang: 'en-GB', pauseAfter: 600 })
-      if (c.explanation_fr) {
+      const why = diagnoseEnglish(picked.map(p => p.text).join(' '), expected.map(p => p.text).join(' ')) || c.explanation_fr || ''
+      setWhy(why)
+      if (why) {
         segs.push({ text: 'Pourquoi ?', lang: 'fr-FR', pauseAfter: 300 })
-        segs.push({ text: c.explanation_fr, lang: 'fr-FR', pauseAfter: 600 })
+        segs.push({ text: why, lang: 'fr-FR', pauseAfter: 600 })
       }
       // v10.50 — Non-lecteur : rien ne doit attendre un bouton écrit. 1re erreur : « Essaie encore ! »
       // et les mots reviennent tout seuls ; 2e erreur : on continue tout seul.
@@ -1834,10 +1891,10 @@ function StepTapBuild({ step, onContinue, rate }: { step: StepV6; onContinue: (c
                 {expected.map((t, i) => <TokenChip key={i} token={t} />)}
               </div>
               {/* v9.105 — Explication post-erreur pour marteler la règle */}
-              {c.explanation_fr && (
-                <div className="mt-3 bg-yellow-50 border-l-4 border-warn p-3 rounded-r-lg text-sm">
-                  <div className="font-bold text-warn mb-1">Pourquoi ?</div>
-                  <MixedText text={c.explanation_fr} className="text-gray-700" />
+              {why && (
+                <div className="mt-3 bg-yellow-50 border-l-4 border-warn p-3 rounded-r-lg text-base">
+                  <div className="font-bold text-warn mb-1">💡 Pourquoi ?</div>
+                  <MixedText text={why} className="text-gray-700" />
                 </div>
               )}
             </>

@@ -22,6 +22,12 @@ Un seul point rouge = le cours ne part pas.
 - [ ] Une liste de mots n'est pas une formule : « La liste » / « Il y a : », sans exemple (ou titre « À ne pas confondre avec … »).
 - [ ] Notion utilisée seulement après le cours qui l'enseigne. Pas de doublon d'exercice (mêmes sujets, même phrase).
 - [ ] Chaque QCM : une seule bonne réponse, des mauvaises plausibles, une explication courte (dite ET affichée), puis « Essaie encore ! ».
+- [ ] (16/12) Le « Pourquoi ? » correspond À LA RÉPONSE CHOISIE, jamais une phrase générique : « Il manque **not** », « Avec **she**, on dit **is**, pas **are** », « Ici on dit **Who**, pas **What** (who = qui, une personne) », « Dans une question, **is** avant le sujet ». Automatique (`diagnoseEnglish`) ; si un cas n'est pas couvert, mettre un `explanation_fr` sur l'option.
+- [ ] (16/12) Puzzle : une phrase incomplète (ex. « I am tired » au lieu de « I am not tired ») est corrigée aussi, avec ce qui manque.
+- [ ] (16/12) Exemples : chaque forme montre toutes les personnes concernées (is not → he, **she**, it ; are not → **you**, we, they).
+- [ ] (16/12) Pluriel toujours précisé : they = « ils, ou elles » ; « Au pluriel (**you**, **we**, **they**) et avec **I** (je) ».
+- [ ] (16/12) Présenter une forme en 2 temps : « on commence par **Who am**. Avec le sujet, ça donne : **Who am I?** (Qui suis-je ?) ».
+- [ ] (16/12) Rien n'est dit deux fois : la phrase d'intro ne répète pas la règle qui se déplie (sinon : intro = titre seul).
 - [ ] Structure des explications : FORMAT VALIDÉ PAR RAÏSSA = celui du cours « Dire qui on est » (version initiale, 43 étapes) — ne pas en changer la forme sans son accord.
 
 ## C. Parcours non-lecteur (test en voix simulée, cours entier)
