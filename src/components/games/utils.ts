@@ -627,6 +627,10 @@ export function cleanForSpeech(text: string, lang: 'fr-FR' | 'en-GB'): string {
   t = t.replace(/(^|[\s(«"'])([B-HJ-XZ])(?=[\s).,!?;:»"']|$)/g, (_, p, l) => p + l.toLowerCase())
   if (lang === 'fr-FR') t = t.replace(/(^|[\s(])A(?=[\s).,!?;:]|$)/g, '$1a')
   t = t.replace(/\s*[→←↔]\s*/g, ', ')
+  // v10.57 — signes jamais lus : « / » → « ou », « + » → « puis », « = » / « · » → pause
+  if (lang === 'fr-FR') t = t.replace(/\s*\/\s*/g, ', ou ').replace(/\s+\+\s+/g, ', puis ')
+  else t = t.replace(/\s*\/\s*/g, ', ').replace(/\s+\+\s+/g, ', ')
+  t = t.replace(/\s*[=·•]\s*/g, ', ')
   // v10.54 (Raïssa) : une vraie pause autour des parenthèses et avant « ou » (sinon « il ou » → « ils ou »)
   t = t.replace(/(\p{L})\((e|s|es)\)/gu, '$1')
   t = t.replace(/\s*\(\s*/g, ', ').replace(/\s*\)\s*/g, ', ').replace(/[\[\]«»"“”]/g, ' ')
@@ -1005,4 +1009,4 @@ function levenshtein(a: string, b: string): number {
  *
  *  Auto-vérif appliquée : 12 spot-checks SQL passés, idempotence wrap_en
  *  validée, renumérotation L11 sans conflit. */
-export const TTS_VERSION = 'v10.56'
+export const TTS_VERSION = 'v10.57'
