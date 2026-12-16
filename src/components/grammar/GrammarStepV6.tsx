@@ -1155,7 +1155,7 @@ export function diagnoseEnglish(chosen: string, correct: string): string | null 
   if (negB && !negA) return 'Il manque **not** (ne… pas) : la phrase doit dire « non ».'
   if (!negB && negA) return 'Ici, pas de **not** : la phrase ne dit pas « non ».'
   const missing = b.filter(w => !a.includes(w)), extra = a.filter(w => !b.includes(w))
-  const PR: Record<string, string> = { i: 'je', you: 'tu ou vous', he: 'il', she: 'elle', it: 'ça', we: 'nous', they: 'ils, ou elles' }
+  const PR: Record<string, string> = { i: 'je', you: 'tu, ou vous', he: 'il', she: 'elle', it: 'ça', we: 'nous', they: 'ils, ou elles' }
   const BE = ['am', 'is', 'are']
   const subj = b.find(w => PR[w])
   if (!missing.length && !extra.length) {
