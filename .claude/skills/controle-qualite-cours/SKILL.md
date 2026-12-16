@@ -134,3 +134,6 @@ Raïssa utilise le canevas « Canevas DodoLingua pour ChatGPT » (doc Claude). U
 - **Questions dites** : éviter « Qui est-ce ? » (lu « qui est ce ») ; préférer « Que veut dire ce mot ? ».
 - **« Dis-le en anglais »** : charte des cours validés (v3_a1_01_1, 32-36) : « <français>. Dis la phrase en anglais. » ; pas de « Dodo te demande », pas de drapeaux, le français jamais dit deux fois.
 - **Avant toute livraison** : simulation écrite de la voix étape par étape (cleanForSpeech appliqué) + relecture non-lecteur + prof. Ne jamais livrer un cours sans ce passage.
+- (16/12 nuit) Erreurs fréquentes : « La bonne réponse est : **it**, pour elle » (sans « on dit »). Ailleurs : « On dit X pour y ».
+- (16/12 nuit) we = « toi et d'autres personnes » (pas « tes amis » seulement, sinon un non-lecteur associe we à « amis »). they = plusieurs personnes, plusieurs choses, ou plusieurs animaux. it = une chose ou un animal, au masculin ou au féminin. you = tu, vous, et le vous de politesse.
+- (16/12 nuit) Bienvenue : lister TOUTES les situations enseignées (moi, moi avec d'autres, à une personne, les autres).
