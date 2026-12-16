@@ -622,6 +622,10 @@ function __notifySpeaking(s: boolean) {
  *  - « Flashcard » : vieux mot de consigne, jamais dit. */
 export function cleanForSpeech(text: string, lang: 'fr-FR' | 'en-GB'): string {
   let t = text.replace(/\*\*/g, '')
+  // v10.59 (Raïssa) — les émojis ne sont JAMAIS lus (« personne levant la main », « tête d'homme »…)
+  t = t.replace(/[\p{Extended_Pictographic}\u{1F1E6}-\u{1F1FF}\u{1F3FB}-\u{1F3FF}\u200D\uFE0F\u20E3]/gu, ' ')
+  // v10.59 — « Je. » seul est lu « jeudi » : on fait dire « jeu » (même son que « je »)
+  if (lang === 'fr-FR') t = t.replace(/(^|[^\p{L}'’])([Jj])e(?=\s*([.!?;:,]|$))/gu, (_, p, j) => p + j + 'eu')
   t = t.replace(/\bflash-?cards?\b\s*:?/gi, '')
   t = t.replace(/(?<![\p{L}])[A-ZÀ-ÖØ-Þ]{2,}(?![\p{L}])/gu, (m) => /^(OK|UK|USA|TV|DJ|BBC|ID|CD|DVD|PE)$/.test(m) ? m : m.toLowerCase())
   t = t.replace(/(^|[\s(«"'])([B-HJ-XZ])(?=[\s).,!?;:»"']|$)/g, (_, p, l) => p + l.toLowerCase())
@@ -1011,4 +1015,4 @@ function levenshtein(a: string, b: string): number {
  *
  *  Auto-vérif appliquée : 12 spot-checks SQL passés, idempotence wrap_en
  *  validée, renumérotation L11 sans conflit. */
-export const TTS_VERSION = 'v10.58'
+export const TTS_VERSION = 'v10.59'

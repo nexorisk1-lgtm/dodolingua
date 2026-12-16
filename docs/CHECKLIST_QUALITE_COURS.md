@@ -46,3 +46,13 @@ Un seul point rouge = le cours ne part pas.
 ## E. Méthode
 - [ ] Ne toucher QUE ce que Raïssa a demandé ; jamais remplacer un cours sans son « oui ».
 - [ ] Nouvelle version = brouillon `draft_…` + bouton « 🆕 Nouvelle version à vérifier » ; l'ancienne n'est jamais effacée.
+
+## F. Retours du 16/12 soir (cours 1)
+- [ ] Aucun émoji lu ; « Je. » jamais lu « jeudi ».
+- [ ] Voix d'intro = titre de l'écran.
+- [ ] Mot seul : « On dit X pour y » (aussi après « La bonne réponse est : »).
+- [ ] Découverte de mots : pavés empilés, un par mot.
+- [ ] Répétition : un mot ou une phrase par exercice.
+- [ ] they = « ils, ou elles, au pluriel ».
+- [ ] « Dis-le en anglais » : charte des cours validés, rien dit deux fois.
+- [ ] Simulation écrite de la voix + relecture non-lecteur AVANT livraison.

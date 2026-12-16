@@ -373,7 +373,16 @@ function StepIntro({ step, onContinue, rate }: { step: StepV6; onContinue: () =>
     }
     rules.forEach((r, ri) => {
       segs.push({ text: r.text_fr, lang: 'fr-FR', pauseAfter: 600, meta: { ruleIdx: ri } })
-      if (r.examples_en && r.examples_en.length > 0) {
+      // v10.59 (Raïssa) — un mot seul n'est pas un exemple : « On dit she pour elle. »
+      const oneWord = !!(r.examples_en && r.examples_en.length > 0 && r.examples_en.every(e => !/\s/.test(e.trim().replace(/[.!?]$/, ''))))
+      if (oneWord) {
+        r.examples_en!.forEach((ex, k) => {
+          segs.push({ text: 'On dit', lang: 'fr-FR', pauseAfter: 100, meta: { ruleIdx: ri, ruleEx: k } })
+          segs.push({ text: ex, lang: 'en-GB', pauseAfter: 150, meta: { ruleIdx: ri, ruleEx: k } })
+          const fr = (r.examples_fr && r.examples_fr[k]) || ''
+          if (fr) segs.push({ text: 'pour ' + fr.charAt(0).toLowerCase() + fr.slice(1).replace(/[.]$/, '') + '.', lang: 'fr-FR', pauseAfter: 800, meta: { ruleIdx: ri, ruleEx: k } })
+        })
+      } else if (r.examples_en && r.examples_en.length > 0) {
         segs.push({ text: 'Par exemple :', lang: 'fr-FR', pauseAfter: 400, meta: { ruleIdx: ri } })
         r.examples_en.forEach((ex, k) => {
           segs.push({ text: ex, lang: 'en-GB', pauseAfter: 400, meta: { ruleIdx: ri, ruleEx: k } })
@@ -684,7 +693,9 @@ function StepRepeat({ step, onContinue, rate, userName }: { step: StepV6; onCont
     const segs: SequenceSegment[] = []
     if (mode === 'say') {
       segs.push({ text: c.audio_intro || 'Dis-le en anglais :', lang: 'fr-FR', pauseAfter: 400 })
-      if (c.audio_fr) segs.push({ text: c.audio_fr, lang: 'fr-FR', pauseAfter: 800 })
+      // v10.59 — le français n'est jamais dit deux fois
+      const inIntro = !!(c.audio_fr && (c.audio_intro || '').toLowerCase().includes(c.audio_fr.toLowerCase().replace(/[.!?]$/, '')))
+      if (c.audio_fr && !inIntro) segs.push({ text: c.audio_fr, lang: 'fr-FR', pauseAfter: 800 })
       segs.push({ text: 'À toi ! Dis-le en anglais.', lang: 'fr-FR', pauseAfter: 0 })
       return segs
     }
@@ -819,7 +830,7 @@ function StepRepeat({ step, onContinue, rate, userName }: { step: StepV6; onCont
 
       {mode !== 'repeat' && !shown && (
         <div className="w-full bg-amber-50 rounded-2xl p-5 border-2 border-amber-200 text-center">
-          <div className="text-xs font-bold uppercase text-amber-700 mb-1">{mode === 'say' ? '🇫🇷 ➡️ 🇬🇧 Dis-le en anglais' : '🦤 Réponds à Dodo'}</div>
+          <div className="text-xs font-bold uppercase text-amber-700 mb-1">{mode === 'say' ? 'Dis-le en anglais' : '🦤 Réponds à Dodo'}</div>
           {mode === 'answer' && raw.question_en && (
             <button disabled={ph === 'rec'} onClick={() => { stopSpeaking(); blockAutoNext(); speak(raw.question_en!) }} aria-label="Réécouter la question" className="text-2xl font-extrabold text-primary-900">🔊 {raw.question_en}</button>
           )}
@@ -1261,7 +1272,7 @@ function StepRecognition({
     const segs: SequenceSegment[] = []
     if (c.audio_intro && !/haut-parleur|clique/i.test(c.audio_intro)) segs.push({ text: c.audio_intro, lang: 'fr-FR', pauseAfter: 600 })
     if (c.context_fr) segs.push({ text: c.context_fr, lang: 'fr-FR', pauseAfter: 500 })
-    if (c.listen_en) { segs.push({ text: 'Écoute bien.', lang: 'fr-FR', pauseAfter: 300 }); segs.push({ text: c.listen_en, lang: 'en-GB', pauseAfter: 700 }); segs.push({ text: c.listen_en, lang: 'en-GB', pauseAfter: 600 }) }
+    if (c.listen_en) { if (!/^\s*écoute/i.test(c.audio_intro || '')) segs.push({ text: 'Écoute bien.', lang: 'fr-FR', pauseAfter: 300 }); segs.push({ text: c.listen_en, lang: 'en-GB', pauseAfter: 700 }); segs.push({ text: c.listen_en, lang: 'en-GB', pauseAfter: 600 }) }
     if (c.question_fr) segs.push({ text: c.question_fr.replace(/\bclique\b/gi, 'touche'), lang: 'fr-FR', pauseAfter: 600 })
     if (!c.audio_intro && !c.context_fr && !c.question_fr) segs.push({ text: 'Écoute, et choisis la bonne phrase.', lang: 'fr-FR', pauseAfter: 600 })
     options.forEach((o, i) => {

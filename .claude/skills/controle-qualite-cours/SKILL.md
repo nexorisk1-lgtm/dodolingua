@@ -122,3 +122,15 @@ Raïssa utilise le canevas « Canevas DodoLingua pour ChatGPT » (doc Claude). U
   31 à 36 = `repeat` mode `say` (« Comment dis-tu … ? », réponse d'un mot). Le contrôle de maquette tolère ces types-là.
 - Formules : composants génériques seulement (« sujet + verbe **to be** + information »), JAMAIS de mots de l'exemple ni de traduction entre parenthèses. L'appli dit la décomposition « I, c'est le sujet. » en reliant les mots de l'exemple aux cases par leur couleur.
 - Micro sur un seul mot : l'appli accepte les sons proches (we/oui, I/eye/hi, he/hi…) : `saidRight` dans GrammarStepV6.
+
+## 10. Retours de Raïssa du 16/12 soir (cours 1) — à vérifier sur TOUT cours
+- **Aucun émoji n'est lu** (« personne levant la main », « tête d'homme ») : `cleanForSpeech` les retire ; ne jamais compter sur la voix pour décrire une image.
+- **« Je. » seul est lu « jeudi »** : `cleanForSpeech` le fait dire « jeu » (même son). Vérifier toute traduction d'un mot seul.
+- **La voix d'intro correspond au titre** (titre « I et we » → « parler de toi, et de toi avec les autres »).
+- **Un mot seul n'est pas un exemple** : la voix dit « On dit **she** pour elle », pas « Par exemple : she, elle ». Idem après « La bonne réponse est : ».
+- **Découverte de mots** : un pavé par mot, empilés (icône + phrase de situation + mot), jamais des tuiles côte à côte (« je nous » ne veut rien dire).
+- **Répétition : un mot (ou une phrase) par exercice**, jamais « He. She. It. They. » d'un coup ; un mot à deux sens (you) une seule fois.
+- **they** = « ils, ou elles, au pluriel ».
+- **Questions dites** : éviter « Qui est-ce ? » (lu « qui est ce ») ; préférer « Que veut dire ce mot ? ».
+- **« Dis-le en anglais »** : charte des cours validés (v3_a1_01_1, 32-36) : « <français>. Dis la phrase en anglais. » ; pas de « Dodo te demande », pas de drapeaux, le français jamais dit deux fois.
+- **Avant toute livraison** : simulation écrite de la voix étape par étape (cleanForSpeech appliqué) + relecture non-lecteur + prof. Ne jamais livrer un cours sans ce passage.
