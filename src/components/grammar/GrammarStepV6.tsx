@@ -376,11 +376,13 @@ function StepIntro({ step, onContinue, rate }: { step: StepV6; onContinue: () =>
       // v10.59 (Raïssa) — un mot seul n'est pas un exemple : « On dit she pour elle. »
       const oneWord = !!(r.examples_en && r.examples_en.length > 0 && r.examples_en.every(e => !/\s/.test(e.trim().replace(/[.!?]$/, ''))))
       if (oneWord) {
+        // après « La bonne réponse est : » on dit directement le mot (« La bonne réponse est : it, pour elle »)
+        const isAnswer = /bonne réponse/i.test(r.text_fr || '')
         r.examples_en!.forEach((ex, k) => {
-          segs.push({ text: 'On dit', lang: 'fr-FR', pauseAfter: 100, meta: { ruleIdx: ri, ruleEx: k } })
+          if (!isAnswer) segs.push({ text: 'On dit', lang: 'fr-FR', pauseAfter: 100, meta: { ruleIdx: ri, ruleEx: k } })
           segs.push({ text: ex, lang: 'en-GB', pauseAfter: 150, meta: { ruleIdx: ri, ruleEx: k } })
           const fr = (r.examples_fr && r.examples_fr[k]) || ''
-          if (fr) segs.push({ text: 'pour ' + fr.charAt(0).toLowerCase() + fr.slice(1).replace(/[.]$/, '') + '.', lang: 'fr-FR', pauseAfter: 800, meta: { ruleIdx: ri, ruleEx: k } })
+          if (fr) segs.push({ text: (isAnswer ? ', pour ' : 'pour ') + fr.charAt(0).toLowerCase() + fr.slice(1).replace(/[.]$/, '') + '.', lang: 'fr-FR', pauseAfter: 800, meta: { ruleIdx: ri, ruleEx: k } })
         })
       } else if (r.examples_en && r.examples_en.length > 0) {
         segs.push({ text: 'Par exemple :', lang: 'fr-FR', pauseAfter: 400, meta: { ruleIdx: ri } })
