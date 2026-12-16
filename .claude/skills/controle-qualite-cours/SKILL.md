@@ -137,3 +137,9 @@ Raïssa utilise le canevas « Canevas DodoLingua pour ChatGPT » (doc Claude). U
 - (16/12 nuit) Erreurs fréquentes : « La bonne réponse est : **it**, pour elle » (sans « on dit »). Ailleurs : « On dit X pour y ».
 - (16/12 nuit) we = « toi et d'autres personnes » (pas « tes amis » seulement, sinon un non-lecteur associe we à « amis »). they = plusieurs personnes, plusieurs choses, ou plusieurs animaux. it = une chose ou un animal, au masculin ou au féminin. you = tu, vous, et le vous de politesse.
 - (16/12 nuit) Bienvenue : lister TOUTES les situations enseignées (moi, moi avec d'autres, à une personne, les autres).
+
+## 11. Modèle validé pour les cours de RECONNAISSANCE (Raïssa, 16/12 nuit)
+Référence : `v3_a1_02_1` « Dire qui : je, tu, il, elle… » (validé, 47 étapes) ; générateur `/home/claude/gram/pilote/c02_1_v2.py`.
+S'applique aux cours « familles de mots » qui suivent le même découpage moi / moi avec d'autres / à une personne / les autres :
+02_1 (sujets), 02_2 (me, you, him…), 02_3 (my, your, his…), 02_4 (mine, yours, his…). Tous les autres cours = maquette de construction.
+- **they** : toujours précisé « ils, ou elles, au pluriel » quand le mot est présenté seul ou défini (règles, tableaux, « (ils, ou elles, au pluriel) »). Idem pour them, their, theirs : « eux, ou elles, au pluriel »…
