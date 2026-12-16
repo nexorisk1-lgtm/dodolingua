@@ -329,11 +329,33 @@ function StepIntro({ step, onContinue, rate }: { step: StepV6; onContinue: () =>
         if (!ex.tokens || ex.tokens.length === 0) return
         const label = ex.label_fr || (examplesList.length > 1 ? `${labels[exIdx] || `Exemple ${exIdx + 1}`} :` : 'Par exemple :')
         segs.push({ text: label, lang: 'fr-FR', pauseAfter: 600, meta: { exampleIdx: exIdx } })
-        ex.tokens.forEach((t, i) => {
-          segs.push({ text: t.text, lang: 'en-GB', pauseAfter: 300, meta: { exampleIdx: exIdx, exampleTokenIdx: i } })
-          const role = c.formula!.tokens[i]
-          if (role && !isEnglishToken(role.text)) segs.push({ text: role.text, lang: 'fr-FR', pauseAfter: 500, meta: { exampleIdx: exIdx, exampleTokenIdx: i } })
+        // v10.58 (charte 16/12) — décomposition dite : « I, c'est le sujet. Am, c'est le verbe to be. »
+        // Les mots de l'exemple sont reliés aux cases de la formule par leur couleur (une case peut
+        // couvrir plusieurs mots : « the house » = le sujet).
+        const ftoks = c.formula!.tokens
+        let fi = 0
+        const roleOf = ex.tokens.map((t, i) => {
+          if (ftoks.length === ex.tokens.length) return i
+          if (ftoks[fi] && ftoks[fi].color === t.color) return fi
+          const j = ftoks.findIndex((f, k) => k > fi && f.color === t.color)
+          if (j >= 0) { fi = j; return j }
+          return fi
         })
+        const withArticle = (r: string) => {
+          const plain = r.replace(/\*\*/g, '')
+          if (/^[aeiouhéèê]/i.test(plain)) return "l'" + plain
+          if (/^(négation|question|information|heure)/i.test(plain)) return 'la ' + plain
+          return 'le ' + plain
+        }
+        let gi = 0
+        while (gi < ex.tokens.length) {
+          let gj = gi
+          while (gj + 1 < ex.tokens.length && roleOf[gj + 1] === roleOf[gi]) gj++
+          for (let k = gi; k <= gj; k++) segs.push({ text: ex.tokens[k].text, lang: 'en-GB', pauseAfter: k === gj ? 200 : 120, meta: { exampleIdx: exIdx, exampleTokenIdx: k } })
+          const role = ftoks[roleOf[gi]]
+          if (role && !isEnglishToken(role.text)) segs.push({ text: "c'est " + withArticle(role.text) + '.', lang: 'fr-FR', pauseAfter: 500, meta: { exampleIdx: exIdx, exampleTokenIdx: gj } })
+          gi = gj + 1
+        }
         const fullEn = ex.en || ex.tokens.map(t => t.text).join(' ')
         if (fullEn) segs.push({ text: fullEn, lang: 'en-GB', pauseAfter: 400, meta: { exampleIdx: exIdx } })
         if (ex.fr) {
@@ -575,6 +597,26 @@ function normSay(t: string): string {
 function saidRight(heard: string, expected: string, name?: string): boolean {
   const h = normSay(heard)
   if (!h) return false
+  // v10.58 — un seul mot attendu (I, we, he…) : la transcription confond souvent les sons proches
+  // (un francophone qui dit « we » est transcrit « oui »). On accepte ces sons proches.
+  const one = normSay(expected)
+  const SAME: Record<string, string[]> = {
+      i: ['i', 'eye', 'aye', 'ai', 'hi', 'ay'], we: ['we', 'oui', 'wee', 'wi', 'whee'],
+      he: ['he', 'hee', 'hi', 'ee'], she: ['she', 'shi', 'chi', 'shee'], it: ['it', 'eat', 'hit', 'eet'],
+      you: ['you', 'u', 'yo', 'ou', 'yu', 'ewe'], they: ['they', 'day', 'dey', 'the', 'zey'],
+    }
+  // mots seuls, ou suite de sujets (« I, we ») : chaque mot attendu, dans l'ordre, avec ses sons proches
+  const want = one.split(' ')
+  if (!name && one && (want.length === 1 || want.every(w => SAME[w]))) {
+    const heardW = h.split(' '); let k = 0
+    for (const w of want) {
+      const ok = SAME[w] || [w]
+      while (k < heardW.length && !ok.includes(heardW[k])) k++
+      if (k >= heardW.length) return false
+      k++
+    }
+    return true
+  }
   const parts = (name ? expected.split(name) : [expected]).map(normSay).filter(Boolean)
   let at = 0
   for (const p of parts) { const i = (' ' + h + ' ').indexOf(' ' + p + ' ', at); if (i < 0) return false; at = i + p.length }

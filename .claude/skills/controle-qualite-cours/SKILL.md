@@ -113,3 +113,12 @@ bleu = sujet · rouge = verbe conjugué ou son aide (have, do, is…) · vert = 
 
 ## 8. Cours écrits par ChatGPT
 Raïssa utilise le canevas « Canevas DodoLingua pour ChatGPT » (doc Claude). Un cours reçu de ChatGPT passe quand même toutes les sections ci-dessus avant d'entrer dans l'app.
+
+## 9. Deux types de cours (décision de Raïssa, 16/12)
+- **Construction** (presque tous) : maquette stricte.
+- **Reconnaissance** (apprendre une liste de mots, ex. `v3_a1_02_1` « Dire qui : je, tu, il, elle… ») : mêmes 43 positions, avec
+  4, 8, 12 = « Les mots à retenir » (intro sans formule) ; 19 = une personne ou plusieurs ;
+  25 à 30 = `recognition` « Écoute et choisis » (`listen_en` + `hide_text`, réponses émoji + français) ;
+  31 à 36 = `repeat` mode `say` (« Comment dis-tu … ? », réponse d'un mot). Le contrôle de maquette tolère ces types-là.
+- Formules : composants génériques seulement (« sujet + verbe **to be** + information »), JAMAIS de mots de l'exemple ni de traduction entre parenthèses. L'appli dit la décomposition « I, c'est le sujet. » en reliant les mots de l'exemple aux cases par leur couleur.
+- Micro sur un seul mot : l'appli accepte les sons proches (we/oui, I/eye/hi, he/hi…) : `saidRight` dans GrammarStepV6.
