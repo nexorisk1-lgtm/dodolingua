@@ -1416,7 +1416,7 @@ function StepPattern({ step, onContinue, rate }: { step: StepV6; onContinue: () 
     const segs: SequenceSegment[] = []
     if (c.audio_intro) segs.push({ text: c.audio_intro, lang: 'fr-FR' as const, pauseAfter: 700 })
     rows.forEach((r, i) => {
-      if (r.marker && !r.verb && /devien/.test(r.fr)) {
+      if (r.marker && !r.verb && /devien|remplac|reste/.test(r.fr)) {
         // v10.62 (Raïssa 17/12) — « I » (anglais), « devient » (français), « me » (anglais), puis la traduction
         segs.push({ text: r.subject, lang: 'en-GB' as const, pauseAfter: 150, meta: { row: i } })
         segs.push({ text: 'devient', lang: 'fr-FR' as const, pauseAfter: 150, meta: { row: i } })
