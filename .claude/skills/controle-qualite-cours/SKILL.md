@@ -90,7 +90,8 @@ mêmes types, mêmes champs JSON (copier la forme du JSON de 01_1, position par 
 
 ## 5. Vérifications automatiques (SQL, à lancer sur les cours touchés)
 ```sql
-with s as (select topic_id, position, content_json::text t from grammar_steps where topic_id like 'v3_a1_%')
+-- (formules exclues : les termes scolaires y sont permis ; « auxiliaire » aussi, et une fois dans Bienvenue)
+with s as (select topic_id, position, (content_json - 'formula')::text t from grammar_steps where topic_id like 'v3_a1_%' and position > 1)
 select count(*) filter (where t ~ '\m(?!OK|UK|TV|USA|BBC|DJ|ID)[A-Z]{2,}\M') majuscules,
        count(*) filter (where t ~* 'flash-?card') flashcard,
        count(*) filter (where t ~ '"Ils (sont|ne )') ils_sans_elles,
