@@ -56,3 +56,12 @@ Un seul point rouge = le cours ne part pas.
 - [ ] they = « ils, ou elles, au pluriel ».
 - [ ] « Dis-le en anglais » : charte des cours validés, rien dit deux fois.
 - [ ] Simulation écrite de la voix + relecture non-lecteur AVANT livraison.
+
+
+## G. Retours du 17/12 (voir compétence §12)
+- [ ] « ça donne : » s'arrête aux deux points, l'exemple suit.
+- [ ] Formule de question : « mot interrogatif ».
+- [ ] Règle « … : » + mot seul : pas de « pour dire » dans le texte, la voix le dit.
+- [ ] ❌ des erreurs fréquentes : « C'est une erreur. »
+- [ ] Terme de grammaire nommé une fois dans « Bienvenue ».
+- [ ] Traductions exactes (mine = le mien ; its = objet ou animal inconnu ; their = leur, ou leurs).

@@ -17,7 +17,7 @@ Un seul point non respecté = le cours ne part pas. Chaque nouveau retour de Ra�
 
 ## 1. Écriture (ce que la voix lit)
 - Aucun mot en MAJUSCULES (anglais ou français) : la voix épelle. « **to be** », « **are** », « **Who is** », « **toujours** ». Sigles admis : OK, UK, TV, USA, BBC.
-- Jamais « Flashcard ». Pas de jargon : contraction/contracté(e) → « forme courte », « En raccourci » ; ni « mot interrogatif », « pronom complément », « auxiliaire ».
+- Jamais « Flashcard ». Pas de jargon : contraction/contracté(e) → « forme courte », « En raccourci » ; ni « auxiliaire ». Exception (Raïssa 17/12) : les noms de grammaire scolaires (mot interrogatif, pronom complément, adjectif possessif, pronom possessif…) sont permis dans les FORMULES et nommés UNE fois dans « Bienvenue » (« En classe, on les appelle… »), jamais dans les explications.
 - EXCEPTION validée par Raïssa : dans les étapes « Structure », on garde la formule du cours validé : « forme interrogative », « sujet + verbe ». Ne pas la retirer.
 - Lettre seule : « un s », jamais « S majuscule ».
 - Les « ou » et les parenthèses font une pause : écrire « il, ou elle », « ils, ou elles », « tu, ou vous ».
@@ -94,7 +94,7 @@ with s as (select topic_id, position, content_json::text t from grammar_steps wh
 select count(*) filter (where t ~ '\m(?!OK|UK|TV|USA|BBC|DJ|ID)[A-Z]{2,}\M') majuscules,
        count(*) filter (where t ~* 'flash-?card') flashcard,
        count(*) filter (where t ~ '"Ils (sont|ne )') ils_sans_elles,
-       count(*) filter (where t ~* 'contract|mot interrogatif|pronom compl') jargon
+       count(*) filter (where t ~* 'contract|auxiliaire') jargon
 from s;
 ```
 Tout doit être à 0. La fonction SQL `dodo_fix_text(text)` corrige automatiquement majuscules, Flashcard,
@@ -143,3 +143,21 @@ Référence : `v3_a1_02_1` « Dire qui : je, tu, il, elle… » (validé, 47 ét
 S'applique aux cours « familles de mots » qui suivent le même découpage moi / moi avec d'autres / à une personne / les autres :
 02_1 (sujets), 02_2 (me, you, him…), 02_3 (my, your, his…), 02_4 (mine, yours, his…). Tous les autres cours = maquette de construction.
 - **they** : toujours précisé « ils, ou elles, au pluriel » quand le mot est présenté seul ou défini (règles, tableaux, « (ils, ou elles, au pluriel) »). Idem pour them, their, theirs : « eux, ou elles, au pluriel »…
+
+
+## 12. Retours de Raïssa du 17/12 (cours 01_3, 02_2, 02_3, 02_4) — à appliquer PARTOUT
+- « Avec le sujet, ça donne : » → on S'ARRÊTE aux deux points ; le pavé exemple suit directement (pas de phrase répétée dans le texte).
+- Formules : le mot question devient « mot interrogatif » (ex. mot interrogatif + verbe to be + sujet) ; l'exemple dessous montre Who.
+- Règle qui finit par « : » + un mot seul → voix « My, pour dire mon, ma, ou mes » (pas de « On dit », pas de « pour dire » dans le texte : « Quand la chose est seulement à toi : »).
+- Voix : « On dit X pour dire y » (pas « pour y ») ; « La bonne réponse est : X, pour dire y » ; jamais « Par exemple » après « La bonne réponse / phrase / question est : ». (code v10.61)
+- Pause (~0,8 s) entre chaque phrase d'un pavé (« Quelqu'un demande qui est là. » … « C'est toi. »). (code v10.61)
+- Erreur fréquente : le pavé ❌ dit toujours « C'est une erreur. » (sinon le « Pourquoi ? » ne se raccroche à rien).
+- Bienvenue : nommer le terme de grammaire (« En classe, on les appelle les adjectifs possessifs ») pour les élèves de collège / lycée.
+- Cours de reconnaissance : une formule + exemple sur l'étape 3 (ex. sujet + verbe to be + adjectif possessif + nom = It is my book).
+- Récap « le mot que tu connais » : « je devient moi », « tu devient toi : je parle directement à une personne » ; « la forme ne change pas » (pas « il ne change pas »).
+- you = parler DIRECTEMENT à une personne (le dire).
+- Préciser à qui : « son, sa, ou ses : c'est à lui » / « c'est à elle » ; their = « leur, ou leurs : c'est à eux, ou à elles, au pluriel ».
+- mine / yours… = le mien, le tien, le sien, le nôtre, le vôtre, le leur (pas « à moi », qui fait doublon).
+- its = objet, ou animal qu'on ne connaît pas. Pour SON animal à soi, un Anglais dit his / her (ne jamais faire « It is its bed » pour « ton chat »).
+- Dans le 💡, introduire les exemples par « Par exemple : » (« Après ces mots, il y a toujours une chose. Par exemple : my book »).
+- Versions validées datées : table grammar_steps_valide_20261217 (02_1, 01_1, 01_2 validés le 17/12).
