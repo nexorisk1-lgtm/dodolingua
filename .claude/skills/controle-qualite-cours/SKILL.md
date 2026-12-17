@@ -185,3 +185,4 @@ S'applique aux cours « familles de mots » qui suivent le même découpage moi 
 - Pronoms possessifs : exemples au singulier ET au pluriel (This phone is mine / These phones are mine) ; dire que **to be** s'accorde (is / are) et que **it** n'a pas de forme seule.
 - Les listes « Attention » doivent être complètes (I, you, he, she, it, we, they), sinon on croit qu'une forme n'existe pas.
 - Tableaux : rien ne doit déborder de l'écran (code v10.63 : la traduction passe à la ligne).
+- Pronoms (me / my / mine) : même découpage dans les 3 cours → groupe 1 = moi seul ; groupe 2 = lui, elle, une chose ; groupe 3 = nous, you (toi ET vous), eux. you / your / yours dans le 3e groupe seulement.
