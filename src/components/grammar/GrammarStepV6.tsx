@@ -343,12 +343,18 @@ function StepIntro({ step, onContinue, rate }: { step: StepV6; onContinue: () =>
           if (j >= 0) { fi = j; return j }
           return fi
         })
+        // v10.62 — un article (jaune) sans case « article » dans la formule va avec le mot qui le suit (« a book », c'est l'information)
+        for (let k = ex.tokens.length - 2; k >= 0; k--) {
+          if (/^(a|an|the)$/i.test(ex.tokens[k].text) && roleOf[k] >= 0 && ftoks[roleOf[k]]?.color !== ex.tokens[k].color) roleOf[k] = roleOf[k + 1]
+        }
         const withArticle = (r: string) => {
           const plain = r.replace(/\*\*/g, '').trim()
-          if (/^(le|la|les|l'|un|une|des)\b/i.test(plain) || /^l'/i.test(plain)) return plain
-          if (/^(négation|question|phrase|réponse|personne|chose|forme|couleur|date|liste|place)/i.test(plain)) return 'la ' + plain
-          if (/^[aeiouhéèêîôâ]/i.test(plain)) return "l'" + plain
-          return 'le ' + plain
+          // v10.62 (Raïssa 17/12) — on garde les ** : « le verbe **to be** » → « to be » dit par la voix anglaise
+          const raw = r.trim()
+          if (/^(le|la|les|l'|un|une|des)\b/i.test(plain) || /^l'/i.test(plain)) return raw
+          if (/^(négation|question|phrase|réponse|personne|chose|forme|couleur|date|liste|place)/i.test(plain)) return 'la ' + raw
+          if (/^[aeiouhéèêîôâ]/i.test(plain)) return "l'" + raw
+          return 'le ' + raw
         }
         let gi = 0
         while (gi < ex.tokens.length) {
@@ -393,7 +399,7 @@ function StepIntro({ step, onContinue, rate }: { step: StepV6; onContinue: () =>
           }
         })
       } else if (r.examples_en && r.examples_en.length > 0) {
-        if (!noExample) segs.push({ text: 'Par exemple :', lang: 'fr-FR', pauseAfter: 400, meta: { ruleIdx: ri } })
+        if (!noExample) segs.push({ text: 'On dit :', lang: 'fr-FR', pauseAfter: 400, meta: { ruleIdx: ri } }) // v10.62 Raïssa : « On dit », pas « Par exemple »
         r.examples_en.forEach((ex, k) => {
           segs.push({ text: ex, lang: 'en-GB', pauseAfter: 400, meta: { ruleIdx: ri, ruleEx: k } })
           if (r.examples_fr && r.examples_fr[k]) segs.push({ text: r.examples_fr[k], lang: 'fr-FR', pauseAfter: 900, meta: { ruleIdx: ri, ruleEx: k } })
@@ -1410,7 +1416,12 @@ function StepPattern({ step, onContinue, rate }: { step: StepV6; onContinue: () 
     const segs: SequenceSegment[] = []
     if (c.audio_intro) segs.push({ text: c.audio_intro, lang: 'fr-FR' as const, pauseAfter: 700 })
     rows.forEach((r, i) => {
-      segs.push({ text: [r.subject, r.verb, r.marker].filter(Boolean).join(' '), lang: 'en-GB' as const, pauseAfter: 350, meta: { row: i } })
+      if (r.marker && !r.verb && /devien/.test(r.fr)) {
+        // v10.62 (Raïssa 17/12) — « I » (anglais), « devient » (français), « me » (anglais), puis la traduction
+        segs.push({ text: r.subject, lang: 'en-GB' as const, pauseAfter: 150, meta: { row: i } })
+        segs.push({ text: 'devient', lang: 'fr-FR' as const, pauseAfter: 150, meta: { row: i } })
+        segs.push({ text: r.marker, lang: 'en-GB' as const, pauseAfter: 350, meta: { row: i } })
+      } else segs.push({ text: [r.subject, r.verb, r.marker].filter(Boolean).join(' '), lang: 'en-GB' as const, pauseAfter: 350, meta: { row: i } })
       segs.push({ text: r.fr, lang: 'fr-FR' as const, pauseAfter: 900, meta: { row: i } })
     })
     if (c.note_fr) segs.push({ text: c.note_fr, lang: 'fr-FR' as const, pauseAfter: 0, meta: { note: true } })
@@ -1446,7 +1457,13 @@ function StepPattern({ step, onContinue, rate }: { step: StepV6; onContinue: () 
               <span className="shrink-0 flex items-center gap-1">
                 <TokenChip token={{ text: r.subject, color: r.subject_color || 'blue' }} />
                 {r.verb && (<><span className="text-gray-300 text-sm">→</span><TokenChip token={{ text: r.verb, color: 'red' }} /></>)}
-                {r.marker && (<><span className="text-gray-300 text-sm">→</span><TokenChip token={{ text: r.marker, color: 'yellow' }} /></>)}
+                {r.marker && (() => {
+                  // v10.62 (Raïssa 17/12) — un article (a, an, the) est toujours jaune, le nom qui suit en vert
+                  const m = /^(a|an|the)\s+(.+)$/i.exec(r.marker)
+                  return (<><span className="text-gray-300 text-sm">→</span>{m
+                    ? (<><TokenChip token={{ text: m[1], color: 'yellow' }} /><TokenChip token={{ text: m[2], color: 'green' }} /></>)
+                    : <TokenChip token={{ text: r.marker, color: ((r as { marker_color?: string }).marker_color || 'yellow') as ColorToken['color'] }} />}</>)
+                })()}
               </span>
               <span className="flex-1 min-w-[6rem] text-right text-sm italic text-gray-600 leading-snug">{toDisplay(r.fr)}</span>
               <span className="shrink-0 text-primary-500">🔊</span>
