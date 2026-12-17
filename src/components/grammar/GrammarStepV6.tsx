@@ -372,20 +372,28 @@ function StepIntro({ step, onContinue, rate }: { step: StepV6; onContinue: () =>
       })
     }
     rules.forEach((r, ri) => {
-      segs.push({ text: r.text_fr, lang: 'fr-FR', pauseAfter: 600, meta: { ruleIdx: ri } })
-      // v10.59 (Raïssa) — un mot seul n'est pas un exemple : « On dit she pour elle. »
+      // v10.61 (Raïssa 17/12) — une pause entre chaque phrase de la règle (« Quelqu'un demande qui est là. » … « C'est toi. »)
+      const sentences = (r.text_fr || '').split(/(?<=[.!?])\s+(?=[*«A-ZÀ-ÖØ-Ý])/)
+      sentences.forEach((s, si) => segs.push({ text: s, lang: 'fr-FR', pauseAfter: si < sentences.length - 1 ? 800 : 600, meta: { ruleIdx: ri } }))
+      // après « La bonne réponse est : » ou une règle qui finit par « : », on enchaîne directement sur le mot
+      const direct = /bonne (réponse|phrase|question)/i.test(r.text_fr || '') || /:\s*$/.test(r.text_fr || '')
+      const noExample = /bonne (réponse|phrase|question)/i.test(r.text_fr || '') || /:\s*$/.test(r.text_fr || '')
+      // v10.59 (Raïssa) — un mot seul n'est pas un exemple : « On dit she pour dire elle. »
       const oneWord = !!(r.examples_en && r.examples_en.length > 0 && r.examples_en.every(e => !/\s/.test(e.trim().replace(/[.!?]$/, ''))))
       if (oneWord) {
-        // après « La bonne réponse est : » on dit directement le mot (« La bonne réponse est : it, pour elle »)
-        const isAnswer = /bonne réponse/i.test(r.text_fr || '')
         r.examples_en!.forEach((ex, k) => {
-          if (!isAnswer) segs.push({ text: 'On dit', lang: 'fr-FR', pauseAfter: 100, meta: { ruleIdx: ri, ruleEx: k } })
+          if (!direct) segs.push({ text: 'On dit', lang: 'fr-FR', pauseAfter: 100, meta: { ruleIdx: ri, ruleEx: k } })
           segs.push({ text: ex, lang: 'en-GB', pauseAfter: 150, meta: { ruleIdx: ri, ruleEx: k } })
-          const fr = (r.examples_fr && r.examples_fr[k]) || ''
-          if (fr) segs.push({ text: (isAnswer ? ', pour ' : 'pour ') + fr.charAt(0).toLowerCase() + fr.slice(1).replace(/[.]$/, '') + '.', lang: 'fr-FR', pauseAfter: 800, meta: { ruleIdx: ri, ruleEx: k } })
+          const fr0 = (r.examples_fr && r.examples_fr[k]) || ''
+          if (fr0) {
+            const fr = fr0.charAt(0).toLowerCase() + fr0.slice(1).replace(/[.]$/, '')
+            // v10.61 — « pour dire toi » (plus audible que « pour toi »), sauf « une chose… », « plusieurs… »
+            const lead = /^pour\b/.test(fr) ? '' : /^(un|une|plusieurs|des)\b/.test(fr) ? 'pour ' : 'pour dire '
+            segs.push({ text: (direct ? ', ' : '') + lead + fr + '.', lang: 'fr-FR', pauseAfter: 800, meta: { ruleIdx: ri, ruleEx: k } })
+          }
         })
       } else if (r.examples_en && r.examples_en.length > 0) {
-        segs.push({ text: 'Par exemple :', lang: 'fr-FR', pauseAfter: 400, meta: { ruleIdx: ri } })
+        if (!noExample) segs.push({ text: 'Par exemple :', lang: 'fr-FR', pauseAfter: 400, meta: { ruleIdx: ri } })
         r.examples_en.forEach((ex, k) => {
           segs.push({ text: ex, lang: 'en-GB', pauseAfter: 400, meta: { ruleIdx: ri, ruleEx: k } })
           if (r.examples_fr && r.examples_fr[k]) segs.push({ text: r.examples_fr[k], lang: 'fr-FR', pauseAfter: 900, meta: { ruleIdx: ri, ruleEx: k } })
