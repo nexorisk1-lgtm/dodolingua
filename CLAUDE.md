@@ -47,6 +47,7 @@ Le micro ne peut pas être testé dans le navigateur de test : le dire, et deman
 
 - Jamais de mot anglais écrit tout en MAJUSCULES (la voix l'épelle) : « Who is », pas « WHO IS ».
 - Jamais « Flashcard » dans une consigne. Pas de jargon (« mot interrogatif », « sujet », « pronom complément »…).
+  Exception (Raïssa 17/12) : les termes scolaires (sujet, mot interrogatif, pronom complément, adjectif possessif…) sont permis dans les FORMULES et nommés UNE fois dans « Bienvenue » (« En classe, on les appelle… ») ; jamais dans les explications.
 - Liste de mots ≠ formule : séparateur « ou » → affiché « La liste », dit « Il y a : », sans exemple.
 - Règle du s : « on ajoute **toujours** un s » avec he, she, it.
 - Tableaux complets : « Who am I? » avec is/are ; them = eux, elles (ils) ; you et it ne changent pas (le dire).
