@@ -1452,7 +1452,7 @@ function StepPattern({ step, onContinue, rate }: { step: StepV6; onContinue: () 
           const dim = !g.finished && i > reachedRow
           return (
             <button key={i} onClick={() => playRow(r)} data-guided-active={hl === i ? 'true' : undefined}
-              className={`w-full flex items-center gap-1.5 px-2 py-2 min-h-[56px] rounded-lg border transition-all duration-300 ${hl === i ? 'bg-yellow-100 border-amber-400 ring-4 ring-amber-300 scale-[1.02]' : 'bg-white border-gray-200 hover:border-primary-300 hover:bg-primary-50'} ${dim ? 'opacity-30' : 'opacity-100'}`}>
+              className={`w-full flex flex-wrap items-center gap-1.5 px-2 py-2 min-h-[56px] rounded-lg border transition-all duration-300 ${hl === i ? 'bg-yellow-100 border-amber-400 ring-4 ring-amber-300 scale-[1.02]' : 'bg-white border-gray-200 hover:border-primary-300 hover:bg-primary-50'} ${dim ? 'opacity-30' : 'opacity-100'}`}>
               {/* v10.54 — mots serrés, la traduction prend toute la place restante (plus de colonne mot à mot) */}
               <span className="shrink-0 flex items-center gap-1">
                 <TokenChip token={{ text: r.subject, color: r.subject_color || 'blue' }} />
@@ -1465,7 +1465,7 @@ function StepPattern({ step, onContinue, rate }: { step: StepV6; onContinue: () 
                     : <TokenChip token={{ text: r.marker, color: ((r as { marker_color?: string }).marker_color || 'yellow') as ColorToken['color'] }} />}</>)
                 })()}
               </span>
-              <span className="flex-1 min-w-[6rem] text-right text-sm italic text-gray-600 leading-snug">{toDisplay(r.fr)}</span>
+              <span className="flex-1 basis-[9rem] min-w-0 break-words text-right text-sm italic text-gray-600 leading-snug">{toDisplay(r.fr)}</span>{/* v10.63 : passe à la ligne au lieu de déborder */}
               <span className="shrink-0 text-primary-500">🔊</span>
             </button>
           )

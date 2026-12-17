@@ -639,7 +639,7 @@ export function cleanForSpeech(text: string, lang: 'fr-FR' | 'en-GB'): string {
   t = t.replace(/\s*[=·•]\s*/g, ', ')
   // v10.54 (Raïssa) : une vraie pause autour des parenthèses et avant « ou » (sinon « il ou » → « ils ou »)
   t = t.replace(/(\p{L})\((e|s|es)\)/gu, '$1')
-  t = t.replace(/\s*\(\s*/g, ', ').replace(/\s*\)\s*/g, ', ').replace(/[\[\]«»"“”]/g, ' ')
+  t = t.replace(/\s*\(\s*/g, ', ').replace(/\s*\)\s*/g, ', ').replace(/\s*[«»]\s*/g, ', ').replace(/[\[\]"“”]/g, ' ') /* v10.63 : « je » → petite pause autour du mot */
   if (lang === 'fr-FR') t = t.replace(/([^\s,])\s+ou\s+/gi, '$1, ou ')
   t = t.replace(/\s+([.,!?;:])/g, '$1')
   t = t.replace(/([.,!?;:])(?:\s*[.,;:])+/g, '$1')
@@ -1015,4 +1015,4 @@ function levenshtein(a: string, b: string): number {
  *
  *  Auto-vérif appliquée : 12 spot-checks SQL passés, idempotence wrap_en
  *  validée, renumérotation L11 sans conflit. */
-export const TTS_VERSION = 'v10.62'
+export const TTS_VERSION = 'v10.63'

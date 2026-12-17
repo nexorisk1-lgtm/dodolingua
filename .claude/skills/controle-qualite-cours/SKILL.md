@@ -175,3 +175,13 @@ S'applique aux cours « familles de mots » qui suivent le même découpage moi 
 - a / an : dire « consonne » et « voyelle (a, e, i, o, u) ». Pour un métier aussi, on regarde la première lettre (a cook, an actor). Toujours expliquer POURQUOI dans le 🔍 (« Devant un nom de métier, il faut toujours l'article a ou an »).
 - Erreur fréquente : ❌ « **It is a orange.** C'est une erreur. » (pas de doublon « cette phrase est incorrecte »).
 - Ordre des cours : ne pas bloquer un contenu sur l'ordre ; le parcours (grammaire + vocabulaire + checkpoints) sera réordonné à la fin (décision du 17/12).
+
+## 14. Retours de Raïssa du 17/12 midi (02_2, 02_3, 02_4)
+- Tableau « I → me » : traduction « « je » est remplacé par « me », ou « moi » » (les guillemets « » font une petite pause à l'oral, code v10.63). Jamais « nous devient nous ».
+- Étapes Structure : la voix cite TOUS les mots du groupe (« Voyons la structure avec **us**, **you** et **them** »), puis la formule, puis l'exemple.
+- Ne jamais exiger dans un exercice un mot jamais expliqué (ex. « to » de « listen to »).
+- Un même mot ne doit pas être dans deux groupes (your / yours seulement dans un groupe).
+- leur / leurs : « leur, au singulier, ou leurs, au pluriel » (homophones à l'oral).
+- Pronoms possessifs : exemples au singulier ET au pluriel (This phone is mine / These phones are mine) ; dire que **to be** s'accorde (is / are) et que **it** n'a pas de forme seule.
+- Les listes « Attention » doivent être complètes (I, you, he, she, it, we, they), sinon on croit qu'une forme n'existe pas.
+- Tableaux : rien ne doit déborder de l'écran (code v10.63 : la traduction passe à la ligne).
