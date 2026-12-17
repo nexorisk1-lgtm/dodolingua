@@ -161,3 +161,5 @@ S'applique aux cours « familles de mots » qui suivent le même découpage moi 
 - its = objet, ou animal qu'on ne connaît pas. Pour SON animal à soi, un Anglais dit his / her (ne jamais faire « It is its bed » pour « ton chat »).
 - Dans le 💡, introduire les exemples par « Par exemple : » (« Après ces mots, il y a toujours une chose. Par exemple : my book »).
 - Versions validées datées : table grammar_steps_valide_20261217 (02_1, 01_1, 01_2 validés le 17/12).
+- QCM à l'oral (relecture A2, 17/12) : une mauvaise réponse ne doit JAMAIS sonner comme la bonne (biger / bigger, happyer / happier, ton ami / ton amie). Choisir des erreurs qu'on ENTEND (big than, more happy, the goodest…).
+- Mauvaise réponse grammaticalement juste en anglais (« I am going to answer it ») : à éviter ; si gardée, le contexte doit la rendre clairement fausse.
