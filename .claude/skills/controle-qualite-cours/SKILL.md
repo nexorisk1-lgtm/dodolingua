@@ -164,3 +164,14 @@ S'applique aux cours « familles de mots » qui suivent le même découpage moi 
 - Versions validées datées : table grammar_steps_valide_20261217 (02_1, 01_1, 01_2 validés le 17/12).
 - QCM à l'oral (relecture A2, 17/12) : une mauvaise réponse ne doit JAMAIS sonner comme la bonne (biger / bigger, happyer / happier, ton ami / ton amie). Choisir des erreurs qu'on ENTEND (big than, more happy, the goodest…).
 - Mauvaise réponse grammaticalement juste en anglais (« I am going to answer it ») : à éviter ; si gardée, le contexte doit la rendre clairement fausse.
+
+## 13. Retours de Raïssa du 17/12 matin (01_3, 02_2, 02_3, 03_1) — à appliquer PARTOUT
+- Bienvenue : jamais « En classe » → « En anglais, **Who** fait partie des mots interrogatifs. » / « En anglais, ces mots s'appellent les pronoms compléments. »
+- Situations avec exemple : la voix dit « On dit : It is you. C'est toi. » (jamais « Par exemple » après une situation). (code v10.62)
+- Langue de la voix : un mot anglais est TOUJOURS dit par la voix anglaise, un mot français par la voix française (« c'est le verbe » en français, « to be » en anglais). Mettre les mots anglais en **gras** dans les textes français. (code v10.62 pour les formules)
+- Tableau « je devient moi » : la voix dit « I » (anglais) « devient » (français) « me » (anglais), puis la traduction. (code v10.62)
+- Couleurs : article (a, an, the) TOUJOURS jaune ; le nom ou le métier qui suit en vert ; mot interrogatif jaune. Deux mots voisins ne doivent pas avoir la même couleur quand ils ont des rôles différents (article / nom). Dans les formules : « article indéfini » / « article défini » (mot générique, jamais **a** dans la formule).
+- Formules : toujours des mots GÉNÉRIQUES (sujet, verbe to be, article indéfini, nom, métier…), jamais le mot anglais lui-même.
+- a / an : dire « consonne » et « voyelle (a, e, i, o, u) ». Pour un métier aussi, on regarde la première lettre (a cook, an actor). Toujours expliquer POURQUOI dans le 🔍 (« Devant un nom de métier, il faut toujours l'article a ou an »).
+- Erreur fréquente : ❌ « **It is a orange.** C'est une erreur. » (pas de doublon « cette phrase est incorrecte »).
+- Ordre des cours : ne pas bloquer un contenu sur l'ordre ; le parcours (grammaire + vocabulaire + checkpoints) sera réordonné à la fin (décision du 17/12).
