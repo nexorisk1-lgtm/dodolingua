@@ -120,6 +120,10 @@ function detectOptionLang(text: string): 'fr-FR' | 'en-GB' {
 
 /** v8.0 — Rend un texte avec markdown **xxx** en gras (au lieu de l'afficher brut).
  *  Avant v8.0, "Tu viens d'entendre **She's happy**" s'affichait avec les astérisques. */
+/** v10.68 (Raïssa 20/12) — dans une formule, tout est dit en français (« information », « nom »…),
+ *  sauf une case entièrement anglaise écrite **this**. */
+const isEnTerm = (t: string) => /^\s*\*\*[^*]+\*\*\s*$/.test(t || '')
+
 function MixedText({ text, className }: { text: string; className?: string }) {
   // v9.100 — Expand [[affichage::audio]] vers l'affichage uniquement.
   const displayed = (text || '').replace(/\[\[([^\]:]*)::([^\]]*)\]\]/g, '$1') // ++ gardés ici pour le gras bleu
@@ -332,10 +336,10 @@ function StepIntro({ step, onContinue, rate }: { step: StepV6; onContinue: () =>
     if (c.formula?.tokens && c.formula.tokens.length > 0) {
       // v10.67 (Raïssa 20/12) — « La formule : l'adjectif possessif, puis le nom. » avant les exemples
       segs.push({ text: isList ? 'Il y a :' : 'La formule :', lang: 'fr-FR', pauseAfter: 400, meta: { formula: true } })
-      const art = (r: string) => { const p = r.replace(/\*\*/g, '').trim(); if (isList || isEnglishToken(r) || /^(le|la|les|l'|un|une|des)\b/i.test(p)) return r; if (/^(négation|question|phrase|réponse|personne|chose|forme|couleur|date|liste|place|information)/i.test(p)) return 'la ' + r; return /^[aeiouhéèêîôâ]/i.test(p) ? "l'" + r : 'le ' + r }
+      const art = (r: string) => { const p = r.replace(/\*\*/g, '').trim(); if (isList || isEnTerm(r) || /^(le|la|les|l'|un|une|des)\b/i.test(p)) return r; if (/^(négation|question|phrase|réponse|personne|chose|forme|couleur|date|liste|place)/i.test(p)) return 'la ' + r; return /^[aeiouhéèêîôâ]/i.test(p) ? "l'" + r : 'le ' + r }
       c.formula.tokens.forEach((t, i) => {
         if (i > 0 && !isList) segs.push({ text: 'puis', lang: 'fr-FR', pauseAfter: 150, meta: { formula: true } })
-        segs.push({ text: art(t.text), lang: isEnglishToken(t.text) ? 'en-GB' : 'fr-FR', pauseAfter: 450, meta: { formula: true, formulaTokenIdx: i } })
+        segs.push({ text: art(t.text), lang: isEnTerm(t.text) ? 'en-GB' : 'fr-FR', pauseAfter: 450, meta: { formula: true, formulaTokenIdx: i } })
       })
     }
     if (examplesList.length > 0 && c.formula?.tokens) {
@@ -377,7 +381,7 @@ function StepIntro({ step, onContinue, rate }: { step: StepV6; onContinue: () =>
           while (gj + 1 < ex.tokens.length && roleOf[gj + 1] === roleOf[gi]) gj++
           for (let k = gi; k <= gj; k++) segs.push({ text: ex.tokens[k].text, lang: 'en-GB', pauseAfter: k === gj ? 200 : 120, meta: { exampleIdx: exIdx, exampleTokenIdx: k } })
           const role = ftoks[roleOf[gi]]
-          if (role && !isEnglishToken(role.text)) segs.push({ text: "c'est " + withArticle(role.text) + '.', lang: 'fr-FR', pauseAfter: 500, meta: { exampleIdx: exIdx, exampleTokenIdx: gj } })
+          if (role && !isEnTerm(role.text)) segs.push({ text: "c'est " + withArticle(role.text) + '.', lang: 'fr-FR', pauseAfter: 500, meta: { exampleIdx: exIdx, exampleTokenIdx: gj } })
           gi = gj + 1
         }
         const fullEn = ex.en || ex.tokens.map(t => t.text).join(' ')
@@ -1230,6 +1234,8 @@ function expandEn(s: string): string[] {
     .replace(/[^a-z' ]/g, ' ').split(/\s+/).filter(Boolean)
 }
 const showW = (ws: string[]) => ws.map(w => w === 'i' ? 'I' : w).join(' ')
+/** v10.68 — « l'article indéfini **a** », « l'article défini **the** » (Raïssa : nommer le mot). */
+const named = (w: string) => w === 'a' || w === 'an' ? `l'++article indéfini++ **${w}**` : w === 'the' ? `l'++article défini++ **the**` : `**${w === 'i' ? 'I' : w}**`
 /** v10.66 — rôle d'un mot dans la phrase, pour expliquer « pourquoi » (Raïssa 20/12 : la répétition fait retenir). */
 const BE_V = ['am', 'is', 'are', 'was', 'were']
 function roleOf(w: string, sent: string[], wrong = false): string {
@@ -1287,9 +1293,15 @@ export function diagnoseEnglish(chosen: string, correct: string): string | null 
       : POSS_PAIRS.includes(pair) && !/s$|^mine$/.test(w) ? `**${w}** est un ++adjectif possessif++ : il se met devant un nom.`
       : roleOf(w, sent, wrong)
     const roles = missing.length === 1 && extra.length === 1 ? [roleW(m0, b, false), roleW(e0, a, true)].filter(Boolean).join(' ') : ''
-    return `Ici, on dit **${showW(missing)}**, pas **${showW(extra)}**.` + (roles ? ` ${roles}` : hint ? ` ${hint}.` : '')
+    if (missing.length === 1 && extra.length === 1) return `Ici, on met ${named(m0)}, pas ${named(e0)}.` + (roles ? ` ${roles}` : hint ? ` ${hint}.` : '')
+    // deux mots changent (« is mine », pas « are my ») : on explique chaque paire
+    if (missing.length === 2 && extra.length === 2) {
+      const pr = [0, 1].map(k => { const mk = missing[k], ek = extra[k], pk = [mk, ek].sort().join('/'); return true ? [roleW(mk, b, false), roleW(ek, a, true)].filter(Boolean).join(' ') : '' }).filter(Boolean).join(' ')
+      return `Ici, on dit **${showW(missing)}**, pas **${showW(extra)}**.` + (pr ? ` ${pr}` : '')
+    }
+    return `Ici, on dit **${showW(missing)}**, pas **${showW(extra)}**.` + (hint ? ` ${hint}.` : '')
   }
-  if (missing.length === 1 && !extra.length) { const r = roleOf(missing[0], b); return `Il manque **${showW(missing)}**.` + (r ? ` ${r}` : '') }
+  if (missing.length === 1 && !extra.length) { const r = roleOf(missing[0], b); return `Il manque ${named(missing[0])}.` + (r ? ` ${r}` : '') }
   if (missing.length && !extra.length) return `Il manque **${showW(missing)}**.`
   if (!missing.length && extra.length) return `En trop : **${showW(extra)}**.`
   return null
@@ -1375,7 +1387,10 @@ function StepRecognition({
       const correctOpt = options.find(o => o.correct)
       const ci = correctOpt ? options.indexOf(correctOpt) : -1
       const diag = detectOptionLang(options[idx].text) === 'en-GB' && correctOpt && detectOptionLang(correctOpt.text) === 'en-GB' ? diagnoseEnglish(options[idx].text, correctOpt.text) : null
-      const explanation = options[idx].explanation_fr || diag || c.explanation_fr
+      // v10.68 (Raïssa 20/12) — l'explication écrite garde son contexte, et on ajoute toujours le rôle des mots
+      const rolePart = diag ? diag.replace(/^[^.]*\.\s*/, '') : ''
+      const written = options[idx].explanation_fr
+      const explanation = written ? (rolePart && !/\+\+|commence par/.test(written) ? `${written} ${rolePart}` : written) : (diag || c.explanation_fr)
       const correctLang = correctOpt ? detectOptionLang(correctOpt.text) : 'en-GB'
       const segs: SequenceSegment[] = [
         { text: options[idx].text, lang, pauseAfter: 300 },
@@ -1884,8 +1899,8 @@ function StepTapBuild({ step, onContinue, rate }: { step: StepV6; onContinue: (c
   const expected = c.expected_tokens || []
   // v10.65 (Raïssa 20/12) — si le 1er mot attendu a une majuscule (The…), le piège qui pourrait le remplacer
   // (a, an, my, his…) prend aussi une majuscule : la majuscule ne doit pas trahir la bonne réponse.
-  const firstUp = /^[A-Z]/.test(expected[0]?.text || '')
-  const FIRST_WORDS = /^(a|an|the|my|your|his|her|its|our|their|this|that|these|those|some|any|me|him|us|them|mine|yours|hers|ours|theirs)$/
+  const FIRST_WORDS = /^(a|an|the|my|your|his|her|its|our|their|this|that|these|those|some|any|me|him|us|them|mine|yours|hers|ours|theirs)$/i
+  const firstUp = /^[A-Z]/.test(expected[0]?.text || '') && FIRST_WORDS.test(expected[0]?.text || '')
   const distractors = (c.distractors || []).map(t => firstUp && FIRST_WORDS.test(t.text) ? { ...t, text: t.text[0].toUpperCase() + t.text.slice(1) } : t)
   const allTokens = useMemo(
     () => shuffle([...expected, ...distractors].map((t, i) => ({ ...t, _idx: i }))),
@@ -1910,12 +1925,12 @@ function StepTapBuild({ step, onContinue, rate }: { step: StepV6; onContinue: (c
 
   function pickToken(t: typeof allTokens[number]) {
     if (feedback !== null || wordCount(picked) >= wordCount(expected)) return
-    speak(t.text)
+    speak(/^[A-Z]$/.test(t.text) && t.text !== 'I' ? t.text.toLowerCase() : t.text)
     setPicked([...picked, t])
   }
   function unpickToken(t: typeof allTokens[number]) {
     if (feedback !== null) return
-    speak(t.text)
+    speak(/^[A-Z]$/.test(t.text) && t.text !== 'I' ? t.text.toLowerCase() : t.text)
     setPicked(picked.filter(p => p._idx !== t._idx))
   }
   // v10.45 — Validation automatique quand tous les mots sont posés (plus de « Valider » écrit)
