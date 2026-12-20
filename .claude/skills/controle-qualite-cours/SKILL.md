@@ -208,3 +208,9 @@ S'applique aux cours « familles de mots » qui suivent le même découpage moi 
 - Bienvenue, pavé « La structure simple » : quand on décrit un mot (« le mot qui dit à qui est la chose »), on ajoute son nom entre parenthèses, en bleu : (++adjectif possessif++). Même mot que dans la formule.
 - Voix des structures : « Voici la formule, puis deux exemples. » → « La formule : l'adjectif possessif, puis le nom. » → « Exemple avec une seule chose : … » (code v10.67).
 - PARTOUT (astuces, erreurs, explications, pas seulement Bienvenue) : un mot décrit par une périphrase est suivi de son nom en bleu entre parenthèses : « la personne qui fait l'action (le ++sujet++) », « le mot qui dit comment (l'++adverbe++) », « le mot qui demande (le ++mot interrogatif++) ». La formule utilise le même nom (ex. « adverbe » et non « information » pour 25_1 / 25_2).
+- FORMULE : toujours dite par la voix française (« information », « nom »…), sauf une case entièrement anglaise (**this**). Dans la décomposition, chaque mot de l'exemple dit son rôle (« blue, c'est l'information ») — code v10.68.
+- Articles : toujours nommés dans les explications : « il manque l'article indéfini **a** », « on met l'article défini **the**, pas l'article indéfini **a** ».
+- Ne jamais écrire « un son a » (la voix fait la liaison « un sona ») : écrire « une voyelle : a, e, i, o, u » / « une consonne, p ».
+- « dans un cours précédent », jamais « dans le cours précédent » (l'ordre des cours va changer).
+- Traductions des possessifs : toujours singulier ET pluriel (le mien, la mienne, les miens, les miennes).
+- Exercices a / the : chaque phrase dit le contexte (« Tu connais déjà ce chat », « Tu le vois pour la première fois », « Il n'y a qu'une lune »). Éviter « C'est ton chat » → en anglais on dirait « my cat ».
