@@ -217,3 +217,7 @@ S'applique aux cours « familles de mots » qui suivent le même découpage moi 
 - a / an / the : dire « une chose, ou un animal » (pas seulement « une chose »).
 - Patterns de comparaison : la traduction de chaque ligne nomme le rôle ET le mot (« le sujet **I** fait l'action, avant le verbe ») ; pas d'astuce récapitulative en plus.
 - Cours validés (harmo_status = done, copie datée dans grammar_steps_valide_20261220) : on n'y touche plus, sauf une règle décidée « à répercuter partout » — et alors seulement ces éléments-là.
+- Démonstratifs (this, that, these, those) : couleur jaune (petit mot devant le nom), formule « démonstratif », toujours nommés (« le démonstratif **that** »). Contexte près / loin dit dans chaque exercice.
+- Formules : une case qui représente une FAMILLE de mots prend le nom de la famille (« démonstratif », « verbe modal **can** ») ; un mot fixe qui est l'objet du cours (than, if, will…) reste en anglais.
+- Bienvenue « Il y a trois formes / choses » : « A, B, et C » ; « trois usages » : « A, ou B, ou C ».
+- Schéma coloré (rule.schema) : chaque mot apparaît et grossit quand la voix le dit (code v10.70).
