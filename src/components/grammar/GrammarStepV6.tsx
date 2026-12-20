@@ -464,7 +464,7 @@ function StepIntro({ step, onContinue, rate }: { step: StepV6; onContinue: () =>
       {examplesList.map((ex, exIdx) => {
         if (!ex.tokens || ex.tokens.length === 0) return null
         const exEn = ex.en || ex.tokens.map(t => t.text).join(' ')
-        const label = ex.label_fr || (examplesList.length > 1 ? `Exemple ${exIdx + 1}` : 'Exemple')
+        const label = ex.label_fr ? toDisplay(ex.label_fr).replace(/\*\*/g, '').replace(/\s*:\s*$/, '') : (examplesList.length > 1 ? `Exemple ${exIdx + 1}` : 'Exemple')
         const isActive = hlEx === exIdx
         return (
           <div key={exIdx} data-guided-active={isActive ? 'true' : undefined}
