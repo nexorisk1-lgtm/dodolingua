@@ -1545,7 +1545,7 @@ function StepPattern({ step, onContinue, rate }: { step: StepV6; onContinue: () 
                     : <TokenChip token={{ text: r.marker, color: ((r as { marker_color?: string }).marker_color || 'yellow') as ColorToken['color'] }} />}</>)
                 })()}
               </span>
-              <span className="flex-1 basis-[9rem] min-w-0 break-words text-right text-sm italic text-gray-600 leading-snug">{toDisplay(r.fr)}</span>{/* v10.63 : passe à la ligne au lieu de déborder */}
+              <span className="flex-1 basis-[9rem] min-w-0 break-words text-right text-sm italic text-gray-600 leading-snug"><MixedText text={r.fr} /></span>{/* v10.63 : passe à la ligne au lieu de déborder */}
               <span className="shrink-0 text-primary-500">🔊</span>
             </button>
           )
