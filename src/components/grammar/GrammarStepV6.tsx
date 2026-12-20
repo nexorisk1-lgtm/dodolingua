@@ -412,7 +412,7 @@ function StepIntro({ step, onContinue, rate }: { step: StepV6; onContinue: () =>
           }
         })
       } else if (r.examples_en && r.examples_en.length > 0) {
-        if (!noExample) segs.push({ text: 'On dit :', lang: 'fr-FR', pauseAfter: 400, meta: { ruleIdx: ri } }) // v10.62 Raïssa : « On dit », pas « Par exemple »
+        if (!noExample) segs.push({ text: /^attention/i.test(String((step.content_json as { title_fr?: string }).title_fr || '')) ? 'Par exemple :' : 'On dit :', lang: 'fr-FR', pauseAfter: 400, meta: { ruleIdx: ri } }) // v10.65 Raïssa 20/12 : « Par exemple » dans « Attention » // v10.62 Raïssa : « On dit », pas « Par exemple »
         r.examples_en.forEach((ex, k) => {
           segs.push({ text: ex, lang: 'en-GB', pauseAfter: 400, meta: { ruleIdx: ri, ruleEx: k } })
           if (r.examples_fr && r.examples_fr[k]) segs.push({ text: r.examples_fr[k], lang: 'fr-FR', pauseAfter: 900, meta: { ruleIdx: ri, ruleEx: k } })
