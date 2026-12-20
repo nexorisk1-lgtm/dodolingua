@@ -1292,6 +1292,36 @@ function roleOf(w: string, sent: string[], wrong = false): string {
   if (w === 'are') return '**are** va avec **you**, **we**, **they**, ou plusieurs choses.'
   return ''
 }
+
+// v10.72 (Raïssa 20/12) — erreur sur le nom au pluriel : on explique la règle (s, es, ies), pas seulement « on met X ».
+const SPELL: Record<string, string> = { s: '[[s::esse]]', es: '[[es::e, esse]]', ies: '[[ies::i, e, esse]]', y: '[[y::i grec]]', x: '[[x::ixe]]', ch: '[[ch::cé, hache]]', sh: '[[sh::esse, hache]]', z: '[[z::zède]]' }
+export function pluralWhy(right: string, wrong: string): string | null {
+  const R = right.toLowerCase(), W = wrong.toLowerCase()
+  const endEs = (w: string) => /(ch|sh|s|x|z)$/.exec(w)?.[1]
+  const NOT_NOUN = ['it','its','her','hers','your','yours','our','ours','their','theirs','his','this','these','is','was','does','do','has','go','goes','i','he','she','we','they','you','me','us','him','them','my','mine','a','an','the','that','those']
+  if (NOT_NOUN.includes(R) || NOT_NOUN.includes(W) || R.length < 3 || W.length < 3) return null
+  // pluriels à apprendre par cœur (cours « Les pluriels spéciaux »)
+  const IRR: Record<string, string> = { child: 'children', person: 'people', man: 'men', woman: 'women', foot: 'feet', tooth: 'teeth', mouse: 'mice', sheep: 'sheep', fish: 'fish', boy: 'boys', toy: 'toys', key: 'keys', day: 'days' }
+  const sgOf = Object.keys(IRR).find(k => IRR[k] === R)
+  if (sgOf && sgOf !== R && !/^(boy|toy|key|day)$/.test(sgOf)) {
+    if (W === sgOf) return `Il y a plusieurs choses : le nom est au ++pluriel++. Au pluriel, **${sgOf}** devient **${R}**. C'est un mot à apprendre par cœur.`
+    if (W === sgOf + 's' || W === sgOf + 'es') return `**${sgOf}** ne prend pas de ${SPELL.s} au pluriel : il devient **${R}**. C'est un mot à apprendre par cœur.`
+    if (W === R + 's') return `**${R}** est déjà un pluriel : pas de ${SPELL.s} en plus.`
+  }
+  if (sgOf && sgOf === R && (W === R + 's' || W === R + 'es')) return `**${R}** ne change pas au pluriel : pas de ${SPELL.s}. C'est un mot à apprendre par cœur.`
+  if (sgOf && /^(boy|toy|key|day)$/.test(sgOf) && W === sgOf.slice(0, -1) + 'ies') return `**${sgOf}** prend juste un ${SPELL.s} au pluriel : **${R}**. C'est un mot à apprendre par cœur.`
+  // singulier choisi au lieu du pluriel
+  if (R === W + 's') return `Il y a plusieurs choses : le nom est au ++pluriel++. **${W}** prend un ${SPELL.s} : **${R}**.`
+  if (R === W + 'es' && endEs(W)) return `Il y a plusieurs choses : le nom est au ++pluriel++. **${W}** finit par ${SPELL[endEs(W)!]} : on ajoute ${SPELL.es}, **${R}**.`
+  if (R.endsWith('ies') && W === R.slice(0, -3) + 'y') return `Il y a plusieurs choses : le nom est au ++pluriel++. **${W}** finit par ${SPELL.y} : le ${SPELL.y} devient ${SPELL.ies}, **${R}**.`
+  // pluriel choisi au lieu du singulier
+  if (W === R + 's' || (W === R + 'es' && endEs(R)) || (W.endsWith('ies') && R === W.slice(0, -3) + 'y')) return `Il y a une seule chose : le nom reste au singulier, **${R}**, sans ${SPELL.s}.`
+  // pluriel mal formé
+  if (R.endsWith('ies') && W === R.slice(0, -3) + 'ys') { const sg = R.slice(0, -3) + 'y'; return `**${sg}** finit par ${SPELL.y} : on n'ajoute pas juste un ${SPELL.s}. Le ${SPELL.y} devient ${SPELL.ies} : **${R}**.` }
+  if (R.endsWith('es') && endEs(R.slice(0, -2)) && W === R.slice(0, -2) + 's') { const sg = R.slice(0, -2); return `**${sg}** finit par ${SPELL[endEs(sg)!]} : on n'ajoute pas juste un ${SPELL.s}. On ajoute ${SPELL.es} : **${R}**.` }
+  return null
+}
+
 export function diagnoseEnglish(chosen: string, correct: string): string | null {
   const a = expandEn(chosen), b = expandEn(correct)
   if (/\bamn't\b/i.test(chosen.replace(/[’]/g, "'"))) return "**amn't** n'existe pas. On dit **I'm not**."
@@ -1326,6 +1356,7 @@ export function diagnoseEnglish(chosen: string, correct: string): string | null 
       : POSS_PAIRS.includes(pair) && !/s$|^mine$/.test(w) ? `**${w}** est un ++adjectif possessif++ : il se met devant un nom.`
       : roleOf(w, sent, wrong)
     const roles = missing.length === 1 && extra.length === 1 ? [roleW(m0, b, false), roleW(e0, a, true)].filter(Boolean).join(' ') : ''
+    if (missing.length === 1 && extra.length === 1) { const DET = ['the','these','those','this','that','my','your','his','her','its','our','their','some','two','three','many','a','an']; const pw = DET.includes(b[b.indexOf(m0) - 1] || '') ? pluralWhy(m0, e0) : null; if (pw) return `Ici, on met **${m0}**, pas **${e0}**. ${pw}` }
     if (missing.length === 1 && extra.length === 1) return `Ici, on met ${named(m0)}, pas ${named(e0)}.` + (roles ? ` ${roles}` : hint ? ` ${hint}.` : '')
     // deux mots changent (« is mine », pas « are my ») : on explique chaque paire
     if (missing.length === 2 && extra.length === 2) {
@@ -1494,10 +1525,36 @@ function StepRecognition({
 // 4. PATTERN — tableau visuel sujet → verbe
 // ============================================================================
 
+// v10.72 (Raïssa 20/12) — ligne « transformation » : « dog » au singulier devient « dogs » au pluriel, ça veut dire chien.
+type PatternRow = { subject: string; verb: string; marker?: string; fr: string; subject_color?: 'blue' | 'yellow' | 'red' | 'green' | 'purple'; marker_color?: string;
+  subject_label_fr?: string; marker_label_fr?: string; link_fr?: string }
+function rowSegs(r: PatternRow, meta?: Record<string, unknown>): SequenceSegment[] {
+  if (r.subject_label_fr && r.marker) {
+    const link = r.link_fr || 'devient'
+    return [
+      { text: r.subject, lang: 'en-GB', pauseAfter: 150, meta },
+      { text: `${r.subject_label_fr}, ${link}`, lang: 'fr-FR', pauseAfter: 150, meta },
+      { text: r.marker, lang: 'en-GB', pauseAfter: 150, meta },
+      { text: `${r.marker_label_fr || ''}.`, lang: 'fr-FR', pauseAfter: 350, meta },
+      { text: r.fr, lang: 'fr-FR', pauseAfter: 900, meta },
+    ]
+  }
+  if (r.marker && !r.verb && /devien|remplac|reste/.test(r.fr)) return [
+    { text: r.subject, lang: 'en-GB', pauseAfter: 150, meta },
+    { text: 'devient', lang: 'fr-FR', pauseAfter: 150, meta },
+    { text: r.marker, lang: 'en-GB', pauseAfter: 350, meta },
+    { text: r.fr, lang: 'fr-FR', pauseAfter: 900, meta },
+  ]
+  return [
+    { text: [r.subject, r.verb, r.marker].filter(Boolean).join(' '), lang: 'en-GB', pauseAfter: 350, meta },
+    { text: r.fr, lang: 'fr-FR', pauseAfter: 900, meta },
+  ]
+}
+
 function StepPattern({ step, onContinue, rate }: { step: StepV6; onContinue: () => void; rate: number }) {
   const c = step.content_json as {
     audio_intro?: string;
-    pattern_rows?: { subject: string; verb: string; marker?: string; fr: string; subject_color?: 'blue' | 'yellow' | 'red' | 'green' | 'purple' }[];
+    pattern_rows?: PatternRow[];
     note_fr?: string;
   }
   const rows = c.pattern_rows || []
@@ -1507,15 +1564,7 @@ function StepPattern({ step, onContinue, rate }: { step: StepV6; onContinue: () 
   const segments: SequenceSegment[] = useMemo(() => {
     const segs: SequenceSegment[] = []
     if (c.audio_intro) segs.push({ text: c.audio_intro, lang: 'fr-FR' as const, pauseAfter: 700 })
-    rows.forEach((r, i) => {
-      if (r.marker && !r.verb && /devien|remplac|reste/.test(r.fr)) {
-        // v10.62 (Raïssa 17/12) — « I » (anglais), « devient » (français), « me » (anglais), puis la traduction
-        segs.push({ text: r.subject, lang: 'en-GB' as const, pauseAfter: 150, meta: { row: i } })
-        segs.push({ text: 'devient', lang: 'fr-FR' as const, pauseAfter: 150, meta: { row: i } })
-        segs.push({ text: r.marker, lang: 'en-GB' as const, pauseAfter: 350, meta: { row: i } })
-      } else segs.push({ text: [r.subject, r.verb, r.marker].filter(Boolean).join(' '), lang: 'en-GB' as const, pauseAfter: 350, meta: { row: i } })
-      segs.push({ text: r.fr, lang: 'fr-FR' as const, pauseAfter: 900, meta: { row: i } })
-    })
+    rows.forEach((r, i) => { segs.push(...rowSegs(r, { row: i })) })
     if (c.note_fr) segs.push({ text: c.note_fr, lang: 'fr-FR' as const, pauseAfter: 0, meta: { note: true } })
     return segs
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -1529,11 +1578,8 @@ function StepPattern({ step, onContinue, rate }: { step: StepV6; onContinue: () 
   }
   const noteActive = !!g.meta?.note
 
-  function playRow(r: { subject: string; verb: string; marker?: string; fr: string }) {
-    void g.tap([
-      { text: [r.subject, r.verb, r.marker].filter(Boolean).join(' '), lang: 'en-GB', pauseAfter: 400 },
-      { text: r.fr, lang: 'fr-FR' },
-    ])
+  function playRow(r: PatternRow) {
+    void g.tap(rowSegs(r).map(x => ({ ...x, meta: undefined })))
   }
 
   return (
@@ -1547,11 +1593,14 @@ function StepPattern({ step, onContinue, rate }: { step: StepV6; onContinue: () 
               className={`w-full flex flex-wrap items-center gap-1.5 px-2 py-2 min-h-[56px] rounded-lg border transition-all duration-300 ${hl === i ? 'bg-yellow-100 border-amber-400 ring-4 ring-amber-300 scale-[1.02]' : 'bg-white border-gray-200 hover:border-primary-300 hover:bg-primary-50'} ${dim ? 'opacity-30' : 'opacity-100'}`}>
               {/* v10.54 — mots serrés, la traduction prend toute la place restante (plus de colonne mot à mot) */}
               <span className="shrink-0 flex items-center gap-1">
-                <TokenChip token={{ text: r.subject, color: r.subject_color || 'blue' }} />
+                {r.subject_label_fr
+                  ? <span className="flex flex-col items-center"><TokenChip token={{ text: r.subject, color: r.subject_color || 'blue' }} /><span className="text-[11px] text-gray-500 mt-0.5">{r.subject_label_fr}</span></span>
+                  : <TokenChip token={{ text: r.subject, color: r.subject_color || 'blue' }} />}
                 {r.verb && (<><span className="text-gray-300 text-sm">→</span><TokenChip token={{ text: r.verb, color: 'red' }} /></>)}
                 {r.marker && (() => {
                   // v10.62 (Raïssa 17/12) — un article (a, an, the) est toujours jaune, le nom qui suit en vert
                   const m = /^(a|an|the)\s+(.+)$/i.exec(r.marker)
+                  if (r.marker_label_fr) return (<><span className="text-gray-300 text-sm">→</span><span className="flex flex-col items-center"><TokenChip token={{ text: r.marker, color: (r.marker_color || 'yellow') as ColorToken['color'] }} /><span className="text-[11px] text-gray-500 mt-0.5">{r.marker_label_fr}</span></span></>)
                   return (<><span className="text-gray-300 text-sm">→</span>{m
                     ? (<><TokenChip token={{ text: m[1], color: 'yellow' }} /><TokenChip token={{ text: m[2], color: 'green' }} /></>)
                     : <TokenChip token={{ text: r.marker, color: ((r as { marker_color?: string }).marker_color || 'yellow') as ColorToken['color'] }} />}</>)
