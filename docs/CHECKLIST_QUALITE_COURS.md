@@ -65,3 +65,11 @@ Un seul point rouge = le cours ne part pas.
 - [ ] ❌ des erreurs fréquentes : « C'est une erreur. »
 - [ ] Terme de grammaire nommé une fois dans « Bienvenue ».
 - [ ] Traductions exactes (mine = le mien ; its = objet ou animal inconnu ; their = leur, ou leurs).
+
+## H. Retours du 20/12
+- [ ] Toute phrase anglaise est dite par la voix anglaise (écouter les « Erreur fréquente »).
+- [ ] Singulier / pluriel : un exemple par pavé, étiquettes « Une seule chose » / « Plusieurs choses ».
+- [ ] « devant un nom » / « seul, sans nom après » (pas « avec / sans la chose »).
+- [ ] Chaque « Pourquoi ? » nomme le rôle du mot (sujet, pronom complément, adjectif possessif…).
+- [ ] Choix séparés par « ou », jamais « puis ».
+- [ ] Pas de 3e groupe inventé pour allonger : un cours peut être plus court.

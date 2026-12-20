@@ -200,3 +200,8 @@ S'applique aux cours « familles de mots » qui suivent le même découpage moi 
 - Puzzle : si la bonne réponse commence par une majuscule, le piège équivalent aussi (géré dans le code).
 - « Suivant » montre d'abord les blocs encore cachés (code).
 - Pavés « Attention » : la voix annonce « Par exemple : ».
+- Singulier / pluriel : deux pavés d'exemple séparés, étiquetés « Une seule chose » / « Plusieurs choses » (label_fr), jamais côte à côte dans le même pavé ; astuce « le mot ne change pas, c'est le nom qui prend un s ».
+- Dire « devant un nom » / « seul, sans nom après » (jamais « avec la chose / sans la chose »).
+- « Pourquoi ? » : nommer le rôle de chaque mot (sujet, pronom complément, adjectif possessif, pronom possessif, consonne / voyelle, chose unique / déjà connue). Le code le fait pour les puzzles et les QCM sans explication écrite ; les explications écrites suivent le même modèle.
+- Patterns de comparaison (I / me / my / mine) : chaque ligne dit le rôle du mot et sa place.
+- Ne jamais forcer « trois mots / trois formes » pour allonger un cours : s'il n'y a que deux formes, le cours est plus court (Raïssa 20/12).
