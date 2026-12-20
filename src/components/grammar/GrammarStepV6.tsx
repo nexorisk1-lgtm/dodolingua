@@ -1228,6 +1228,29 @@ function expandEn(s: string): string[] {
     .replace(/[^a-z' ]/g, ' ').split(/\s+/).filter(Boolean)
 }
 const showW = (ws: string[]) => ws.map(w => w === 'i' ? 'I' : w).join(' ')
+/** v10.66 — rôle d'un mot dans la phrase, pour expliquer « pourquoi » (Raïssa 20/12 : la répétition fait retenir). */
+const BE_V = ['am', 'is', 'are', 'was', 'were']
+function roleOf(w: string, sent: string[], wrong = false): string {
+  const i = sent.indexOf(w), next = i >= 0 ? sent[i + 1] : undefined, W = w === 'i' ? 'I' : w
+  const nounAfter = !!next && !BE_V.includes(next) && !['not', 'too', 'very'].includes(next)
+  if (w === 'a' || w === 'an') {
+    if (wrong) return w === 'a' ? '**a** va devant une consonne.' : '**an** va devant une voyelle.'
+    if (next && w === 'an') return `**${next}** commence par une voyelle : on dit **an**.`
+    if (next && w === 'a') return `**${next}** commence par une consonne : on dit **a**.`
+    return w === 'a' ? '**a** va devant une consonne.' : '**an** va devant une voyelle.'
+  }
+  if (w === 'the') return '**the** : une chose précise, que tu connais déjà, ou une chose unique.'
+  if (['mine', 'yours', 'hers', 'ours', 'theirs'].includes(w) || (w === 'his' && !nounAfter)) return `**${W}** est un ++pronom possessif++ : il se met seul, sans nom après.`
+  if (['my', 'our', 'their', 'its'].includes(w) || ((w === 'his' || w === 'her' || w === 'your') && nounAfter && i > 0 && !BE_V.includes(sent[i - 1] || '') ) || ((w === 'his' || w === 'her' || w === 'your') && i === 0))
+    return `**${W}** est un ++adjectif possessif++ : il se met devant un nom.`
+  if (['i', 'he', 'she', 'we', 'they'].includes(w) || ((w === 'you' || w === 'it') && (i === 0 || BE_V.includes(next || ''))))
+    return `**${W}** est un ++sujet++ : il fait l'action, avant le verbe.`
+  if (['me', 'him', 'us', 'them', 'her', 'you', 'it'].includes(w)) return `**${W}** est un ++pronom complément++ : il reçoit l'action, après le verbe.`
+  if (w === 'am') return '**am** va avec **I**.'
+  if (w === 'is') return '**is** va avec **he**, **she**, **it**, ou une seule chose.'
+  if (w === 'are') return '**are** va avec **you**, **we**, **they**, ou plusieurs choses.'
+  return ''
+}
 export function diagnoseEnglish(chosen: string, correct: string): string | null {
   const a = expandEn(chosen), b = expandEn(correct)
   if (/\bamn't\b/i.test(chosen.replace(/[’]/g, "'"))) return "**amn't** n'existe pas. On dit **I'm not**."
@@ -1253,8 +1276,11 @@ export function diagnoseEnglish(chosen: string, correct: string): string | null 
   if (missing.length && extra.length && missing.length <= 2 && extra.length <= 2) {
     const QW: Record<string, string> = { who: 'qui, une personne', what: 'quoi, une chose', where: 'où', when: 'quand', why: 'pourquoi', how: 'comment', which: 'lequel' }
     const hint = [...missing, ...extra].filter(w => QW[w]).map(w => `**${w}** = ${QW[w]}`).join(' ; ')
-    return `Ici, on dit **${showW(missing)}**, pas **${showW(extra)}**.` + (hint ? ` ${hint}.` : '')
+    // v10.66 (Raïssa 20/12) — on explique le RÔLE de chaque mot (sujet, pronom complément, adjectif possessif…)
+    const roles = missing.length === 1 && extra.length === 1 ? [roleOf(missing[0], b), roleOf(extra[0], a, true)].filter(Boolean).join(' ') : ''
+    return `Ici, on dit **${showW(missing)}**, pas **${showW(extra)}**.` + (roles ? ` ${roles}` : hint ? ` ${hint}.` : '')
   }
+  if (missing.length === 1 && !extra.length) { const r = roleOf(missing[0], b); return `Il manque **${showW(missing)}**.` + (r ? ` ${r}` : '') }
   if (missing.length && !extra.length) return `Il manque **${showW(missing)}**.`
   if (!missing.length && extra.length) return `En trop : **${showW(extra)}**.`
   return null
