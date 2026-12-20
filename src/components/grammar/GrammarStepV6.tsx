@@ -1277,7 +1277,14 @@ export function diagnoseEnglish(chosen: string, correct: string): string | null 
     const QW: Record<string, string> = { who: 'qui, une personne', what: 'quoi, une chose', where: 'où', when: 'quand', why: 'pourquoi', how: 'comment', which: 'lequel' }
     const hint = [...missing, ...extra].filter(w => QW[w]).map(w => `**${w}** = ${QW[w]}`).join(' ; ')
     // v10.66 (Raïssa 20/12) — on explique le RÔLE de chaque mot (sujet, pronom complément, adjectif possessif…)
-    const roles = missing.length === 1 && extra.length === 1 ? [roleOf(missing[0], b), roleOf(extra[0], a, true)].filter(Boolean).join(' ') : ''
+    const m0 = missing[0], e0 = extra[0], pair = [m0, e0].sort().join('/')
+    const ART_MEAN: Record<string, string> = { a: '**a** : une chose que tu vois pour la première fois.', an: '**an** : une chose que tu vois pour la première fois.', the: '**the** : une chose précise, que tu connais déjà, ou une chose unique.' }
+    const POSS_PAIRS = ['her/hers', 'my/mine', 'our/ours', 'their/theirs', 'your/yours']
+    const roleW = (w: string, sent: string[], wrong: boolean) =>
+      (pair === 'a/the' || pair === 'an/the') ? ART_MEAN[w]
+      : POSS_PAIRS.includes(pair) && !/s$|^mine$/.test(w) ? `**${w}** est un ++adjectif possessif++ : il se met devant un nom.`
+      : roleOf(w, sent, wrong)
+    const roles = missing.length === 1 && extra.length === 1 ? [roleW(m0, b, false), roleW(e0, a, true)].filter(Boolean).join(' ') : ''
     return `Ici, on dit **${showW(missing)}**, pas **${showW(extra)}**.` + (roles ? ` ${roles}` : hint ? ` ${hint}.` : '')
   }
   if (missing.length === 1 && !extra.length) { const r = roleOf(missing[0], b); return `Il manque **${showW(missing)}**.` + (r ? ` ${r}` : '') }
