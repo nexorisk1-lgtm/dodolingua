@@ -402,9 +402,9 @@ function StepIntro({ step, onContinue, rate }: { step: StepV6; onContinue: () =>
       sentences.forEach((s, si) => segs.push({ text: s, lang: 'fr-FR', pauseAfter: si < sentences.length - 1 ? 800 : 600, meta: { ruleIdx: ri } }))
       // v10.69 (Raïssa 20/12) — schéma coloré : chaque mot, puis son rôle
       if (r.schema && r.schema.length) {
-        r.schema.forEach(t => {
-          segs.push({ text: t.text, lang: 'en-GB', pauseAfter: 150, meta: { ruleIdx: ri } })
-          segs.push({ text: t.role_fr + '.', lang: 'fr-FR', pauseAfter: 500, meta: { ruleIdx: ri } })
+        r.schema.forEach((t, k) => {
+          segs.push({ text: t.text, lang: 'en-GB', pauseAfter: 150, meta: { ruleIdx: ri, schemaTok: k } })
+          segs.push({ text: t.role_fr + '.', lang: 'fr-FR', pauseAfter: 500, meta: { ruleIdx: ri, schemaTok: k } })
         })
         if (r.schema_fr) segs.push({ text: r.schema_fr, lang: 'fr-FR', pauseAfter: 700, meta: { ruleIdx: ri } })
       }
@@ -444,6 +444,9 @@ function StepIntro({ step, onContinue, rate }: { step: StepV6; onContinue: () =>
   const hlExTok = typeof m.exampleTokenIdx === 'number' ? m.exampleTokenIdx as number : null
   const hlRule = typeof m.ruleIdx === 'number' ? m.ruleIdx as number : null
   const hlRuleEx = typeof m.ruleEx === 'number' ? m.ruleEx as number : null
+  const hlSchema = typeof m.schemaTok === 'number' ? m.schemaTok as number : null
+  // v10.70 — un mot du schéma apparaît quand la voix le dit (comme la décomposition des structures)
+  const schemaSeen = (ri: number, k: number) => g.finished || segments.some((sg, idx) => idx <= g.reached && sg.meta?.ruleIdx === ri && sg.meta?.schemaTok === k)
   // Une règle apparaît quand la voix commence à la lire (toutes visibles à la fin)
   let visibleRules = 0
   if (g.finished) visibleRules = rules.length
@@ -519,7 +522,8 @@ function StepIntro({ step, onContinue, rate }: { step: StepV6; onContinue: () =>
                     <div className="pt-1">
                       <div className="flex flex-wrap items-start gap-2">
                         {r.schema.map((t, k) => (
-                          <div key={k} className="flex flex-col items-center gap-1 max-w-[8.5rem]">
+                          <div key={k} data-guided-active={active && hlSchema === k ? 'true' : undefined}
+                            className={`flex flex-col items-center gap-1 max-w-[8.5rem] transition-all duration-300 ${schemaSeen(i, k) ? 'opacity-100' : 'opacity-0'} ${active && hlSchema === k ? 'scale-125 z-10' : ''}`}>
                             <TokenChip token={{ text: t.text, color: t.color as ColorToken['color'] }} size="lg" />
                             <span className="text-xs font-semibold text-gray-600 text-center leading-tight"><MixedText text={t.role_fr} /></span>
                           </div>
