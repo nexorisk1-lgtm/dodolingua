@@ -214,3 +214,6 @@ S'applique aux cours « familles de mots » qui suivent le même découpage moi 
 - « dans un cours précédent », jamais « dans le cours précédent » (l'ordre des cours va changer).
 - Traductions des possessifs : toujours singulier ET pluriel (le mien, la mienne, les miens, les miennes).
 - Exercices a / the : chaque phrase dit le contexte (« Tu connais déjà ce chat », « Tu le vois pour la première fois », « Il n'y a qu'une lune »). Éviter « C'est ton chat » → en anglais on dirait « my cat ».
+- a / an / the : dire « une chose, ou un animal » (pas seulement « une chose »).
+- Patterns de comparaison : la traduction de chaque ligne nomme le rôle ET le mot (« le sujet **I** fait l'action, avant le verbe ») ; pas d'astuce récapitulative en plus.
+- Cours validés (harmo_status = done, copie datée dans grammar_steps_valide_20261220) : on n'y touche plus, sauf une règle décidée « à répercuter partout » — et alors seulement ces éléments-là.
