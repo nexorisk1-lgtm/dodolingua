@@ -270,7 +270,17 @@ function useGuidedReader(segments: SequenceSegment[], rate: number, onContinue: 
     return () => cancelAnimationFrame(r)
   }, [cur])
   const meta = cur !== null ? segments[cur]?.meta : undefined
-  return { cur, meta, reached, finished, tapping, tap, replay }
+  // v10.65 (Raïssa 20/12) — « Suivant » alors que des blocs sont encore cachés : on montre d'abord
+  // tous les blocs (la lecture continue), on ne passe à l'étape suivante qu'au toucher suivant.
+  function next() {
+    if (!finished && reached < segments.length - 1) {
+      setReached(segments.length)
+      requestAnimationFrame(() => { try { window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' }) } catch {} })
+      return
+    }
+    cb.current()
+  }
+  return { cur, meta, reached, finished, tapping, tap, replay, next }
 }
 
 // ============================================================================
@@ -513,7 +523,7 @@ function StepIntro({ step, onContinue, rate }: { step: StepV6; onContinue: () =>
           )
         })}
       </div>
-      <button onClick={onContinue}
+      <button onClick={g.next}
         className="w-full p-4 bg-primary-700 text-white rounded-xl font-bold hover:bg-primary-900 text-xl flex items-center justify-center gap-2">
         <span className="text-2xl">➡️</span> Suivant
       </button>
@@ -996,7 +1006,7 @@ function StepDialog({ step, onContinue, rate }: { step: StepV6; onContinue: () =
           </div>
         </button>
       )}
-      <button onClick={onContinue}
+      <button onClick={g.next}
         className="w-full p-4 bg-primary-700 text-white rounded-xl font-bold hover:bg-primary-900 text-xl flex items-center justify-center gap-2">
         <span className="text-2xl">➡️</span> Suivant
       </button>
@@ -1477,7 +1487,7 @@ function StepPattern({ step, onContinue, rate }: { step: StepV6; onContinue: () 
           <MixedText text={c.note_fr} className="text-gray-700" />
         </div>
       )}
-      <button onClick={onContinue}
+      <button onClick={g.next}
         className="w-full p-4 bg-primary-700 text-white rounded-xl font-semibold hover:bg-primary-900 text-lg">
         <span className="text-2xl">➡️</span> Suivant
       </button>
@@ -1837,7 +1847,11 @@ function StepTapBuild({ step, onContinue, rate }: { step: StepV6; onContinue: (c
     explanation_fr?: string;
   }
   const expected = c.expected_tokens || []
-  const distractors = c.distractors || []
+  // v10.65 (Raïssa 20/12) — si le 1er mot attendu a une majuscule (The…), le piège qui pourrait le remplacer
+  // (a, an, my, his…) prend aussi une majuscule : la majuscule ne doit pas trahir la bonne réponse.
+  const firstUp = /^[A-Z]/.test(expected[0]?.text || '')
+  const FIRST_WORDS = /^(a|an|the|my|your|his|her|its|our|their|this|that|these|those|some|any|me|him|us|them|mine|yours|hers|ours|theirs)$/
+  const distractors = (c.distractors || []).map(t => firstUp && FIRST_WORDS.test(t.text) ? { ...t, text: t.text[0].toUpperCase() + t.text.slice(1) } : t)
   const allTokens = useMemo(
     () => shuffle([...expected, ...distractors].map((t, i) => ({ ...t, _idx: i }))),
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -2231,7 +2245,7 @@ function StepContractionsIntro({ step, onContinue, rate }: { step: StepV6; onCon
           💡 <MixedText text={c.explanation_fr} />
         </div>
       )}
-      <button onClick={onContinue}
+      <button onClick={g.next}
         className="w-full p-4 bg-primary-700 text-white rounded-xl font-bold hover:bg-primary-900 text-lg">
         <span className="text-2xl">➡️</span> Suivant
       </button>

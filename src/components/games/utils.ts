@@ -430,8 +430,13 @@ export function isEnglishToken(token: string): boolean {
   // Découper en mots et vérifier que TOUS sont dans la whitelist EN
   const words = t.split(/\s+/).filter(Boolean)
   if (words.length === 0) return false
-  return words.every(w => EN_A1_WORDS.has(w))
+  // v10.65 (Raïssa 20/12) — une phrase anglaise (2 mots ou plus) est dite par la voix anglaise
+  // même si elle contient un mot hors liste (jacket, coat, doctor…) : il suffit que la moitié des mots soient connus.
+  if (words.length >= 2) return words.filter(w => EN_A1_WORDS.has(w)).length * 2 >= words.length
+  // Un mot seul en gras sans accent est anglais (doctor, shoes, myself…), sauf ces mots français.
+  return EN_A1_WORDS.has(words[0]) || !FR_BOLD_WORDS.has(words[0])
 }
+const FR_BOLD_WORDS = new Set(['avant', 'apres', 'jamais', 'je', 'tu', 'il', 'elle', 'nous', 'vous', 'ils', 'elles', 'sujet', 'toujours', 'verbe', 'nom', 'mot', 'oui', 'non', 'pas', 'ne', 'y', 'e', 'd', 's', 'ed', 'es', 'ied', 'ing', 'le', 'la', 'les', 'un', 'une', 'des', 'mon', 'ma', 'mes', 'ton', 'ta', 'tes', 'son', 'sa', 'ses'])
 
 /** v9.100 — Syntaxe [[affichage::audio]] pour découpler ce qui s'affiche
  *  de ce que le TTS lit (utile pour les lettres : "y" affiché, "i grec" lu).
@@ -1016,4 +1021,4 @@ function levenshtein(a: string, b: string): number {
  *
  *  Auto-vérif appliquée : 12 spot-checks SQL passés, idempotence wrap_en
  *  validée, renumérotation L11 sans conflit. */
-export const TTS_VERSION = 'v10.64'
+export const TTS_VERSION = 'v10.65'
