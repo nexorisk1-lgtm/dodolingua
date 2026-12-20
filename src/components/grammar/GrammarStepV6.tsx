@@ -330,10 +330,12 @@ function StepIntro({ step, onContinue, rate }: { step: StepV6; onContinue: () =>
     // v10.55 — l'intro n'est pas dite si elle répète la 1re règle (Raïssa : « dit deux fois »)
     if (c.audio_intro && !repeatsText(c.audio_intro, rules[0]?.text_fr)) segs.push({ text: c.audio_intro, lang: 'fr-FR', pauseAfter: 1200 })
     if (c.formula?.tokens && c.formula.tokens.length > 0) {
-      segs.push({ text: isList ? 'Il y a :' : 'On met :', lang: 'fr-FR', pauseAfter: 400, meta: { formula: true } })
+      // v10.67 (Raïssa 20/12) — « La formule : l'adjectif possessif, puis le nom. » avant les exemples
+      segs.push({ text: isList ? 'Il y a :' : 'La formule :', lang: 'fr-FR', pauseAfter: 400, meta: { formula: true } })
+      const art = (r: string) => { const p = r.replace(/\*\*/g, '').trim(); if (isList || isEnglishToken(r) || /^(le|la|les|l'|un|une|des)\b/i.test(p)) return r; if (/^(négation|question|phrase|réponse|personne|chose|forme|couleur|date|liste|place|information)/i.test(p)) return 'la ' + r; return /^[aeiouhéèêîôâ]/i.test(p) ? "l'" + r : 'le ' + r }
       c.formula.tokens.forEach((t, i) => {
         if (i > 0 && !isList) segs.push({ text: 'puis', lang: 'fr-FR', pauseAfter: 150, meta: { formula: true } })
-        segs.push({ text: t.text, lang: isEnglishToken(t.text) ? 'en-GB' : 'fr-FR', pauseAfter: 450, meta: { formula: true, formulaTokenIdx: i } })
+        segs.push({ text: art(t.text), lang: isEnglishToken(t.text) ? 'en-GB' : 'fr-FR', pauseAfter: 450, meta: { formula: true, formulaTokenIdx: i } })
       })
     }
     if (examplesList.length > 0 && c.formula?.tokens) {
