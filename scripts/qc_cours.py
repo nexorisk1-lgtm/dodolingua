@@ -56,7 +56,7 @@ for a in arr:
         if re.search(r'vu dans un autre cours|vus dans un autre cours', t): add(a, 'VU_AUTRE_COURS', t)
         if re.search(r'\b[A-Z]{3,}\b', re.sub(r'\*\*', '', t)) and k not in ('icon',): add(a, 'MAJUSCULES', t)
         if 'Flashcard' in t or 'flashcard' in t: add(a, 'FLASHCARD', t)
-        if re.search(r'Il y a (deux|trois|quatre) (formes|choses|usages)[^.]*, puis ', t): add(a, 'PUIS', t)
+        if re.search(r'(deux|trois|quatre) (formes|choses|usages|cas)[^.]*, puis ', t): add(a, 'PUIS', t)
         if re.search(r'— (cette phrase est incorrecte|[^.]*c\'est incorrect)', t): add(a, 'ERREUR_FORMAT', t)
         if k == 'audio_intro' and re.search(r'\*\*\w+\*\* ou \*\*\w+\*\* tout seul', t): add(a, 'TOUT_SEUL', t)
         if re.search(r"\bOn dit \*\*(a|an|the)\*\*", t) or re.search(r'Il manque \*\*(a|an|the)\*\*', t): add(a, 'ARTICLE_NON_NOMME', t)
@@ -87,6 +87,24 @@ for a in arr:
     if a['type'] == 'pattern':
         ai = c.get('audio_intro', '')
         if re.search(r'^Voici (les )?\*\*', ai): add(a, 'PATTERN_VOIX', ai)
+
+    # 10. (20/12) formule : « verbe **to be** », jamais « verbe **are** / **is** / **am** »
+    for t in f:
+        if re.search(r'verbe \*\*(am|is|are)\*\*', t.get('text', '')): add(a, 'FORMULE_VERBE', t['text'])
+    # 11. (20/12) récap singulier/pluriel (ou autre transformation) : « dog au singulier devient dogs au pluriel, ça veut dire chien »
+    if a['type'] == 'pattern':
+        for r in c.get('pattern_rows') or []:
+            if r.get('marker') and not r.get('verb') and not r.get('subject_label_fr') and re.fullmatch(r"[^,]+, [^,]+", r.get('fr', '')) and not re.search(r'devien|remplac|reste', r.get('fr', '')):
+                add(a, 'PATTERN_TRANSFO', f"{r['subject']} → {r['marker']} : « {r['fr']} »")
+    # 12. (20/12) une explication ne doit pas utiliser une règle jamais apprise dans le cours
+    intro_txt = ' '.join(t for x in arr if x['topic_id'] == a['topic_id'] and x['type'] == 'intro' for _, t in texts(x['c']))
+    for k, t in T:
+        if k == 'explanation_fr' and re.search(r'voyelle (avant|puis)|consonne puis', t) and not re.search(r'voyelle (avant|puis)|consonne puis', intro_txt):
+            add(a, 'REGLE_PAS_APPRISE', t)
+        if re.search(r'pour présenter\.', t): add(a, 'PRESENTER_FLOU', t)
+    # 13. (20/12) « on les apprend par cœur » sans la liste des mots
+    for k, t in T:
+        if 'par cœur' in t and k == 'text_fr' and t.count('**') < 4: add(a, 'PAR_COEUR_SANS_LISTE', t)
 
 json.dump({k: v for k, v in issues.items()}, open('issues.json', 'w'), ensure_ascii=False, indent=0)
 cnt = collections.Counter(code for v in issues.values() for _, code, _ in v)

@@ -1356,6 +1356,14 @@ export function diagnoseEnglish(chosen: string, correct: string): string | null 
       : POSS_PAIRS.includes(pair) && !/s$|^mine$/.test(w) ? `**${w}** est un ++adjectif possessif++ : il se met devant un nom.`
       : roleOf(w, sent, wrong)
     const roles = missing.length === 1 && extra.length === 1 ? [roleW(m0, b, false), roleW(e0, a, true)].filter(Boolean).join(' ') : ''
+    // v10.72 — le s du verbe avec he, she, it (et sans s avec I, you, we, they)
+    if (missing.length === 1 && extra.length === 1) {
+      const prev = b[b.indexOf(m0) - 1] || ''
+      const withS = m0 === e0 + 's' || m0 === e0 + 'es' || (m0.endsWith('ies') && e0 === m0.slice(0, -3) + 'y')
+      const noS = e0 === m0 + 's' || e0 === m0 + 'es' || (e0.endsWith('ies') && m0 === e0.slice(0, -3) + 'y')
+      if (withS && ['he', 'she', 'it'].includes(prev)) return `Ici, on met **${m0}**, pas **${e0}**. Avec **${prev}** (${PR[prev]}), on ajoute **toujours** un [[s::esse]] au verbe.`
+      if (noS && ['i', 'you', 'we', 'they'].includes(prev)) return `Ici, on met **${m0}**, pas **${e0}**. Avec **${showW([prev])}** (${PR[prev]}), le verbe ne prend pas de [[s::esse]].`
+    }
     if (missing.length === 1 && extra.length === 1) { const DET = ['the','these','those','this','that','my','your','his','her','its','our','their','some','two','three','many','a','an']; const pw = DET.includes(b[b.indexOf(m0) - 1] || '') ? pluralWhy(m0, e0) : null; if (pw) return `Ici, on met **${m0}**, pas **${e0}**. ${pw}` }
     if (missing.length === 1 && extra.length === 1) return `Ici, on met ${named(m0)}, pas ${named(e0)}.` + (roles ? ` ${roles}` : hint ? ` ${hint}.` : '')
     // deux mots changent (« is mine », pas « are my ») : on explique chaque paire
@@ -2044,7 +2052,9 @@ function StepTapBuild({ step, onContinue, rate }: { step: StepV6; onContinue: (c
         { text: 'Pas tout à fait. La bonne réponse est :', lang: 'fr-FR', pauseAfter: 400 },
       ]
       if (c.audio_target) segs.push({ text: c.audio_target, lang: 'en-GB', pauseAfter: 600 })
-      const why = diagnoseEnglish(picked.map(p => p.text).join(' '), expected.map(p => p.text).join(' ')) || c.explanation_fr || ''
+      // v10.72 (Raïssa 20/12) — « Ici, on met X, pas Y. » seul ne suffit pas : on ajoute toujours la raison
+      const d0 = diagnoseEnglish(picked.map(p => p.text).join(' '), expected.map(p => p.text).join(' '))
+      const why = !d0 ? (c.explanation_fr || '') : (/^Ici, on (met|dit) [^.]*\.$/.test(d0) && c.explanation_fr ? `${d0} ${c.explanation_fr}` : d0)
       setWhy(why)
       if (why) {
         segs.push({ text: 'Pourquoi ?', lang: 'fr-FR', pauseAfter: 300 })

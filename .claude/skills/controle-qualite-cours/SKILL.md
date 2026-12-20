@@ -229,3 +229,15 @@ S'applique aux cours « familles de mots » qui suivent le même découpage moi 
 - Couleurs de la charte : sujet bleu, verbe rouge, information / nom vert, petits mots devant le nom + mot interrogatif + quantité + préposition jaune, négation / auxiliaire / verbe en ing / conjonction / adjectif devant le nom / nombre de fois violet.
 - Mot fixe anglais dans une formule (**there**) : ajouter "say_fr" (« il y a ») → la voix dit « qui veut dire : il y a » et, dans l'exemple, « There, ça veut dire : il y a ».
 - Ne pas confondre singulier / pluriel : schéma démonstratif + nom + verbe + information, avec le verbe nommé (this / that → is ; these / those → are).
+
+## 18. Retours Raïssa du 20/12 (soir) — pluriels et démonstratifs
+- Récap « transformation » (singulier → pluriel, etc.) : JAMAIS « chien, chiens ». Chaque ligne = « **dog** au singulier devient **dogs** au pluriel, ça veut dire chien » (champs `subject_label_fr`, `marker_label_fr`, `link_fr: "reste"` si le mot ne change pas ; code v10.72). Vérifié par `qc_cours.py` (PATTERN_TRANSFO).
+- Formule : toujours « verbe **to be** », jamais « verbe **are** / **is** » (FORMULE_VERBE).
+- Bienvenue : « A, B, et C » pour les formes, même si la phrase ne commence pas par « Il y a » (« X a trois formes : … ») ; jamais « puis ». Contrôle élargi.
+- « pour présenter » : toujours préciser « une seule chose » ou « plusieurs choses ».
+- Le mot anglais est traduit par « qui veut dire / qui veulent dire … », pas juste entre parenthèses, dans le pavé 1 de Bienvenue.
+- Une explication n'utilise JAMAIS une règle que le cours n'a pas apprise (ex. « une voyelle avant le y »). Les exceptions ne s'inventent pas en règle : on renvoie au cours qui les traite (« Tu les verras dans le cours « Les pluriels spéciaux » »).
+- « À apprendre par cœur » = on donne la LISTE des mots (« **child** devient **children** (enfant) … »).
+- La maquette n'est pas obligatoire : 2 formes si le sujet n'en a que 2 ; pas de structure inventée quand il n'y en a pas ; les exceptions sont acceptées et dites.
+- Récap « verbe + nom » : la note précise « une seule chose, une seule personne, ou un seul animal : **is**. Plusieurs … : **are** ».
+- Puzzles : le « Pourquoi » explique TOUJOURS la raison (formation du pluriel, s du verbe avec he/she/it, pluriel par cœur). « Ici, on met X, pas Y. » seul est interdit : le code ajoute l'explication écrite du cours (v10.72). Test : `npx tsx /tmp/qc2/diag.ts` → 0 sans explication.

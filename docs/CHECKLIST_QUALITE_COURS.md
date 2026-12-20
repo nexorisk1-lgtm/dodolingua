@@ -73,3 +73,12 @@ Un seul point rouge = le cours ne part pas.
 - [ ] Chaque « Pourquoi ? » nomme le rôle du mot (sujet, pronom complément, adjectif possessif…).
 - [ ] Choix séparés par « ou », jamais « puis ».
 - [ ] Pas de 3e groupe inventé pour allonger : un cours peut être plus court.
+
+## I. Retours du 20/12 soir (pluriels, démonstratifs) — voir compétence §18
+- [ ] Récap singulier/pluriel : « dog au singulier devient dogs au pluriel, ça veut dire chien » (jamais « chien, chiens »).
+- [ ] Formule : « verbe to be », jamais « verbe are ».
+- [ ] Bienvenue : jamais « puis » dans la liste des formes, quelle que soit la tournure.
+- [ ] « pour présenter une seule chose / plusieurs choses ».
+- [ ] Aucune explication avec une règle non apprise ; exception = renvoi au cours qui la traite.
+- [ ] « Par cœur » = liste des mots donnée.
+- [ ] Puzzles et QCM : le « Pourquoi » donne toujours la raison.
