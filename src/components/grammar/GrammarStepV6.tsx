@@ -364,7 +364,7 @@ function StepIntro({ step, onContinue, rate }: { step: StepV6; onContinue: () =>
         })
         // v10.62 — un article (jaune) sans case « article » dans la formule va avec le mot qui le suit (« a book », c'est l'information)
         for (let k = ex.tokens.length - 2; k >= 0; k--) {
-          if (/^(a|an|the)$/i.test(ex.tokens[k].text) && roleOf[k] >= 0 && ftoks[roleOf[k]]?.color !== ex.tokens[k].color) roleOf[k] = roleOf[k + 1]
+          if (/^(a|an|the|my|your|his|her|its|our|their|this|that|these|those)$/i.test(ex.tokens[k].text) && roleOf[k] >= 0 && ftoks[roleOf[k]]?.color !== ex.tokens[k].color) roleOf[k] = roleOf[k + 1]
         }
         const withArticle = (r: string) => {
           const plain = r.replace(/\*\*/g, '').trim()
