@@ -489,11 +489,7 @@ function StepIntro({ step, onContinue, rate }: { step: StepV6; onContinue: () =>
                 <span className="text-3xl">{r.icon}</span>
                 <div className="flex-1 space-y-2">
                   <div className="text-lg font-semibold text-primary-900 leading-snug">
-                    {toDisplay(r.text_fr).split(/(\*\*[^*]+\*\*)/).map((part, j) =>
-                      part.startsWith('**') && part.endsWith('**')
-                        ? <strong key={j} className="text-primary-700 font-extrabold">{part.slice(2, -2)}</strong>
-                        : <span key={j}>{part}</span>
-                    )}
+                    <MixedText text={r.text_fr} />
                   </div>
                   {r.examples_en && r.examples_en.length > 0 && (
                     <div className="grid grid-cols-1 gap-1.5 pt-1">
