@@ -190,3 +190,13 @@ S'applique aux cours « familles de mots » qui suivent le même découpage moi 
 ## 15. Mots de grammaire à apprendre (Raïssa 20/12)
 - Dans « Bienvenue », le nom scolaire (« ces mots s'appellent les … », « fait partie des … ») s'écrit `++terme++` : affiché en gras bleu, dit en français. Terme anglais (present perfect…) : `**terme**` (voix anglaise).
 - Pavé 2 de « Bienvenue » : seulement le français (« moi, toi, lui… »), jamais la liste des mots anglais qu'on va apprendre.
+
+## 16. Retours Raïssa du 20/12 (après-midi)
+- Toute phrase anglaise en gras est dite par la voix anglaise (règle code v10.65) ; vérifier à l'écoute les pavés « Erreur fréquente ».
+- Possessifs : chaque groupe commence de la même façon (« Pour une chose qui est à… » / « Quand la chose est à… ») ; my / mine = à moi (jamais « à toi »).
+- Listes de choix (usages, formes) : séparer par « ou », jamais par « puis ».
+- Métier : un exemple avec **a** ET un exemple avec **an**.
+- « Première fois » seul est flou : dire « que tu vois pour la première fois ».
+- Puzzle : si la bonne réponse commence par une majuscule, le piège équivalent aussi (géré dans le code).
+- « Suivant » montre d'abord les blocs encore cachés (code).
+- Pavés « Attention » : la voix annonce « Par exemple : ».
