@@ -1273,6 +1273,10 @@ function roleOf(w: string, sent: string[], wrong = false): string {
     return w === 'a' ? '**a** va devant une consonne.' : '**an** va devant une voyelle.'
   }
   if (w === 'the') return '**the** : une chose précise, que tu connais déjà, ou une chose unique.'
+  if (w === 'this') return '**this** : le ++démonstratif++ pour une seule chose près de toi.'
+  if (w === 'that') return '**that** : le ++démonstratif++ pour une seule chose loin de toi.'
+  if (w === 'these') return '**these** : le ++démonstratif++ pour plusieurs choses près de toi.'
+  if (w === 'those') return '**those** : le ++démonstratif++ pour plusieurs choses loin de toi.'
   if (['mine', 'yours', 'hers', 'ours', 'theirs'].includes(w) || (w === 'his' && !nounAfter)) return `**${W}** est un ++pronom possessif++ : il se met seul, sans nom après.`
   if (['my', 'our', 'their', 'its'].includes(w) || ((w === 'his' || w === 'her' || w === 'your') && nounAfter && i > 0 && !BE_V.includes(sent[i - 1] || '') ) || ((w === 'his' || w === 'her' || w === 'your') && i === 0))
     return `**${W}** est un ++adjectif possessif++ : il se met devant un nom.`
