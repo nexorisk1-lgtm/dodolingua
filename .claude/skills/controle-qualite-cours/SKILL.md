@@ -186,3 +186,7 @@ S'applique aux cours « familles de mots » qui suivent le même découpage moi 
 - Les listes « Attention » doivent être complètes (I, you, he, she, it, we, they), sinon on croit qu'une forme n'existe pas.
 - Tableaux : rien ne doit déborder de l'écran (code v10.63 : la traduction passe à la ligne).
 - Pronoms (me / my / mine) : même découpage dans les 3 cours → groupe 1 = moi seul ; groupe 2 = lui, elle, une chose ; groupe 3 = nous, you (toi ET vous), eux. you / your / yours dans le 3e groupe seulement.
+
+## 15. Mots de grammaire à apprendre (Raïssa 20/12)
+- Dans « Bienvenue », le nom scolaire (« ces mots s'appellent les … », « fait partie des … ») s'écrit `++terme++` : affiché en gras bleu, dit en français. Terme anglais (present perfect…) : `**terme**` (voix anglaise).
+- Pavé 2 de « Bienvenue » : seulement le français (« moi, toi, lui… »), jamais la liste des mots anglais qu'on va apprendre.
