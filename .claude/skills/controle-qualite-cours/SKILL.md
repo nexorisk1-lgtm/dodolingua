@@ -221,3 +221,9 @@ S'applique aux cours « familles de mots » qui suivent le même découpage moi 
 - Formules : une case qui représente une FAMILLE de mots prend le nom de la famille (« démonstratif », « verbe modal **can** ») ; un mot fixe qui est l'objet du cours (than, if, will…) reste en anglais.
 - Bienvenue « Il y a trois formes / choses » : « A, B, et C » ; « trois usages » : « A, ou B, ou C ».
 - Schéma coloré (rule.schema) : chaque mot apparaît et grossit quand la voix le dit (code v10.70).
+
+## 17. Contrôle AUTOMATIQUE obligatoire (Raïssa 20/12 : « je ne veux plus remonter les mêmes erreurs »)
+- Avant de livrer ou de dire qu'un cours est prêt : exporter les étapes (JSON) et lancer `python3 scripts/qc_cours.py export.json`. Zéro alerte attendue (sauf mot fixe sans famille, ex. **there**, justifié).
+- Il vérifie : formules génériques, couleurs (petits mots devant le nom en jaune), deux mots voisins de même couleur, « côte à côte », « Voici les mots », « un son a », « le cours précédent », « Première fois. », « avec / sans la chose », « vu dans un autre cours », MAJUSCULES, Flashcard, « puis » dans les listes, format « C'est une erreur. », Bienvenue (pas d'anglais en pavé 2, nom scolaire en bleu, structure nommée), QCM sans explication, périphrase sans nom, voix des patterns.
+- Le script ne voit pas le sens (traductions, justesse des « Pourquoi ») : relecture humaine (testeurs) toujours nécessaire.
+- Couleurs de la charte : sujet bleu, verbe rouge, information / nom vert, petits mots devant le nom + mot interrogatif + quantité + préposition jaune, négation / auxiliaire / verbe en ing / conjonction / adjectif devant le nom / nombre de fois violet.
