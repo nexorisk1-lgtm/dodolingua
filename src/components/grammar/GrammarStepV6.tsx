@@ -316,7 +316,7 @@ function StepIntro({ step, onContinue, rate }: { step: StepV6; onContinue: () =>
   const c = step.content_json as {
     audio_intro?: string;
     title_fr?: string;
-    rules?: { icon: string; text_fr: string; examples_en?: string[]; examples_fr?: string[] }[];
+    rules?: { icon: string; text_fr: string; examples_en?: string[]; examples_fr?: string[]; schema?: { text: string; color: string; role_fr: string }[]; schema_fr?: string }[];
     formula?: { tokens: ColorToken[]; separator?: string; label_fr?: string };
     example?: { tokens: ColorToken[]; fr?: string; en?: string; label_fr?: string; rule_fr?: string };
     examples?: { tokens: ColorToken[]; fr?: string; en?: string; label_fr?: string; rule_fr?: string }[];
@@ -400,6 +400,14 @@ function StepIntro({ step, onContinue, rate }: { step: StepV6; onContinue: () =>
       // v10.61 (Raïssa 17/12) — une pause entre chaque phrase de la règle (« Quelqu'un demande qui est là. » … « C'est toi. »)
       const sentences = (r.text_fr || '').split(/(?<=[.!?])\s+(?=[*«A-ZÀ-ÖØ-Ý])/)
       sentences.forEach((s, si) => segs.push({ text: s, lang: 'fr-FR', pauseAfter: si < sentences.length - 1 ? 800 : 600, meta: { ruleIdx: ri } }))
+      // v10.69 (Raïssa 20/12) — schéma coloré : chaque mot, puis son rôle
+      if (r.schema && r.schema.length) {
+        r.schema.forEach(t => {
+          segs.push({ text: t.text, lang: 'en-GB', pauseAfter: 150, meta: { ruleIdx: ri } })
+          segs.push({ text: t.role_fr + '.', lang: 'fr-FR', pauseAfter: 500, meta: { ruleIdx: ri } })
+        })
+        if (r.schema_fr) segs.push({ text: r.schema_fr, lang: 'fr-FR', pauseAfter: 700, meta: { ruleIdx: ri } })
+      }
       // après « La bonne réponse est : » ou une règle qui finit par « : », on enchaîne directement sur le mot
       const direct = /bonne (réponse|phrase|question)/i.test(r.text_fr || '') || /:\s*$/.test(r.text_fr || '')
       const noExample = /bonne (réponse|phrase|question)/i.test(r.text_fr || '') || /:\s*$/.test(r.text_fr || '')
@@ -507,6 +515,19 @@ function StepIntro({ step, onContinue, rate }: { step: StepV6; onContinue: () =>
                   <div className="text-lg font-semibold text-primary-900 leading-snug">
                     <MixedText text={r.text_fr} />
                   </div>
+                  {r.schema && r.schema.length > 0 && (
+                    <div className="pt-1">
+                      <div className="flex flex-wrap items-start gap-2">
+                        {r.schema.map((t, k) => (
+                          <div key={k} className="flex flex-col items-center gap-1 max-w-[8.5rem]">
+                            <TokenChip token={{ text: t.text, color: t.color as ColorToken['color'] }} size="lg" />
+                            <span className="text-xs font-semibold text-gray-600 text-center leading-tight"><MixedText text={t.role_fr} /></span>
+                          </div>
+                        ))}
+                      </div>
+                      {r.schema_fr && <div className="text-sm text-gray-600 italic mt-1">→ {r.schema_fr}</div>}
+                    </div>
+                  )}
                   {r.examples_en && r.examples_en.length > 0 && (
                     <div className="grid grid-cols-1 gap-1.5 pt-1">
                       {r.examples_en.map((ex, k) => {
