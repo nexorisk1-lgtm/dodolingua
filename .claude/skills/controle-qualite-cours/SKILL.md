@@ -205,3 +205,5 @@ S'applique aux cours « familles de mots » qui suivent le même découpage moi 
 - « Pourquoi ? » : nommer le rôle de chaque mot (sujet, pronom complément, adjectif possessif, pronom possessif, consonne / voyelle, chose unique / déjà connue). Le code le fait pour les puzzles et les QCM sans explication écrite ; les explications écrites suivent le même modèle.
 - Patterns de comparaison (I / me / my / mine) : chaque ligne dit le rôle du mot et sa place.
 - Ne jamais forcer « trois mots / trois formes » pour allonger un cours : s'il n'y a que deux formes, le cours est plus court (Raïssa 20/12).
+- Bienvenue, pavé « La structure simple » : quand on décrit un mot (« le mot qui dit à qui est la chose »), on ajoute son nom entre parenthèses, en bleu : (++adjectif possessif++). Même mot que dans la formule.
+- Voix des structures : « Voici la formule, puis deux exemples. » → « La formule : l'adjectif possessif, puis le nom. » → « Exemple avec une seule chose : … » (code v10.67).
