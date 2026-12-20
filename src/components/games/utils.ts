@@ -439,11 +439,12 @@ export function isEnglishToken(token: string): boolean {
  *  Rétrocompatible — textes sans [[ ]] inchangés. */
 export function toDisplay(text: string | undefined | null): string {
   if (!text) return ''
-  return text.replace(/\[\[([^\]:]*)::([^\]]*)\]\]/g, '$1')
+  return text.replace(/\[\[([^\]:]*)::([^\]]*)\]\]/g, '$1').replace(/\+\+([^+]+)\+\+/g, '$1')
 }
 export function toAudio(text: string | undefined | null): string {
   if (!text) return ''
-  return text.replace(/\[\[([^\]:]*)::([^\]]*)\]\]/g, '$2')
+  // v10.64 (Raïssa 20/12) — ++terme++ = mot de grammaire à apprendre : affiché en gras bleu, dit en français
+  return text.replace(/\[\[([^\]:]*)::([^\]]*)\]\]/g, '$2').replace(/\+\+([^+]+)\+\+/g, '$1')
 }
 
 /** Parse un texte mixte FR/EN : tokens entre **xxx** = EN par défaut,
@@ -621,7 +622,7 @@ function __notifySpeaking(s: boolean) {
  *  - parenthèses, crochets, guillemets, ponctuation en double : jamais lus ;
  *  - « Flashcard » : vieux mot de consigne, jamais dit. */
 export function cleanForSpeech(text: string, lang: 'fr-FR' | 'en-GB'): string {
-  let t = text.replace(/\*\*/g, '')
+  let t = text.replace(/\*\*/g, '').replace(/\+\+([^+]+)\+\+/g, '$1')
   // v10.59 (Raïssa) — les émojis ne sont JAMAIS lus (« personne levant la main », « tête d'homme »…)
   t = t.replace(/[\p{Extended_Pictographic}\u{1F1E6}-\u{1F1FF}\u{1F3FB}-\u{1F3FF}\u200D\uFE0F\u20E3]/gu, ' ')
   // v10.59 — « Je. » seul est lu « jeudi » : on fait dire « jeu » (même son que « je »)
@@ -1015,4 +1016,4 @@ function levenshtein(a: string, b: string): number {
  *
  *  Auto-vérif appliquée : 12 spot-checks SQL passés, idempotence wrap_en
  *  validée, renumérotation L11 sans conflit. */
-export const TTS_VERSION = 'v10.63'
+export const TTS_VERSION = 'v10.64'

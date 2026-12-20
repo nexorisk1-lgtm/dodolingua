@@ -122,14 +122,17 @@ function detectOptionLang(text: string): 'fr-FR' | 'en-GB' {
  *  Avant v8.0, "Tu viens d'entendre **She's happy**" s'affichait avec les astérisques. */
 function MixedText({ text, className }: { text: string; className?: string }) {
   // v9.100 — Expand [[affichage::audio]] vers l'affichage uniquement.
-  const displayed = toDisplay(text)
-  const parts = displayed.split(/(\*\*[^*]+\*\*)/)
+  const displayed = (text || '').replace(/\[\[([^\]:]*)::([^\]]*)\]\]/g, '$1') // ++ gardés ici pour le gras bleu
+  const parts = displayed.split(/(\*\*[^*]+\*\*|\+\+[^+]+\+\+)/)
   return (
     <span className={className}>
       {parts.map((part, i) =>
         part.startsWith('**') && part.endsWith('**') && part.length > 4
           ? <strong key={i} className="font-extrabold text-primary-700">{part.slice(2, -2)}</strong>
-          : <span key={i}>{part}</span>
+          : part.startsWith('++') && part.endsWith('++') && part.length > 4
+            // v10.64 — mot de grammaire à apprendre (sujet, adjectif possessif…) : gras bleu, voix française
+            ? <strong key={i} className="font-extrabold text-blue-600">{part.slice(2, -2)}</strong>
+            : <span key={i}>{part}</span>
       )}
     </span>
   )
