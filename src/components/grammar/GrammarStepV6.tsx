@@ -340,6 +340,9 @@ function StepIntro({ step, onContinue, rate }: { step: StepV6; onContinue: () =>
       c.formula.tokens.forEach((t, i) => {
         if (i > 0 && !isList) segs.push({ text: 'puis', lang: 'fr-FR', pauseAfter: 150, meta: { formula: true } })
         segs.push({ text: art(t.text), lang: isEnTerm(t.text) ? 'en-GB' : 'fr-FR', pauseAfter: 450, meta: { formula: true, formulaTokenIdx: i } })
+        // v10.71 (Raïssa 20/12) — mot fixe anglais (**there**) : on dit aussi ce qu'il veut dire
+        const sayFr = (t as { say_fr?: string }).say_fr
+        if (sayFr) segs.push({ text: 'qui veut dire : ' + sayFr, lang: 'fr-FR', pauseAfter: 450, meta: { formula: true, formulaTokenIdx: i } })
       })
     }
     if (examplesList.length > 0 && c.formula?.tokens) {
@@ -381,7 +384,8 @@ function StepIntro({ step, onContinue, rate }: { step: StepV6; onContinue: () =>
           while (gj + 1 < ex.tokens.length && roleOf[gj + 1] === roleOf[gi]) gj++
           for (let k = gi; k <= gj; k++) segs.push({ text: ex.tokens[k].text, lang: 'en-GB', pauseAfter: k === gj ? 200 : 120, meta: { exampleIdx: exIdx, exampleTokenIdx: k } })
           const role = ftoks[roleOf[gi]]
-          if (role && !isEnTerm(role.text)) segs.push({ text: "c'est " + withArticle(role.text) + '.', lang: 'fr-FR', pauseAfter: 500, meta: { exampleIdx: exIdx, exampleTokenIdx: gj } })
+          if (role && (role as { say_fr?: string }).say_fr) segs.push({ text: 'ça veut dire : ' + (role as { say_fr?: string }).say_fr + '.', lang: 'fr-FR', pauseAfter: 500, meta: { exampleIdx: exIdx, exampleTokenIdx: gj } })
+          else if (role && !isEnTerm(role.text)) segs.push({ text: "c'est " + withArticle(role.text) + '.', lang: 'fr-FR', pauseAfter: 500, meta: { exampleIdx: exIdx, exampleTokenIdx: gj } })
           gi = gj + 1
         }
         const fullEn = ex.en || ex.tokens.map(t => t.text).join(' ')
