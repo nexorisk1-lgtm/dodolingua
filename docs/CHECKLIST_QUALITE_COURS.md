@@ -82,3 +82,15 @@ Un seul point rouge = le cours ne part pas.
 - [ ] Aucune explication avec une règle non apprise ; exception = renvoi au cours qui la traite.
 - [ ] « Par cœur » = liste des mots donnée.
 - [ ] Puzzles et QCM : le « Pourquoi » donne toujours la raison.
+
+## J. Retours de Raïssa du 21/12 (test du cours 11, à appliquer à tous les cours)
+- [ ] Français irréprochable : majuscule en début de phrase et après un point, y compris dans les formules (« Démonstratif », « Nom au pluriel », « Verbe **to be** au pluriel », « Information ») ; le point vient APRÈS la parenthèse : « **These are books** (ce sont des livres). »
+- [ ] Jamais de « … » dans une traduction : **these** (ces-ci, près de toi), **those** (ces-là, loin de toi).
+- [ ] Texte aéré : une forme par ligne dans Bienvenue (« Première forme : … »), retour à la ligne plutôt qu'un gros pavé.
+- [ ] Découverte : les étapes dans l'ordre (« on met **these**, puis le nom, puis le pluriel du verbe **to be**, **are** »), puis à la ligne « Avec la structure complète, ça donne : » et 2 exemples.
+- [ ] Pas de liste « mots à retenir » sans raison : une liste doit éclaircir (mots par cœur, exceptions), sinon on l'enlève.
+- [ ] Voix des écrans Structure : « Voici la structure de **these** avec un nom », jamais « Voici la structure. » seul.
+- [ ] Erreurs fréquentes : la phrase fausse, « C'est une erreur. », « Pourquoi ? » puis une explication qui a du sens ; pas de « Sens voulu ».
+- [ ] « Pourquoi ? » : on ne répète pas le mot choisi en tête (« **is** : … ») ; on commence directement par la raison, complète (« Ici, on utilise **these** parce que les pommes sont près de toi »).
+- [ ] Attention : un seul losange par pavé (titre du pavé, puis les lignes).
+- [ ] Exercices : des mots variés (pas toujours book, cup, pen) ; QCM pas trop nombreux (environ 10) ; au moins 2 exercices de prononciation par forme.

@@ -241,3 +241,10 @@ S'applique aux cours « familles de mots » qui suivent le même découpage moi 
 - La maquette n'est pas obligatoire : 2 formes si le sujet n'en a que 2 ; pas de structure inventée quand il n'y en a pas ; les exceptions sont acceptées et dites.
 - Récap « verbe + nom » : la note précise « une seule chose, une seule personne, ou un seul animal : **is**. Plusieurs … : **are** ».
 - Puzzles : le « Pourquoi » explique TOUJOURS la raison (formation du pluriel, s du verbe avec he/she/it, pluriel par cœur). « Ici, on met X, pas Y. » seul est interdit : le code ajoute l'explication écrite du cours (v10.72). Test : `npx tsx /tmp/qc2/diag.ts` → 0 sans explication.
+
+
+## 19. Retours du 21/12 (test du cours 11) — voir aussi docs/CHECKLIST_QUALITE_COURS.md section J
+Français irréprochable (majuscules, y compris dans les formules ; point après la parenthèse) ; pas de « … » dans les traductions ;
+texte aéré (une forme par ligne) ; Découverte = étapes dans l'ordre puis « Avec la structure complète, ça donne : » à la ligne ;
+pas de listes sans valeur ajoutée ; voix Structure qui nomme la structure ; erreurs sans « Sens voulu » ; « Pourquoi ? » sans le mot
+répété en tête et avec la raison complète ; un losange par pavé dans Attention ; mots variés, ~10 QCM, 2 répétitions par forme.
