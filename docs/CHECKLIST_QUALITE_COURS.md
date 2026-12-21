@@ -104,7 +104,7 @@ Un seul point rouge = le cours ne part pas.
 - [ ] Fin de cours comme les cours validés : puzzles → mini-dialogue → « Dis la phrase en anglais » (une par forme, près ET loin) → 4 « Quiz éclair » → bilan.
 - [ ] Mots comme fat, thin, stupid, ugly : on les garde (utiles pour comprendre), mais dans les exercices on les met sur des objets ou des animaux, jamais pour se moquer d'une personne.
 - [ ] Bienvenue : chaque mot anglais d'une forme a sa traduction (**These are** (ce sont, près de toi)) ; quand une forme marche avec these ET those, un exemple de chaque, à la ligne après « Par exemple : ».
-- [ ] Structure d'une forme qui marche avec these ET those : l'exemple décomposé + « Avec **Those**, ça donne : » et un 2e exemple (champ « Autre exemple » du convertisseur).
+- [ ] Structure d'une forme qui marche avec these ET those : la formule, puis DEUX exemples décomposés, chacun avec ses cases colorées (démonstratif, verbe, nom…) : « Exemple avec these » puis « Exemple avec those » (champ « Autre exemple » du convertisseur, qui construit `examples`).
 - [ ] Récap : une ligne par forme (pas deux formes regroupées), et la règle à retenir en 💡 astuce, pas en losange.
 - [ ] « Dis la phrase en anglais » : au moins une phrase par forme ; these ET those pour les formes qui ont les deux.
 - [ ] Images : animaux entiers (🐈 🐕 🐁 🐇 🐖 🐄 🐎), jamais une tête seule (🐱 ressemblait à un rat) ; pas d'émoji trompeur (🍽️ pour « table ») : changer de mot si besoin.

@@ -569,12 +569,19 @@ def convert(text, title_course=''):
                 add('discover_text', {'tokens': toks, 'audio_fr': ex[1] if ex else '', 'title_fr': ex[1].rstrip('.') if ex and ex[1] else title,
                                       'audio_full': ex[0] if ex else '', 'audio_intro': 'Décortiquons la phrase ensemble.' if ex and re.search(r'[.?!]$', strip_b(ex[0])) else 'Décortiquons la forme ensemble.'})
             c = {'rules': [], 'title_fr': 'Structure : ' + title[0].lower() + title[1:] if title and not title.startswith('**') else 'Structure : ' + title, 'audio_intro': B(voice) if voice else 'Voici la structure.'}
-            if ex2 and len(ex2) == 3:
-                c['rules'].append({'icon': '🔊', 'text_fr': B(ex2[0]), 'examples_en': [strip_b(ex2[1])], 'examples_fr': [ex2[2]]})
             if astuce:
                 c['rules'].append({'icon': '💡', 'text_fr': B(' '.join(astuce)), 'examples_en': [], 'examples_fr': []})
             if ex:
                 c['example'] = {'en': ex[0], 'fr': ex[1], 'tokens': [{'text': d[0], 'color': d[3]} for d in decomp] if decomp else []}
+            if ex and ex2 and len(ex2) == 3 and decomp:
+                # 2 exemples décomposés (Raïssa 21/12) : « Exemple avec these » puis « Exemple avec those »
+                w2 = re.findall(r"[A-Za-z']+", strip_b(ex2[1]))
+                if len(w2) == len(decomp):
+                    e1 = c.pop('example')
+                    lab = lambda en: 'Exemple avec **' + re.findall(r"[A-Za-z']+", strip_b(en))[0].lower() + '** :'
+                    e2 = {'en': strip_b(ex2[1]), 'fr': ex2[2], 'tokens': [{'text': w, 'color': d[3]} for w, d in zip(w2, decomp)]}
+                    e1['label_fr'] = lab(e1['en']); e2['label_fr'] = lab(e2['en'])
+                    c['examples'] = [e1, e2]
             if formula:
                 c['formula'] = {'tokens': [{'text': B(t['text']), 'color': t['color']} for t in formula], 'separator': '+'}
             add('intro', c)

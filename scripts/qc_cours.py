@@ -69,7 +69,7 @@ for a in arr:
         rules = c.get('rules') or []
         if len(rules) > 1 and re.search(r'Tu vas apprendre[^.]*\*\*', rules[1].get('text_fr', '')):
             add(a, 'BIENVENUE_ANGLAIS', rules[1]['text_fr'])
-        if not re.search(r"(s'appelle|s'appellent|fait partie des|font partie des)", alltxt):
+        if not re.search(r"(s'appelle|s'appellent|appelle|fait partie des|font partie des|\+\+[^+]+\+\+)", alltxt):
             add(a, 'BIENVENUE_TERME', 'pas de nom scolaire (« ces mots s\'appellent… »)')
         for r in rules:
             tx = r.get('text_fr', '')
