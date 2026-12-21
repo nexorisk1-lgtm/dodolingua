@@ -248,3 +248,11 @@ Français irréprochable (majuscules, y compris dans les formules ; point après
 texte aéré (une forme par ligne) ; Découverte = étapes dans l'ordre puis « Avec la structure complète, ça donne : » à la ligne ;
 pas de listes sans valeur ajoutée ; voix Structure qui nomme la structure ; erreurs sans « Sens voulu » ; « Pourquoi ? » sans le mot
 répété en tête et avec la raison complète ; un losange par pavé dans Attention ; mots variés, ~10 QCM, 2 répétitions par forme.
+
+## 20. Retours de Raïssa du 21/12 soir (cours 11 v2 → v5)
+- Une forme = une structure ; l'astuce reste dans la structure de sa forme.
+- Toute structure des exercices est d'abord enseignée comme forme (ex. « décrire » : These dogs are big).
+- those = « ces, là-bas » dans les traductions.
+- Vocabulaire du parcours A1 uniquement (mots appris avant le cours, liste « mots à réutiliser » en priorité).
+- Fin de cours : dialogue, « Dis la phrase » équilibré par forme, 4 Quiz éclair, bilan (comme les cours validés).
+- Détail : docs/CHECKLIST_QUALITE_COURS.md, section J.

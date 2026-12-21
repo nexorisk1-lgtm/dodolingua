@@ -94,3 +94,12 @@ Un seul point rouge = le cours ne part pas.
 - [ ] « Pourquoi ? » : on ne répète pas le mot choisi en tête (« **is** : … ») ; on commence directement par la raison, complète (« Ici, on utilise **these** parce que les pommes sont près de toi »).
 - [ ] Attention : un seul losange par pavé (titre du pavé, puis les lignes).
 - [ ] Exercices : des mots variés (pas toujours book, cup, pen) ; QCM pas trop nombreux (environ 10) ; au moins 2 exercices de prononciation par forme.
+- [ ] Une forme = une seule structure. Si les formes 1 et 2 sont « démonstratif + nom », leurs exemples, répétitions et formules n'ont QUE le groupe nom (**These apples**), avec « Par exemple : ».
+- [ ] Bienvenue, pavé des structures : une structure par ligne, une ligne par forme.
+- [ ] Astuce d'une forme : elle reste dans la structure de cette forme. Un exemple d'une autre structure (ex. **These dogs are big**) va dans la forme qui l'enseigne.
+- [ ] Toute structure utilisée dans les exercices (QCM, puzzle, quiz, dialogue) est enseignée comme une forme avant, avec sa formule. Sinon on ajoute la forme (ex. 4e forme « décrire » : démonstratif + nom + **are** + information).
+- [ ] Explications des QCM légères : pas de glose ajoutée en double (« these : le démonstratif… », « are va avec you… »).
+- [ ] Traductions naturelles qui montrent la distance : **those** = « ces, là-bas » (ces chiens là-bas), pas « ces chiens-là ».
+- [ ] Vocabulaire : seulement des mots déjà appris AVANT ce cours dans le parcours A1 (`docs/PARCOURS_A1_chatgpt_v2.md`), en priorité la liste « mots à réutiliser » du cours. Pas de pluriel irrégulier (fish, strawberries…) avant le cours qui l'enseigne.
+- [ ] Fin de cours comme les cours validés : puzzles → mini-dialogue → « Dis la phrase en anglais » (une par forme, près ET loin) → 4 « Quiz éclair » → bilan.
+- [ ] Mots comme fat, thin, stupid, ugly : on les garde (utiles pour comprendre), mais dans les exercices on les met sur des objets ou des animaux, jamais pour se moquer d'une personne.
