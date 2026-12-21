@@ -9,3 +9,12 @@ def POST(steps):
             for t in ex.get('tokens', []):
                 if t.get('text', '').lower() in ('this', 'that', 'these', 'those'): t['color'] = 'yellow'
     return steps
+
+DIALOG = """
+## ÉCRAN 0 — Dialogue — Le matin
+- Contexte : Quelqu'un te demande ce que tu manges le matin. | 🍞❓
+- Question : **What do you eat in the morning?** | Qu'est-ce que tu manges le matin ?
+- Oui : 🟦 **I** · 🟥 **eat** · 🟩 **bread** · 🟨 **in the morning** | Je mange du pain le matin.
+- Non : 🟦 **I** · 🟥 **eat** · 🟩 **an apple** · 🟨 **in the morning** | Je mange une pomme le matin.
+- Explication : Pour répondre à **What**, on dit la chose : **bread**, **an apple**.
+"""

@@ -69,6 +69,29 @@ def build(n):
             if isinstance(x, dict): return {k: walk(v) for k, v in x.items()}
             return x
         steps = walk(steps)
+    # Listes « Six … à retrouver » : retirées (Raïssa 21/12 : une liste doit éclaircir)
+    LISTE = re.compile(r"^(?:Six|Cinq|Quatre|Dix|\d+) [a-zéè]+ à (?:retrouver|retenir)\b")
+    for st in steps:
+        rs = st['c'].get('rules')
+        if rs and st['c'].get('title_fr') != 'Récap':
+            st['c']['rules'] = [r for r in rs if not LISTE.match(r.get('text_fr', ''))]
+    # Récap fait de listes (« À retrouver ») : une ligne par forme, avec l'exemple de la structure
+    for k, st in enumerate(steps):
+        c = st['c']
+        _non = [r for r in c.get('rules') or [] if r.get('icon') != '💡'] if c.get('rules') else []
+        _liste = _non and all(re.search(r' — \*\*', r['text_fr']) and not re.search(r'[.?!]\*\*', r['text_fr']) for r in _non)
+        if st['type'] == 'intro' and c.get('title_fr') == 'Récap' and c.get('rules') and ('retrouver' in c['rules'][0].get('text_fr', '') or _liste) and n != 11:
+            lines = []
+            for j, s2 in enumerate(steps[:k]):
+                c2 = s2['c']
+                if s2['type'] == 'intro' and c2.get('formula') and (c2.get('example') or c2.get('examples')):
+                    ex = (c2.get('examples') or [c2['example']])[0]
+                    disc = next((steps[i]['c'].get('title_fr') for i in range(j - 1, -1, -1) if steps[i]['type'] == 'intro' and not steps[i]['c'].get('formula')), '')
+                    lab = disc or c2.get('title_fr', '').replace('Structure : ', '')
+                    lab = lab[:1].upper() + lab[1:]
+                    lines.append({'icon': '🔹', 'text_fr': f"{lab} :\nPar exemple : **{ex['en']}** ({ex['fr']})", 'examples_en': [], 'examples_fr': []})
+            tips = [r for r in c['rules'] if r.get('icon') == '💡' and not re.match(r'^(Repères|Bases|Mots|Six)', r['text_fr'])]
+            c['rules'] = lines + tips
     # Bienvenue aérée (Raïssa 21/12) : une phrase par ligne
     if steps and steps[0]['type'] == 'intro':
         for r in steps[0]['c'].get('rules', []):

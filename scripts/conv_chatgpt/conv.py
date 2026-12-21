@@ -822,7 +822,14 @@ def convert(text, title_course=''):
                 # Récap (Raïssa 21/12) : pas de tableau ; une ligne par forme, avec un exemple ; la règle en 💡
                 ex_row = next((r for r in trows if len(r) >= 3 and re.search(r'[.?!]\**\s*(\(|$)', r[1])), None)
                 forms = [k for k, r in enumerate(R) if not r.startswith('💡') and ('**' in r)]
-                if ex_row:
+                if not forms:
+                    data = [r for r in trows if len(r) >= 2 and re.search(r'[.?!]\**\s*(\(|$)', r[1])]
+                    if data:
+                        R = [B(r[0].rstrip(' :')) + ' :\nPar exemple : ' + ' et '.join(B(x) for x in r[1:]) for r in data] + R
+                    else:
+                        d2 = [r for r in trows if len(r) >= 2 and any('**' in x or '(' in x for x in r[1:])]
+                        R = [B(r[0].rstrip(' :')) + ' : ' + B(r[1]) + ('.\nPar exemple : ' + B(r[2]).rstrip('.') + '.' if len(r) > 2 else '.') for r in d2] + R
+                elif ex_row:
                     for j, k in enumerate(forms[:len(ex_row) - 1]):
                         R[k] = R[k] + '\nPar exemple : ' + B(ex_row[j + 1])
                 R = [r if (('**' in r and not re.match(r"^(Dans les deux cas|Dans tous les cas|À retenir|Attention|Astuce|Après le bloc)", r)) or r.startswith('💡')) else '💡 ' + r for r in R]
