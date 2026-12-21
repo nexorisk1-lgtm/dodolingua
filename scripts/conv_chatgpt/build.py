@@ -80,7 +80,7 @@ def build(n):
         c = st['c']
         _non = [r for r in c.get('rules') or [] if r.get('icon') != '💡'] if c.get('rules') else []
         _liste = _non and all(re.search(r' — \*\*', r['text_fr']) and not re.search(r'[.?!]\*\*', r['text_fr']) for r in _non)
-        if st['type'] == 'intro' and c.get('title_fr') == 'Récap' and c.get('rules') and ('retrouver' in c['rules'][0].get('text_fr', '') or _liste) and n != 11:
+        if st['type'] == 'intro' and c.get('title_fr') == 'Récap' and c.get('rules') and ('retrouver' in c['rules'][0].get('text_fr', '') or _liste or getattr(fx, 'RECAP_AUTO', False)) and n != 11:
             lines = []
             for j, s2 in enumerate(steps[:k]):
                 c2 = s2['c']

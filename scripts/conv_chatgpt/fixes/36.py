@@ -5,3 +5,4 @@ REPL = [
  ("**Astuce** — Compare **close** (fermer) et **closed** (elle a fermé, avec **she**). À l'écrit, tu peux tracer un trait juste avant le **d** : tu retrouveras le verbe entier du côté gauche.",
   "**Astuce** — Compare **close** (fermer) et **closed** (elle a fermé) : si tu enlèves le **d** final, tu retrouves le verbe entier."),
 ]
+RECAP_AUTO = True

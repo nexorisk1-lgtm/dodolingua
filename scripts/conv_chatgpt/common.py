@@ -1,5 +1,7 @@
 # Règles de rédaction appliquées à TOUS les cours (retours de Raïssa)
 RX_COMMON = [
+ (r"\(ne… pas", "(ne pas"), (r"\(ce…-là, plus loin\)", "(cela, plus loin)"), (r"\(ce…-ci, près de toi\)", "(ceci, près de toi)"),
+ (r"Utilise « ça »\.", "Utilise **it** (il ou elle)."), (r"\*\*verbes réguliers\*\*", "++verbes réguliers++"),
  (r"« il », « elle » ou « ça »", "« il » ou « elle »"), (r"\bde lui, d'elle, ou de ça\b", "de lui, ou d'elle"),
  (r"\(ne… pas\)", "(ne pas)"), (r"\btelevision\b", "TV"), (r"\bTelevision\b", "TV"),
  (r"\*\*([Ee]xemple), ", r"\1, **"),

@@ -20,3 +20,22 @@ REPL = [
   "  - ❌ **We not read the book.** (Sens voulu : nous n'avons pas lu le livre.) Il manque **did** : pour dire non au passé, on dit **did not**."),
 ]
 RX = [(r"\*\*(Did|did)\*\* \(marque du passé\)", r"**\1**"), (r"\(marque du passé\)", "")]
+
+# Vocabulaire du parcours A1 (21/12)
+RX = list(globals().get("RX", [])) + [(r"\bbarked\b", "ran"), (r"\bbark\b", "run"), (r"\baboyer\b", "courir"), (r"\baboyé\b", "couru"), (r"\bsit\b", "sleep"), (r"\bs.asseoir\b", "dormir"), (r"\bthe cake\b", "the box"), (r"un gâteau|le gâteau", "la boîte")]
+import importlib.util as _iu3, os as _os3
+_sp3 = _iu3.spec_from_file_location('swimrx', _os3.path.join(_os3.path.dirname(__file__), '_swim_rx.py')); _m3 = _iu3.module_from_spec(_sp3); _sp3.loader.exec_module(_m3)
+RX = list(globals().get('RX', [])) + _m3.RX_SWIM
+import importlib.util as _iu2, os as _os2
+_sp2 = _iu2.spec_from_file_location('toyrx', _os2.path.join(_os2.path.dirname(__file__), '_toy_rx.py')); _m2 = _iu2.module_from_spec(_sp2); _sp2.loader.exec_module(_m2)
+RX = list(globals().get('RX', [])) + _m2.RX_TOY
+RECAP_AUTO = True
+
+DIALOG = """
+## ÉCRAN 0 — Dialogue — Hier matin
+- Contexte : Quelqu'un te demande ce que tu as mangé. | 🍞❓
+- Question : **Did you eat bread?** | Est-ce que tu as mangé du pain ?
+- Oui : 🟦 **Yes, I** · 🟥 **ate** · 🟩 **bread** | Oui, j'ai mangé du pain.
+- Non : 🟦 **No, I** · 🟪 **did not** · 🟥 **eat** · 🟩 **bread** | Non, je n'ai pas mangé de pain.
+- Explication : Avec **did not**, le verbe reprend sa base : **eat**, pas **ate**.
+"""
