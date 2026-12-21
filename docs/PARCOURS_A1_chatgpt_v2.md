@@ -1,5 +1,11 @@
 # DodoLingua — Parcours A1 corrigé
 
+## Ajustements faits par Claude (21/12, à valider par Raïssa)
+
+- Leçons avancées juste avant G14 (le présent simple en a besoin) : V26 (repères de temps), V27, V28 (verbes), V33 (écrans), V37 (boissons), V38 (jours), V44 (école).
+- Mots ajoutés (absents de la liste) : **play**, **home**.
+- Mots gardés hors liste : liste « par cœur » du cours 13 (pluriels spéciaux), verbes d'exemple du cours 36 (-ed), saisons et **o'clock** (cours 28).
+
 ## Résumé
 
 - **26 unités thématiques**, avec un objectif concret par unité.
