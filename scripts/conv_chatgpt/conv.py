@@ -46,7 +46,7 @@ def screens(text):
     return out
 
 
-LABELS = re.compile(r"^(?:\*\*)?(Texte affiché|Voix|Exemple décomposé|Exemples?|Formule|Astuce|QCM|Puzzle|Phrase française|Mots attendus|Blocs attendus|À placer|Pièges?|Pourquoi ?\?|La bonne phrase(?: est)?)\s*:?\s*(?:\*\*(?=\s|$))?\s*(?:[:—–]\s*)?(.*)$", re.I | re.S)
+LABELS = re.compile(r"^(?:\*\*)?(Texte affiché|Voix|Autre exemple|Exemple décomposé|Exemples?|Formule|Astuce|QCM|Puzzle|Phrase française|Mots attendus|Blocs attendus|À placer|Pièges?|Pourquoi ?\?|La bonne phrase(?: est)?)\s*:?\s*(?:\*\*(?=\s|$))?\s*(?:[:—–]\s*)?(.*)$", re.I | re.S)
 
 
 def clean_lines(lines):
@@ -356,7 +356,7 @@ def inline_example(l):
 
 
 # ---------- génération ----------
-EMO = [('television', '📺'), ('tv', '📺'), ('book', '📚'), ('babies', '👶'), ('city', '🏙️'), ('cities', '🏙️'), ('dish', '🍽️'), ('children', '🧒'), ('men', '👨'), ('women', '👩'), ('people', '👥'), ('feet', '🦶'), ('teeth', '🦷'), ('mice', '🐭'), ('cat', '🐱'), ('dog', '🐶'), ('tea', '🍵'), ('milk', '🥛'), ('water', '💧'), ('apple', '🍎'),
+EMO = [('banana', '🍌'), ('orange', '🍊'), ('bed', '🛏️'), ('sofa', '🛋️'), ('pig', '🐖'), ('cow', '🐄'), ('horse', '🐎'), ('monkey', '🐒'), ('tiger', '🐅'), ('elephant', '🐘'), ('chicken', '🐓'), ('duck', '🦆'), ('lion', '🦁'), ('television', '📺'), ('tv', '📺'), ('book', '📚'), ('babies', '👶'), ('city', '🏙️'), ('cities', '🏙️'), ('dish', '🍽️'), ('children', '🧒'), ('men', '👨'), ('women', '👩'), ('people', '👥'), ('feet', '🦶'), ('teeth', '🦷'), ('mice', '🐁'), ('cat', '🐈'), ('dog', '🐕'), ('tea', '🍵'), ('milk', '🥛'), ('water', '💧'), ('apple', '🍎'),
        ('bread', '🍞'), ('cake', '🎂'), ('car', '🚗'), ('bus', '🚌'), ('school', '🏫'), ('home', '🏠'), ('house', '🏠'),
        ('ball', '⚽'), ('football', '⚽'), ('tennis', '🎾'), ('music', '🎵'), ('sing', '🎤'), ('song', '🎤'), ('dance', '💃'),
        ('swim', '🏊'), ('run', '🏃'), ('read', '📖'), ('write', '✍️'), ('draw', '🎨'), ('cook', '🍳'), ('eat', '🍽️'),
@@ -366,8 +366,8 @@ EMO = [('television', '📺'), ('tv', '📺'), ('book', '📚'), ('babies', '�
        ('tree', '🌳'), ('flower', '🌸'), ('phone', '📱'), ('key', '🔑'), ('watch', '⌚'), ('chair', '🪑'), ('table', '🍽️'),
        ('morning', '🌅'), ('night', '🌙'), ('yesterday', '📅'), ('tomorrow', '📅'), ('monday', '📅'), ('where', '📍'),
        ('when', '⏰'), ('why', '❓'), ('who', '🧑'), ('what', '❓'), ('like', '❤️'), ('love', '😍'), ('please', '🙏'),
-       ('garden', '🌷'), ('park', '🌳'), ('cheese', '🧀'), ('pizza', '🍕'), ('carrot', '🥕'), ('rabbit', '🐰'), ('sheep', '🐑'),
-       ('mouse', '🐭'), ('tooth', '🦷'), ('foot', '🦶'), ('shoe', '👟'), ('toy', '🧸'), ('chocolate', '🍫'), ('soup', '🍲'),
+       ('garden', '🌷'), ('park', '🌳'), ('cheese', '🧀'), ('pizza', '🍕'), ('carrot', '🥕'), ('rabbit', '🐇'), ('sheep', '🐑'),
+       ('mouse', '🐁'), ('tooth', '🦷'), ('foot', '🦶'), ('shoe', '👟'), ('toy', '🧸'), ('chocolate', '🍫'), ('soup', '🍲'),
        ('can', '💪'), ('have', '🤲'), ('has', '🤲'), ('go', '🚶'), ('went', '🚶'), ('walk', '🚶'), ('help', '🤝'), ('wait', '⏳'),
        ('sit', '🪑'), ('stop', '✋'), ('open', '📂'), ('close', '🔒')]
 
@@ -507,6 +507,7 @@ def convert(text, title_course=''):
             add('intro', {'rules': R, 'title_fr': title, 'audio_intro': B(voice) if voice else (f"Voyons maintenant la {ordn[form_i-1].lower() if form_i <= 8 else 'forme suivante'} forme." if not ty.startswith('rappel') else 'Petit rappel.')})
         elif ty.startswith('structure'):
             formula, decomp, ex, astuce = [], [], None, []
+            ex2 = None
             mode = None
             for l in body:
                 m = LABELS.match(l)
@@ -531,6 +532,10 @@ def convert(text, title_course=''):
                     if k == 'astuce':
                         mode = 'a'
                         if v: astuce.append(v)
+                        continue
+                    if k == 'autre exemple':
+                        mode = None
+                        ex2 = [x.strip() for x in (v or '').split(' | ')]
                         continue
                 if mode == 'f' and not formula and '[' in l:
                     formula = parse_formula(l); continue
@@ -564,6 +569,8 @@ def convert(text, title_course=''):
                 add('discover_text', {'tokens': toks, 'audio_fr': ex[1] if ex else '', 'title_fr': ex[1].rstrip('.') if ex and ex[1] else title,
                                       'audio_full': ex[0] if ex else '', 'audio_intro': 'Décortiquons la phrase ensemble.' if ex and re.search(r'[.?!]$', strip_b(ex[0])) else 'Décortiquons la forme ensemble.'})
             c = {'rules': [], 'title_fr': 'Structure : ' + title[0].lower() + title[1:] if title and not title.startswith('**') else 'Structure : ' + title, 'audio_intro': B(voice) if voice else 'Voici la structure.'}
+            if ex2 and len(ex2) == 3:
+                c['rules'].append({'icon': '🔊', 'text_fr': B(ex2[0]), 'examples_en': [strip_b(ex2[1])], 'examples_fr': [ex2[2]]})
             if astuce:
                 c['rules'].append({'icon': '💡', 'text_fr': B(' '.join(astuce)), 'examples_en': [], 'examples_fr': []})
             if ex:
@@ -731,7 +738,7 @@ def convert(text, title_course=''):
                     seen.add(e[0]); picks.append(e)
             prs = [picks[i:i + 2] for i in range(0, len(picks), 2)]
             first = [pr[i % 2] if len(pr) > i % 2 else pr[0] for i, pr in enumerate(prs)]
-            picks = (first + [e for e in picks if e not in first])[:5]
+            picks = (first + [e for e in reversed(picks) if e not in first])[:6]
             for e in picks:
                 add('repeat', {'media': {'emoji': emoji_for(e[0])}, 'audio_fr': e[1], 'audio_full': e[0], 'audio_intro': f"{e[1]} Dis la phrase en anglais."})
             steps.extend(quiz_buf)
