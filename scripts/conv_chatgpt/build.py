@@ -39,6 +39,13 @@ def build(n):
                 print(f'  !! cours {n} : remplacement introuvable : {a[:70]}')
             for blk in blocks:
                 blk[1] = blk[1].replace(a, b)
+        if hasattr(fx, 'DIALOG'):
+            for blk in blocks:
+                if re.search(r'ÉCRAN\s+\d+\s*[—–-]\s*Bilan', blk[1].strip().split('\n')[0], re.I):
+                    blk[1] = '\n' + fx.DIALOG.strip('\n') + '\n\n' + blk[1].lstrip('\n')
+                    break
+            else:
+                print(f'  !! cours {n} : écran Bilan introuvable pour le dialogue')
         drop = set(getattr(fx, 'DROP', []))
         ins = getattr(fx, 'INSERT_BEFORE', {})
         new = []
@@ -62,6 +69,10 @@ def build(n):
             if isinstance(x, dict): return {k: walk(v) for k, v in x.items()}
             return x
         steps = walk(steps)
+    # Bienvenue aérée (Raïssa 21/12) : une phrase par ligne
+    if steps and steps[0]['type'] == 'intro':
+        for r in steps[0]['c'].get('rules', []):
+            r['text_fr'] = re.sub(r'(?<=[.!])\s+(?=(?:\*\*|\+\+|\[\[)?[A-ZÀ-Ý])', '\n', r['text_fr'])
     if fx and hasattr(fx, 'POST'):
         steps = fx.POST(steps)
     tid = f'v3_a1_{TOPIC[n]}'

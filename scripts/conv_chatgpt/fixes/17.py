@@ -15,3 +15,18 @@ REPL = [
  ("parle du chat avec it (ça). « Il est en train de jouer. »", "parle du chat avec **it**. « Il est en train de jouer. »"),
 ]
 INSERT_BEFORE = {8: ING}
+
+import importlib.util as _iu, os as _os
+_sp=_iu.spec_from_file_location('ingrx', _os.path.join(_os.path.dirname(__file__), '_ing_rx.py')); _m=_iu.module_from_spec(_sp); _sp.loader.exec_module(_m)
+RX = list(globals().get('RX', [])) + _m.RX_ING
+
+POST = _m.drop_rows
+
+DIALOG = """
+## ÉCRAN 0 — Dialogue — En ce moment
+- Contexte : Quelqu'un t'appelle au téléphone. | 📱❓
+- Question : **Are you working now?** | Est-ce que tu es en train de travailler ?
+- Oui : 🟦 **Yes, I** · 🟥 **am** · 🟪 **working** | Oui, je suis en train de travailler.
+- Non : 🟦 **No, I** · 🟥 **am not** · 🟪 **working** | Non, je ne suis pas en train de travailler.
+- Explication : Pour ce qui se passe maintenant, on dit **I am working**, ou **I am not working**.
+"""

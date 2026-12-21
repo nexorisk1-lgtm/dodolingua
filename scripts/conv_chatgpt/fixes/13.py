@@ -19,7 +19,10 @@ V3 = [('leaf', 'feuille', 'leaves', 'feuilles'), ('knife', 'couteau', 'knives', 
       ('life', 'vie', 'lives', 'vies'), ('wolf', 'loup', 'wolves', 'loups'), ('shelf', 'étagère', 'shelves', 'étagères'), ('half', 'moitié', 'halves', 'moitiés')]
 V4 = [('sheep', 'mouton', 'sheep', 'moutons'), ('fish', 'poisson', 'fish', 'poissons'), ('deer', 'cerf', 'deer', 'cerfs')]
 
+# Vocabulaire du parcours A1 (21/12) : knife n'est pas appris → wife (dans la liste « par cœur », knife reste)
 REPL = [
+ ("knives", "wives"), ("knifes", "wifes"), ("Knifes", "Wifes"), ("knife", "wife"), ("Knife", "Wife"),
+ ("couteaux", "épouses"), ("couteau", "épouse"), ("Couteau", "Épouse"),
  ("On appelle ces formes des pluriels spéciaux.", "Ces formes s'appellent les ++pluriels spéciaux++."),
  ("on place le démonstratif en premier, le verbe au pluriel au milieu, et le nom au pluriel à la fin.",
   "on place le ++démonstratif++ en premier, puis le verbe **to be** au pluriel, **are** (sont), et le nom au pluriel à la fin."),
@@ -27,8 +30,8 @@ REPL = [
   "et foot (pied) au singulier devient feet (pieds) au pluriel.\nMots à apprendre par cœur : " + L(V1)),
  ("person (personne) au singulier devient people (personnes) au pluriel.",
   "person (personne) au singulier devient people (personnes) au pluriel.\nMots à apprendre par cœur : " + L(V2)),
- ("et knife (couteau) au singulier devient knives (couteaux) au pluriel.",
-  "et knife (couteau) au singulier devient knives (couteaux) au pluriel.\nMots à apprendre par cœur : " + L(V3) + " Attention : beaucoup d'autres noms en [[-f::èfe]] prennent juste un [[s::esse]], comme **roof** (toit), qui devient **roofs** (toits)."),
+ ("et wife (épouse) au singulier devient wives (épouses) au pluriel.",
+  "et wife (épouse) au singulier devient wives (épouses) au pluriel.\nMots à apprendre par cœur : " + L(V3) + " Attention : beaucoup d'autres noms en [[-f::èfe]] prennent juste un [[s::esse]], comme **roof** (toit), qui devient **roofs** (toits)."),
  ("quand on parle de plusieurs poissons ensemble.",
   "quand on parle de plusieurs poissons ensemble.\nMots à apprendre par cœur : " + L(V4)),
 ]
@@ -57,3 +60,12 @@ def POST(steps):
             continue
         out.append(s)
     return out
+
+DIALOG = """
+## ÉCRAN 0 — Dialogue — Des enfants là-bas
+- Contexte : Quelqu'un montre des enfants loin de toi. | 🧒🧒❓
+- Question : **Are those your children?** | Est-ce que ce sont tes enfants ?
+- Oui : 🟩 **Yes,** · 🟨 **those** · 🟥 **are** · 🟩 **my children** | Oui, ce sont mes enfants.
+- Non : 🟩 **No,** · 🟨 **those** · 🟥 **are not** · 🟩 **my children** | Non, ce ne sont pas mes enfants.
+- Explication : Le pluriel de **child** (enfant) est **children** (enfants), sans [[s::esse]].
+"""

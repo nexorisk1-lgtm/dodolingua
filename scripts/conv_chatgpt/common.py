@@ -1,5 +1,16 @@
 # Règles de rédaction appliquées à TOUS les cours (retours de Raïssa)
 RX_COMMON = [
+ (r"\(ne… pas\)", "(ne pas)"), (r"\btelevision\b", "TV"), (r"\bTelevision\b", "TV"),
+ (r"\*\*([Ee]xemple), ", r"\1, **"),
+ # traductions des démonstratifs, comme le cours 11 validé (21/12) : pas de « … », those = ces, là-bas
+ (r"\(ces…-ci\)|\(ces\.\.\.-ci\)", "(ces-ci)"),
+ (r"\(ces…-là\)|\(ces\.\.\.-là\)|\(ces-là\)", "(ces, là-bas)"),
+ (r"\(ce…-ci\)|\(cet…-ci\)|\(cette…-ci\)", "(ceci)"),
+ (r"\(ce…-là\)|\(cet…-là\)|\(cette…-là\)", "(cela)"),
+ (r"^ces…-ci$", "ces-ci"), (r"^ces…-là$|^ces-là$", "ces, là-bas"), (r"^ce…-ci$|^cet…-ci$|^cette…-ci$", "ceci"), (r"^ce…-là$|^cet…-là$|^cette…-là$", "cela"),
+ (r"\b([Cc]es [a-zàâçéèêëîïôûù]+)-là\b", r"\1 là-bas"),
+ (r"\b(Ce sont (?:des|mes|tes|ses|nos|vos|leurs) [^,.()]{1,30}), ici\b", r"\1, près de toi"),
+ (r"\b(ce sont (?:des|mes|tes|ses|nos|vos|leurs) [^,.()]{1,30}), ici\b", r"\1, près de toi"),
  (r"\(ça, avec le verbe \*\*to be\*\*\)", "(il est, elle est, pour une chose ou un animal)"),
  (r"\bde lui, d'elle, ou de ça\b", "de lui, ou d'elle"),
  (r"(?<!\*)\bit \(ça\)", "**it** (il ou elle, pour une chose ou un animal)"),

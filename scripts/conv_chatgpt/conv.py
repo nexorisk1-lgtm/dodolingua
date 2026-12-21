@@ -198,6 +198,12 @@ def fix_bold(s):
                 return re.fullmatch(r"(?!(?:qu|d|l|j|c|n|s|m|t|quelqu|jusqu|lorsqu|puisqu)')[a-z]+(n't|'s|'m|'re|'ll|'ve|'d)", wl) is not None
             return len(wl) > 1 and (wl in _GV or wl in NAMES)
         anyen = any(_en1(w) for w in ws)
+        # phrase française entière en gras (titre, consigne) : texte normal, voix française
+        FRF = {'le', 'la', 'les', 'de', 'du', 'des', 'que', 'pour', 'une', 'un', 'est', 'et', 'tu', 'je', 'avec', 'sur', 'à', 'au', 'aux', 'ce', 'peut', 'on', 'nous', 'vous', 'il', 'elle', 'sont', 'a', 'par', 'dans', 'pas', 'ne', 'quand', 'qui', 'quoi', "l'", "d'", "s'"}
+        ENF = {'the', 'is', 'are', 'you', 'i', 'he', 'she', 'we', 'they', 'it', 'do', 'does', 'to', 'of', 'my', 'your', 'when', 'what', 'who', 'where', 'why'}
+        wl_ = [w.lower() for w in ws]
+        if len(ws) >= 3 and sum(w in FRF or w.startswith(("l'", "d'", "s'", "qu'")) for w in wl_) >= 1 and not any(w in ENF for w in wl_):
+            return span
         if after == ' (' and (anyen or not re.search(r'[À-ÿ]', span)):
             return m.group(0)
         if re.search(r'[.?!]$', span) and anyen:
@@ -356,7 +362,7 @@ def inline_example(l):
 
 
 # ---------- génération ----------
-EMO = [('banana', '🍌'), ('orange', '🍊'), ('bed', '🛏️'), ('sofa', '🛋️'), ('pig', '🐖'), ('cow', '🐄'), ('horse', '🐎'), ('monkey', '🐒'), ('tiger', '🐅'), ('elephant', '🐘'), ('chicken', '🐓'), ('duck', '🦆'), ('lion', '🦁'), ('television', '📺'), ('tv', '📺'), ('book', '📚'), ('babies', '👶'), ('city', '🏙️'), ('cities', '🏙️'), ('dish', '🍽️'), ('children', '🧒'), ('men', '👨'), ('women', '👩'), ('people', '👥'), ('feet', '🦶'), ('teeth', '🦷'), ('mice', '🐁'), ('cat', '🐈'), ('dog', '🐕'), ('tea', '🍵'), ('milk', '🥛'), ('water', '💧'), ('apple', '🍎'),
+EMO = [('study', '📚'), ('studies', '📚'), ('wife', '👩'), ('wives', '👩'), ('leaf', '🍃'), ('leaves', '🍃'), ('knife', '🔪'), ('family', '👪'), ('families', '👪'), ('glass', '🥛'), ('baby', '👶'), ('banana', '🍌'), ('orange', '🍊'), ('bed', '🛏️'), ('sofa', '🛋️'), ('pig', '🐖'), ('cow', '🐄'), ('horse', '🐎'), ('monkey', '🐒'), ('tiger', '🐅'), ('elephant', '🐘'), ('chicken', '🐓'), ('duck', '🦆'), ('lion', '🦁'), ('television', '📺'), ('tv', '📺'), ('book', '📚'), ('babies', '👶'), ('city', '🏙️'), ('cities', '🏙️'), ('dish', '🍽️'), ('children', '🧒'), ('men', '👨'), ('women', '👩'), ('people', '👥'), ('feet', '🦶'), ('teeth', '🦷'), ('mice', '🐁'), ('cat', '🐈'), ('dog', '🐕'), ('tea', '🍵'), ('milk', '🥛'), ('water', '💧'), ('apple', '🍎'),
        ('bread', '🍞'), ('cake', '🎂'), ('car', '🚗'), ('bus', '🚌'), ('school', '🏫'), ('home', '🏠'), ('house', '🏠'),
        ('ball', '⚽'), ('football', '⚽'), ('tennis', '🎾'), ('music', '🎵'), ('sing', '🎤'), ('song', '🎤'), ('dance', '💃'),
        ('swim', '🏊'), ('run', '🏃'), ('read', '📖'), ('write', '✍️'), ('draw', '🎨'), ('cook', '🍳'), ('eat', '🍽️'),
@@ -628,6 +634,7 @@ def convert(text, title_course=''):
                     continue
             badt = B(bad.lstrip('❌ ').strip()) if bad else ''
             badt = re.sub(r"\s*C'est une erreur[^.]*\.", '', badt).strip()
+            badt = re.sub(r"\s*\((?:Sens voulu|sens voulu)[^)]*\)", '', badt).strip()
             R = [{'icon': '❌', 'text_fr': badt + " C'est une erreur.", 'examples_en': [], 'examples_fr': []},
                  {'icon': '🔍', 'text_fr': 'Pourquoi ? ' + B(' '.join(why)), 'examples_en': [], 'examples_fr': []}]
             if good:
@@ -639,7 +646,7 @@ def convert(text, title_course=''):
             D = {}
             for l in body:
                 k, _, v = l.partition(':')
-                D[k.strip().lower()] = v.strip()
+                D[k.strip().lstrip('-*• ').strip().lower()] = v.strip()
             def pair(v):
                 a, _, b = v.partition(' | ')
                 return a.strip(), b.strip()
@@ -748,10 +755,42 @@ def convert(text, title_course=''):
             picks = (first + [e for e in reversed(picks) if e not in first])[:6]
             for e in picks:
                 add('repeat', {'media': {'emoji': emoji_for(e[0])}, 'audio_fr': e[1], 'audio_full': e[0], 'audio_intro': f"{e[1]} Dis la phrase en anglais."})
+            if not quiz_buf:
+                # pas de Quiz éclair écrit : les 4 derniers QCM passent en fin de cours (comme les cours validés)
+                qi = [k for k, x in enumerate(steps) if x['type'] == 'recognition' and not x['c'].get('dis_le')]
+                if len(qi) >= 8:
+                    for j, k in enumerate(qi[-4:]):
+                        q = dict(steps[k]['c'])
+                        q.update({'title_fr': 'Quiz éclair', 'audio_intro': "Petit quiz éclair pour finir. Touche le haut-parleur à côté de chaque réponse pour l'écouter, puis touche la bonne réponse." if j == 0 else 'Écoute chaque réponse, puis touche la bonne.'})
+                        quiz_buf.append({'type': 'recognition', 'c': q})
+                    for k in reversed(qi[-4:]):
+                        del steps[k]
+            # au plus 6 QCM avant les puzzles (Raïssa : environ 10 QCM en tout, quiz éclair compris)
+            qi = [k for k, x in enumerate(steps) if x['type'] == 'recognition']
+            if len(qi) > 6:
+                def _key(k):
+                    ok = next((o['text'] for o in steps[k]['c']['options'] if o['correct']), '')
+                    return set(re.findall(r"[a-z]{3,}", ok.lower())) - {'the', 'this', 'that', 'these', 'those', 'are', 'not', 'and'}
+                keep, used = [], set()
+                spread = [qi[round(j * (len(qi) - 1) / 5)] for j in range(6)]
+                for k in spread + [k for k in qi if k not in spread]:
+                    if len(keep) < 6 and not (_key(k) & used):
+                        keep.append(k); used |= _key(k)
+                for k in qi:
+                    if len(keep) < 6 and k not in keep:
+                        keep.append(k)
+                keep = set(keep)
+                first_intro = steps[qi[0]]['c'].get('audio_intro')
+                for k in reversed(qi):
+                    if k not in keep:
+                        del steps[k]
+                k0 = next(k for k, x in enumerate(steps) if x['type'] == 'recognition')
+                steps[k0]['c']['audio_intro'] = first_intro
             steps.extend(quiz_buf)
             add('validation_final', steps_bilan)
         else:  # Attention, Récap, En raccourci, autres
             R = []
+            trows = []
             exs = []
             buf = None
             for l in body:
@@ -774,13 +813,26 @@ def convert(text, title_course=''):
                     cells = [c.strip() for c in (l.split('\t') if '\t' in l else l.strip('|').split('|')) if c.strip()]
                     if not any(re.search(r'\(', c) or '**' in c for c in cells):
                         continue
+                    if ty.startswith('récap'):
+                        trows.append(cells); continue
                     R.append(B(' : '.join(cells))); continue
                 R.append(B(l))
+            if ty.startswith('récap') and trows:
+                # Récap (Raïssa 21/12) : pas de tableau ; une ligne par forme, avec un exemple ; la règle en 💡
+                ex_row = next((r for r in trows if len(r) >= 3 and re.search(r'[.?!]\**\s*(\(|$)', r[1])), None)
+                forms = [k for k, r in enumerate(R) if not r.startswith('💡') and ('**' in r)]
+                if ex_row:
+                    for j, k in enumerate(forms[:len(ex_row) - 1]):
+                        R[k] = R[k] + '\nPar exemple : ' + B(ex_row[j + 1])
+                R = [r if ('**' in r or r.startswith('💡')) else '💡 ' + r for r in R]
+            if ty.startswith('récap'):
+                R = [re.sub(r'(?<=[.!])\s+(?=(?:\*\*)?[A-ZÀ-Ý])', '\n', r) for r in R]
             rules = []
             for r in R:
                 icon = '🔹'
                 if r.startswith('💡 '):
                     icon = '💡'; r = r[2:].strip()
+                    r = r[:1].upper() + r[1:] if r[:1].islower() else r
                 rules.append({'icon': icon, 'text_fr': r, 'examples_en': [], 'examples_fr': []})
             if exs:
                 rules.append({'icon': '🔊', 'text_fr': 'Écoute :', 'examples_en': [e[0] for e in exs], 'examples_fr': [e[1] for e in exs]})
