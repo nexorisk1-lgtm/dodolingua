@@ -589,7 +589,8 @@ def convert(text, title_course=''):
                     e1['label_fr'] = lab(e1['en']); e2['label_fr'] = lab(e2['en'])
                     c['examples'] = [e1, e2]
             if formula:
-                c['formula'] = {'tokens': [{'text': B(t['text']), 'color': t['color']} for t in formula], 'separator': '+'}
+                _cap = lambda x: re.sub(r'^((?:\+\+|\*\*)?)([a-zà-ÿ])', lambda m: m.group(1) + m.group(2).upper(), x)
+                c['formula'] = {'tokens': [{'text': _cap(B(t['text'])), 'color': t['color']} for t in formula], 'separator': '+'}
             add('intro', c)
             if ex:
                 add('repeat', {'media': {'emoji': emoji_for(ex[0])}, 'audio_fr': ex[1], 'title_fr': 'Écoute et répète', 'audio_full': ex[0], 'audio_intro': ''})
@@ -824,8 +825,24 @@ def convert(text, title_course=''):
                 if ex_row:
                     for j, k in enumerate(forms[:len(ex_row) - 1]):
                         R[k] = R[k] + '\nPar exemple : ' + B(ex_row[j + 1])
-                R = [r if ('**' in r or r.startswith('💡')) else '💡 ' + r for r in R]
+                R = [r if (('**' in r and not re.match(r"^(Dans les deux cas|Dans tous les cas|À retenir|Attention|Astuce|Après le bloc)", r)) or r.startswith('💡')) else '💡 ' + r for r in R]
             if ty.startswith('récap'):
+                # listes d'exemples trop longues : 2 exemples suffisent (Raïssa : chaque élément doit éclaircir)
+                def _trim(r):
+                    m = re.match(r'^(.*? — )(.*)$', r, re.S)
+                    if not m: return r
+                    head = m.group(1).replace('++', '')
+                    body = re.sub(r"(?<![*\w])([A-Za-z][A-Za-z' ]*[A-Za-z]) \(", r"**\1** (", m.group(2)) if '**' not in m.group(2) else m.group(2)
+                    r = head + body
+                    m = re.match(r'^(.*? — )(.*)$', r, re.S)
+                    items = re.findall(r'\*\*[^*]+\*\*(?: \([^)]*\))?', m.group(2))
+                    if len(items) >= 4:
+                        end = m.group(2).find(items[-1]) + len(items[-1])
+                        rest = m.group(2)[end:]
+                        if re.match(r'^\s*\.', rest) or not rest.strip():
+                            return m.group(1) + items[0] + ' et ' + items[1] + '.' + re.sub(r'^\s*\.', '', rest)
+                    return r
+                R = [_trim(r) for r in R]
                 R = [re.sub(r'(?<=[.!])\s+(?=(?:\*\*)?[A-ZÀ-Ý])', '\n', r) for r in R]
             rules = []
             for r in R:

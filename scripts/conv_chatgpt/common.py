@@ -1,5 +1,6 @@
 # Règles de rédaction appliquées à TOUS les cours (retours de Raïssa)
 RX_COMMON = [
+ (r"« il », « elle » ou « ça »", "« il » ou « elle »"), (r"\bde lui, d'elle, ou de ça\b", "de lui, ou d'elle"),
  (r"\(ne… pas\)", "(ne pas)"), (r"\btelevision\b", "TV"), (r"\bTelevision\b", "TV"),
  (r"\*\*([Ee]xemple), ", r"\1, **"),
  # traductions des démonstratifs, comme le cours 11 validé (21/12) : pas de « … », those = ces, là-bas

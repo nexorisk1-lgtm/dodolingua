@@ -52,3 +52,14 @@ PUZ = """
 - 🟪 **Does** (est-ce que). Avec **can**, on n'ajoute pas **does**.
 """
 INSERT_BEFORE = {6: Q, 8: E, 30: QCM, 36: PUZ}
+
+RX = list(globals().get('RX', [])) + [(r"\bswims\b", "drives"), (r"\bswim\b", "drive"), (r"\bSwim\b", "Drive"), (r"\bSwims\b", "Drives"), (r"\bswimming\b", "driving"), (r"\bnager\b", "conduire"), (r"\bnage\b", "conduit"), (r"\bnages\b", "conduis"), (r"🏊", "🚗")]
+
+DIALOG = """
+## ÉCRAN 0 — Dialogue — Conduire ?
+- Contexte : Quelqu'un te demande si tu sais conduire. | 🚗❓
+- Question : **Can you drive?** | Est-ce que tu sais conduire ?
+- Oui : 🟦 **Yes, I** · 🟪 **can** · 🟥 **drive** | Oui, je sais conduire.
+- Non : 🟦 **No, I** · 🟪 **cannot** · 🟥 **drive** | Non, je ne sais pas conduire.
+- Explication : Pour répondre, on reprend **can** ou **cannot**, puis la base du verbe.
+"""
