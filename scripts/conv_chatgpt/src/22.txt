@@ -1,0 +1,400 @@
+DodoLingua · A1 n° 22 — Dire ce qu’on peut faire
+
+ÉCRAN 1 — Bienvenue — Dire ce qu’on peut faire
+
+Texte affiché
+
+Voici les trois points que tu vas apprendre dans ce cours.
+
+1️⃣ Dire ce que tu sais faire
+Pour dire « Je sais nager », on dit I can swim. (Je sais nager.) Can sert ici à exprimer une capacité. C’est un mot qui aide le verbe à dire ce que tu sais faire. On l’appelle un auxiliaire modal.
+
+2️⃣ Dire ce qu’on sait faire ou ce qu’on ne sait pas faire
+Il y a 2 formes : can (savoir faire) et cannot (ne pas savoir faire).
+I can swim. (Je sais nager.)
+I cannot swim. (Je ne sais pas nager.)
+Le mot cannot exprime la négation. Il s’écrit en un seul mot.
+
+3️⃣ Construire la phrase
+On place le sujet, le bloc auxiliaire modal, et la base du verbe. On ajoute une information sur l’action si besoin.
+
+👉 Prêt ? On commence.
+
+ÉCRAN 2 — Découverte — Dire ce qu’on sait faire
+
+Texte affiché
+
+Pour dire qu’on sait faire une action, on met can (savoir faire) devant la base du verbe. Can garde la même forme avec tous les sujets.
+
+Six verbes pour s’entraîner
+
+Action	Exemple
+swim (nager)	I can swim. (Je sais nager.)
+run (courir)	You can run. (Tu sais courir.)
+dance (danser)	She can dance. (Elle sait danser.)
+play (jouer)	He can play football. (Il sait jouer au football.)
+write (écrire)	We can write. (Nous savons écrire.)
+read (lire)	They can read. (Ils savent lire.)
+
+Avec la structure complète, ça donne :
+
+Exemples
+
+* 🔊 I can swim. | Je sais nager.
+* 🔊 He can play football. | Il sait jouer au football.
+
+ÉCRAN 3 — Structure — Construire une phrase sur une capacité
+
+Formule
+[Sujet — bleu] + [Auxiliaire modal — violet] + [Base du verbe — rouge] + [Information sur l’action, si besoin — vert]
+
+Exemple
+🔊 He can play football. | Il sait jouer au football.
+
+Exemple décomposé
+
+Mot	Bloc	Couleur	Traduction
+He	Sujet	Bleu	il
+can	Auxiliaire modal	Violet	il sait
+play	Base du verbe	Rouge	jouer
+football	Information sur l’action	Vert	football
+
+Astuce
+En français, on dit « jouer au football ». En anglais, on dit play football (jouer au football). Entraîne-toi à dire ce groupe d’un seul mouvement après He can (Il sait).
+
+ÉCRAN 4 — Découverte — Dire ce qu’on ne sait pas faire
+
+Texte affiché
+
+Pour dire qu’on ne sait pas faire une action, on met cannot (ne pas savoir faire) devant la base du verbe. Cannot s’écrit en un seul mot et garde la même forme avec tous les sujets.
+
+Six verbes pour s’entraîner
+
+Action	Exemple
+swim (nager)	I cannot swim. (Je ne sais pas nager.)
+run (courir)	You cannot run. (Tu ne sais pas courir.)
+dance (danser)	She cannot dance. (Elle ne sait pas danser.)
+play (jouer)	He cannot play football. (Il ne sait pas jouer au football.)
+write (écrire)	We cannot write. (Nous ne savons pas écrire.)
+read (lire)	They cannot read. (Ils ne savent pas lire.)
+
+Avec la structure complète, ça donne :
+
+Exemples
+
+* 🔊 I cannot swim. | Je ne sais pas nager.
+* 🔊 They cannot read. | Ils ne savent pas lire.
+
+ÉCRAN 5 — Structure — Construire une phrase sur ce qu’on ne sait pas faire
+
+Formule
+[Sujet — bleu] + [Auxiliaire modal — violet] + [Base du verbe — rouge] + [Information sur l’action, si besoin — vert]
+
+Exemple
+🔊 They cannot read. | Ils ne savent pas lire.
+
+Exemple décomposé
+
+Mot	Bloc	Couleur	Traduction
+They	Sujet	Bleu	ils
+cannot	Auxiliaire modal	Violet	ils ne savent pas
+read	Base du verbe	Rouge	lire
+
+Astuce
+Compare They can read. (Ils savent lire.) et They cannot read. (Ils ne savent pas lire.) À l’écrit, imagine un seul bouton à changer : le bloc violet. Le sujet et le verbe restent à leur place.
+
+ÉCRAN 6 — Erreur — Ajouter -s au verbe après can
+
+Texte affiché
+
+❌ She can dances. (Sens voulu : elle sait danser.)
+C’est une erreur.
+
+Pourquoi ?
+Dances (elle danse, avec she) est la forme qu’on utilise dans She dances. (Elle danse.) Après can (ici : elle sait), on garde la base dance (danser).
+
+La bonne phrase est :
+✅ She can dance. (Elle sait danser.)
+
+ÉCRAN 7 — Erreur — Reprendre le bloc de négation du cours précédent
+
+Texte affiché
+
+❌ I do not can swim. (Sens voulu : je ne sais pas nager.)
+C’est une erreur.
+
+Pourquoi ?
+Do not (ne… pas) sert dans une phrase comme I do not play. (Je ne joue pas.) Pour dire que tu ne sais pas faire une action, on utilise cannot (ici : je ne sais pas) devant le verbe.
+
+La bonne phrase est :
+✅ I cannot swim. (Je ne sais pas nager.)
+
+ÉCRAN 8 — Attention — Faire une action ou savoir la faire
+
+Texte affiché
+
+Dire ce que tu fais régulièrement
+🔊 I swim every day. (Je nage tous les jours.)
+
+Dire ce que tu sais faire
+🔊 I can swim. (Je sais nager.)
+Tu peux dire cette phrase même si tu es assis chez toi.
+
+Dire ce que tu ne fais pas
+🔊 I do not swim. (Je ne nage pas.)
+
+Dire ce que tu ne sais pas faire
+🔊 I cannot swim. (Je ne sais pas nager.)
+
+ÉCRAN 9 — Récap — Récap
+
+Voix
+Voici comment dire ce qu’on sait faire ou ce qu’on ne sait pas faire. Touche chaque ligne pour entendre.
+
+Texte affiché
+
+* L’action est à ta portée. On utilise can (savoir faire) et la base du verbe.
+* Tu ne sais pas faire l’action. On utilise cannot (ne pas savoir faire) et la base du verbe.
+
+Action	On sait faire	On ne sait pas faire
+Nager	I can swim. (Je sais nager.)	I cannot swim. (Je ne sais pas nager.)
+Courir	You can run. (Tu sais courir.)	You cannot run. (Tu ne sais pas courir.)
+Danser	She can dance. (Elle sait danser.)	She cannot dance. (Elle ne sait pas danser.)
+Jouer au football	He can play football. (Il sait jouer au football.)	He cannot play football. (Il ne sait pas jouer au football.)
+Écrire	We can write. (Nous savons écrire.)	We cannot write. (Nous ne savons pas écrire.)
+Lire	They can read. (Ils savent lire.)	They cannot read. (Ils ne savent pas lire.)
+
+ÉCRAN 10 — QCM — Dire « je sais nager »
+
+QCM — Je sais nager.
+
+* ✅ I can swim. (Je sais nager.)
+* ❌ I can to swim. (Sens voulu : je sais nager.) — To swim (nager) est la forme du dictionnaire. Après can (ici : je sais), on utilise swim (nager), sans to.
+* ❌ I cannot swim. (Je ne sais pas nager.) — Cannot (ici : je ne sais pas) donne le sens inverse. Ici, on choisit can (je sais).
+
+ÉCRAN 11 — QCM — Dire « tu sais courir »
+
+QCM — Tu sais courir.
+
+* ❌ You can runs. (Sens voulu : tu sais courir.) — Runs (il court, elle court) a un -s. Après can (ici : tu sais), on garde run (courir).
+* ✅ You can run. (Tu sais courir.)
+* ❌ You run every day. (Tu cours tous les jours.) — Run (tu cours, avec you) décrit ici une habitude. Pour dire ce que tu sais faire, on ajoute can (tu sais) avant run (courir).
+
+ÉCRAN 12 — QCM — Dire « elle sait danser »
+
+QCM — Elle sait danser.
+
+* ❌ She can dances. (Sens voulu : elle sait danser.) — Dances (elle danse, avec she) a un -s. Après can (ici : elle sait), on utilise dance (danser).
+* ❌ She can to dance. (Sens voulu : elle sait danser.) — To dance (danser) est la forme du dictionnaire. Après can (ici : elle sait), on dit dance (danser), sans to.
+* ✅ She can dance. (Elle sait danser.)
+
+ÉCRAN 13 — QCM — Dire « il sait jouer au football »
+
+QCM — Il sait jouer au football.
+
+* ✅ He can play football. (Il sait jouer au football.)
+* ❌ He can plays football. (Sens voulu : il sait jouer au football.) — Plays (il joue, avec he) a un -s. Après can (ici : il sait), on dit play (jouer).
+* ❌ He cannot play football. (Il ne sait pas jouer au football.) — Cannot (ici : il ne sait pas) marque la négation. Ici, on choisit can (il sait).
+
+ÉCRAN 14 — QCM — Dire « nous savons écrire »
+
+QCM — Nous savons écrire.
+
+* ❌ We can to write. (Sens voulu : nous savons écrire.) — To write (écrire) est la forme du dictionnaire. Après can (ici : nous savons), on garde write (écrire), sans to.
+* ✅ We can write. (Nous savons écrire.)
+* ❌ They can write. (Ils savent écrire.) — They (ils ou elles, au pluriel) parle d’autres personnes. Pour « nous », on utilise we (nous).
+
+ÉCRAN 15 — QCM — Dire « ils savent lire »
+
+QCM — Ils savent lire.
+
+* ❌ They can reads. (Sens voulu : ils savent lire.) — Reads (il lit, elle lit) a un -s. Après can (ici : ils savent), on garde read (lire).
+* ❌ They cannot read. (Ils ne savent pas lire.) — Cannot (ici : ils ne savent pas) marque la négation. Ici, on choisit can (ils savent).
+* ✅ They can read. (Ils savent lire.)
+
+ÉCRAN 16 — QCM — Dire « je ne sais pas nager »
+
+QCM — Je ne sais pas nager.
+
+* ✅ I cannot swim. (Je ne sais pas nager.)
+* ❌ I can swim. (Je sais nager.) — Can (ici : je sais) exprime une capacité. Pour la négation, on utilise cannot (je ne sais pas).
+* ❌ I do not can swim. (Sens voulu : je ne sais pas nager.) — Do not (ne… pas) est le bloc appris dans I do not swim. (Je ne nage pas.) Pour dire qu’on ne sait pas nager, on choisit cannot (je ne sais pas).
+
+ÉCRAN 17 — QCM — Dire « elle ne sait pas danser »
+
+QCM — Elle ne sait pas danser.
+
+* ❌ She cannot dances. (Sens voulu : elle ne sait pas danser.) — Dances (elle danse, avec she) a un -s. Après cannot (ici : elle ne sait pas), on utilise dance (danser).
+* ✅ She cannot dance. (Elle ne sait pas danser.)
+* ❌ She can dance. (Elle sait danser.) — Can (ici : elle sait) ne marque pas la négation. Pour dire « elle ne sait pas », on utilise cannot.
+
+ÉCRAN 18 — QCM — Dire « il ne sait pas jouer au football »
+
+QCM — Il ne sait pas jouer au football.
+
+* ❌ He does not can play football. (Sens voulu : il ne sait pas jouer au football.) — Does not (ne… pas) est le bloc appris pour dire ce qu’il ne fait pas. Ici, on dit ce qu’il ne sait pas faire. On emploie cannot (il ne sait pas).
+* ❌ He cannot plays football. (Sens voulu : il ne sait pas jouer au football.) — Plays (il joue, avec he) a un -s. Après cannot (ici : il ne sait pas), on garde play (jouer).
+* ✅ He cannot play football. (Il ne sait pas jouer au football.)
+
+ÉCRAN 19 — QCM — Dire « nous ne savons pas écrire »
+
+QCM — Nous ne savons pas écrire.
+
+* ✅ We cannot write. (Nous ne savons pas écrire.)
+* ❌ We cannot to write. (Sens voulu : nous ne savons pas écrire.) — To write (écrire) est la forme du dictionnaire. Après cannot (ici : nous ne savons pas), on garde write (écrire), sans to.
+* ❌ We can write. (Nous savons écrire.) — Can (ici : nous savons) donne le sens inverse. On utilise cannot (nous ne savons pas).
+
+ÉCRAN 20 — QCM — Dire « ils ne savent pas lire »
+
+QCM — Ils ne savent pas lire.
+
+* ❌ They cannot reads. (Sens voulu : ils ne savent pas lire.) — Reads (il lit, elle lit) a un -s. Après cannot (ici : ils ne savent pas), on utilise read (lire).
+* ✅ They cannot read. (Ils ne savent pas lire.)
+* ❌ They can read. (Ils savent lire.) — Can (ici : ils savent) exprime la capacité. Pour la négation, on utilise cannot (ils ne savent pas).
+
+ÉCRAN 21 — QCM — Écrire la négation en un mot
+
+QCM — Tu ne sais pas nager.
+
+* ❌ You can not swim. (Sens voulu : tu ne sais pas nager.) — Can not correspond au sens voulu ici, mais pour cette négation, la forme écrite du cours est cannot (tu ne sais pas), en un seul mot.
+* ❌ You cannot to swim. (Sens voulu : tu ne sais pas nager.) — To swim (nager) est la forme du dictionnaire. Après cannot (ici : tu ne sais pas), on garde swim (nager), sans to.
+* ✅ You cannot swim. (Tu ne sais pas nager.)
+
+ÉCRAN 22 — QCM — Garder la même forme avec « il »
+
+QCM — Il sait lire.
+
+* ✅ He can read. (Il sait lire.)
+* ❌ He cans read. (Sens voulu : il sait lire.) — Cans est incorrect ici pour « il sait ». L’auxiliaire can garde la même forme avec he (il).
+* ❌ He can reads. (Sens voulu : il sait lire.) — Reads (il lit, avec he) a un -s. Après can (ici : il sait), on garde read (lire).
+
+ÉCRAN 23 — QCM — Choisir la forme avec un prénom
+
+QCM — Emma sait écrire.
+
+* ❌ Emma cans write. (Sens voulu : Emma sait écrire.) — Cans est incorrect ici. Après le sujet Emma, on utilise can (elle sait), sans ajouter -s.
+* ✅ Emma can write. (Emma sait écrire.)
+* ❌ Emma can to write. (Sens voulu : Emma sait écrire.) — Après can (ici : elle sait), on utilise la base write (écrire), sans to.
+
+ÉCRAN 24 — QCM — Garder le bon ordre
+
+QCM — Nous savons danser.
+
+* ❌ We dance can. (Sens voulu : nous savons danser.) — Can (ici : nous savons) se place après we (nous) et devant dance (danser).
+* ❌ We cannot dance. (Nous ne savons pas danser.) — Cannot (ici : nous ne savons pas) donne le sens inverse. On choisit can (nous savons).
+* ✅ We can dance. (Nous savons danser.)
+
+ÉCRAN 25 — QCM — Distinguer une habitude d’une capacité
+
+QCM — Elle sait nager.
+
+* ✅ She can swim. (Elle sait nager.)
+* ❌ She swims every day. (Elle nage tous les jours.) — Swims (elle nage, avec she) décrit ici une habitude. Pour dire ce qu’elle sait faire, on utilise can swim (elle sait nager, avec she).
+* ❌ She can swims. (Sens voulu : elle sait nager.) — Swims (elle nage, avec she) a un -s. Après can (ici : elle sait), on reprend swim (nager).
+
+ÉCRAN 26 — QCM — Distinguer « ne pas faire » et « ne pas savoir faire »
+
+QCM — Je ne sais pas jouer au football.
+
+* ❌ I do not play football. (Je ne joue pas au football.) — Do not play (ne pas jouer) dit ce que tu ne fais pas. Pour dire que tu ne sais pas jouer, on utilise cannot play (ne pas savoir jouer).
+* ✅ I cannot play football. (Je ne sais pas jouer au football.)
+* ❌ I can play football. (Je sais jouer au football.) — Can (ici : je sais) donne le sens inverse. On utilise cannot (je ne sais pas).
+
+ÉCRAN 27 — QCM — Parler à plusieurs personnes
+
+QCM — Tu parles à plusieurs personnes. « Vous savez lire. »
+
+* ❌ They can read. (Ils savent lire.) — They (ils ou elles, au pluriel) parle d’autres personnes. Pour parler directement aux personnes devant toi, on utilise you (vous).
+* ❌ You can to read. (Sens voulu : vous savez lire.) — Après can (ici : vous savez), on utilise read (lire), sans to.
+* ✅ You can read. (Vous savez lire.)
+
+ÉCRAN 28 — QCM — Garder le même auxiliaire avec plusieurs personnes
+
+QCM — Ils ne savent pas danser.
+
+* ✅ They cannot dance. (Ils ne savent pas danser.)
+* ❌ They do not can dance. (Sens voulu : ils ne savent pas danser.) — Do not (ne… pas) ne sert pas à former cette négation. On met cannot (ici : ils ne savent pas) directement devant dance (danser).
+* ❌ They cannot dances. (Sens voulu : ils ne savent pas danser.) — Dances (il danse, elle danse) a un -s. Après cannot (ici : ils ne savent pas), on garde dance (danser).
+
+ÉCRAN 29 — QCM — Dire ce qu’Emma ne sait pas faire
+
+QCM — Emma ne sait pas nager.
+
+* ❌ Emma cannot swims. (Sens voulu : Emma ne sait pas nager.) — Swims (elle nage, avec Emma) a un -s. Après cannot (ici : elle ne sait pas), on garde swim (nager).
+* ✅ Emma cannot swim. (Emma ne sait pas nager.)
+* ❌ Emma can swim. (Emma sait nager.) — Can (ici : elle sait) exprime la capacité. On utilise cannot (elle ne sait pas) pour dire l’inverse.
+
+ÉCRAN 30 — Puzzle — Parler d’une capacité avec « je »
+
+Puzzle
+
+* Phrase française — Je sais nager.
+* Mots attendus — 🟦 I (je) · 🟪 can (je sais) · 🟥 swim (nager).
+* Piège — 🟪 cannot (je ne sais pas). Cet auxiliaire modal exprime la négation. Ici, on utilise can (je sais).
+
+ÉCRAN 31 — Puzzle — Garder la base avec « elle »
+
+Puzzle
+
+* Phrase française — Elle sait danser.
+* Mots attendus — 🟦 She (elle) · 🟪 can (elle sait) · 🟥 dance (danser).
+* Piège — 🟥 dances (elle danse). Après l’auxiliaire modal can (elle sait), le verbe garde sa base dance (danser).
+
+ÉCRAN 32 — Puzzle — Ajouter l’information sur l’action
+
+Puzzle
+
+* Phrase française — Il sait jouer au football.
+* Mots attendus — 🟦 He (il) · 🟪 can (il sait) · 🟥 play (jouer) · 🟩 football (football).
+* Pièges
+    * 🟪 cans (forme incorrecte pour « il sait »). L’auxiliaire modal can garde la même forme avec he (il).
+    * 🟥 plays (il joue). Après can (il sait), on utilise la base play (jouer).
+
+ÉCRAN 33 — Puzzle — Construire la négation
+
+Puzzle
+
+* Phrase française — Je ne sais pas nager.
+* Mots attendus — 🟦 I (je) · 🟪 cannot (je ne sais pas) · 🟥 swim (nager).
+* Pièges
+    * 🟪 do not (ne… pas). Ce bloc sert ici à dire qu’on ne fait pas une action. Pour dire qu’on ne sait pas la faire, on emploie cannot (je ne sais pas).
+    * 🟥 to swim (nager). C’est la forme du dictionnaire. Après cannot (je ne sais pas), on utilise swim (nager), sans to.
+
+ÉCRAN 34 — Puzzle — Construire avec « nous »
+
+Puzzle
+
+* Phrase française — Nous ne savons pas écrire.
+* Mots attendus — 🟦 We (nous) · 🟪 cannot (nous ne savons pas) · 🟥 write (écrire).
+* Piège — 🟪 can (nous savons). Pour exprimer la négation, on utilise cannot (nous ne savons pas).
+
+ÉCRAN 35 — Puzzle — Construire avec « ils »
+
+Puzzle
+
+* Phrase française — Ils ne savent pas lire.
+* Mots attendus — 🟦 They (ils) · 🟪 cannot (ils ne savent pas) · 🟥 read (lire).
+* Pièges
+    * 🟦 we (nous). Pour le sujet « ils », on utilise they (ils ou elles, au pluriel).
+    * 🟥 reads (il lit, elle lit). Après cannot (ils ne savent pas), on garde la base read (lire).
+
+ÉCRAN 36 — En raccourci — Reconnaître can’t à l’oral
+
+Texte affiché
+
+Dans une conversation, on entend souvent can’t à la place de cannot. Les deux formes expriment la même négation.
+
+Forme longue	Forme courte	Traduction
+🔊 I cannot swim.	🔊 I can’t swim.	Je ne sais pas nager.
+🔊 She cannot dance.	🔊 She can’t dance.	Elle ne sait pas danser.
+🔊 They cannot read.	🔊 They can’t read.	Ils ne savent pas lire.
+
+ÉCRAN 37 — Bilan — Tu sais dire ce que tu peux faire
+
+Texte affiché
+
+* Tu sais maintenant utiliser can pour dire ce que tu sais faire.
+* Tu sais maintenant utiliser cannot pour dire ce que tu ne sais pas faire.
+* Tu sais maintenant garder la même forme de l’auxiliaire modal quand le sujet change.
+* Tu sais maintenant utiliser la base du verbe après can (savoir faire) ou cannot (ne pas savoir faire).
+* Tu sais maintenant reconnaître can’t, la forme courte de cannot (ne pas savoir faire).

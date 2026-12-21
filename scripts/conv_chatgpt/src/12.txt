@@ -1,0 +1,422 @@
+DodoLingua · A1 n° 12 — Parler de plusieurs choses
+
+ÉCRAN 1 — Bienvenue — Parler de plusieurs choses
+
+Texte affiché
+
+Voici les trois choses que tu vas apprendre dans ce cours.
+
+1️⃣ Dire qu’il y en a plusieurs
+Pour une seule chose, une seule personne, ou un seul animal, on utilise le singulier. Pour plusieurs choses, plusieurs personnes, ou plusieurs animaux, on utilise le pluriel. Par exemple, book (livre) au singulier devient books (livres) au pluriel.
+
+2️⃣ Reconnaître les trois terminaisons
+Il y a 3 formes : avec -s, avec -es, et avec -ies.
+Book (livre) au singulier devient books (livres) au pluriel.
+Box (boîte) au singulier devient boxes (boîtes) au pluriel.
+Baby (bébé) au singulier devient babies (bébés) au pluriel.
+
+3️⃣ Construire une phrase au pluriel
+On place le démonstratif en premier, le verbe au pluriel au milieu, et le nom au pluriel à la fin.
+
+👉 Prêt ? On commence.
+
+ÉCRAN 2 — Découverte — Ajouter -s
+
+Texte affiché
+
+Pour parler de plusieurs choses, plusieurs personnes, ou plusieurs animaux, on ajoute le plus souvent la lettre s à la fin du nom.
+
+Avec la structure complète, ça donne :
+
+Exemples
+
+* 🔊 These are books. | Ce sont des livres, ici.
+* 🔊 Those are cats. | Ce sont des chats, là-bas.
+
+ÉCRAN 3 — Structure — Ajouter -s
+
+Formule
+[Démonstratif — jaune] + [Verbe to be (être) au pluriel — rouge] + [Nom au pluriel — vert]
+
+Exemple
+🔊 These are books. | Ce sont des livres, ici.
+
+Exemple décomposé
+
+Mot	Bloc	Couleur	Traduction
+These	Démonstratif	Jaune	ces…-ci
+are	Verbe to be (être) au pluriel	Rouge	sont
+books	Nom au pluriel	Vert	livres
+
+Astuce
+Écoute books (livres) et dogs (chiens). À la fin de books (livres), on entend « s ». À la fin de dogs (chiens), on entend « z ». Dans les deux mots, on écrit la lettre s.
+
+ÉCRAN 4 — Découverte — Ajouter -es
+
+Texte affiché
+
+Pour parler de plusieurs choses, plusieurs personnes, ou plusieurs animaux, on ajoute généralement -es aux noms qui se terminent par -s, -sh, -ch ou -x, comme bus (bus), dish (assiette), watch (montre) et box (boîte).
+
+Avec la structure complète, ça donne :
+
+Exemples
+
+* 🔊 These are boxes. | Ce sont des boîtes, ici.
+* 🔊 Those are buses. | Ce sont des bus, là-bas.
+
+ÉCRAN 5 — Structure — Ajouter -es
+
+Formule
+[Démonstratif — jaune] + [Verbe to be (être) au pluriel — rouge] + [Nom au pluriel — vert]
+
+Exemple
+🔊 These are boxes. | Ce sont des boîtes, ici.
+
+Exemple décomposé
+
+Mot	Bloc	Couleur	Traduction
+These	Démonstratif	Jaune	ces…-ci
+are	Verbe to be (être) au pluriel	Rouge	sont
+boxes	Nom au pluriel	Vert	boîtes
+
+Astuce
+Écoute box (boîte) et boxes (boîtes). Tape une fois pour box (boîte), et deux fois pour boxes (boîtes). Avec boxes (boîtes), on entend une syllabe de plus.
+
+ÉCRAN 6 — Découverte — Remplacer -y par -ies
+
+Texte affiché
+
+Quand un nom se termine par un y précédé d’une consonne, on remplace le y par -ies au pluriel. Dans baby (bébé), la lettre juste avant le y est un b. Dans city (ville), c’est un t.
+
+Avec la structure complète, ça donne :
+
+Exemples
+
+* 🔊 These are babies. | Ce sont des bébés, ici.
+* 🔊 Those are cities. | Ce sont des villes, là-bas.
+
+ÉCRAN 7 — Structure — Remplacer -y par -ies
+
+Formule
+[Démonstratif — jaune] + [Verbe to be (être) au pluriel — rouge] + [Nom au pluriel — vert]
+
+Exemple
+🔊 These are babies. | Ce sont des bébés, ici.
+
+Exemple décomposé
+
+Mot	Bloc	Couleur	Traduction
+These	Démonstratif	Jaune	ces…-ci
+are	Verbe to be (être) au pluriel	Rouge	sont
+babies	Nom au pluriel	Vert	bébés
+
+Astuce
+Écoute la différence entre baby (bébé) et toy (jouet). Dans toy (jouet), la lettre avant le y est un o, une voyelle. On garde le y et on ajoute -s. Toy (jouet) au singulier devient toys (jouets) au pluriel.
+
+ÉCRAN 8 — Erreur — Le pluriel avec -s
+
+Texte affiché
+
+❌ These are book. (Sens voulu : ce sont des livres, ici.)
+C’est une erreur.
+
+Pourquoi ?
+Book (livre) désigne un seul livre. Pour plusieurs livres, on ajoute -s à ce nom.
+
+La bonne phrase est :
+✅ These are books. (Ce sont des livres, ici.)
+
+ÉCRAN 9 — Erreur — Le pluriel avec -es
+
+Texte affiché
+
+❌ Those are boxs. (Sens voulu : ce sont des boîtes, là-bas.)
+C’est une erreur.
+
+Pourquoi ?
+Boxs est une forme incorrecte pour « boîtes ». Le nom box (boîte) se termine par x. Pour ce nom, on ajoute -es.
+
+La bonne phrase est :
+✅ Those are boxes. (Ce sont des boîtes, là-bas.)
+
+ÉCRAN 10 — Erreur — Le pluriel avec -ies
+
+Texte affiché
+
+❌ These are babys. (Sens voulu : ce sont des bébés, ici.)
+C’est une erreur.
+
+Pourquoi ?
+Babys est une forme incorrecte pour « bébés ». Dans le nom baby (bébé), la lettre avant le y est un b, une consonne. On remplace le y par -ies.
+
+La bonne phrase est :
+✅ These are babies. (Ce sont des bébés, ici.)
+
+ÉCRAN 11 — Attention — Montrer une seule chose ou plusieurs
+
+Texte affiché
+
+Le verbe to be (être) change quand on passe d’une seule chose à plusieurs. Écoute les deux cas.
+
+une seule chose, une seule personne, ou un seul animal : on utilise le verbe to be au singulier, is (est). Plusieurs choses, plusieurs personnes, ou plusieurs animaux : on utilise le verbe to be au pluriel, are (sont).
+
+Exemples
+
+Ce qu’on montre	Une seule chose	Plusieurs choses
+Près de toi	This is a book. (C’est un livre, ici.)	These are books. (Ce sont des livres, ici.)
+Loin de toi	That is a box. (C’est une boîte, là-bas.)	Those are boxes. (Ce sont des boîtes, là-bas.)
+
+ÉCRAN 12 — Récap — Récap
+
+Texte affiché
+
+* Livres. Book (livre) au singulier devient books (livres) au pluriel. On ajoute -s.
+* Boîtes. Box (boîte) au singulier devient boxes (boîtes) au pluriel. On ajoute -es.
+* Bébés. Baby (bébé) au singulier devient babies (bébés) au pluriel. On remplace le y par -ies.
+* Jouets. Toy (jouet) au singulier devient toys (jouets) au pluriel. On garde le y après le o et on ajoute -s.
+
+ÉCRAN 13 — Récap — Les mots du cours à retenir
+
+Texte affiché
+
+Entraîne-toi à dire chaque mot au singulier et au pluriel.
+
+Sens	Du singulier au pluriel
+Livre	Book (livre) au singulier devient books (livres) au pluriel.
+Chat	Cat (chat) au singulier devient cats (chats) au pluriel.
+Chien	Dog (chien) au singulier devient dogs (chiens) au pluriel.
+Jouet	Toy (jouet) au singulier devient toys (jouets) au pluriel.
+Bus	Bus (bus) au singulier devient buses (bus) au pluriel.
+Boîte	Box (boîte) au singulier devient boxes (boîtes) au pluriel.
+Assiette	Dish (assiette) au singulier devient dishes (assiettes) au pluriel.
+Montre	Watch (montre) au singulier devient watches (montres) au pluriel.
+Bébé	Baby (bébé) au singulier devient babies (bébés) au pluriel.
+Ville	City (ville) au singulier devient cities (villes) au pluriel.
+
+ÉCRAN 14 — QCM — Des livres ici
+
+QCM — Ce sont des livres, ici.
+
+* ✅ These are books. (Ce sont des livres, ici.)
+* ❌ These are book. (Sens voulu : ce sont des livres, ici.) — Book (livre) est au singulier. Pour plusieurs livres, on ajoute -s.
+* ❌ These are bookes. (Sens voulu : ce sont des livres, ici.) — Bookes est une forme incorrecte pour « livres ». Pour book (livre), on ajoute -s pour obtenir books (livres).
+
+ÉCRAN 15 — QCM — Des chats là-bas
+
+QCM — Ce sont des chats, là-bas.
+
+* ❌ Those are cates. (Sens voulu : ce sont des chats, là-bas.) — Cates est une forme incorrecte pour « chats ». Pour cat (chat), on ajoute -s.
+* ✅ Those are cats. (Ce sont des chats, là-bas.)
+* ❌ Those are cat. (Sens voulu : ce sont des chats, là-bas.) — Cat (chat) est au singulier. Pour plusieurs chats, on utilise cats (chats).
+
+ÉCRAN 16 — QCM — Des chiens ici
+
+QCM — Ce sont des chiens, ici.
+
+* ❌ These are dog. (Sens voulu : ce sont des chiens, ici.) — Dog (chien) est au singulier. Pour plusieurs chiens, on ajoute -s.
+* ❌ These are doges. (Sens voulu : ce sont des chiens, ici.) — Doges est une forme incorrecte pour « chiens ». Le pluriel de dog (chien) est dogs (chiens), avec -s.
+* ✅ These are dogs. (Ce sont des chiens, ici.)
+
+ÉCRAN 17 — QCM — Des livres là-bas
+
+QCM — Ce sont des livres, là-bas.
+
+* ❌ Those are a book. (Sens voulu : ce sont des livres, là-bas.) — A book (un livre) désigne un seul livre. Pour plusieurs livres, on utilise books (livres).
+* ✅ Those are books. (Ce sont des livres, là-bas.)
+* ❌ Those are book. (Sens voulu : ce sont des livres, là-bas.) — Book (livre) est au singulier. On ajoute -s pour dire books (livres).
+
+ÉCRAN 18 — QCM — Des boîtes ici
+
+QCM — Ce sont des boîtes, ici.
+
+* ✅ These are boxes. (Ce sont des boîtes, ici.)
+* ❌ These are boxs. (Sens voulu : ce sont des boîtes, ici.) — Boxs est une forme incorrecte pour « boîtes ». Box (boîte) se termine par x. On ajoute -es.
+* ❌ These are box. (Sens voulu : ce sont des boîtes, ici.) — Box (boîte) est au singulier. Son pluriel est boxes (boîtes).
+
+ÉCRAN 19 — QCM — Des bus là-bas
+
+QCM — Ce sont des bus, là-bas.
+
+* ❌ Those are buss. (Sens voulu : ce sont des bus, là-bas.) — Buss est une forme incorrecte pour « bus » dans cette phrase. Pour bus (bus), on ajoute -es.
+* ❌ Those are bus. (Sens voulu : ce sont des bus, là-bas.) — Bus (bus) désigne un seul bus en anglais. Le pluriel est buses (bus).
+* ✅ Those are buses. (Ce sont des bus, là-bas.)
+
+ÉCRAN 20 — QCM — Des assiettes ici
+
+QCM — Ce sont des assiettes, ici.
+
+* ❌ These are dish. (Sens voulu : ce sont des assiettes, ici.) — Dish (assiette) est au singulier. Son pluriel est dishes (assiettes).
+* ✅ These are dishes. (Ce sont des assiettes, ici.)
+* ❌ These are dishs. (Sens voulu : ce sont des assiettes, ici.) — Dishs est une forme incorrecte pour « assiettes ». Dish (assiette) se termine par sh. On ajoute -es.
+
+ÉCRAN 21 — QCM — Des montres là-bas
+
+QCM — Ce sont des montres, là-bas.
+
+* ✅ Those are watches. (Ce sont des montres, là-bas.)
+* ❌ Those are watchs. (Sens voulu : ce sont des montres, là-bas.) — Watchs est une forme incorrecte pour « montres ». Watch (montre) se termine par ch. On ajoute -es.
+* ❌ Those are watch. (Sens voulu : ce sont des montres, là-bas.) — Watch (montre) est au singulier. Son pluriel est watches (montres).
+
+ÉCRAN 22 — QCM — Des bébés ici
+
+QCM — Ce sont des bébés, ici.
+
+* ❌ These are babys. (Sens voulu : ce sont des bébés, ici.) — Babys est une forme incorrecte pour « bébés ». Dans baby (bébé), le b avant le y est une consonne. On remplace le y par -ies.
+* ✅ These are babies. (Ce sont des bébés, ici.)
+* ❌ These are baby. (Sens voulu : ce sont des bébés, ici.) — Baby (bébé) est au singulier. Son pluriel est babies (bébés).
+
+ÉCRAN 23 — QCM — Des villes là-bas
+
+QCM — Tu montres plusieurs villes sur une carte loin de toi. « Ce sont des villes. »
+
+* ❌ Those are city. (Sens voulu : ce sont des villes, là-bas.) — City (ville) est au singulier. Son pluriel est cities (villes).
+* ❌ Those are citys. (Sens voulu : ce sont des villes, là-bas.) — Citys est une forme incorrecte pour « villes ». Dans city (ville), le t avant le y est une consonne. On remplace le y par -ies.
+* ✅ Those are cities. (Ce sont des villes, là-bas.)
+
+ÉCRAN 24 — QCM — Des jouets ici
+
+QCM — Ce sont des jouets, ici.
+
+* ✅ These are toys. (Ce sont des jouets, ici.)
+* ❌ These are toies. (Sens voulu : ce sont des jouets, ici.) — Toies est une forme incorrecte pour « jouets ». Dans toy (jouet), le o avant le y est une voyelle. On garde le y et on ajoute -s.
+* ❌ These are toy. (Sens voulu : ce sont des jouets, ici.) — Toy (jouet) est au singulier. Son pluriel est toys (jouets).
+
+ÉCRAN 25 — QCM — Regarder la lettre avant le y
+
+QCM — Ce sont des bébés, là-bas.
+
+* ❌ Those are babyes. (Sens voulu : ce sont des bébés, là-bas.) — Babyes est une forme incorrecte pour « bébés ». Le b avant le y est une consonne. On remplace le y par -ies.
+* ❌ Those are babys. (Sens voulu : ce sont des bébés, là-bas.) — Babys garde le y de baby (bébé). Pour ce nom, le pluriel s’écrit babies (bébés).
+* ✅ Those are babies. (Ce sont des bébés, là-bas.)
+
+ÉCRAN 26 — QCM — Choisir le démonstratif et le nom
+
+QCM — Tu montres plusieurs chiens près de toi. « Ce sont des chiens. »
+
+* ❌ Those are dogs. (Ce sont des chiens, là-bas.) — Those (ces…-là) montre ce qui est plus loin. Pour plusieurs chiens près de toi, on utilise these (ces…-ci).
+* ✅ These are dogs. (Ce sont des chiens, ici.)
+* ❌ These are dog. (Sens voulu : ce sont des chiens, ici.) — Dog (chien) est au singulier. On utilise dogs (chiens) au pluriel.
+
+ÉCRAN 27 — QCM — Garder le verbe et le nom au pluriel
+
+QCM — Tu montres plusieurs boîtes plus loin. « Ce sont des boîtes. »
+
+* ✅ Those are boxes. (Ce sont des boîtes, là-bas.)
+* ❌ Those is boxes. (Sens voulu : ce sont des boîtes, là-bas.) — Is (est) est le verbe au singulier. Avec plusieurs boîtes, on utilise are (sont).
+* ❌ Those are boxs. (Sens voulu : ce sont des boîtes, là-bas.) — Boxs est une forme incorrecte pour « boîtes ». Après le x de box (boîte), on ajoute -es.
+
+ÉCRAN 28 — QCM — Passer d’une montre à plusieurs
+
+QCM — Tu montrais une montre. Maintenant, tu montres plusieurs montres près de toi. « Ce sont des montres. »
+
+* ❌ This is a watch. (C’est une montre, ici.) — This (ce…-ci), is (est), et a watch (une montre) servent ici à présenter une seule montre. Pour plusieurs, on utilise these (ces…-ci), are (sont), et watches (montres).
+* ✅ These are watches. (Ce sont des montres, ici.)
+* ❌ These are watchs. (Sens voulu : ce sont des montres, ici.) — Watchs est une forme incorrecte pour « montres ». Pour watch (montre), qui finit par ch, on ajoute -es.
+
+ÉCRAN 29 — QCM — Passer d’une ville à plusieurs
+
+QCM — Tu montres plusieurs villes sur la carte devant toi. « Ce sont des villes. »
+
+* ❌ This is a city. (C’est une ville, ici.) — This (ce…-ci), is (est), et a city (une ville) correspondent à une seule ville. Ici, on utilise these (ces…-ci), are (sont), et cities (villes).
+* ❌ These are citys. (Sens voulu : ce sont des villes, ici.) — Citys est une forme incorrecte pour « villes ». Après la consonne t, le y de city (ville) devient -ies au pluriel.
+* ✅ These are cities. (Ce sont des villes, ici.)
+
+ÉCRAN 30 — QCM — Reconnaître un seul bus
+
+QCM — Tu montres un seul bus là-bas. « C’est un bus. »
+
+* ✅ That is a bus. (C’est un bus, là-bas.)
+* ❌ Those are buses. (Ce sont des bus, là-bas.) — Those (ces…-là), are (sont), et buses (bus, au pluriel) indiquent plusieurs bus. Ici, on utilise that (ce…-là), is (est), et a bus (un bus).
+* ❌ That is a buses. (Sens voulu : c’est un bus, là-bas.) — Buses (bus, au pluriel) désigne plusieurs bus. Après a (un), on utilise le nom au singulier bus (bus).
+
+ÉCRAN 31 — QCM — Garder le y au pluriel
+
+QCM — Tu montres plusieurs jouets plus loin. « Ce sont des jouets. »
+
+* ❌ Those are toies. (Sens voulu : ce sont des jouets, là-bas.) — Toies est une forme incorrecte pour « jouets ». Le o avant le y de toy (jouet) est une voyelle. On garde le y et on ajoute -s.
+* ✅ Those are toys. (Ce sont des jouets, là-bas.)
+* ❌ Those is toys. (Sens voulu : ce sont des jouets, là-bas.) — Is (est) est le verbe au singulier. Pour plusieurs jouets, on utilise are (sont).
+
+ÉCRAN 32 — QCM — Montrer plusieurs assiettes plus loin
+
+QCM — Tu montres plusieurs assiettes sur la table d’en face. « Ce sont des assiettes. »
+
+* ❌ These are dishes. (Ce sont des assiettes, ici.) — These (ces…-ci) montre ce qui est près de toi. Pour les assiettes plus loin, on utilise those (ces…-là).
+* ❌ Those are dishs. (Sens voulu : ce sont des assiettes, là-bas.) — Dishs est une forme incorrecte pour « assiettes ». Dish (assiette) se termine par sh. On ajoute -es.
+* ✅ Those are dishes. (Ce sont des assiettes, là-bas.)
+
+ÉCRAN 33 — QCM — Vérifier les trois blocs
+
+QCM — Tu montres plusieurs bébés près de toi. « Ce sont des bébés. »
+
+* ✅ These are babies. (Ce sont des bébés, ici.)
+* ❌ These is babies. (Sens voulu : ce sont des bébés, ici.) — Is (est) est le verbe au singulier. Pour plusieurs bébés, on utilise are (sont).
+* ❌ These are babys. (Sens voulu : ce sont des bébés, ici.) — Babys est une forme incorrecte pour « bébés ». Dans baby (bébé), le b est une consonne. On remplace le y final par -ies.
+
+ÉCRAN 34 — Puzzle — Construire avec -s
+
+Puzzle
+
+* Phrase française — Ce sont des livres, ici.
+* Mots attendus — 🟨 These (ces…-ci) · 🟥 are (sont) · 🟩 books (livres).
+* Piège — 🟩 book (livre). Ce nom est au singulier. On ajoute -s pour parler de plusieurs livres.
+
+ÉCRAN 35 — Puzzle — Construire avec -es
+
+Puzzle
+
+* Phrase française — Ce sont des boîtes, là-bas.
+* Mots attendus — 🟨 Those (ces…-là) · 🟥 are (sont) · 🟩 boxes (boîtes).
+* Pièges
+    * 🟩 box (boîte). Ce nom est au singulier. Il se termine par x, et son pluriel prend -es.
+    * 🟩 boxs (forme incorrecte pour « boîtes »). Pour ce nom, on écrit boxes (boîtes), avec -es.
+
+ÉCRAN 36 — Puzzle — Construire avec -ies
+
+Puzzle
+
+* Phrase française — Ce sont des bébés, ici.
+* Mots attendus — 🟨 These (ces…-ci) · 🟥 are (sont) · 🟩 babies (bébés).
+* Pièges
+    * 🟩 babys (forme incorrecte pour « bébés »). Dans ce nom, le b avant le y est une consonne. On remplace le y par -ies.
+    * 🟥 is (est). C’est le verbe au singulier. Pour plusieurs bébés, on utilise are (sont).
+
+ÉCRAN 37 — Puzzle — Garder le y
+
+Puzzle
+
+* Phrase française — Ce sont des jouets, là-bas.
+* Mots attendus — 🟨 Those (ces…-là) · 🟥 are (sont) · 🟩 toys (jouets).
+* Pièges
+    * 🟩 toy (jouet). Ce nom est au singulier. On garde son y et on ajoute -s.
+    * 🟩 toies (forme incorrecte pour « jouets »). Le o avant le y est une voyelle. Le pluriel s’écrit toys (jouets).
+
+ÉCRAN 38 — Puzzle — Mettre les trois blocs au pluriel
+
+Puzzle
+
+* Phrase française — Ce sont des montres, ici.
+* Mots attendus — 🟨 These (ces…-ci) · 🟥 are (sont) · 🟩 watches (montres).
+* Pièges
+    * 🟨 This (ce…-ci). Ce démonstratif montre une seule chose. Pour plusieurs montres près de toi, on utilise these (ces…-ci).
+    * 🟩 watchs (forme incorrecte pour « montres »). Watch (montre) se termine par ch. On ajoute -es.
+
+ÉCRAN 39 — Puzzle — Choisir le démonstratif et la terminaison
+
+Puzzle
+
+* Phrase française — Tu montres plusieurs villes sur une carte loin de toi. « Ce sont des villes. »
+* Mots attendus — 🟨 Those (ces…-là) · 🟥 are (sont) · 🟩 cities (villes).
+* Pièges
+    * 🟨 These (ces…-ci). Ce démonstratif montre ce qui est près de toi. Pour les villes sur la carte plus loin, on utilise those (ces…-là).
+    * 🟩 citys (forme incorrecte pour « villes »). Dans city (ville), le t avant le y est une consonne. On remplace le y par -ies.
+
+ÉCRAN 40 — Bilan — Tu sais parler de plusieurs choses
+
+Texte affiché
+
+* Tu sais maintenant ajouter -s, comme dans books (livres).
+* Tu sais maintenant ajouter -es, comme dans boxes (boîtes).
+* Tu sais maintenant remplacer le y par -ies après une consonne, comme dans babies (bébés).
+* Tu sais maintenant garder le y après une voyelle et ajouter -s, comme dans toys (jouets).
+* Tu sais maintenant utiliser le nom au pluriel dans une phrase comme Those are boxes. (Ce sont des boîtes, là-bas.)

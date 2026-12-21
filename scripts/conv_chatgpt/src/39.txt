@@ -1,0 +1,317 @@
+# DodoLingua — A1, cours 39 — Donner une instruction
+
+Identifiant : a1-16-1
+
+## ÉCRAN 1 — Bienvenue — Donne une consigne en anglais
+
+- Texte affiché :
+  - **Pavé 1.** Tu peux dire à quelqu’un quoi faire ou proposer de faire quelque chose ensemble. **Open the door.** (Ouvre la porte.) En grammaire, on appelle cette façon de donner une consigne l’impératif.
+  - **Pavé 2.** Il y a 4 formes : donner une consigne avec **Sit down.** (Assieds-toi.), dire de ne pas faire avec **Do not run.** (Ne cours pas.), demander poliment avec **Please wait.** (Attends, s’il te plaît.), et proposer de faire ensemble avec **Let's play.** (Jouons.).
+  - **Pavé 3.** Le bloc principal s’appelle « base du verbe ». Devant lui, tu peux mettre le bloc « auxiliaire + négation », « mot de politesse », ou « invitation à agir ensemble ». Ajoute une information si tu en as besoin.
+
+## ÉCRAN 2 — Découverte — Une consigne directe
+
+- Texte affiché : Commence par la base du verbe. La personne à qui tu parles comprend que la consigne est pour elle. Avec la structure complète, ça donne :
+- Exemples :
+  - **Close the window.** | Ferme la fenêtre.
+  - **Read your book.** | Lis ton livre.
+- Verbes à pratiquer : **open** (ouvrir), **close** (fermer), **read** (lire), **listen** (écouter), **wait** (attendre), et **stop** (s’arrêter).
+
+## ÉCRAN 3 — Structure — La consigne directe
+
+- Formule : [base du verbe — rouge] + [article, si nécessaire — jaune] + [information, si nécessaire — vert].
+- Exemple décomposé : **Open a box.** (Ouvre une boîte.)
+  - **Open** — base du verbe — rouge — ouvrir.
+  - **a** — article — jaune — une.
+  - **box** — information — vert — boîte.
+- Astuce : Tu peux dire le prénom juste avant la consigne, avec une petite pause. **Mia, listen.** (Mia, écoute.) On sait tout de suite à qui tu parles.
+
+## ÉCRAN 4 — Découverte — Dire de ne pas faire
+
+- Texte affiché : Pour demander à quelqu’un de ne pas faire une action, place **Do not** (ne… pas, dans une consigne) devant la base du verbe. Avec la structure complète, ça donne :
+- Exemples :
+  - **Do not touch the glass.** | Ne touche pas le verre.
+  - **Do not shout.** | Ne crie pas.
+- À retenir : **Do not** (ne… pas, dans une consigne). Tu entendras aussi une forme courte à la fin du cours.
+- Verbes à pratiquer : **touch** (toucher), **shout** (crier), **run** (courir), **jump** (sauter), **eat** (manger), et **drink** (boire).
+
+## ÉCRAN 5 — Structure — La consigne qui dit non
+
+- Formule : [auxiliaire + négation — violet] + [base du verbe — rouge] + [information, si nécessaire — vert].
+- Exemple décomposé : **Do not jump.** (Ne saute pas.)
+  - **Do not** — auxiliaire + négation — violet — ne… pas. Ces deux mots forment un seul bloc. En français, les deux marques entourent le verbe.
+  - **jump** — base du verbe — rouge — sauter.
+- Astuce : Tu peux ajouter un lieu pour limiter la consigne. **Do not run here.** (Ne cours pas ici.) Le mot **here** (ici) indique où la consigne s’applique.
+
+## ÉCRAN 6 — Découverte — Une demande polie
+
+- Texte affiché : Ajoute **Please** (s’il te plaît) au début d’une consigne pour la rendre polie. Avec la structure complète, ça donne :
+- Exemples :
+  - **Please close the door.** | Ferme la porte, s’il te plaît.
+  - **Please help me.** | Aide-moi, s’il te plaît.
+- À retenir : **please** (s’il te plaît).
+- Verbes à pratiquer : **close** (fermer), **help** (aider), **wait** (attendre), **listen** (écouter), **read** (lire), et **come** (venir).
+
+## ÉCRAN 7 — Structure — La consigne avec un mot de politesse
+
+- Formule : [mot de politesse — violet] + [base du verbe — rouge] + [information, si nécessaire — vert].
+- Exemple décomposé : **Please wait here.** (Attends ici, s’il te plaît.)
+  - **Please** — mot de politesse — violet — s’il te plaît.
+  - **wait** — base du verbe — rouge — attendre.
+  - **here** — information de lieu — jaune — ici.
+- Formule avec le lieu de l’exemple : [mot de politesse — violet] + [base du verbe — rouge] + [mot de lieu — jaune].
+- Astuce : Tu peux aussi dire **please** (s’il te plaît) à la fin. **Listen, please.** (Écoute, s’il te plaît.)
+
+## ÉCRAN 8 — Découverte — Une invitation à agir ensemble
+
+- Texte affiché : Quand tu proposes une action à laquelle tu participes, commence par **Let's** (proposition d’agir ensemble). Avec la structure complète, ça donne :
+- Exemples :
+  - **Let's walk.** | Marchons.
+  - **Let's cook dinner.** | Préparons le dîner.
+- À retenir : **Let's** (proposition d’agir ensemble). En français, la proposition s’entend dans le verbe entier.
+- Verbes à pratiquer : **walk** (marcher), **cook** (préparer, pour un repas), **sing** (chanter), **dance** (danser), **play** (jouer), et **start** (commencer).
+
+## ÉCRAN 9 — Structure — L’invitation à faire ensemble
+
+- Formule : [invitation à agir ensemble — violet] + [base du verbe — rouge] + [information, si nécessaire — vert].
+- Exemple décomposé : **Let's sing.** (Chantons.)
+  - **Let's** — invitation à agir ensemble — violet — proposition d’agir ensemble.
+  - **sing** — base du verbe — rouge — chanter.
+- Astuce : Tu peux proposer une action pour tout de suite. **Let's start now.** (Commençons maintenant.) Le mot **now** (maintenant) précise le moment.
+
+## ÉCRAN 10 — Erreur — Le verbe commence la consigne
+
+- Texte affiché : ❌ **To open the window.** (Sens voulu : ouvre la fenêtre.) C’est une erreur dans une consigne dite directement à quelqu’un.
+- Pourquoi ? **To open** (ouvrir) est la forme du dictionnaire. Pour donner la consigne, on commence directement par la base **open** (ouvrir).
+- La bonne phrase est **Open the window.** (Ouvre la fenêtre.)
+
+## ÉCRAN 11 — Erreur — La négation a besoin de son bloc entier
+
+- Texte affiché : ❌ **Not touch the cup.** (Sens voulu : ne touche pas la tasse.) C’est une erreur.
+- Pourquoi ? **Not** (ne… pas) doit s’appuyer sur **do**, qui fait partie du bloc **do not** (ne… pas, dans une consigne). Place le bloc avant l’action.
+- La bonne phrase est **Do not touch the cup.** (Ne touche pas la tasse.)
+
+## ÉCRAN 12 — Erreur — Le mot de politesse garde le verbe à sa base
+
+- Texte affiché : ❌ **Please to close the box.** (Sens voulu : ferme la boîte, s’il te plaît.) C’est une erreur.
+- Pourquoi ? Après **Please** (s’il te plaît), la consigne commence par **close** (fermer). **To close** (fermer, forme du dictionnaire) ajoute un mot dont la consigne n’a pas besoin.
+- La bonne phrase est **Please close the box.** (Ferme la boîte, s’il te plaît.)
+
+## ÉCRAN 13 — Erreur — L’invitation contient déjà le groupe
+
+- Texte affiché : ❌ **Let's we dance.** (Sens voulu : dansons.) C’est une erreur.
+- Pourquoi ? **We** (nous) répète l’idée du groupe déjà contenue dans **Let's** (proposition d’agir ensemble). L’action **dance** (danser) vient juste après.
+- La bonne phrase est **Let's dance.** (Dansons.)
+
+## ÉCRAN 14 — Attention — Une habitude ou une consigne ?
+
+- Texte affiché :
+  - **Une habitude.** **You do not shout.** (Tu ne cries pas.) Tu décris ce que fait la personne dans la vie de tous les jours.
+  - **Une consigne.** **Do not shout.** (Ne crie pas.) Tu demandes à la personne de s’abstenir. Elle comprend que tu lui parles.
+  - **Une proposition.** **Let's read.** (Lisons.) Tu invites la personne à lire avec toi.
+
+## ÉCRAN 15 — Récap — Récap
+
+- Voix : Voici quatre façons de dire quoi faire. Touche chaque ligne pour écouter.
+- Texte affiché :
+  - **Donner une consigne.** **Stop.** (Arrête-toi.) **open** (ouvrir), **close** (fermer), **read** (lire), **listen** (écouter), **wait** (attendre), et **stop** (s’arrêter).
+  - **Dire de ne pas faire.** **Do not** (ne… pas, dans une consigne). **touch** (toucher), **shout** (crier), **run** (courir), **jump** (sauter), **eat** (manger), et **drink** (boire).
+  - **Demander poliment.** **please** (s’il te plaît). **close** (fermer), **help** (aider), **wait** (attendre), **listen** (écouter), **read** (lire), et **come** (venir).
+  - **Proposer de faire ensemble.** **Let's** (proposition d’agir ensemble). **walk** (marcher), **cook** (préparer, pour un repas), **sing** (chanter), **dance** (danser), **play** (jouer), et **start** (commencer).
+
+## ÉCRAN 16 — QCM — À l’entrée
+
+- QCM : Ouvre la porte.
+  - ✅ **Open the door.** (Ouvre la porte.)
+  - ❌ **To open the door.** (Sens voulu : ouvre la porte.) **To open** (ouvrir) est la forme du dictionnaire. Adresse la consigne en commençant par **open** (ouvrir).
+  - ❌ **Opens the door.** (Sens voulu : ouvre la porte.) **Opens** (il ouvre, elle ouvre) sert à raconter ce qu’une personne fait. La consigne prend **open** (ouvrir).
+
+## ÉCRAN 17 — QCM — Un moment de silence
+
+- QCM : Écoute.
+  - ❌ **Listens.** (Sens voulu : écoute.) **Listens** (il écoute, elle écoute) a une terminaison qui ne sert pas à donner la consigne. Utilise **listen** (écouter).
+  - ✅ **Listen.** (Écoute.)
+  - ❌ **To listen.** (Sens voulu : écoute.) **To listen** (écouter) donne le nom de l’action. Pour demander de la faire, commence par **listen** (écouter).
+
+## ÉCRAN 18 — QCM — La page suivante
+
+- QCM : Lis cette page.
+  - ❌ **Reads this page.** (Sens voulu : lis cette page.) **Reads** (il lit, elle lit) raconte ce que fait quelqu’un. Pour dire de lire, utilise **read** (lire).
+  - ❌ **To read this page.** (Sens voulu : lis cette page.) **To read** (lire) est la forme du dictionnaire. Pour donner la consigne à quelqu’un, ouvre la phrase avec **read** (lire).
+  - ✅ **Read this page.** (Lis cette page.)
+
+## ÉCRAN 19 — QCM — Un arrêt en marchant
+
+- QCM : Arrête-toi.
+  - ✅ **Stop.** (Arrête-toi.)
+  - ❌ **To stop.** (Sens voulu : arrête-toi.) **To stop** (s’arrêter) désigne l’action. La consigne directe commence par **stop** (s’arrêter).
+  - ❌ **Stops.** (Sens voulu : arrête-toi.) **Stops** (il s’arrête, elle s’arrête) a une lettre en trop pour une consigne. Reprends **stop** (s’arrêter).
+
+## ÉCRAN 20 — QCM — Dans le couloir
+
+- QCM : Ne cours pas.
+  - ❌ **Not run.** (Sens voulu : ne cours pas.) **Not** (ne… pas) a besoin de **do** dans cette consigne. Commence par **do not** (ne… pas, dans une consigne).
+  - ✅ **Do not run.** (Ne cours pas.)
+  - ❌ **Do not to run.** (Sens voulu : ne cours pas.) **To run** (courir) est la forme du dictionnaire. Après le bloc de négation, garde **run** (courir).
+
+## ÉCRAN 21 — QCM — La tasse sur la table
+
+- QCM : Ne touche pas ma tasse.
+  - ❌ **Do not touches my cup.** (Sens voulu : ne touche pas ma tasse.) **Touches** (il touche, elle touche) change la fin du verbe. Derrière **do not** (ne… pas, dans une consigne), dis **touch** (toucher).
+  - ❌ **Not touch my cup.** (Sens voulu : ne touche pas ma tasse.) **Not** (ne… pas) ne forme pas à lui seul le bloc de la consigne. Ajoute **do** devant pour former **do not** (ne… pas, dans une consigne).
+  - ✅ **Do not touch my cup.** (Ne touche pas ma tasse.)
+
+## ÉCRAN 22 — QCM — La bouteille à garder
+
+- QCM : Ne bois pas le lait.
+  - ✅ **Do not drink the milk.** (Ne bois pas le lait.)
+  - ❌ **Do not to drink the milk.** (Sens voulu : ne bois pas le lait.) **To drink** (boire) contient un mot de trop après le bloc négatif. La base est **drink** (boire).
+  - ❌ **Does not drink the milk.** (Sens voulu : ne bois pas le lait.) **Does not** (il ne… pas, elle ne… pas) sert à dire ce que quelqu’un ne fait pas. Une consigne négative commence par **do not** (ne… pas, dans une consigne).
+
+## ÉCRAN 23 — QCM — Près de la piscine
+
+- QCM : Ne saute pas ici.
+  - ❌ **Do not jumps here.** (Sens voulu : ne saute pas ici.) **Jumps** (il saute, elle saute) a la terminaison d’une phrase qui raconte une action. Après **do not** (ne… pas, dans une consigne), utilise **jump** (sauter).
+  - ✅ **Do not jump here.** (Ne saute pas ici.)
+  - ❌ **Not jump here.** (Sens voulu : ne saute pas ici.) **Not** (ne… pas) a besoin de **do**, le premier mot du bloc de la consigne négative.
+
+## ÉCRAN 24 — QCM — Attendre son tour
+
+- QCM : Attends, s’il te plaît.
+  - ❌ **Please to wait.** (Sens voulu : attends, s’il te plaît.) **To wait** (attendre) est la forme du dictionnaire. Après **please** (s’il te plaît), lance la consigne avec **wait** (attendre).
+  - ❌ **Please waits.** (Sens voulu : attends, s’il te plaît.) **Waits** (il attend, elle attend) sert à parler de quelqu’un. La demande polie garde **wait** (attendre).
+  - ✅ **Please wait.** (Attends, s’il te plaît.)
+
+## ÉCRAN 25 — QCM — Besoin d’un coup de main
+
+- QCM : Aide-moi, s’il te plaît.
+  - ✅ **Please help me.** (Aide-moi, s’il te plaît.)
+  - ❌ **Please helps me.** (Sens voulu : aide-moi, s’il te plaît.) **Helps** (il aide, elle aide) raconte ce que quelqu’un fait. Pour demander de l’aide, garde **help** (aider).
+  - ❌ **Please to help me.** (Sens voulu : aide-moi, s’il te plaît.) **To help** (aider) est trop long pour le bloc de l’action. La demande commence avec **help** (aider) après le mot de politesse.
+
+## ÉCRAN 26 — QCM — Lire à voix haute
+
+- QCM : Lis le livre, s’il te plaît.
+  - ❌ **Please to read the book.** (Sens voulu : lis le livre, s’il te plaît.) **To read** (lire) contient le petit mot de la forme du dictionnaire. Dans une consigne, le verbe commence avec **read** (lire).
+  - ✅ **Please read the book.** (Lis le livre, s’il te plaît.)
+  - ❌ **Please reads the book.** (Sens voulu : lis le livre, s’il te plaît.) **Reads** (il lit, elle lit) change la base. Le mot de politesse peut précéder directement **read** (lire).
+
+## ÉCRAN 27 — QCM — La fenêtre ouverte
+
+- QCM : Ferme la fenêtre, s’il te plaît.
+  - ❌ **Please closes the window.** (Sens voulu : ferme la fenêtre, s’il te plaît.) **Closes** (il ferme, elle ferme) sert à parler d’une personne. Dans la demande, le verbe garde **close** (fermer).
+  - ❌ **Close please the window.** (Sens voulu : ferme la fenêtre, s’il te plaît.) **Please** (s’il te plaît) coupe la consigne entre l’action et ce qu’il faut fermer. Place le mot de politesse avant **close** (fermer) ou après **the window** (la fenêtre).
+  - ✅ **Please close the window.** (Ferme la fenêtre, s’il te plaît.)
+
+## ÉCRAN 28 — QCM — Place au jeu
+
+- QCM : Jouons.
+  - ✅ **Let's play.** (Jouons.)
+  - ❌ **Let's to play.** (Sens voulu : jouons.) **To play** (jouer) ajoute le petit mot du dictionnaire après le bloc d’invitation. L’action commence avec **play** (jouer).
+  - ❌ **Let's plays.** (Sens voulu : jouons.) **Plays** (il joue, elle joue) parle de quelqu’un d’autre. Après **Let's** (proposition d’agir ensemble), utilise **play** (jouer).
+
+## ÉCRAN 29 — QCM — Des pas ensemble
+
+- QCM : Marchons.
+  - ❌ **Let's we walk.** (Sens voulu : marchons.) **We** (nous) répète l’idée de groupe. Place **walk** (marcher) directement après **Let's** (proposition d’agir ensemble).
+  - ✅ **Let's walk.** (Marchons.)
+  - ❌ **Let's walks.** (Sens voulu : marchons.) **Walks** (il marche, elle marche) porte une terminaison supplémentaire. L’invitation se construit avec **walk** (marcher).
+
+## ÉCRAN 30 — QCM — Tous à table bientôt
+
+- QCM : Préparons le dîner.
+  - ❌ **Let's to cook dinner.** (Sens voulu : préparons le dîner.) **To cook** (préparer, pour un repas) est la forme du dictionnaire. Après l’invitation, garde **cook** (préparer, pour un repas).
+  - ❌ **Let's we cook dinner.** (Sens voulu : préparons le dîner.) **We** (nous) est déjà compris dans la proposition. Fais suivre **Let's** (proposition d’agir ensemble) de **cook** (préparer, pour un repas).
+  - ✅ **Let's cook dinner.** (Préparons le dîner.)
+
+## ÉCRAN 31 — QCM — C’est le début
+
+- QCM : Commençons maintenant.
+  - ✅ **Let's start now.** (Commençons maintenant.)
+  - ❌ **Let's starts now.** (Sens voulu : commençons maintenant.) **Starts** (il commence, elle commence) a une terminaison qui ne va pas dans le bloc de l’action. Utilise **start** (commencer).
+  - ❌ **Let's to start now.** (Sens voulu : commençons maintenant.) **To start** (commencer) garde le petit mot de la forme du dictionnaire. L’invitation demande la base **start** (commencer).
+
+## ÉCRAN 32 — QCM — Écouter à l’école
+
+- QCM : Compare les sens et traduis « Écoute ton professeur, s’il te plaît. »
+  - ❌ **Listen to your teacher.** (Écoute ton professeur.) **Listen** (écouter) ouvre une consigne directe. La phrase demandée contient aussi **please** (s’il te plaît).
+  - ✅ **Please listen to your teacher.** (Écoute ton professeur, s’il te plaît.)
+  - ❌ **Let's listen to your teacher.** (Écoutons ton professeur.) **Let's** (proposition d’agir ensemble) inclut la personne qui parle. Ici, elle demande à l’autre personne d’écouter, avec **please** (s’il te plaît).
+
+## ÉCRAN 33 — QCM — La consigne avant le jeu
+
+- QCM : Compare les sens et traduis « Ne commence pas maintenant. »
+  - ❌ **Start now.** (Commence maintenant.) **Start** (commencer) au début donne l’ordre de commencer. La consigne demandée utilise **do not** (ne… pas, dans une consigne).
+  - ❌ **Let's start now.** (Commençons maintenant.) **Let's** (proposition d’agir ensemble) invite à commencer. Pour demander d’attendre sans commencer, il faut **do not** (ne… pas, dans une consigne).
+  - ✅ **Do not start now.** (Ne commence pas maintenant.)
+
+## ÉCRAN 34 — QCM — Chanter à deux
+
+- QCM : Compare les sens et traduis « Chantons cette chanson. »
+  - ✅ **Let's sing this song.** (Chantons cette chanson.)
+  - ❌ **Please sing this song.** (Chante cette chanson, s’il te plaît.) **Please** (s’il te plaît) rend la demande polie. **Let's** (proposition d’agir ensemble) indique que la personne qui parle chantera aussi.
+  - ❌ **Do not sing this song.** (Ne chante pas cette chanson.) **Do not** (ne… pas, dans une consigne) demande de ne pas chanter. Pour proposer de chanter ensemble, choisis **Let's** (proposition d’agir ensemble).
+
+## ÉCRAN 35 — QCM — Près de la table
+
+- QCM : Ne mange pas mon gâteau.
+  - ❌ **Do not to eat my cake.** (Sens voulu : ne mange pas mon gâteau.) **To eat** (manger) contient le petit mot de la forme du dictionnaire. Après **do not** (ne… pas, dans une consigne), garde **eat** (manger).
+  - ✅ **Do not eat my cake.** (Ne mange pas mon gâteau.)
+  - ❌ **Does not eat my cake.** (Sens voulu : ne mange pas mon gâteau.) **Does not** (il ne… pas, elle ne… pas) décrit ce que quelqu’un ne fait pas. Pour lui donner une consigne, utilise **do not** (ne… pas, dans une consigne).
+
+## ÉCRAN 36 — Puzzle — Une boîte fermée
+
+- Puzzle : Ouvre la boîte.
+- Mots attendus : **Open** (ouvrir) — rouge · **the** (la) — jaune · **box** (boîte) — vert.
+- Piège : **Opens** (il ouvre, elle ouvre) — rouge. Pour une consigne directe, choisis la base **open** (ouvrir).
+
+## ÉCRAN 37 — Puzzle — À voix basse
+
+- Puzzle : Ne crie pas.
+- Mots attendus : **Do not** (ne… pas, dans une consigne) — violet · **shout** (crier) — rouge.
+- Piège : **shouts** (il crie, elle crie) — rouge. Après le bloc de négation, l’action garde sa base **shout** (crier).
+
+## ÉCRAN 38 — Puzzle — Une demande dans la salle
+
+- Puzzle : Viens ici, s’il te plaît.
+- Mots attendus : **Please** (s’il te plaît) — violet · **come** (venir) — rouge · **here** (ici) — jaune.
+- Autre ordre accepté : **Come here, please.** (Viens ici, s’il te plaît.)
+- Piège : **comes** (il vient, elle vient) — rouge. La demande polie utilise **come** (venir) à la base, même quand le mot de politesse est à la fin.
+
+## ÉCRAN 39 — Puzzle — Une danse ensemble
+
+- Puzzle : Dansons maintenant.
+- Mots attendus : **Let's** (proposition d’agir ensemble) — violet · **dance** (danser) — rouge · **now** (maintenant) — jaune.
+- Piège : **we** (nous) — bleu. Le groupe est déjà compris dans le bloc d’invitation. Place directement **dance** (danser) après ce bloc.
+
+## ÉCRAN 40 — Puzzle — Un livre à ne pas toucher
+
+- Puzzle : Ne touche pas le livre.
+- Mots attendus : **Do not** (ne… pas, dans une consigne) — violet · **touch** (toucher) — rouge · **the** (le) — jaune · **book** (livre) — vert.
+- Piège : **Does not** (il ne… pas, elle ne… pas) — violet. C’est le bloc qui décrit une action que quelqu’un ne fait pas. Dans ta consigne, choisis **do not** (ne… pas, dans une consigne).
+
+## ÉCRAN 41 — Puzzle — La chanson à deux voix
+
+- Puzzle : Chantons cette chanson.
+- Mots attendus : **Let's** (proposition d’agir ensemble) — violet · **sing** (chanter) — rouge · **this** (cette) — jaune · **song** (chanson) — vert.
+- Pièges :
+  - **Please** (s’il te plaît) — violet. Ce bloc rend une consigne polie. Pour inviter quelqu’un à chanter avec toi, prends le bloc **Let's** (proposition d’agir ensemble).
+  - **sings** (il chante, elle chante) — rouge. Le bloc de l’action garde la base **sing** (chanter) après l’invitation.
+
+## ÉCRAN 42 — Attention — En raccourci
+
+- Texte affiché : Dans une consigne, **Don't** (ne… pas) est la forme courte que tu entendras souvent. Pour l’invitation, **Let's** correspond à **Let us** (proposition d’agir ensemble, dans cet emploi). Pour proposer une action ensemble à l’oral, la forme courte est la plus naturelle.
+
+| Forme longue | Forme courte |
+| --- | --- |
+| **Do not open the door.** (N’ouvre pas la porte.) | **Don't open the door.** (N’ouvre pas la porte.) |
+| **Let us begin.** (Commençons.) | **Let's begin.** (Commençons.) |
+
+## ÉCRAN 43 — Bilan — Tu peux donner une consigne
+
+- Texte affiché :
+  - Tu sais maintenant commencer une consigne par la base du verbe.
+  - Tu sais maintenant dire à quelqu’un de ne pas faire une action.
+  - Tu sais maintenant placer le mot de politesse au début ou à la fin d’une demande.
+  - Tu sais maintenant proposer de faire une action ensemble.
+  - Tu sais maintenant reconnaître la forme courte **Don't** (ne… pas) dans une consigne.

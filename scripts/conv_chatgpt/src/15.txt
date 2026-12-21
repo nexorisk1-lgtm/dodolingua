@@ -1,0 +1,397 @@
+Oui, le prompt est clair. Pour le cours A1 n° 15, je reprends les verbes du cours sur les habitudes et je montre comment les quatre formes affirmatives se transforment à la négation. Le cours présente deux formes, do not (ne… pas) et does not (ne… pas), avec six verbes pour chacune. Les exemples et les exercices utilisent la forme longue.
+
+DodoLingua · A1 n° 15 — Dire ce qu’on ne fait pas
+
+ÉCRAN 1 — Bienvenue — Dire ce qu’on ne fait pas
+
+Texte affiché
+
+Voici les trois choses que tu vas apprendre dans ce cours.
+
+1️⃣ Dire ce que tu ne fais pas
+Pour dire « Je ne bois pas de thé », on dit I do not drink tea. (Je ne bois pas de thé.) C’est une phrase au présent simple. Quand on dit qu’une action n’a pas lieu, on utilise la négation.
+
+2️⃣ Choisir la forme qui va avec le sujet
+Il y a 2 formes : do not (ne… pas) et does not (ne… pas).
+Avec I (je), you (tu ou vous), we (nous), et they (ils ou elles, au pluriel), on utilise do not (ne… pas).
+Avec he (il), she (elle), et it (ça), on utilise does not (ne… pas).
+Do et does sont les deux formes du mot qui aide à faire la négation, l’auxiliaire. Not marque la négation. Ensemble, do not et does not correspondent à « ne… pas ».
+
+3️⃣ Construire une phrase négative
+On place le sujet, le bloc auxiliaire + négation, et la base du verbe. On ajoute une information sur l’action si besoin.
+
+👉 Prêt ? On commence.
+
+ÉCRAN 2 — Découverte — Dire ce qu’on ne fait pas avec do not (ne… pas)
+
+Texte affiché
+
+Avec I (je), you (tu ou vous), we (nous), et they (ils ou elles, au pluriel), on met do not (ne… pas) juste avant le verbe pour dire qu’on ne fait pas une action. Le verbe garde sa forme de base.
+
+Six verbes pour s’entraîner
+
+Action	Phrase affirmative	Phrase négative
+Travailler	I work. (Je travaille.)	I do not work. (Je ne travaille pas.)
+Boire	I drink tea. (Je bois du thé.)	I do not drink tea. (Je ne bois pas de thé.)
+Jouer	You play. (Tu joues.)	You do not play. (Tu ne joues pas.)
+Regarder	We watch television. (Nous regardons la télé.)	We do not watch television. (Nous ne regardons pas la télé.)
+Étudier	They study. (Ils étudient.)	They do not study. (Ils n’étudient pas.)
+Rentrer à la maison	They go home. (Ils rentrent à la maison.)	They do not go home. (Ils ne rentrent pas à la maison.)
+
+Avec la structure complète, ça donne :
+
+Exemples
+
+* 🔊 I do not drink tea. | Je ne bois pas de thé.
+* 🔊 We do not watch television. | Nous ne regardons pas la télé.
+
+ÉCRAN 3 — Structure — Construire avec do not (ne… pas)
+
+Formule
+[Sujet — bleu] + [Auxiliaire + négation — violet] + [Base du verbe — rouge] + [Information sur l’action, si besoin — vert]
+
+Exemple
+🔊 I do not drink tea. | Je ne bois pas de thé.
+
+Exemple décomposé
+
+Mot ou groupe de mots	Bloc	Couleur	Traduction
+I	Sujet	Bleu	je
+do not	Auxiliaire + négation	Violet	ne… pas
+drink	Base du verbe	Rouge	boire
+tea	Information sur l’action	Vert	thé
+
+Astuce
+Écoute Je ne bois pas de thé. En français, « ne » et « pas » entourent le verbe. En anglais, garde do not (ne… pas) dans un seul bloc, juste avant le verbe. Essaie de dire I drink tea. (Je bois du thé.), et ajoute ce bloc au bon endroit.
+
+ÉCRAN 4 — Découverte — Dire ce qu’on ne fait pas avec does not (ne… pas)
+
+Texte affiché
+
+Avec he (il), she (elle), et it (ça), on met does not (ne… pas) juste avant le verbe pour dire que l’action n’a pas lieu. Le verbe revient à sa base.
+
+Six verbes pour s’entraîner
+
+Action	Phrase affirmative	Phrase négative
+Travailler	She works. (Elle travaille.)	She does not work. (Elle ne travaille pas.)
+Boire	She drinks tea. (Elle boit du thé.)	She does not drink tea. (Elle ne boit pas de thé.)
+Jouer	He plays. (Il joue.)	He does not play. (Il ne joue pas.)
+Regarder	He watches television. (Il regarde la télé.)	He does not watch television. (Il ne regarde pas la télé.)
+Étudier	She studies. (Elle étudie.)	She does not study. (Elle n’étudie pas.)
+Rentrer à la maison	He goes home. (Il rentre à la maison.)	He does not go home. (Il ne rentre pas à la maison.)
+
+Avec la structure complète, ça donne :
+
+Exemples
+
+* 🔊 She does not drink tea. | Elle ne boit pas de thé.
+* 🔊 He does not watch television. | Il ne regarde pas la télé.
+
+ÉCRAN 5 — Structure — Construire avec does not (ne… pas)
+
+Formule
+[Sujet — bleu] + [Auxiliaire + négation — violet] + [Base du verbe — rouge] + [Information sur l’action, si besoin — vert]
+
+Exemple
+🔊 She does not drink tea. | Elle ne boit pas de thé.
+
+Exemple décomposé
+
+Mot ou groupe de mots	Bloc	Couleur	Traduction
+She	Sujet	Bleu	elle
+does not	Auxiliaire + négation	Violet	ne… pas
+drink	Base du verbe	Rouge	boire
+tea	Information sur l’action	Vert	thé
+
+Astuce
+Pour retrouver la base du verbe, dis d’abord la phrase avec I (je). She studies. (Elle étudie.) → I study. (J’étudie.) Tu as retrouvé study (étudier). Garde cette forme pour dire She does not study. (Elle n’étudie pas.)
+
+ÉCRAN 6 — Erreur — Choisir la forme qui va avec « je »
+
+Texte affiché
+
+❌ I does not work. (Sens voulu : je ne travaille pas.)
+C’est une erreur.
+
+Pourquoi ?
+Does not (ne… pas) va avec he (il), she (elle), ou it (ça). Avec I (je), le bloc auxiliaire + négation est do not (ne… pas).
+
+La bonne phrase est :
+✅ I do not work. (Je ne travaille pas.)
+
+ÉCRAN 7 — Erreur — Garder la base du verbe avec « elle »
+
+Texte affiché
+
+❌ She does not drinks tea. (Sens voulu : elle ne boit pas de thé.)
+C’est une erreur.
+
+Pourquoi ?
+Drinks (boit) est la forme qu’on utilise dans She drinks tea. (Elle boit du thé.) Après does not (ne… pas), on utilise la base du verbe drink (boire).
+
+La bonne phrase est :
+✅ She does not drink tea. (Elle ne boit pas de thé.)
+
+ÉCRAN 8 — Attention — Le verbe dans la phrase affirmative et dans la phrase négative
+
+Texte affiché
+
+Le verbe est déjà à sa base. Il reste à sa base.
+🔊 I work. (Je travaille.)
+🔊 I do not work. (Je ne travaille pas.)
+
+Le verbe finit en -s. Il revient à sa base.
+🔊 She works. (Elle travaille.)
+🔊 She does not work. (Elle ne travaille pas.)
+
+Le verbe finit en -es. Il revient à sa base.
+🔊 He watches television. (Il regarde la télé.)
+🔊 He does not watch television. (Il ne regarde pas la télé.)
+
+Le verbe finit en -ies. On retrouve le -y de sa base.
+🔊 She studies. (Elle étudie.)
+🔊 She does not study. (Elle n’étudie pas.)
+
+ÉCRAN 9 — Récap — Récap
+
+Voix
+Voici comment dire ce qu’on ne fait pas. Touche chaque ligne pour entendre.
+
+Texte affiché
+
+* Pour parler de moi, de toi, de nous, ou d’eux. Avec I (je), you (tu ou vous), we (nous), et they (ils ou elles, au pluriel), on utilise do not (ne… pas).
+* Pour parler de lui, d’elle, ou de ça. Avec he (il), she (elle), et it (ça), on utilise does not (ne… pas).
+* Après le bloc de négation, on utilise la base du verbe.
+
+Action	Avec do not (ne… pas)	Avec does not (ne… pas)
+Travailler	I do not work. (Je ne travaille pas.)	She does not work. (Elle ne travaille pas.)
+Boire	I do not drink tea. (Je ne bois pas de thé.)	She does not drink tea. (Elle ne boit pas de thé.)
+Jouer	You do not play. (Tu ne joues pas.)	He does not play. (Il ne joue pas.)
+Regarder	We do not watch television. (Nous ne regardons pas la télé.)	He does not watch television. (Il ne regarde pas la télé.)
+Étudier	They do not study. (Ils n’étudient pas.)	She does not study. (Elle n’étudie pas.)
+Rentrer à la maison	They do not go home. (Ils ne rentrent pas à la maison.)	He does not go home. (Il ne rentre pas à la maison.)
+
+ÉCRAN 10 — QCM — Dire « je ne travaille pas »
+
+QCM — Je ne travaille pas.
+
+* ✅ I do not work. (Je ne travaille pas.)
+* ❌ I does not work. (Sens voulu : je ne travaille pas.) — Does not (ne… pas) va avec he (il), she (elle), ou it (ça). Avec I (je), on utilise do not (ne… pas).
+* ❌ I work. (Je travaille.) — Work (travaille) dit ici que l’action a lieu. Pour la négation, on met do not (ne… pas) devant le verbe.
+
+ÉCRAN 11 — QCM — Dire « tu ne joues pas »
+
+QCM — Tu ne joues pas.
+
+* ❌ You does not play. (Sens voulu : tu ne joues pas.) — Does not (ne… pas) va avec he (il), she (elle), ou it (ça). Avec you (tu ou vous), on utilise do not (ne… pas).
+* ✅ You do not play. (Tu ne joues pas.)
+* ❌ You not play. (Sens voulu : tu ne joues pas.) — Not marque la négation. Avec you (tu ou vous), on garde le bloc entier do not (ne… pas).
+
+ÉCRAN 12 — QCM — Dire « nous ne regardons pas la télé »
+
+QCM — Nous ne regardons pas la télé.
+
+* ❌ We does not watch television. (Sens voulu : nous ne regardons pas la télé.) — Does not (ne… pas) ne va pas avec we (nous). Le bloc attendu est do not (ne… pas).
+* ❌ We watch not television. (Sens voulu : nous ne regardons pas la télé.) — Not marque la négation. On place do not (ne… pas) devant watch (regarder).
+* ✅ We do not watch television. (Nous ne regardons pas la télé.)
+
+ÉCRAN 13 — QCM — Dire « ils n’étudient pas »
+
+QCM — Ils n’étudient pas.
+
+* ✅ They do not study. (Ils n’étudient pas.)
+* ❌ They does not study. (Sens voulu : ils n’étudient pas.) — Does not (ne… pas) ne va pas avec they (ils ou elles, au pluriel). On utilise do not (ne… pas).
+* ❌ They study. (Ils étudient.) — Study (étudient) présente ici l’action sans négation. On ajoute do not (ne… pas) devant le verbe.
+
+ÉCRAN 14 — QCM — Dire « elle ne travaille pas »
+
+QCM — Elle ne travaille pas.
+
+* ❌ She do not work. (Sens voulu : elle ne travaille pas.) — Do not (ne… pas) va avec I (je), you (tu ou vous), we (nous), et they (ils ou elles, au pluriel). Avec she (elle), on utilise does not (ne… pas).
+* ✅ She does not work. (Elle ne travaille pas.)
+* ❌ She not work. (Sens voulu : elle ne travaille pas.) — Not marque la négation. Avec she (elle), on garde le bloc entier does not (ne… pas).
+
+ÉCRAN 15 — QCM — Dire « il ne joue pas »
+
+QCM — Il ne joue pas.
+
+* ❌ He do not play. (Sens voulu : il ne joue pas.) — Do not (ne… pas) ne va pas avec he (il). On utilise does not (ne… pas).
+* ❌ He does not plays. (Sens voulu : il ne joue pas.) — Plays (joue) s’utilise dans la phrase affirmative. Après does not (ne… pas), on garde la base play (jouer).
+* ✅ He does not play. (Il ne joue pas.)
+
+ÉCRAN 16 — QCM — Retrouver la base de « boire »
+
+QCM — Elle ne boit pas de thé.
+
+* ✅ She does not drink tea. (Elle ne boit pas de thé.)
+* ❌ She does not drinks tea. (Sens voulu : elle ne boit pas de thé.) — Drinks (boit) a un -s dans la phrase affirmative. Après does not (ne… pas), on utilise drink (boire).
+* ❌ She do not drink tea. (Sens voulu : elle ne boit pas de thé.) — Do not (ne… pas) ne va pas avec she (elle). On utilise does not (ne… pas).
+
+ÉCRAN 17 — QCM — Retrouver la base de « regarder »
+
+QCM — Il ne regarde pas la télé.
+
+* ❌ He does not watches television. (Sens voulu : il ne regarde pas la télé.) — Watches (regarde) finit en -es. Après does not (ne… pas), on retrouve la base watch (regarder).
+* ✅ He does not watch television. (Il ne regarde pas la télé.)
+* ❌ He watch not television. (Sens voulu : il ne regarde pas la télé.) — Not marque la négation. Dans cette phrase, on place le bloc does not (ne… pas) devant watch (regarder).
+
+ÉCRAN 18 — QCM — Retrouver le y de « étudier »
+
+QCM — Elle n’étudie pas.
+
+* ❌ She does not studies. (Sens voulu : elle n’étudie pas.) — Studies (étudie) finit en -ies dans la phrase affirmative. Après does not (ne… pas), on retrouve la base study (étudier).
+* ❌ She do not study. (Sens voulu : elle n’étudie pas.) — Do not (ne… pas) ne va pas avec she (elle). Le bloc attendu est does not (ne… pas).
+* ✅ She does not study. (Elle n’étudie pas.)
+
+ÉCRAN 19 — QCM — Retrouver la base de « rentrer »
+
+QCM — Il ne rentre pas à la maison.
+
+* ✅ He does not go home. (Il ne rentre pas à la maison.)
+* ❌ He does not goes home. (Sens voulu : il ne rentre pas à la maison.) — Goes home (rentre à la maison) s’utilise ici dans la phrase affirmative. Après does not (ne… pas), on dit go home (rentrer à la maison).
+* ❌ He do not go home. (Sens voulu : il ne rentre pas à la maison.) — Do not (ne… pas) ne va pas avec he (il). On utilise does not (ne… pas).
+
+ÉCRAN 20 — QCM — Garder le verbe sans to
+
+QCM — Je ne bois pas de thé.
+
+* ❌ I do not to drink tea. (Sens voulu : je ne bois pas de thé.) — To drink (boire) est la forme qu’on peut voir dans le dictionnaire. Après do not (ne… pas), on dit drink (boire), sans to.
+* ✅ I do not drink tea. (Je ne bois pas de thé.)
+* ❌ I do not drinks tea. (Sens voulu : je ne bois pas de thé.) — Drinks (boit) a un -s. Après do not (ne… pas), on utilise la base drink (boire).
+
+ÉCRAN 21 — QCM — Dire « nous n’étudions pas »
+
+QCM — Nous n’étudions pas.
+
+* ❌ We do not studies. (Sens voulu : nous n’étudions pas.) — Studies (étudie) est une forme de la phrase affirmative avec he (il), she (elle), ou it (ça). Après do not (ne… pas), on utilise study (étudier).
+* ❌ We not study. (Sens voulu : nous n’étudions pas.) — Not marque la négation. On dit do not (ne… pas) devant study (étudier).
+* ✅ We do not study. (Nous n’étudions pas.)
+
+ÉCRAN 22 — QCM — Dire « vous ne travaillez pas »
+
+QCM — Tu parles à plusieurs personnes. « Vous ne travaillez pas. »
+
+* ✅ You do not work. (Vous ne travaillez pas.)
+* ❌ You does not work. (Sens voulu : vous ne travaillez pas.) — Avec you (tu ou vous), on choisit do not (ne… pas). Cette forme reste la même quand on parle à plusieurs personnes.
+* ❌ They do not work. (Ils ne travaillent pas.) — They (ils ou elles, au pluriel) parle d’autres personnes. Pour parler directement à plusieurs personnes, on utilise you (tu ou vous).
+
+ÉCRAN 23 — QCM — Dire « ils ne rentrent pas »
+
+QCM — Ils ne rentrent pas à la maison.
+
+* ❌ They does not go home. (Sens voulu : ils ne rentrent pas à la maison.) — Does not (ne… pas) ne va pas avec they (ils ou elles, au pluriel). On utilise do not (ne… pas).
+* ✅ They do not go home. (Ils ne rentrent pas à la maison.)
+* ❌ They do not goes home. (Sens voulu : ils ne rentrent pas à la maison.) — Goes home (rentre à la maison) a -es. Après do not (ne… pas), on dit go home (rentrer à la maison).
+
+ÉCRAN 24 — QCM — Choisir le bloc avec un prénom
+
+QCM — Emma ne travaille pas.
+
+* ❌ Emma do not work. (Sens voulu : Emma ne travaille pas.) — Do not (ne… pas) ne convient pas ici. Emma correspond à she (elle), donc on utilise does not (ne… pas).
+* ❌ Emma does not works. (Sens voulu : Emma ne travaille pas.) — Works (travaille) a un -s dans la phrase affirmative. Après does not (ne… pas), on retrouve work (travailler).
+* ✅ Emma does not work. (Emma ne travaille pas.)
+
+ÉCRAN 25 — QCM — Changer une phrase sur Tom
+
+QCM — Tom ne regarde pas la télé.
+
+* ✅ Tom does not watch television. (Tom ne regarde pas la télé.)
+* ❌ Tom watches television. (Tom regarde la télé.) — Watches (regarde) présente ici l’action sans négation. Pour dire « ne regarde pas », on utilise does not watch (ne regarde pas).
+* ❌ Tom does not watches television. (Sens voulu : Tom ne regarde pas la télé.) — Watches (regarde) garde -es. Après does not (ne… pas), on utilise watch (regarder).
+
+ÉCRAN 26 — QCM — Garder le bon ordre
+
+QCM — Elle n’étudie pas.
+
+* ❌ She not does study. (Sens voulu : elle n’étudie pas.) — Not marque la négation. Dans le bloc does not (ne… pas), not se place après does, l’auxiliaire.
+* ✅ She does not study. (Elle n’étudie pas.)
+* ❌ She does study not. (Sens voulu : elle n’étudie pas.) — Not marque la négation. Le bloc does not (ne… pas) reste ensemble devant study (étudier).
+
+ÉCRAN 27 — QCM — Écouter qui ne joue pas
+
+QCM — Ils ne jouent pas.
+
+* ❌ He does not play. (Il ne joue pas.) — He (il) désigne une seule personne. Pour « ils », on utilise they (ils ou elles, au pluriel) avec do not (ne… pas).
+* ❌ They do not plays. (Sens voulu : ils ne jouent pas.) — Plays (joue) prend un -s. Après do not (ne… pas), on dit play (jouer).
+* ✅ They do not play. (Ils ne jouent pas.)
+
+ÉCRAN 28 — QCM — Parler d’un chat avec « ça »
+
+QCM — Tu parles d’un chat sans préciser si c’est un mâle ou une femelle. « Ça ne joue pas. »
+
+* ✅ It does not play. (Ça ne joue pas.)
+* ❌ It do not play. (Sens voulu : ça ne joue pas.) — Do not (ne… pas) ne va pas avec it (ça). On utilise does not (ne… pas).
+* ❌ It does not plays. (Sens voulu : ça ne joue pas.) — Plays (joue) a un -s. Après does not (ne… pas), on utilise play (jouer).
+
+ÉCRAN 29 — QCM — Changer le sujet et garder le bon verbe
+
+QCM — Tu parlais de toi. Maintenant, tu parles d’Emma. « Elle ne boit pas de thé. »
+
+* ❌ She do not drink tea. (Sens voulu : elle ne boit pas de thé.) — Do not (ne… pas) irait avec I (je). Avec she (elle), on utilise does not (ne… pas).
+* ✅ She does not drink tea. (Elle ne boit pas de thé.)
+* ❌ She does not drinks tea. (Sens voulu : elle ne boit pas de thé.) — Drinks (boit) est la forme de la phrase affirmative. Après does not (ne… pas), on garde drink (boire).
+
+ÉCRAN 30 — Puzzle — Placer le bloc avec « je »
+
+Puzzle
+
+* Phrase française — Je ne travaille pas.
+* Mots attendus — 🟦 I (je) · 🟪 do not (ne… pas) · 🟥 work (travailler).
+* Piège — 🟪 does not (ne… pas). Ce bloc va avec he (il), she (elle), ou it (ça). Ici, on utilise do not (ne… pas).
+
+ÉCRAN 31 — Puzzle — Ajouter ce qu’on ne regarde pas
+
+Puzzle
+
+* Phrase française — Nous ne regardons pas la télé.
+* Mots attendus — 🟦 We (nous) · 🟪 do not (ne… pas) · 🟥 watch (regarder) · 🟩 television (la télé).
+* Piège — 🟥 watches (regarde). Cette forme du verbe a -es. Après do not (ne… pas), on garde watch (regarder).
+
+ÉCRAN 32 — Puzzle — Choisir le bloc avec « elle »
+
+Puzzle
+
+* Phrase française — Elle ne boit pas de thé.
+* Mots attendus — 🟦 She (elle) · 🟪 does not (ne… pas) · 🟥 drink (boire) · 🟩 tea (thé).
+* Pièges
+    * 🟪 do not (ne… pas). Avec she (elle), on utilise le bloc does not (ne… pas).
+    * 🟥 drinks (boit). Après does not (ne… pas), on utilise la base drink (boire).
+
+ÉCRAN 33 — Puzzle — Retrouver la base après -es
+
+Puzzle
+
+* Phrase française — Il ne regarde pas la télé.
+* Mots attendus — 🟦 He (il) · 🟪 does not (ne… pas) · 🟥 watch (regarder) · 🟩 television (la télé).
+* Pièges
+    * 🟥 watches (regarde). Cette forme du verbe finit en -es dans la phrase affirmative. Après does not (ne… pas), on dit watch (regarder).
+    * 🟥 to watch (regarder). C’est la forme qu’on peut voir dans le dictionnaire. Après does not (ne… pas), on garde watch (regarder), sans to.
+
+ÉCRAN 34 — Puzzle — Retrouver la base après -ies
+
+Puzzle
+
+* Phrase française — Emma n’étudie pas.
+* Mots attendus — 🟦 Emma (Emma) · 🟪 does not (ne… pas) · 🟥 study (étudier).
+* Pièges
+    * 🟪 do not (ne… pas). Emma correspond à she (elle). On choisit le bloc does not (ne… pas).
+    * 🟥 studies (étudie). C’est la forme de la phrase affirmative avec Emma. Dans la phrase négative, on retrouve la base study (étudier), avec son y.
+
+ÉCRAN 35 — Puzzle — Construire la phrase entière avec « ils »
+
+Puzzle
+
+* Phrase française — Ils ne rentrent pas à la maison.
+* Mots attendus — 🟦 They (ils ou elles, au pluriel) · 🟪 do not (ne… pas) · 🟥 go (aller) · 🟩 home (à la maison).
+* Pièges
+    * 🟪 does not (ne… pas). Avec they (ils ou elles, au pluriel), on choisit le bloc do not (ne… pas).
+    * 🟥 goes (va). Le verbe prend cette forme dans une phrase affirmative avec he (il), she (elle), ou it (ça). Après do not (ne… pas), on utilise go (aller).
+
+ÉCRAN 36 — Bilan — Tu sais dire ce qu’on ne fait pas
+
+Texte affiché
+
+* Tu sais maintenant dire qu’une action n’a pas lieu au présent simple.
+* Tu sais maintenant choisir do not (ne… pas) avec I (je), you (tu ou vous), we (nous), ou they (ils ou elles, au pluriel).
+* Tu sais maintenant choisir does not (ne… pas) avec he (il), she (elle), ou it (ça).
+* Tu sais maintenant garder la base du verbe après le bloc de négation, comme drink (boire), watch (regarder), ou study (étudier).

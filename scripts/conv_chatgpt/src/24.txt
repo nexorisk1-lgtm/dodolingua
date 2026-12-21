@@ -1,0 +1,368 @@
+# DodoLingua · Grammaire A1 · Cours 24
+## Dire qu’il y en a beaucoup
+**Identifiant dans l’application** — a1-10-2
+
+### ÉCRAN 1 — Bienvenue — Parler d’une grande quantité
+
+**Texte affiché**
+
+Voici les trois points que tu vas apprendre dans ce cours.
+
+> **1️⃣ Dire qu’on en a beaucoup**  
+> **I have a lot of books.** (J’ai beaucoup de livres.) Les expressions qui indiquent combien on en a s’appellent ici des **mots de quantité**.
+>
+> **2️⃣ Choisir le mot de quantité**  
+> Il y a 3 formes : **many** (beaucoup de) devant un nom au pluriel, comme **many books** (beaucoup de livres), **much** (beaucoup de) devant une matière, comme **much milk** (beaucoup de lait), et **a lot of** (beaucoup de) avec les deux, comme **a lot of toys** (beaucoup de jouets) ou **a lot of rice** (beaucoup de riz).
+>
+> **3️⃣ Construire la phrase**  
+> On place le **mot de quantité** devant le **nom**. Pour dire ce qu’on a, on utilise un **sujet** et un **verbe**. Pour poser une question, on met l’**auxiliaire** devant le sujet. Pour dire qu’on n’en a pas beaucoup, on garde le bloc **auxiliaire + négation** devant le verbe.
+
+👉 Prêt ? On commence.
+
+### ÉCRAN 2 — Découverte — Parler d’un grand nombre
+
+**Texte affiché**
+
+On utilise **many** (beaucoup de) devant un nom au pluriel qui désigne des objets, des personnes, ou des animaux qu’on peut compter. On l’entend notamment dans les questions.
+
+**Six groupes à retenir**
+
+- **many books** (beaucoup de livres)
+- **many pens** (beaucoup de stylos)
+- **many cups** (beaucoup de tasses)
+- **many apples** (beaucoup de pommes)
+- **many toys** (beaucoup de jouets)
+- **many dogs** (beaucoup de chiens)
+
+Avec la structure complète, ça donne :
+
+- **Do you have many books?** | Est-ce que tu as beaucoup de livres ?
+- **They have many toys.** | Ils ont beaucoup de jouets.
+
+### ÉCRAN 3 — Structure — Poser la question sur des objets qu’on compte
+
+**Formule**  
+[Auxiliaire — violet] + [Sujet — bleu] + [Verbe — rouge] + [Mot de quantité — jaune] + [Nom — vert] + [Point d’interrogation]
+
+**Exemple**  
+**Does Emma have many pens?** (Est-ce qu’Emma a beaucoup de stylos ?)
+
+**Exemple décomposé**
+
+| Mot | Bloc | Couleur | Traduction |
+|---|---|---|---|
+| **Does** | Auxiliaire | Violet | est-ce que |
+| **Emma** | Sujet | Bleu | Emma |
+| **have** | Verbe | Rouge | avoir |
+| **many** | Mot de quantité | Jaune | beaucoup de |
+| **pens** | Nom | Vert | stylos |
+| ? | Point d’interrogation | — | — |
+
+**Astuce**  
+Dans un sac de stylos, tu pourrais compter les stylos un à un. Même si tu ignores le nombre exact, ce geste t’aide à choisir **many pens** (beaucoup de stylos).
+
+### ÉCRAN 4 — Découverte — Parler d’une quantité qu’on ne compte pas directement
+
+**Texte affiché**
+
+On utilise **much** (beaucoup de) devant un nom comme **water** (eau) ou **rice** (riz), quand on parle de la matière. On l’emploie surtout dans les questions et les négations.
+
+**Six groupes à retenir**
+
+- **much water** (beaucoup d’eau)
+- **much milk** (beaucoup de lait)
+- **much bread** (beaucoup de pain)
+- **much rice** (beaucoup de riz)
+- **much tea** (beaucoup de thé)
+- **much sugar** (beaucoup de sucre)
+
+Avec la structure complète, ça donne :
+
+- **Do we have much rice?** | Est-ce que nous avons beaucoup de riz ?
+- **I do not have much tea.** | Je n’ai pas beaucoup de thé.
+
+### ÉCRAN 5 — Structure — Dire qu’on n’a pas une grande quantité
+
+**Formule**  
+[Sujet — bleu] + [Auxiliaire + négation — violet] + [Verbe — rouge] + [Mot de quantité — jaune] + [Nom — vert]
+
+**Exemple**  
+**They do not have much bread.** (Ils n’ont pas beaucoup de pain.)
+
+**Exemple décomposé**
+
+| Mot ou groupe | Bloc | Couleur | Traduction |
+|---|---|---|---|
+| **They** | Sujet | Bleu | ils |
+| **do not** | Auxiliaire + négation | Violet | ne… pas |
+| **have** | Verbe | Rouge | avoir |
+| **much** | Mot de quantité | Jaune | beaucoup de |
+| **bread** | Nom | Vert | pain |
+
+**Astuce**  
+Imagine qu’il reste un morceau de pain. Tu peux dire **We do not have much bread.** (Nous n’avons pas beaucoup de pain.) Cette phrase peut vouloir dire qu’il en reste un peu.
+
+### ÉCRAN 6 — Découverte — Une même expression pour les deux types de noms
+
+**Texte affiché**
+
+On utilise **a lot of** (beaucoup de) devant un nom au pluriel ou devant une matière qu’on ne compte pas directement. C’est une tournure courante quand on affirme qu’on en a beaucoup.
+
+**Six groupes à retenir**
+
+- **a lot of books** (beaucoup de livres)
+- **a lot of apples** (beaucoup de pommes)
+- **a lot of toys** (beaucoup de jouets)
+- **a lot of water** (beaucoup d’eau)
+- **a lot of milk** (beaucoup de lait)
+- **a lot of rice** (beaucoup de riz)
+
+Avec la structure complète, ça donne :
+
+- **Lina has a lot of apples.** | Lina a beaucoup de pommes.
+- **We have a lot of milk.** | Nous avons beaucoup de lait.
+
+### ÉCRAN 7 — Structure — Garder les trois mots ensemble
+
+**Formule**  
+[Sujet — bleu] + [Verbe — rouge] + [Mot de quantité — jaune] + [Nom — vert]
+
+**Exemple**  
+**They have a lot of rice.** (Ils ont beaucoup de riz.)
+
+**Exemple décomposé**
+
+| Mot ou groupe | Bloc | Couleur | Traduction |
+|---|---|---|---|
+| **They** | Sujet | Bleu | ils |
+| **have** | Verbe | Rouge | ils ont |
+| **a lot of** | Mot de quantité | Jaune | beaucoup de |
+| **rice** | Nom | Vert | riz |
+
+**Astuce**  
+Garde **a lot of** (beaucoup de) dans un seul bloc quand tu parles. Le nom change d’un exemple à l’autre, et le bloc de trois mots garde le même rythme.
+
+### ÉCRAN 8 — Erreur — Des chiens qu’on peut compter
+
+❌ **Do they have much dogs?** (Sens voulu : est-ce qu’ils ont beaucoup de chiens ?)  
+C’est une erreur.
+
+**Pourquoi ?** **Much** (beaucoup de) accompagne une matière ou une quantité qu’on ne compte pas directement. **Dogs** (chiens) est au pluriel, et on peut compter les chiens un par un.
+
+**La bonne phrase est :** **Do they have many dogs?** (Est-ce qu’ils ont beaucoup de chiens ?)
+
+### ÉCRAN 9 — Erreur — Du lait qu’on verse
+
+❌ **Does she have many milk?** (Sens voulu : est-ce qu’elle a beaucoup de lait ?)  
+C’est une erreur.
+
+**Pourquoi ?** **Many** (beaucoup de) accompagne un nom au pluriel. **Milk** (lait) désigne ici ce qu’on verse. Dans cette question, on utilise **much milk** (beaucoup de lait).
+
+**La bonne phrase est :** **Does she have much milk?** (Est-ce qu’elle a beaucoup de lait ?)
+
+### ÉCRAN 10 — Erreur — Le dernier mot du groupe de quantité
+
+❌ **I have a lot water.** (Sens voulu : j’ai beaucoup d’eau.)  
+C’est une erreur.
+
+**Pourquoi ?** Il manque **of** (de) dans le mot de quantité **a lot of** (beaucoup de). Devant le nom **water** (eau), on garde les trois mots.
+
+**La bonne phrase est :** **I have a lot of water.** (J’ai beaucoup d’eau.)
+
+### ÉCRAN 11 — Attention — Quelques unités, un peu de matière, ou beaucoup
+
+> **Des objets qu’on compte**  
+> **Tom has a few books.** (Tom a quelques livres.)  
+> **Tom has a lot of books.** (Tom a beaucoup de livres.)
+>
+> **Une matière qu’on verse**  
+> **She has a little water.** (Elle a un peu d’eau.)  
+> **She has a lot of water.** (Elle a beaucoup d’eau.)
+>
+> **Deux formulations possibles**  
+> **You have many cups.** et **You have a lot of cups.** veulent toutes les deux dire « Tu as beaucoup de tasses. »
+
+### ÉCRAN 12 — Récap — Récap
+
+**Voix** — Voici les groupes pour parler d’une grande quantité. Touche chaque ligne pour l’entendre.
+
+- **Un grand nombre** — **many books** (beaucoup de livres), **many pens** (beaucoup de stylos), **many cups** (beaucoup de tasses), **many apples** (beaucoup de pommes), **many toys** (beaucoup de jouets), et **many dogs** (beaucoup de chiens).
+- **Une grande quantité de matière** — **much water** (beaucoup d’eau), **much milk** (beaucoup de lait), **much bread** (beaucoup de pain), **much rice** (beaucoup de riz), **much tea** (beaucoup de thé), et **much sugar** (beaucoup de sucre). On l’utilise surtout pour poser une question ou dire qu’on n’en a pas beaucoup.
+- **Une expression possible avec les deux** — **a lot of books** (beaucoup de livres), **a lot of apples** (beaucoup de pommes), **a lot of toys** (beaucoup de jouets), **a lot of water** (beaucoup d’eau), **a lot of milk** (beaucoup de lait), et **a lot of rice** (beaucoup de riz).
+
+### ÉCRAN 13 — QCM — Les livres dans le sac
+**QCM** — Est-ce qu’il a beaucoup de livres ?
+
+- ✅ **Does he have many books?** (Est-ce qu’il a beaucoup de livres ?)
+- ❌ **Does he have much books?** (Sens voulu : est-ce qu’il a beaucoup de livres ?) — **Much** (beaucoup de) s’emploie ici pour une matière. Les livres se comptent.
+- ❌ **Does he have a few books?** (Est-ce qu’il a quelques livres ?) — **A few** (quelques) indique un petit nombre. « Beaucoup de livres » exprime un grand nombre.
+
+### ÉCRAN 14 — QCM — L’eau au repas
+**QCM** — Est-ce que tu as beaucoup d’eau ?
+
+- ❌ **Do you have many water?** (Sens voulu : est-ce que tu as beaucoup d’eau ?) — **Many** (beaucoup de) accompagne un nom au pluriel. Ici, **water** (eau) désigne le liquide.
+- ✅ **Do you have much water?** (Est-ce que tu as beaucoup d’eau ?)
+- ❌ **Do you have a little water?** (Est-ce que tu as un peu d’eau ?) — **A little** (un peu de) indique une petite quantité. La question porte sur une grande quantité.
+
+### ÉCRAN 15 — QCM — Les jouets dans le salon
+**QCM** — Nous avons beaucoup de jouets.
+
+- ❌ **We have a lot toys.** (Sens voulu : nous avons beaucoup de jouets.) — Il manque **of** (de) dans le groupe **a lot of** (beaucoup de).
+- ❌ **We have much toys.** (Sens voulu : nous avons beaucoup de jouets.) — **Much** (beaucoup de) accompagne une matière. On peut compter les **toys** (jouets).
+- ✅ **We have a lot of toys.** (Nous avons beaucoup de jouets.)
+
+### ÉCRAN 16 — QCM — Les pommes pour la classe
+**QCM** — Est-ce que vous avez beaucoup de pommes ?
+
+- ✅ **Do you have many apples?** (Est-ce que vous avez beaucoup de pommes ?)
+- ❌ **Do you have much apples?** (Sens voulu : est-ce que vous avez beaucoup de pommes ?) — **Much** (beaucoup de) indique une quantité de matière. Des pommes entières se comptent.
+- ❌ **Do you have many apple?** (Sens voulu : est-ce que vous avez beaucoup de pommes ?) — **Apple** (pomme) est au singulier. Après **many** (beaucoup de), il faut **apples** (pommes).
+
+### ÉCRAN 17 — QCM — Le sucre pour le thé
+**QCM** — Est-ce qu’Emma a beaucoup de sucre ?
+
+- ❌ **Does Emma have a little sugar?** (Est-ce qu’Emma a un peu de sucre ?) — **A little** (un peu de) indique une petite quantité, alors que la question porte sur une grande quantité.
+- ✅ **Does Emma have much sugar?** (Est-ce qu’Emma a beaucoup de sucre ?)
+- ❌ **Does Emma have many sugar?** (Sens voulu : est-ce qu’Emma a beaucoup de sucre ?) — **Many** (beaucoup de) accompagne un nom au pluriel. Ici, on parle du sucre qu’on verse.
+
+### ÉCRAN 18 — QCM — Le riz dans le placard
+**QCM** — J’ai beaucoup de riz.
+
+- ❌ **I have a few rice.** (Sens voulu : j’ai beaucoup de riz.) — **A few** (quelques) annonce quelques unités. Ici, **rice** (riz) désigne l’aliment, sans compter les grains.
+- ❌ **I have a lot rice.** (Sens voulu : j’ai beaucoup de riz.) — Il manque **of** (de) dans **a lot of rice** (beaucoup de riz).
+- ✅ **I have a lot of rice.** (J’ai beaucoup de riz.)
+
+### ÉCRAN 19 — QCM — Peu de tasses disponibles
+**QCM** — Nous n’avons pas beaucoup de tasses.
+
+- ✅ **We do not have many cups.** (Nous n’avons pas beaucoup de tasses.)
+- ❌ **We do not have much cups.** (Sens voulu : nous n’avons pas beaucoup de tasses.) — **Much** (beaucoup de) s’emploie pour une matière. Les tasses se comptent une par une.
+- ❌ **We do not have many cup.** (Sens voulu : nous n’avons pas beaucoup de tasses.) — **Cup** (tasse) est au singulier. On utilise **cups** (tasses) après **many** (beaucoup de).
+
+### ÉCRAN 20 — QCM — Le lait qu’il reste
+**QCM** — Elle n’a pas beaucoup de lait.
+
+- ❌ **She does not have many milk.** (Sens voulu : elle n’a pas beaucoup de lait.) — **Many** (beaucoup de) compte des unités. Ici, **milk** (lait) désigne le liquide.
+- ✅ **She does not have much milk.** (Elle n’a pas beaucoup de lait.)
+- ❌ **She does not have much milks.** (Sens voulu : elle n’a pas beaucoup de lait.) — Ici, on parle du liquide. Le nom garde la forme **milk** (lait) après **much** (beaucoup de).
+
+### ÉCRAN 21 — QCM — Les stylos de Noah
+**QCM** — Noah a beaucoup de stylos.
+
+- ❌ **Noah has a few pens.** (Noah a quelques stylos.) — **A few** (quelques) indique un petit nombre. Pour un grand nombre, on peut dire **a lot of pens** (beaucoup de stylos).
+- ❌ **Noah has a lot pens.** (Sens voulu : Noah a beaucoup de stylos.) — Il manque **of** (de) dans le groupe **a lot of** (beaucoup de).
+- ✅ **Noah has a lot of pens.** (Noah a beaucoup de stylos.)
+
+### ÉCRAN 22 — QCM — Les jouets dans le jardin
+**QCM** — Est-ce qu’ils ont beaucoup de jouets ?
+
+- ✅ **Do they have many toys?** (Est-ce qu’ils ont beaucoup de jouets ?)
+- ❌ **Do they have many toy?** (Sens voulu : est-ce qu’ils ont beaucoup de jouets ?) — **Toy** (jouet) désigne un seul objet. Après **many** (beaucoup de), on utilise **toys** (jouets).
+- ❌ **Do they have much toys?** (Sens voulu : est-ce qu’ils ont beaucoup de jouets ?) — **Much** (beaucoup de) accompagne une matière. Les jouets se comptent.
+
+### ÉCRAN 23 — QCM — Le pain pour le goûter
+**QCM** — Est-ce qu’il a beaucoup de pain ?
+
+- ❌ **Does he have many bread?** (Sens voulu : est-ce qu’il a beaucoup de pain ?) — **Many** (beaucoup de) sert à compter des unités. Ici, **bread** (pain) désigne l’aliment.
+- ✅ **Does he have much bread?** (Est-ce qu’il a beaucoup de pain ?)
+- ❌ **Does he have a little bread?** (Est-ce qu’il a un peu de pain ?) — **A little** (un peu de) pose la question d’une petite quantité. Ici, on demande s’il en a beaucoup.
+
+### ÉCRAN 24 — QCM — L’eau pour le chat
+**QCM** — Tu parles du chat. « Il a beaucoup d’eau. »
+
+- ❌ **It has a lot water.** (Sens voulu : il a beaucoup d’eau.) — Le groupe de quantité **a lot of** (beaucoup de) comprend **of** (de) devant le nom.
+- ❌ **It has many water.** (Sens voulu : il a beaucoup d’eau.) — **Many** (beaucoup de) accompagne un nom au pluriel. Ici, **water** (eau) désigne le liquide.
+- ✅ **It has a lot of water.** (Il a beaucoup d’eau.)
+
+### ÉCRAN 25 — QCM — Les chiens d’une famille
+**QCM** — Est-ce que vous avez beaucoup de chiens ?
+
+- ✅ **Do you have many dogs?** (Est-ce que vous avez beaucoup de chiens ?)
+- ❌ **Do you have a few dogs?** (Est-ce que vous avez quelques chiens ?) — **A few** (quelques) indique un petit nombre. Pour demander s’ils sont nombreux, on peut utiliser **many** (beaucoup de).
+- ❌ **Do you have much dogs?** (Sens voulu : est-ce que vous avez beaucoup de chiens ?) — **Much** (beaucoup de) s’emploie avec une matière. On compte les chiens un par un.
+
+### ÉCRAN 26 — QCM — Le thé de Lina
+**QCM** — Est-ce que Lina a beaucoup de thé ?
+
+- ❌ **Does Lina have many tea?** (Sens voulu : est-ce que Lina a beaucoup de thé ?) — **Many** (beaucoup de) accompagne un nom au pluriel. Ici, **tea** (thé) désigne la boisson.
+- ✅ **Does Lina have much tea?** (Est-ce que Lina a beaucoup de thé ?)
+- ❌ **Does Lina have a little tea?** (Est-ce que Lina a un peu de thé ?) — **A little** (un peu de) indique une petite quantité. La question demande si Lina en a beaucoup.
+
+### ÉCRAN 27 — QCM — Le panier de pommes
+**QCM** — Ils ont beaucoup de pommes.
+
+- ❌ **They have a lot of apple.** (Sens voulu : ils ont beaucoup de pommes.) — Ici, on parle de fruits entiers. **Apple** (pomme) est au singulier. On choisit **apples** (pommes).
+- ❌ **They have a little apples.** (Sens voulu : ils ont beaucoup de pommes.) — **A little** (un peu de) sert devant une matière, et les pommes entières se comptent.
+- ✅ **They have a lot of apples.** (Ils ont beaucoup de pommes.)
+
+### ÉCRAN 28 — QCM — Les stylos pour l’atelier
+**QCM** — Est-ce que nous avons beaucoup de stylos ?
+
+- ✅ **Do we have many pens?** (Est-ce que nous avons beaucoup de stylos ?)
+- ❌ **Do we have much pens?** (Sens voulu : est-ce que nous avons beaucoup de stylos ?) — **Much** (beaucoup de) accompagne une matière. On peut compter les **pens** (stylos).
+- ❌ **Do we have many pen?** (Sens voulu : est-ce que nous avons beaucoup de stylos ?) — **Pen** (stylo) est au singulier. Avec **many** (beaucoup de), le nom est au pluriel.
+
+### ÉCRAN 29 — QCM — Le riz qu’il reste
+**QCM** — Ils n’ont pas beaucoup de riz.
+
+- ❌ **They do not have many rice.** (Sens voulu : ils n’ont pas beaucoup de riz.) — **Many** (beaucoup de) compte des unités. Ici, on parle de **rice** (riz) comme aliment.
+- ✅ **They do not have much rice.** (Ils n’ont pas beaucoup de riz.)
+- ❌ **They do not have much rices.** (Sens voulu : ils n’ont pas beaucoup de riz.) — Dans cette phrase, on parle d’une quantité de riz. Le nom **rice** (riz) garde sa forme après **much** (beaucoup de).
+
+### ÉCRAN 30 — QCM — Les livres sur l’étagère
+**QCM** — Elle a beaucoup de livres.
+
+- ❌ **She has a lot books.** (Sens voulu : elle a beaucoup de livres.) — Pour dire « beaucoup de » avec ce groupe, on garde **of** (de) avant **books** (livres).
+- ❌ **She has some books.** (Elle a des livres.) — **Some** (des) indique qu’elle a des livres sans préciser qu’ils sont nombreux.
+- ✅ **She has a lot of books.** (Elle a beaucoup de livres.)
+
+### ÉCRAN 31 — QCM — Les tasses de Tom
+**QCM** — Tom a beaucoup de tasses.
+
+- ✅ **Tom has many cups.** (Tom a beaucoup de tasses.)
+- ❌ **Tom has much cups.** (Sens voulu : Tom a beaucoup de tasses.) — **Much** (beaucoup de) accompagne une matière, tandis qu’on compte les tasses.
+- ❌ **Tom has a few cups.** (Tom a quelques tasses.) — **A few** (quelques) indique un petit nombre. La phrase parle d’un grand nombre.
+
+### ÉCRAN 32 — QCM — Le sucre dans le placard
+**QCM** — Nous n’avons pas beaucoup de sucre.
+
+- ❌ **We do not have many sugar.** (Sens voulu : nous n’avons pas beaucoup de sucre.) — **Many** (beaucoup de) accompagne un nom au pluriel. Ici, **sugar** (sucre) désigne la matière.
+- ✅ **We do not have much sugar.** (Nous n’avons pas beaucoup de sucre.)
+- ❌ **We do not have much sugars.** (Sens voulu : nous n’avons pas beaucoup de sucre.) — On parle d’une quantité de sucre, sans compter des unités. Le nom garde la forme **sugar** (sucre).
+
+### ÉCRAN 33 — Puzzle — Retrouver les livres
+**Phrase française** — Est-ce qu’elle a beaucoup de livres ?  
+**Blocs attendus** — 🟪 **Does** (est-ce que) · 🟦 **she** (elle) · 🟥 **have** (avoir) · 🟨 **many** (beaucoup de) · 🟩 **books** (livres) · ?  
+**Piège** — 🟨 **much** (beaucoup de). Ce mot de quantité s’emploie devant une matière. Les livres se comptent.
+
+### ÉCRAN 34 — Puzzle — Poser la question sur le lait
+**Phrase française** — Est-ce que nous avons beaucoup de lait ?  
+**Blocs attendus** — 🟪 **Do** (est-ce que) · 🟦 **we** (nous) · 🟥 **have** (avoir) · 🟨 **much** (beaucoup de) · 🟩 **milk** (lait) · ?  
+**Piège** — 🟨 **many** (beaucoup de). Ce mot de quantité accompagne un nom au pluriel. Ici, on parle du lait qu’on verse.
+
+### ÉCRAN 35 — Puzzle — Garder le groupe de trois mots
+**Phrase française** — J’ai beaucoup de jouets.  
+**Blocs attendus** — 🟦 **I** (je) · 🟥 **have** (j’ai) · 🟨 **a lot of** (beaucoup de) · 🟩 **toys** (jouets).  
+**Piège** — 🟨 **a lot** (beaucoup) : devant le nom, ce groupe de quantité doit se terminer par **of** (de).
+
+### ÉCRAN 36 — Puzzle — Dire qu’il reste peu d’eau
+**Phrase française** — Il n’a pas beaucoup d’eau.  
+**Blocs attendus** — 🟦 **He** (il) · 🟪 **does not** (ne… pas) · 🟥 **have** (avoir) · 🟨 **much** (beaucoup de) · 🟩 **water** (eau).  
+**Piège** — 🟨 **many** (beaucoup de). Avec **water** (eau), on parle d’une quantité de liquide. On choisit **much** (beaucoup de).
+
+### ÉCRAN 37 — Puzzle — Beaucoup de riz pour le repas
+**Phrase française** — Emma a beaucoup de riz.  
+**Blocs attendus** — 🟦 **Emma** (Emma) · 🟥 **has** (elle a) · 🟨 **a lot of** (beaucoup de) · 🟩 **rice** (riz).  
+**Pièges** — 🟨 **many** (beaucoup de) accompagne un nom au pluriel qu’on peut compter. 🟨 **a little** (un peu de) indique une petite quantité.
+
+### ÉCRAN 38 — Puzzle — Dire qu’on manque de stylos
+**Phrase française** — Ils n’ont pas beaucoup de stylos.  
+**Blocs attendus** — 🟦 **They** (ils) · 🟪 **do not** (ne… pas) · 🟥 **have** (avoir) · 🟨 **many** (beaucoup de) · 🟩 **pens** (stylos).  
+**Pièges** — 🟨 **much** (beaucoup de) se met devant un nom qu’on ne compte pas directement. 🟩 **pen** (stylo) désigne un seul objet, alors que **many** (beaucoup de) demande ici le pluriel.
+
+### ÉCRAN 39 — Bilan — Tu sais parler d’une grande quantité
+
+- Tu sais maintenant utiliser **many** (beaucoup de) devant un nom au pluriel.
+- Tu sais maintenant utiliser **much** (beaucoup de) avec une matière, surtout dans une question ou une négation.
+- Tu sais maintenant utiliser **a lot of** (beaucoup de) avec les deux types de noms.
+- Tu sais maintenant garder **of** (de) dans le groupe **a lot of** (beaucoup de) devant le nom.

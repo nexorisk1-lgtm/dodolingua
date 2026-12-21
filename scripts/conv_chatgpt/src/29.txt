@@ -1,0 +1,342 @@
+# DodoLingua · Grammaire A1 · Cours 29
+## Demander une information
+**Identifiant dans l’application** — a1-13-1
+
+### ÉCRAN 1 — Bienvenue — Poser une question avec « quoi »
+
+**Texte affiché**
+
+Voici les trois points que tu vas apprendre dans ce cours.
+
+> **1️⃣ Demander une information précise**  
+> **What is this?** (Qu’est-ce que c’est ?) Tu peux poser cette question pour identifier un objet près de toi. **What** est le **mot interrogatif** qui demande ici « quoi » ou « quel ».
+>
+> **2️⃣ Choisir le début de la question**  
+> Il y a 3 formes : **What is…?**, comme **What is that?** (Qu’est-ce que c’est ?, en montrant un objet plus loin), **What do…?**, comme **What do you read?** (Qu’est-ce que tu lis ?), et **What does…?**, comme **What does she eat?** (Qu’est-ce qu’elle mange ?)
+>
+> **3️⃣ Construire la question**  
+> On place d’abord le **mot interrogatif**. Pour identifier un objet ou demander un nom, on ajoute le **verbe to be** (être) au singulier et le **sujet**. Pour demander une information sur une action, on ajoute l’**auxiliaire**, le **sujet**, et la **base du verbe**. À l’écrit, on termine par un **point d’interrogation**.
+
+👉 Prêt ? On commence.
+
+### ÉCRAN 2 — Découverte — Identifier un objet ou demander un nom
+
+**Texte affiché**
+
+Pour identifier un objet ou demander un nom, on peut commencer par **What is…?** (Qu’est-ce que c’est ? ou Quel est… ?, selon la question). On garde **is**, la forme du verbe **to be** (être) au singulier, devant le sujet.
+
+**Groupes à retenir** — **this** (ce…-ci, près de toi), **that** (ce…-là, plus loin), et **your name** (ton nom ou votre nom).
+
+Avec la structure complète, ça donne :
+
+- **What is this?** | Qu’est-ce que c’est ? (Tu montres un objet près de toi.)
+- **What is your name?** | Quel est ton nom ?
+
+### ÉCRAN 3 — Structure — Placer le verbe avant le sujet pour identifier
+
+**Formule**  
+[Mot interrogatif — jaune] + [Verbe **to be** (être) au singulier — rouge] + [Sujet — bleu] + [Point d’interrogation]
+
+**Exemple décomposé** — **What is that?** (Qu’est-ce que c’est ?, en montrant un objet plus loin.)
+
+- **What** (quoi) — mot interrogatif — jaune.
+- **is** — verbe **to be** (être) au singulier — rouge. Il participe ici au groupe **What is…?** (Qu’est-ce que c’est ?).
+- **that** (ce…-là) — sujet — bleu dans cette formule. Il désigne l’objet montré, sans nom après lui.
+- **?** — point d’interrogation.
+
+**Astuce** — Regarde **What is your name?** (Quel est ton nom ?) Dans cette question, le sujet est tout le groupe **your name** (ton nom). Écoute les deux mots ensemble.
+
+### ÉCRAN 4 — Découverte — Demander une information sur une action avec « je », « tu », « nous » ou « ils »
+
+**Texte affiché**
+
+Avec **I** (je), **you** (tu ou vous), **we** (nous), et **they** (ils ou elles), on ajoute **do** après **What** (quoi). Dans ces questions, **do** et **does** aident à construire la question. En français, on ne les traduit pas séparément.
+
+**Six verbes à retrouver** — **eat** (manger), **drink** (boire), **read** (lire), **watch** (regarder), **study** (étudier), et **have** (avoir).
+
+Avec la structure complète, ça donne :
+
+- **What do we eat?** | Qu’est-ce que nous mangeons ?
+- **What do they watch?** | Qu’est-ce qu’ils regardent ?
+
+### ÉCRAN 5 — Structure — Ajouter le mot interrogatif avant une question avec « tu »
+
+**Formule**  
+[Mot interrogatif — jaune] + [Auxiliaire — violet] + [Sujet — bleu] + [Base du verbe — rouge] + [Point d’interrogation]
+
+**Exemple décomposé** — **What do you drink?** (Qu’est-ce que tu bois ?)
+
+- **What** (quoi) — mot interrogatif — jaune.
+- **do** — auxiliaire — violet.
+- **you** (tu) — sujet — bleu.
+- **drink** (boire) — base du verbe — rouge.
+- **?** — point d’interrogation.
+
+**Astuce** — Compare **Do you drink tea?** (Est-ce que tu bois du thé ?) et la question de l’exemple. Dans la première, la boisson est déjà nommée. Dans la seconde, c’est cette information que tu demandes.
+
+### ÉCRAN 6 — Découverte — Demander une information sur une action avec « il », « elle » ou « ça »
+
+**Texte affiché**
+
+Avec **he** (il), **she** (elle), ou **it** (ça), on utilise **does** après **What** (quoi). Le verbe principal reprend sa base après le sujet.
+
+**Six bases à retrouver** — **eat** (manger), **drink** (boire), **read** (lire), **watch** (regarder), **study** (étudier), et **have** (avoir).
+
+Avec la structure complète, ça donne :
+
+- **What does Emma study?** | Qu’est-ce qu’Emma étudie ?
+- **What does the cat eat?** | Qu’est-ce que le chat mange ?
+
+### ÉCRAN 7 — Structure — Retrouver la base du verbe après « il » ou « elle »
+
+**Formule**  
+[Mot interrogatif — jaune] + [Auxiliaire — violet] + [Sujet — bleu] + [Base du verbe — rouge] + [Point d’interrogation]
+
+**Exemple décomposé** — **What does he have?** (Qu’est-ce qu’il a ?)
+
+- **What** (quoi) — mot interrogatif — jaune.
+- **does** — auxiliaire — violet.
+- **he** (il) — sujet — bleu.
+- **have** (avoir) — base du verbe — rouge.
+- **?** — point d’interrogation.
+
+**Astuce** — Pour retrouver la base, commence par « je » : **I have a book.** (J’ai un livre.) Tu retrouves **have** (avoir). C’est ce mot que tu gardes dans la question sur « il ».
+
+### ÉCRAN 8 — Erreur — Garder le verbe dans la question d’identification
+
+❌ **What this?** (Sens voulu : qu’est-ce que c’est ?, en montrant un objet près de toi.)  
+C’est une erreur.
+
+**Pourquoi ?** **This** (ce…-ci) désigne ici un seul objet. Le verbe **to be** (être) au singulier, **is** (il est, elle est), manque entre le mot interrogatif et le sujet.
+
+**La bonne phrase est :** **What is this?** (Qu’est-ce que c’est ?, en montrant un objet près de toi.)
+
+### ÉCRAN 9 — Erreur — Choisir l’auxiliaire avec « nous »
+
+❌ **What does we read?** (Sens voulu : qu’est-ce que nous lisons ?)  
+C’est une erreur.
+
+**Pourquoi ?** Après **What** (quoi), **does** sert avec **he** (il), **she** (elle), ou **it** (ça). Avec **we** (nous), on choisit **do**.
+
+**La bonne phrase est :** **What do we read?** (Qu’est-ce que nous lisons ?)
+
+### ÉCRAN 10 — Erreur — Enlever la terminaison du verbe dans la question
+
+❌ **What does she watches?** (Sens voulu : qu’est-ce qu’elle regarde ?)  
+C’est une erreur.
+
+**Pourquoi ?** **Watches** (elle regarde, avec **she**) est la forme de la phrase qui dit ce qu’elle fait. Dans la question avec **does**, on reprend la base **watch** (regarder).
+
+**La bonne phrase est :** **What does she watch?** (Qu’est-ce qu’elle regarde ?)
+
+### ÉCRAN 11 — Attention — Demander si ou demander quoi
+
+> **Demander si elle boit du thé**  
+> **Does she drink tea?** (Est-ce qu’elle boit du thé ?) La boisson est déjà nommée.
+>
+> **Demander ce qu’elle boit**  
+> **What does she drink?** (Qu’est-ce qu’elle boit ?) **What** (quoi) demande le nom de la boisson.
+>
+> **Identifier ce qu’on montre**  
+> **What is it?** (Qu’est-ce que c’est ?) Ici, on veut identifier un seul objet. On utilise le verbe **to be** (être) au singulier, **is** (il est, elle est).
+
+### ÉCRAN 12 — Récap — Récap
+
+**Voix** — Voici les trois débuts de question. Touche chaque ligne pour l’entendre.
+
+| Ce que tu veux demander | Exemple |
+|---|---|
+| Identifier ce que tu montres ou demander un nom | **What is this?** (Qu’est-ce que c’est ?, près de toi.) · **What is that?** (Qu’est-ce que c’est ?, plus loin.) · **What is your name?** (Quel est ton nom ?) |
+| Demander une information avec **I** (je), **you** (tu ou vous), **we** (nous), ou **they** (ils ou elles) | **What do they eat?** (Qu’est-ce qu’ils mangent ?) |
+| Demander une information avec **he** (il), **she** (elle), ou **it** (ça) | **What does she read?** (Qu’est-ce qu’elle lit ?) |
+
+**Bases à retenir avec les deux auxiliaires** — **eat** (manger), **drink** (boire), **read** (lire), **watch** (regarder), **study** (étudier), et **have** (avoir).
+
+### ÉCRAN 13 — QCM — Un objet à portée de main
+**QCM** — Tu montres un objet près de toi. « Qu’est-ce que c’est ? »
+
+- ✅ **What is this?** (Qu’est-ce que c’est ?)
+- ❌ **What are this?** (Sens voulu : qu’est-ce que c’est ?) — **This** (ce…-ci) désigne un seul objet. On utilise le verbe **to be** (être) au singulier, **is** (il est, elle est).
+- ❌ **What do this?** (Sens voulu : qu’est-ce que c’est ?) — **Do** sert dans les questions sur une action. Pour identifier ce seul objet, on utilise le verbe **to be** (être) au singulier, **is** (il est, elle est).
+
+### ÉCRAN 14 — QCM — Un objet qu’on montre de loin
+**QCM** — Tu montres un objet plus loin. « Qu’est-ce que c’est ? »
+
+- ❌ **What that is?** (Sens voulu : qu’est-ce que c’est ?) — Le verbe **to be** (être) au singulier, **is** (il est, elle est), se place avant **that** (ce…-là) dans cette question.
+- ✅ **What is that?** (Qu’est-ce que c’est ?)
+- ❌ **What are that?** (Sens voulu : qu’est-ce que c’est ?) — **That** (ce…-là) désigne ici un seul objet. La forme du verbe **to be** (être) attendue est **is** (il est, elle est).
+
+### ÉCRAN 15 — QCM — Le nom d’une personne
+**QCM** — Quel est ton nom ?
+
+- ❌ **What your name?** (Sens voulu : quel est ton nom ?) — Il manque le verbe **to be** (être) au singulier, **is** (il est, elle est), avant **your name** (ton nom).
+- ❌ **What are your name?** (Sens voulu : quel est ton nom ?) — **Your name** (ton nom) est au singulier. On utilise le verbe **to be** (être) au singulier, **is** (il est, elle est).
+- ✅ **What is your name?** (Quel est ton nom ?)
+
+### ÉCRAN 16 — QCM — Le nom d’une camarade
+**QCM** — Tu parles d’une fille. « Quel est son nom ? »
+
+- ✅ **What is her name?** (Quel est son nom ?)
+- ❌ **What her name is?** (Sens voulu : quel est son nom ?) — On demande un seul nom. Dans cette question, le verbe **to be** (être) au singulier, **is** (il est, elle est), vient avant **her name** (son nom).
+- ❌ **What does her name?** (Sens voulu : quel est son nom ?) — **Does** sert dans une question avec une action. Pour demander ce nom au singulier, on utilise le verbe **to be** (être) au singulier, **is** (il est, elle est).
+
+### ÉCRAN 17 — QCM — Un bruit qu’on cherche à identifier
+**QCM** — Tu entends un bruit et tu veux l’identifier. « Qu’est-ce que c’est ? » Utilise « ça ».
+
+- ❌ **What it?** (Sens voulu : qu’est-ce que c’est ?) — **It** (ça) renvoie ici au bruit. Il manque le verbe **to be** (être) au singulier, **is** (il est, elle est).
+- ✅ **What is it?** (Qu’est-ce que c’est ?)
+- ❌ **What does it?** (Sens voulu : qu’est-ce que c’est ?) — **Does** aide à poser une question sur une action. Ici, on identifie un seul bruit avec le verbe **to be** (être) au singulier, **is** (il est, elle est).
+
+### ÉCRAN 18 — QCM — Le choix du repas
+**QCM** — Qu’est-ce que tu manges ?
+
+- ❌ **What does you eat?** (Sens voulu : qu’est-ce que tu manges ?) — L’auxiliaire **does** va avec **he** (il), **she** (elle), ou **it** (ça). Avec **you** (tu ou vous), on utilise **do**.
+- ❌ **What do you eats?** (Sens voulu : qu’est-ce que tu manges ?) — **Eats** (il mange, elle mange) est une forme avec **-s**. Après **do** et **you** (tu ou vous), on garde **eat** (manger).
+- ✅ **What do you eat?** (Qu’est-ce que tu manges ?)
+
+### ÉCRAN 19 — QCM — La lecture à préparer
+**QCM** — Qu’est-ce que je lis ?
+
+- ✅ **What do I read?** (Qu’est-ce que je lis ?)
+- ❌ **What does I read?** (Sens voulu : qu’est-ce que je lis ?) — Avec **I** (je), on choisit **do**, l’auxiliaire de ce groupe.
+- ❌ **What do read I?** (Sens voulu : qu’est-ce que je lis ?) — **I** (je) est le sujet. Il se place après **do** et avant la base **read** (lire).
+
+### ÉCRAN 20 — QCM — La boisson du groupe
+**QCM** — Qu’est-ce que nous buvons ?
+
+- ❌ **What does we drink?** (Sens voulu : qu’est-ce que nous buvons ?) — Avec **we** (nous), l’auxiliaire est **do**.
+- ✅ **What do we drink?** (Qu’est-ce que nous buvons ?)
+- ❌ **What do we drinks?** (Sens voulu : qu’est-ce que nous buvons ?) — **Drinks** (il boit, elle boit) porte **-s**. Dans cette question, on reprend **drink** (boire).
+
+### ÉCRAN 21 — QCM — Leur lecture
+**QCM** — Qu’est-ce qu’elles lisent ?
+
+- ❌ **What does they read?** (Sens voulu : qu’est-ce qu’elles lisent ?) — **They** (ils ou elles) prend **do** dans cette question.
+- ❌ **What do they reads?** (Sens voulu : qu’est-ce qu’elles lisent ?) — **Reads** (il lit, elle lit) est la forme avec **-s**. On garde la base **read** (lire).
+- ✅ **What do they read?** (Qu’est-ce qu’elles lisent ?)
+
+### ÉCRAN 22 — QCM — Le contenu de ton sac
+**QCM** — Qu’est-ce que tu as ?
+
+- ✅ **What do you have?** (Qu’est-ce que tu as ?)
+- ❌ **What you do have?** (Sens voulu : qu’est-ce que tu as ?) — L’auxiliaire **do** vient avant le sujet **you** (tu ou vous) dans cette question.
+- ❌ **What do you has?** (Sens voulu : qu’est-ce que tu as ?) — **Has** (il a, elle a) est la forme utilisée avec certains sujets quand on dit ce qu’ils ont. Ici, on reprend la base **have** (avoir).
+
+### ÉCRAN 23 — QCM — La boisson choisie par Tom
+**QCM** — Qu’est-ce que Tom boit ?
+
+- ❌ **What do Tom drink?** (Sens voulu : qu’est-ce que Tom boit ?) — Tom correspond à **he** (il). L’auxiliaire attendu est **does**.
+- ✅ **What does Tom drink?** (Qu’est-ce que Tom boit ?)
+- ❌ **What does Tom drinks?** (Sens voulu : qu’est-ce que Tom boit ?) — **Drinks** (il boit, avec Tom) porte **-s** dans la phrase qui décrit l’action. Dans la question, on reprend **drink** (boire).
+
+### ÉCRAN 24 — QCM — Le repas du chien
+**QCM** — Qu’est-ce que le chien mange ?
+
+- ❌ **What do the dog eat?** (Sens voulu : qu’est-ce que le chien mange ?) — **The dog** (le chien) désigne un seul animal. On utilise **does** dans cette question.
+- ❌ **What does the dog eats?** (Sens voulu : qu’est-ce que le chien mange ?) — **Eats** (il mange, pour le chien) porte **-s**. Après le sujet, on met la base **eat** (manger).
+- ✅ **What does the dog eat?** (Qu’est-ce que le chien mange ?)
+
+### ÉCRAN 25 — QCM — Les études de Lina
+**QCM** — Qu’est-ce que Lina étudie ?
+
+- ✅ **What does Lina study?** (Qu’est-ce que Lina étudie ?)
+- ❌ **What does Lina studies?** (Sens voulu : qu’est-ce que Lina étudie ?) — **Studies** (elle étudie, avec Lina) est la forme qu’on utilise pour dire ce qu’elle fait. Dans la question, on reprend **study** (étudier).
+- ❌ **What do Lina study?** (Sens voulu : qu’est-ce que Lina étudie ?) — Lina correspond à **she** (elle). On choisit **does**.
+
+### ÉCRAN 26 — QCM — La lecture d’Emma
+**QCM** — Qu’est-ce qu’Emma lit ?
+
+- ❌ **What does read Emma?** (Sens voulu : qu’est-ce qu’Emma lit ?) — **Read** (lire) vient après le sujet Emma. L’auxiliaire **does** précède le sujet.
+- ✅ **What does Emma read?** (Qu’est-ce qu’Emma lit ?)
+- ❌ **What does Emma reads?** (Sens voulu : qu’est-ce qu’Emma lit ?) — **Reads** (elle lit, avec Emma) porte **-s**. On reprend **read** (lire) dans la question.
+
+### ÉCRAN 27 — QCM — La matière étudiée par le groupe
+**QCM** — Qu’est-ce que nous étudions ?
+
+- ❌ **What do we studies?** (Sens voulu : qu’est-ce que nous étudions ?) — **Studies** (il étudie, elle étudie) finit en **-ies**. Dans cette question, on garde **study** (étudier).
+- ❌ **What does we study?** (Sens voulu : qu’est-ce que nous étudions ?) — Avec **we** (nous), on utilise **do**.
+- ✅ **What do we study?** (Qu’est-ce que nous étudions ?)
+
+### ÉCRAN 28 — QCM — Ce qu’elle a dans la main
+**QCM** — Qu’est-ce qu’elle a ?
+
+- ✅ **What does she have?** (Qu’est-ce qu’elle a ?)
+- ❌ **What does she has?** (Sens voulu : qu’est-ce qu’elle a ?) — **Has** (elle a, avec **she**) devient **have** (avoir) dans cette question.
+- ❌ **What do she have?** (Sens voulu : qu’est-ce qu’elle a ?) — **Do** n’est pas l’auxiliaire de **she** (elle). On choisit **does**.
+
+### ÉCRAN 29 — QCM — La boisson des enfants
+**QCM** — Qu’est-ce que les enfants boivent ?
+
+- ❌ **What does the children drink?** (Sens voulu : qu’est-ce que les enfants boivent ?) — **The children** (les enfants) correspond à **they** (ils ou elles). On utilise donc **do**.
+- ✅ **What do the children drink?** (Qu’est-ce que les enfants boivent ?)
+- ❌ **What do the children drinks?** (Sens voulu : qu’est-ce que les enfants boivent ?) — **Drinks** (il boit, elle boit) porte **-s**. La base **drink** (boire) vient après le sujet.
+
+### ÉCRAN 30 — QCM — La boisson du chat
+**QCM** — Tu parles du chat. Utilise « ça ». « Qu’est-ce qu’il boit ? »
+
+- ❌ **What do it drink?** (Sens voulu : qu’est-ce qu’il boit ?) — Avec **it** (ça), on utilise **does**.
+- ❌ **What does it drinks?** (Sens voulu : qu’est-ce qu’il boit ?) — **Drinks** (il boit, pour cet animal) est la forme avec **-s**. Dans la question, on reprend **drink** (boire).
+- ✅ **What does it drink?** (Qu’est-ce qu’il boit ?, en parlant du chat.)
+
+### ÉCRAN 31 — QCM — Ce qui est regardé
+**QCM** — Qu’est-ce qu’il regarde ?
+
+- ✅ **What does he watch?** (Qu’est-ce qu’il regarde ?)
+- ❌ **Does he watch?** (Est-ce qu’il regarde ?) — Cette question demande si l’action a lieu. Il faut **What** (quoi) au début pour demander ce qu’il regarde.
+- ❌ **What does he watches?** (Sens voulu : qu’est-ce qu’il regarde ?) — **Watches** (il regarde, avec **he**) finit en **-es**. Après le sujet de la question, on utilise **watch** (regarder).
+
+### ÉCRAN 32 — QCM — Le nom sur la fiche
+**QCM** — Tu parles d’un garçon. « Quel est son nom ? »
+
+- ❌ **What his name is?** (Sens voulu : quel est son nom ?) — Il s’agit d’un seul nom. On place le verbe **to be** (être) au singulier, **is** (il est, elle est), avant **his name** (son nom).
+- ✅ **What is his name?** (Quel est son nom ?)
+- ❌ **What are his name?** (Sens voulu : quel est son nom ?) — **His name** (son nom) est au singulier. On utilise le verbe **to be** (être) au singulier, **is** (il est, elle est).
+
+### ÉCRAN 33 — Puzzle — Identifier ce que tu montres
+**Phrase française** — Tu montres un objet plus loin. « Qu’est-ce que c’est ? »  
+**Blocs attendus** — 🟨 **What** (quoi) · 🟥 **is** (dans le groupe qui sert à identifier) · 🟦 **that** (ce…-là) · ?  
+**Piège** — 🟥 **are** (ils sont, elles sont). On identifie un seul objet. On utilise le verbe **to be** (être) au singulier, **is** (il est, elle est).
+
+### ÉCRAN 34 — Puzzle — Demander le nom
+**Phrase française** — Quel est votre nom ?  
+**Blocs attendus** — 🟨 **What** (quel) · 🟥 **is** (est, avec le sujet qui suit) · 🟦 **your name** (votre nom) · ?  
+**Piège** — 🟪 **does**. Cet auxiliaire sert dans les questions sur une action. Pour un seul nom, on choisit le verbe **to be** (être) au singulier, **is** (il est, elle est).
+
+### ÉCRAN 35 — Puzzle — Demander ce que nous avons
+**Phrase française** — Qu’est-ce que nous avons ?  
+**Blocs attendus** — 🟨 **What** (quoi) · 🟪 **do** · 🟦 **we** (nous) · 🟥 **have** (avoir) · ?  
+**Piège** — 🟪 **does**. Avec le sujet **we** (nous), l’auxiliaire attendu est **do**.
+
+### ÉCRAN 36 — Puzzle — Demander ce qu’ils étudient
+**Phrase française** — Qu’est-ce qu’ils étudient ?  
+**Blocs attendus** — 🟨 **What** (quoi) · 🟪 **do** · 🟦 **they** (ils) · 🟥 **study** (étudier) · ?  
+**Piège** — 🟥 **studies** (il étudie, elle étudie). Dans cette question, la base du verbe est **study** (étudier).
+
+### ÉCRAN 37 — Puzzle — Demander ce qu’Emma regarde
+**Phrase française** — Qu’est-ce qu’Emma regarde ?  
+**Blocs attendus** — 🟨 **What** (quoi) · 🟪 **does** · 🟦 **Emma** (Emma) · 🟥 **watch** (regarder) · ?  
+**Pièges** — 🟪 **do** : Emma correspond à **she** (elle), donc on emploie **does**. 🟥 **watches** (elle regarde, avec Emma) : on garde la base **watch** (regarder).
+
+### ÉCRAN 38 — Puzzle — Demander ce qu’elle mange
+**Phrase française** — Qu’est-ce qu’elle mange ?  
+**Blocs attendus** — 🟨 **What** (quoi) · 🟪 **does** · 🟦 **she** (elle) · 🟥 **eat** (manger) · ?  
+**Pièges** — 🟪 **do** : avec **she** (elle), on utilise **does**. 🟥 **eats** (elle mange, avec **she**) : après le sujet de cette question, la base est **eat** (manger).
+
+### ÉCRAN 39 — En raccourci — Reconnaître la forme courte de « quel est »
+
+**Texte affiché**
+
+Dans une conversation, on rapproche souvent **What** et **is**. Écoute les deux versions de ces questions.
+
+| Forme longue | Forme courte | Traduction |
+|---|---|---|
+| **What is your name?** | **What’s your name?** | Quel est ton nom ? |
+| **What is that?** | **What’s that?** | Qu’est-ce que c’est ?, en montrant un objet plus loin. |
+
+### ÉCRAN 40 — Bilan — Tu sais demander une information précise
+
+- Tu sais maintenant commencer par **What** (quoi ou quel) pour demander une information.
+- Tu sais maintenant identifier un objet ou demander un nom avec **What is…?** (Qu’est-ce que c’est ? ou Quel est… ?).
+- Tu sais maintenant choisir l’auxiliaire **do** ou **does** en regardant le sujet.
+- Tu sais maintenant garder la base du verbe après le sujet dans ces questions.
+- Tu sais maintenant reconnaître **What’s…?**, la forme courte de **What is…?** (Qu’est-ce que c’est ? ou Quel est… ?).

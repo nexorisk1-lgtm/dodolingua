@@ -1,0 +1,274 @@
+# DodoLingua · Grammaire A1 · Cours 37
+## Apprendre les verbes irréguliers
+**Identifiant dans l’application** — a1-15-3
+
+### ÉCRAN 1 — Bienvenue — Raconter une action avec un verbe irrégulier
+
+**Texte affiché**
+
+Voici les trois points que tu vas apprendre dans ce cours.
+
+> **1️⃣ Dire ce que tu as fait**  
+> **I went to school yesterday.** (Je suis allé ou allée à l’école hier.) **Went** est la forme au **prétérit** de **go** (aller). Ce verbe ne suit pas la même règle que **work** (travailler). C’est un **verbe irrégulier**.
+>
+> **2️⃣ Apprendre la forme du passé**  
+> Il y a 1 forme à apprendre pour chaque verbe de ce cours : sa forme au prétérit. Par exemple, **drink** (boire) à la base devient **drank** au prétérit, comme dans **I drank water.** (J’ai bu de l’eau.)
+>
+> **3️⃣ Construire la phrase**  
+> On place le **sujet**, le **verbe au prétérit**, et une **information sur l’action** si besoin. On peut ajouter un **repère de temps**. La forme du passé reste la même quand le sujet change.
+
+👉 Prêt ? On commence.
+
+### ÉCRAN 2 — Découverte — Retenir dix formes au prétérit
+
+**Texte affiché**
+
+Pour raconter une action terminée avec ces verbes, on apprend la forme du passé de chaque verbe. Écoute la base, la forme du passé en phrase, et le sens en français.
+
+**Dix verbes à apprendre par cœur**
+
+| Base du verbe | Forme au prétérit et phrase à écouter |
+|---|---|
+| **go** (aller) | **went** — **We went to school.** (Nous sommes allés ou allées à l’école.) |
+| **have** (avoir) | **had** — **She had a dog.** (Elle avait un chien.) |
+| **see** (voir) | **saw** — **They saw a cat.** (Ils ont vu un chat.) |
+| **eat** (manger) | **ate** — **He ate an apple.** (Il a mangé une pomme.) |
+| **drink** (boire) | **drank** — **You drank milk.** (Tu as bu du lait.) |
+| **come** (venir) | **came** — **Emma came here.** (Emma est venue ici.) |
+| **make** (faire) | **made** — **I made a cake.** (J’ai fait un gâteau.) |
+| **take** (prendre) | **took** — **We took the bus.** (Nous avons pris le bus.) |
+| **get** (recevoir, dans ce cours) | **got** — **Lina got a book.** (Lina a reçu un livre.) |
+| **say** (dire) | **said** — **Tom said hello.** (Tom a dit bonjour.) |
+
+Avec la structure complète, ça donne :
+
+- **She saw a dog yesterday.** | Elle a vu un chien hier.
+- **They came here yesterday.** | Ils sont venus ici hier.
+
+### ÉCRAN 3 — Structure — Garder la même forme quand le sujet change
+
+**Formule**  
+[Sujet — bleu] + [Verbe au prétérit — rouge] + [Information sur l’action, si besoin — vert] + [Repère de temps, si besoin — jaune]
+
+**Exemple décomposé** — **He drank tea yesterday.** (Il a bu du thé hier.)
+
+- **He** (il) — sujet — bleu.
+- **drank** (il a bu, avec **He**) — verbe au prétérit — rouge.
+- **tea** (thé) — information sur l’action — vert.
+- **yesterday** (hier) — repère de temps — jaune.
+
+**Astuce** — Compare **She drinks tea.** (Elle boit du thé.) et **She drank tea.** (Elle a bu du thé.) Au passé, garde **drank** quand tu changes de personne : **We drank tea.** (Nous avons bu du thé.)
+
+### ÉCRAN 4 — Erreur — Ajouter **-ed** à un verbe irrégulier
+
+❌ **Tom goed to school.** (Sens voulu : Tom est allé à l’école.)  
+C’est une erreur.
+
+**Pourquoi ?** **Go** (aller) est un verbe irrégulier. Pour raconter le trajet terminé, on utilise sa forme passée **went** (il est allé, avec Tom).
+
+**La bonne phrase est :** **Tom went to school.** (Tom est allé à l’école.)
+
+### ÉCRAN 5 — Attention — Appliquer une règle ou se rappeler un mot
+
+> **Un verbe régulier**  
+> **I played football yesterday.** (J’ai joué au football hier.) Pour former le prétérit de **play** (jouer), on ajoute **-ed**.
+>
+> **Un verbe irrégulier**  
+> **I took the bus yesterday.** (J’ai pris le bus hier.) Pour le prétérit de **take** (prendre), on apprend **took** (j’ai pris, avec **I**).
+>
+> **Un seul verbe conjugué en anglais**  
+> Dans **We ate bread.** (Nous avons mangé du pain.), **ate** (nous avons mangé, avec **We**) exprime à lui seul l’action passée. Tu n’as pas besoin d’ajouter un mot anglais pour chaque mot de « avons mangé ».
+
+### ÉCRAN 6 — Récap — Récap
+
+**Voix** — Voici les dix verbes à retenir. Touche chaque ligne pour entendre la base et la forme au prétérit.
+
+| Action | Base et forme du passé |
+|---|---|
+| Aller | **Go** (aller) devient **went** au prétérit : **I went home.** (Je suis rentré ou rentrée à la maison.) |
+| Avoir | **Have** (avoir) devient **had** au prétérit : **I had a toy.** (J’avais un jouet.) |
+| Voir | **See** (voir) devient **saw** au prétérit : **I saw Emma.** (J’ai vu Emma.) |
+| Manger | **Eat** (manger) devient **ate** au prétérit : **I ate bread.** (J’ai mangé du pain.) |
+| Boire | **Drink** (boire) devient **drank** au prétérit : **I drank tea.** (J’ai bu du thé.) |
+| Venir | **Come** (venir) devient **came** au prétérit : **I came here.** (Je suis venu ou venue ici.) |
+| Faire | **Make** (faire) devient **made** au prétérit : **We made a cake.** (Nous avons fait un gâteau.) |
+| Prendre | **Take** (prendre) devient **took** au prétérit : **She took a pen.** (Elle a pris un stylo.) |
+| Recevoir | **Get** (recevoir, dans ce cours) devient **got** au prétérit : **They got some toys.** (Ils ont reçu des jouets.) |
+| Dire | **Say** (dire) devient **said** au prétérit : **She said hello.** (Elle a dit bonjour.) |
+
+### ÉCRAN 7 — QCM — Le trajet de Lina
+**QCM** — Lina est allée à l’école hier.
+
+- ✅ **Lina went to school yesterday.** (Lina est allée à l’école hier.)
+- ❌ **Lina goed to school yesterday.** (Sens voulu : Lina est allée à l’école hier.) — **Go** (aller) ne prend pas **-ed** au prétérit. On dit **went** (elle est allée, avec Lina).
+- ❌ **Lina goes to school yesterday.** (Sens voulu : Lina est allée à l’école hier.) — **Goes** (elle va, avec Lina) est au présent. Pour raconter hier, utilise **went** (elle est allée).
+
+### ÉCRAN 8 — QCM — Le livre que tu avais
+**QCM** — Tu avais un livre.
+
+- ❌ **You haved a book.** (Sens voulu : tu avais un livre.) — **Have** (avoir) ne prend pas **-d** au passé. On utilise **had** (tu avais, avec **You**).
+- ✅ **You had a book.** (Tu avais un livre.)
+- ❌ **You have a book.** (Tu as un livre.) — **Have** (tu as, avec **You**) est au présent ici. Pour parler du passé, choisis **had** (tu avais).
+
+### ÉCRAN 9 — QCM — Le chien aperçu
+**QCM** — Nous avons vu un chien.
+
+- ❌ **We see a dog.** (Nous voyons un chien.) — **See** (nous voyons, avec **We**) est au présent ici. Au prétérit, on dit **saw** (nous avons vu).
+- ❌ **We seeed a dog.** (Sens voulu : nous avons vu un chien.) — **See** (voir) a une forme irrégulière au prétérit. On utilise **saw** (nous avons vu, avec **We**).
+- ✅ **We saw a dog.** (Nous avons vu un chien.)
+
+### ÉCRAN 10 — QCM — Le goûter d’Emma
+**QCM** — Emma a mangé une pomme.
+
+- ✅ **Emma ate an apple.** (Emma a mangé une pomme.)
+- ❌ **Emma eated an apple.** (Sens voulu : Emma a mangé une pomme.) — **Eat** (manger) devient **ate** (elle a mangé, avec Emma) au prétérit, sans **-ed**.
+- ❌ **Emma eats an apple.** (Emma mange une pomme.) — **Eats** (elle mange, avec Emma) est au présent. Pour raconter le goûter terminé, on utilise **ate** (elle a mangé).
+
+### ÉCRAN 11 — QCM — La boisson du repas
+**QCM** — Ils ont bu de l’eau.
+
+- ❌ **They drinked water.** (Sens voulu : ils ont bu de l’eau.) — **Drink** (boire) devient **drank** (ils ont bu, avec **They**) au prétérit.
+- ✅ **They drank water.** (Ils ont bu de l’eau.)
+- ❌ **They drink water.** (Ils boivent de l’eau.) — **Drink** (ils boivent, avec **They**) est au présent ici. Au passé, il faut **drank** (ils ont bu).
+
+### ÉCRAN 12 — QCM — La visite de Tom
+**QCM** — Tom est venu ici hier.
+
+- ❌ **Tom comed here yesterday.** (Sens voulu : Tom est venu ici hier.) — Le prétérit de **come** (venir) est **came** (il est venu, avec Tom).
+- ❌ **Tom comes here yesterday.** (Sens voulu : Tom est venu ici hier.) — **Comes** (il vient, avec Tom) est au présent simple. Pour hier, on utilise **came** (il est venu).
+- ✅ **Tom came here yesterday.** (Tom est venu ici hier.)
+
+### ÉCRAN 13 — QCM — Le gâteau préparé
+**QCM** — Elle a fait un gâteau.
+
+- ✅ **She made a cake.** (Elle a fait un gâteau.)
+- ❌ **She maked a cake.** (Sens voulu : elle a fait un gâteau.) — **Make** (faire) prend la forme irrégulière **made** (elle a fait, avec **She**) au prétérit.
+- ❌ **She makes a cake.** (Elle fait un gâteau.) — **Makes** (elle fait, avec **She**) est au présent. Ici, on raconte la préparation terminée avec **made** (elle a fait).
+
+### ÉCRAN 14 — QCM — Le trajet en bus
+**QCM** — J’ai pris le bus hier.
+
+- ❌ **I taked the bus yesterday.** (Sens voulu : j’ai pris le bus hier.) — **Take** (prendre) devient **took** (j’ai pris, avec **I**) au prétérit.
+- ✅ **I took the bus yesterday.** (J’ai pris le bus hier.)
+- ❌ **I take the bus yesterday.** (Sens voulu : j’ai pris le bus hier.) — **Take** (prendre) est la base. Pour le trajet terminé d’hier, on choisit **took** (j’ai pris).
+
+### ÉCRAN 15 — QCM — Le livre offert à Noah
+**QCM** — Noah a reçu un livre.
+
+- ❌ **Noah getted a book.** (Sens voulu : Noah a reçu un livre.) — **Get** (recevoir, ici) devient **got** (il a reçu, avec Noah) au prétérit.
+- ❌ **Noah gets a book.** (Noah reçoit un livre.) — **Gets** (il reçoit, avec Noah) est au présent. Pour raconter ce cadeau reçu, utilise **got** (il a reçu).
+- ✅ **Noah got a book.** (Noah a reçu un livre.)
+
+### ÉCRAN 16 — QCM — Le bonjour des enfants
+**QCM** — Les enfants ont dit bonjour.
+
+- ✅ **The children said hello.** (Les enfants ont dit bonjour.)
+- ❌ **The children sayed hello.** (Sens voulu : les enfants ont dit bonjour.) — **Say** (dire) ne suit pas la règle de **play** (jouer). Au prétérit, on écrit **said** (ils ont dit, ici).
+- ❌ **The children say hello.** (Les enfants disent bonjour.) — **Say** (ils disent, avec **The children**) est au présent ici. Le passé est **said** (ils ont dit).
+
+### ÉCRAN 17 — QCM — Le retour du groupe
+**QCM** — Ils sont rentrés à la maison.
+
+- ❌ **They go home.** (Ils rentrent à la maison.) — **Go** (ils vont, avec **They**) est au présent ici. **Went home** (ils sont rentrés à la maison, avec **They**) situe le trajet dans le passé.
+- ✅ **They went home.** (Ils sont rentrés à la maison.)
+- ❌ **They goed home.** (Sens voulu : ils sont rentrés à la maison.) — Le prétérit de **go** (aller) est **went** (ils sont allés, ici), sans **-ed**.
+
+### ÉCRAN 18 — QCM — Le chat d’autrefois
+**QCM** — Nous avions un chat.
+
+- ❌ **We haved a cat.** (Sens voulu : nous avions un chat.) — La forme passée de **have** (avoir) est **had** (nous avions, avec **We**).
+- ❌ **We have a cat.** (Nous avons un chat.) — **Have** (nous avons, avec **We**) est au présent ici. Pour parler du passé, on reprend **had** (nous avions).
+- ✅ **We had a cat.** (Nous avions un chat.)
+
+### ÉCRAN 19 — QCM — Deux chiens aperçus
+**QCM** — Tu as vu deux chiens hier.
+
+- ✅ **You saw two dogs yesterday.** (Tu as vu deux chiens hier.)
+- ❌ **You see two dogs yesterday.** (Sens voulu : tu as vu deux chiens hier.) — **See** (voir) est la base. Le prétérit est **saw** (tu as vu, avec **You**).
+- ❌ **You seeed two dogs yesterday.** (Sens voulu : tu as vu deux chiens hier.) — **See** (voir) n’ajoute pas **-ed**. Le mot à retenir est **saw** (tu as vu).
+
+### ÉCRAN 20 — QCM — Du riz au repas
+**QCM** — Nous avons mangé du riz hier.
+
+- ❌ **We eat rice yesterday.** (Sens voulu : nous avons mangé du riz hier.) — **Eat** (manger) est la base. Pour raconter hier, on emploie **ate** (nous avons mangé, avec **We**).
+- ✅ **We ate rice yesterday.** (Nous avons mangé du riz hier.)
+- ❌ **We eated rice yesterday.** (Sens voulu : nous avons mangé du riz hier.) — **Eat** (manger) a une forme passée irrégulière, **ate** (nous avons mangé, ici).
+
+### ÉCRAN 21 — QCM — Le thé de Lina
+**QCM** — Lina a bu du thé hier.
+
+- ❌ **Lina drinked tea yesterday.** (Sens voulu : Lina a bu du thé hier.) — **Drink** (boire) change de voyelle au prétérit. On écrit **drank** (elle a bu, avec Lina).
+- ❌ **Lina drinks tea yesterday.** (Sens voulu : Lina a bu du thé hier.) — **Drinks** (elle boit, avec Lina) est au présent simple. Pour hier, on utilise **drank** (elle a bu).
+- ✅ **Lina drank tea yesterday.** (Lina a bu du thé hier.)
+
+### ÉCRAN 22 — QCM — Notre arrivée ici
+**QCM** — Nous sommes venus ici hier.
+
+- ✅ **We came here yesterday.** (Nous sommes venus ici hier.)
+- ❌ **We come here yesterday.** (Sens voulu : nous sommes venus ici hier.) — **Come** (venir) est la base. Pour raconter l’arrivée passée, on emploie **came** (nous sommes venus, avec **We**).
+- ❌ **We comed here yesterday.** (Sens voulu : nous sommes venus ici hier.) — **Come** (venir) ne prend pas **-d** au passé. Il devient **came** (nous sommes venus).
+
+### ÉCRAN 23 — QCM — Le gâteau pour la fête
+**QCM** — Ils ont fait un gâteau hier.
+
+- ❌ **They maked a cake yesterday.** (Sens voulu : ils ont fait un gâteau hier.) — Le prétérit de **make** (faire) est **made** (ils ont fait, avec **They**).
+- ✅ **They made a cake yesterday.** (Ils ont fait un gâteau hier.)
+- ❌ **They make a cake yesterday.** (Sens voulu : ils ont fait un gâteau hier.) — **Make** (faire) est la base. Pour le passé, on utilise **made** (ils ont fait).
+
+### ÉCRAN 24 — QCM — La tasse prise
+**QCM** — Tom a pris une tasse.
+
+- ❌ **Tom takes a cup.** (Tom prend une tasse.) — **Takes** (il prend, avec Tom) est au présent simple. Pour raconter son geste terminé, choisis **took** (il a pris).
+- ❌ **Tom taked a cup.** (Sens voulu : Tom a pris une tasse.) — **Take** (prendre) ne prend pas **-d** au prétérit. La forme à retenir est **took** (il a pris).
+- ✅ **Tom took a cup.** (Tom a pris une tasse.)
+
+### ÉCRAN 25 — QCM — Le jouet reçu
+**QCM** — Tu as reçu un jouet hier.
+
+- ✅ **You got a toy yesterday.** (Tu as reçu un jouet hier.)
+- ❌ **You get a toy yesterday.** (Sens voulu : tu as reçu un jouet hier.) — **Get** (recevoir, ici) est la base. Pour hier, on emploie **got** (tu as reçu, avec **You**).
+- ❌ **You getted a toy yesterday.** (Sens voulu : tu as reçu un jouet hier.) — **Get** (recevoir, ici) est irrégulier. Son prétérit est **got** (tu as reçu).
+
+### ÉCRAN 26 — QCM — Le bonjour déjà dit
+**QCM** — Nous avons dit bonjour.
+
+- ❌ **We sayed hello.** (Sens voulu : nous avons dit bonjour.) — **Say** (dire) devient **said** (nous avons dit, avec **We**) au passé.
+- ✅ **We said hello.** (Nous avons dit bonjour.)
+- ❌ **We say hello.** (Nous disons bonjour.) — **Say** (nous disons, avec **We**) est au présent ici. Pour raconter ce qu’on a dit, on utilise **said** (nous avons dit).
+
+### ÉCRAN 27 — Puzzle — Raconter un trajet vers l’école
+**Phrase française** — Emma est allée à l’école.  
+**Blocs attendus** — 🟦 **Emma** (Emma) · 🟥 **went** (elle est allée) · 🟩 **to school** (à l’école).  
+**Piège** — 🟥 **goed** (forme incorrecte pour « elle est allée »). Le prétérit de **go** (aller) est **went**.
+
+### ÉCRAN 28 — Puzzle — Dire ce que nous avions
+**Phrase française** — Nous avions un chien.  
+**Blocs attendus** — 🟦 **We** (nous) · 🟥 **had** (nous avions) · 🟩 **a dog** (un chien).  
+**Piège** — 🟥 **have** (nous avons, avec **We**). Ici, on parle du passé. Il faut **had** (nous avions).
+
+### ÉCRAN 29 — Puzzle — Raconter ce que tu as vu
+**Phrase française** — Tu as vu Emma hier.  
+**Blocs attendus** — 🟦 **You** (tu) · 🟥 **saw** (tu as vu) · 🟩 **Emma** (Emma) · 🟨 **yesterday** (hier).  
+**Piège** — 🟥 **see** (voir). C’est la base du verbe. Le prétérit à retenir est **saw** (tu as vu, avec **You**).
+
+### ÉCRAN 30 — Puzzle — Parler du repas de Tom
+**Phrase française** — Tom a mangé du pain.  
+**Blocs attendus** — 🟦 **Tom** (Tom) · 🟥 **ate** (il a mangé) · 🟩 **bread** (du pain).  
+**Pièges** — 🟥 **eat** (manger) est la base. 🟥 **eated** (forme incorrecte pour « il a mangé ») ajoute une terminaison à un verbe qui a son propre prétérit, **ate** (il a mangé).
+
+### ÉCRAN 31 — Puzzle — Raconter la visite d’hier
+**Phrase française** — Ils sont venus ici hier.  
+**Blocs attendus** — 🟦 **They** (ils) · 🟥 **came** (ils sont venus) · 🟩 **here** (ici) · 🟨 **yesterday** (hier).  
+**Pièges** — 🟥 **come** (venir) est la base. 🟥 **comed** (forme incorrecte pour « ils sont venus ») ajoute une lettre à un verbe dont le prétérit est **came**.
+
+### ÉCRAN 32 — Puzzle — Raconter ce qu’elle a pris
+**Phrase française** — Elle a pris le livre hier.  
+**Blocs attendus** — 🟦 **She** (elle) · 🟥 **took** (elle a pris) · 🟩 **the book** (le livre) · 🟨 **yesterday** (hier).  
+**Pièges** — 🟥 **takes** (elle prend) est au présent simple. 🟥 **taked** (forme incorrecte pour « elle a pris ») ne suit pas la forme irrégulière **took**.
+
+### ÉCRAN 33 — Bilan — Tu sais raconter une action avec un verbe irrégulier
+
+- Tu sais maintenant reconnaître les dix formes du passé travaillées dans ce cours.
+- Tu sais maintenant retrouver une forme comme **went** (je suis allé ou allée, avec **I**) à partir de **go** (aller).
+- Tu sais maintenant raconter un fait terminé avec un seul verbe au prétérit en anglais.
+- Tu sais maintenant garder la même forme du prétérit quand le sujet change.

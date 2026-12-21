@@ -1,0 +1,360 @@
+# DodoLingua · Grammaire A1 · Cours 23
+## Dire qu’il y en a un peu
+**Identifiant dans l’application** — a1-10-1
+
+### ÉCRAN 1 — Bienvenue — Parler d’une petite quantité
+
+**Texte affiché**
+
+Voici les trois points que tu vas apprendre dans ce cours.
+
+> **1️⃣ Dire combien, sans donner de nombre exact**  
+> **I have some books.** (J’ai des livres.) Tu comprends que j’ai des livres, sans savoir combien. **Some** (des, du, ou de l’, dans les exemples du cours) est un **mot de quantité**.
+>
+> **2️⃣ Choisir le mot de quantité**  
+> Il y a 3 formes : **some** pour une quantité qu’on ne précise pas, comme **some milk** (du lait), **a few** (quelques) pour un petit nombre, comme **a few books** (quelques livres), et **a little** (un peu de) pour une petite quantité qu’on ne compte pas directement, comme **a little water** (un peu d’eau).
+>
+> **3️⃣ Construire la phrase**  
+> On place le **sujet**, le **verbe to have** (avoir), le **mot de quantité**, et le **nom**. Le mot de quantité vient juste devant le nom.
+
+👉 Prêt ? On commence.
+
+### ÉCRAN 2 — Découverte — Donner une quantité sans la préciser
+
+**Texte affiché**
+
+On peut dire **some** (des) devant un nom au pluriel. Devant une matière, comme le lait ou l’eau, **some** se traduit ici par « du » ou « de l’ ». Le mot seul n’indique pas si la quantité est petite.
+
+**Six groupes à retenir**
+
+- **some apples** (des pommes)
+- **some pens** (des stylos)
+- **some toys** (des jouets)
+- **some milk** (du lait)
+- **some bread** (du pain)
+- **some water** (de l’eau)
+
+Avec la structure complète, ça donne :
+
+- **We have some apples.** | Nous avons des pommes.
+- **Emma has some milk.** | Emma a du lait.
+
+### ÉCRAN 3 — Structure — Placer le mot de quantité devant le nom
+
+**Formule**  
+[Sujet — bleu] + [Verbe **to have** (avoir) — rouge] + [Mot de quantité — jaune] + [Nom — vert]
+
+**Exemple**  
+**You have some pens.** (Tu as des stylos.)
+
+**Exemple décomposé**
+
+| Mot | Bloc | Couleur | Traduction |
+|---|---|---|---|
+| **You** | Sujet | Bleu | tu |
+| **have** | Verbe **to have** | Rouge | tu as |
+| **some** | Mot de quantité | Jaune | des |
+| **pens** | Nom | Vert | stylos |
+
+**Astuce**  
+Imagine un sac fermé. On te dit qu’il contient des jouets. Avec **some toys** (des jouets), tu sais qu’il y en a. Tu n’as pas besoin d’ouvrir le sac pour les compter.
+
+### ÉCRAN 4 — Découverte — Donner un petit nombre
+
+**Texte affiché**
+
+On utilise **a few** (quelques) pour un petit nombre de personnes, d’animaux, ou d’objets qu’on pourrait compter un par un. Le nom qui suit est au pluriel.
+
+**Six groupes à retenir**
+
+- **a few books** (quelques livres)
+- **a few cups** (quelques tasses)
+- **a few apples** (quelques pommes)
+- **a few pens** (quelques stylos)
+- **a few toys** (quelques jouets)
+- **a few dogs** (quelques chiens)
+
+Avec la structure complète, ça donne :
+
+- **They have a few books.** | Ils ont quelques livres.
+- **Tom has a few toys.** | Tom a quelques jouets.
+
+### ÉCRAN 5 — Structure — Garder « quelques » dans un seul bloc
+
+**Formule**  
+[Sujet — bleu] + [Verbe **to have** (avoir) — rouge] + [Mot de quantité — jaune] + [Nom — vert]
+
+**Exemple**  
+**She has a few cups.** (Elle a quelques tasses.)
+
+**Exemple décomposé**
+
+| Mot ou groupe | Bloc | Couleur | Traduction |
+|---|---|---|---|
+| **She** | Sujet | Bleu | elle |
+| **has** | Verbe **to have** | Rouge | elle a |
+| **a few** | Mot de quantité | Jaune | quelques |
+| **cups** | Nom | Vert | tasses |
+
+**Astuce**  
+Dans **a cup** (une tasse), **a** (une) annonce une seule tasse. Dans **a few cups** (quelques tasses), **a** fait partie du groupe **a few** (quelques). Lis ces deux mots ensemble.
+
+### ÉCRAN 6 — Découverte — Dire qu’une quantité est petite
+
+**Texte affiché**
+
+On utilise **a little** (un peu de) devant le nom d’une matière qu’on ne compte pas directement. On peut verser de l’eau ou prendre du riz, mais on parle ici de la quantité, sans compter des verres ou des portions.
+
+**Six groupes à retenir**
+
+- **a little water** (un peu d’eau)
+- **a little milk** (un peu de lait)
+- **a little bread** (un peu de pain)
+- **a little tea** (un peu de thé)
+- **a little rice** (un peu de riz)
+- **a little sugar** (un peu de sucre)
+
+Avec la structure complète, ça donne :
+
+- **I have a little tea.** | J’ai un peu de thé.
+- **We have a little rice.** | Nous avons un peu de riz.
+
+### ÉCRAN 7 — Structure — Nommer la matière après la quantité
+
+**Formule**  
+[Sujet — bleu] + [Verbe **to have** (avoir) — rouge] + [Mot de quantité — jaune] + [Nom — vert]
+
+**Exemple**  
+**The cat has a little water.** (Le chat a un peu d’eau.)
+
+**Exemple décomposé**
+
+| Mot ou groupe | Bloc | Couleur | Traduction |
+|---|---|---|---|
+| **The cat** | Sujet | Bleu | le chat |
+| **has** | Verbe **to have** | Rouge | il a |
+| **a little** | Mot de quantité | Jaune | un peu de |
+| **water** | Nom | Vert | eau |
+
+**Astuce**  
+En français, on entend « d’ » dans « un peu d’eau ». En anglais, enchaîne directement **a little** (un peu de) et **water** (eau).
+
+### ÉCRAN 8 — Erreur — Garder le pluriel après « des »
+
+❌ **I have some toy.** (Sens voulu : j’ai des jouets.)  
+C’est une erreur.
+
+**Pourquoi ?** **Toy** (jouet) désigne un objet qu’on compte. Pour parler de plusieurs jouets avec **some** (des), on utilise **toys** (jouets).
+
+**La bonne phrase est :** **I have some toys.** (J’ai des jouets.)
+
+### ÉCRAN 9 — Erreur — Compter le lait comme des objets
+
+❌ **Lina has a few milk.** (Sens voulu : Lina a un peu de lait.)  
+C’est une erreur.
+
+**Pourquoi ?** **Milk** (lait) désigne ici ce qu’on verse. **A few** (quelques) sert à compter des éléments un par un. Pour cette petite quantité de lait, on utilise **a little** (un peu de).
+
+**La bonne phrase est :** **Lina has a little milk.** (Lina a un peu de lait.)
+
+### ÉCRAN 10 — Erreur — Traiter des pommes comme une matière
+
+❌ **We have a little apples.** (Sens voulu : nous avons quelques pommes.)  
+C’est une erreur.
+
+**Pourquoi ?** **Apples** (pommes) désigne des fruits qu’on compte un par un. Pour dire « quelques », on utilise **a few** (quelques) devant ce nom au pluriel.
+
+**La bonne phrase est :** **We have a few apples.** (Nous avons quelques pommes.)
+
+### ÉCRAN 11 — Attention — Un objet, plusieurs objets, ou une quantité de matière
+
+> **Un objet** — **He has a pen.** (Il a un stylo.) L’article **a** (un) accompagne **pen** (stylo).
+>
+> **Plusieurs objets** — **He has a few pens.** (Il a quelques stylos.) Le groupe **a few** (quelques) accompagne **pens** (stylos).
+>
+> **Une quantité de matière** — **He has a little bread.** (Il a un peu de pain.) Le nom **bread** (pain) garde sa forme quand on parle du pain lui-même.
+
+### ÉCRAN 12 — Récap — Récap
+
+**Voix** — Voici les groupes à retenir. Touche chaque ligne pour l’entendre.
+
+- **Une quantité sans nombre précis** — **some apples** (des pommes), **some pens** (des stylos), **some toys** (des jouets), **some milk** (du lait), **some bread** (du pain), et **some water** (de l’eau).
+- **Quelques unités** — **a few books** (quelques livres), **a few cups** (quelques tasses), **a few apples** (quelques pommes), **a few pens** (quelques stylos), **a few toys** (quelques jouets), et **a few dogs** (quelques chiens).
+- **Une petite quantité de matière** — **a little water** (un peu d’eau), **a little milk** (un peu de lait), **a little bread** (un peu de pain), **a little tea** (un peu de thé), **a little rice** (un peu de riz), et **a little sugar** (un peu de sucre).
+
+### ÉCRAN 13 — QCM — Les pommes de Tom
+**QCM** — Tom a des pommes.
+
+- ✅ **Tom has some apples.** (Tom a des pommes.)
+- ❌ **Tom has a little apples.** (Sens voulu : Tom a des pommes.) — **A little** (un peu de) accompagne une matière. Ici, on peut compter les pommes une par une.
+- ❌ **Tom has some apple.** (Sens voulu : Tom a des pommes.) — Ici, on parle de pommes entières. **Apple** (pomme) désigne un seul fruit. Pour « des pommes », on utilise **some apples** (des pommes).
+
+### ÉCRAN 14 — QCM — Le lait à la maison
+**QCM** — J’ai du lait.
+
+- ❌ **I have a few milk.** (Sens voulu : j’ai du lait.) — **A few** (quelques) sert quand on peut compter les éléments un par un. Ici, **milk** (lait) désigne ce qu’on verse.
+- ✅ **I have some milk.** (J’ai du lait.)
+- ❌ **I have a little milk.** (J’ai un peu de lait.) — **A little** (un peu de) indique que la quantité est petite. « Du lait » laisse la quantité ouverte.
+
+### ÉCRAN 15 — QCM — Les stylos de Lina
+**QCM** — Lina a des stylos.
+
+- ❌ **Lina has a little pens.** (Sens voulu : Lina a des stylos.) — **A little** (un peu de) accompagne une matière. Les stylos sont des objets qu’on compte.
+- ❌ **Lina has a few pens.** (Lina a quelques stylos.) — **A few** (quelques) précise qu’il y en a un petit nombre. « Des stylos » ne donne pas cette précision.
+- ✅ **Lina has some pens.** (Lina a des stylos.)
+
+### ÉCRAN 16 — QCM — L’eau du chien
+**QCM** — Le chien a de l’eau.
+
+- ✅ **The dog has some water.** (Le chien a de l’eau.)
+- ❌ **The dog has a few water.** (Sens voulu : le chien a de l’eau.) — **A few** (quelques) accompagne un nom au pluriel. Ici, **water** (eau) désigne le liquide.
+- ❌ **The dog has a little water.** (Le chien a un peu d’eau.) — **A little** (un peu de) précise que la quantité d’eau est petite. La phrase demandée dit seulement « de l’eau ».
+
+### ÉCRAN 17 — QCM — Des jouets à la maison
+**QCM** — Nous avons des jouets.
+
+- ❌ **We have some toy.** (Sens voulu : nous avons des jouets.) — **Toy** (jouet) désigne un seul jouet. Après **some** (des), on utilise ici **toys** (jouets).
+- ✅ **We have some toys.** (Nous avons des jouets.)
+- ❌ **We have a few toys.** (Nous avons quelques jouets.) — **A few** (quelques) ajoute l’idée d’un petit nombre. Pour « des jouets », on peut garder ce nombre ouvert avec **some toys** (des jouets).
+
+### ÉCRAN 18 — QCM — Du pain pour le repas
+**QCM** — Ils ont du pain.
+
+- ❌ **They have a few bread.** (Sens voulu : ils ont du pain.) — **A few** (quelques) sert à compter des unités. Ici, **bread** (pain) désigne le pain lui-même.
+- ❌ **They have a little bread.** (Ils ont un peu de pain.) — **A little** (un peu de) indique une petite quantité. « Du pain » ne donne pas cette précision.
+- ✅ **They have some bread.** (Ils ont du pain.)
+
+### ÉCRAN 19 — QCM — Les livres dans mon sac
+**QCM** — J’ai quelques livres.
+
+- ✅ **I have a few books.** (J’ai quelques livres.)
+- ❌ **I have some books.** (J’ai des livres.) — **Some** (des) laisse le nombre ouvert. **A few** (quelques) indique qu’il y en a un petit nombre.
+- ❌ **I have a few book.** (Sens voulu : j’ai quelques livres.) — **Book** (livre) est au singulier. Après **a few** (quelques), le nom qui désigne ce qu’on compte est au pluriel.
+
+### ÉCRAN 20 — QCM — Les tasses de la cuisine
+**QCM** — Il a quelques tasses.
+
+- ❌ **He has a little cups.** (Sens voulu : il a quelques tasses.) — **A little** (un peu de) s’emploie devant une matière. On peut compter les tasses.
+- ✅ **He has a few cups.** (Il a quelques tasses.)
+- ❌ **He has a few cup.** (Sens voulu : il a quelques tasses.) — **Cup** (tasse) désigne une seule tasse. **A few** (quelques) demande **cups** (tasses).
+
+### ÉCRAN 21 — QCM — Les pommes pour le goûter
+**QCM** — Tu as quelques pommes.
+
+- ❌ **You have a few apple.** (Sens voulu : tu as quelques pommes.) — **Apple** (pomme) est au singulier. Avec **a few** (quelques), on choisit **apples** (pommes).
+- ❌ **You have some apples.** (Tu as des pommes.) — **Some** (des) ne dit pas si le nombre est petit. Avec **a few** (quelques), on donne cette précision.
+- ✅ **You have a few apples.** (Tu as quelques pommes.)
+
+### ÉCRAN 22 — QCM — Les stylos de la classe
+**QCM** — Nous avons quelques stylos.
+
+- ✅ **We have a few pens.** (Nous avons quelques stylos.)
+- ❌ **We have a little pens.** (Sens voulu : nous avons quelques stylos.) — **A little** (un peu de) sert avec une matière. Les **pens** (stylos) se comptent un par un.
+- ❌ **We have some pens.** (Nous avons des stylos.) — **Some** (des) ne donne pas d’indication sur le nombre. « Quelques » correspond à **a few** (quelques).
+
+### ÉCRAN 23 — QCM — Les jouets près d’Emma
+**QCM** — Emma a quelques jouets.
+
+- ❌ **Emma has a few toy.** (Sens voulu : Emma a quelques jouets.) — **Toy** (jouet) est au singulier. Avec **a few** (quelques), il faut **toys** (jouets).
+- ✅ **Emma has a few toys.** (Emma a quelques jouets.)
+- ❌ **Emma has some toys.** (Emma a des jouets.) — **Some** (des) ne précise pas qu’Emma en a un petit nombre. Pour « quelques », on utilise **a few** (quelques).
+
+### ÉCRAN 24 — QCM — Les chiens de la famille
+**QCM** — Elles ont quelques chiens.
+
+- ❌ **They have a little dogs.** (Sens voulu : elles ont quelques chiens.) — **A little** (un peu de) décrit une quantité de matière, et les chiens se comptent.
+- ❌ **They have a few dog.** (Sens voulu : elles ont quelques chiens.) — **Dog** (chien) désigne un seul animal. Après **a few** (quelques), on dit **dogs** (chiens).
+- ✅ **They have a few dogs.** (Elles ont quelques chiens.)
+
+### ÉCRAN 25 — QCM — Le fond de la gourde
+**QCM** — Il a un peu d’eau.
+
+- ✅ **He has a little water.** (Il a un peu d’eau.)
+- ❌ **He has a few water.** (Sens voulu : il a un peu d’eau.) — **A few** (quelques) compte des unités. Ici, on parle de la quantité d’**water** (eau).
+- ❌ **He has some water.** (Il a de l’eau.) — **Some** (de l’) indique la présence d’eau. Le groupe **a little** (un peu de) précise que la quantité est petite.
+
+### ÉCRAN 26 — QCM — Le lait de Noah
+**QCM** — Noah a un peu de lait.
+
+- ❌ **Noah has a few milk.** (Sens voulu : Noah a un peu de lait.) — **A few** (quelques) accompagne un nom au pluriel. Ici, on ne compte pas les portions de **milk** (lait).
+- ✅ **Noah has a little milk.** (Noah a un peu de lait.)
+- ❌ **Noah has some milk.** (Noah a du lait.) — **Some** (du) n’indique pas si la quantité est petite. Pour le préciser, on dit **a little milk** (un peu de lait).
+
+### ÉCRAN 27 — QCM — Le pain qu’il reste
+**QCM** — Nous avons un peu de pain.
+
+- ❌ **We have some bread.** (Nous avons du pain.) — **Some** (du) laisse la quantité ouverte. « Un peu de » correspond ici à **a little** (un peu de).
+- ❌ **We have a few bread.** (Sens voulu : nous avons un peu de pain.) — **A few** (quelques) annonce un petit nombre d’unités. Ici, **bread** (pain) désigne l’aliment sans compter les portions.
+- ✅ **We have a little bread.** (Nous avons un peu de pain.)
+
+### ÉCRAN 28 — QCM — La tasse de Lina
+**QCM** — Lina a un peu de thé.
+
+- ✅ **Lina has a little tea.** (Lina a un peu de thé.)
+- ❌ **Lina has a little of tea.** (Sens voulu : Lina a un peu de thé.) — **Of** (de) ne se met pas dans ce groupe. On place **tea** (thé) directement après **a little** (un peu de).
+- ❌ **Lina has some tea.** (Lina a du thé.) — **Some** (du) n’indique pas que la quantité est petite.
+
+### ÉCRAN 29 — QCM — Le riz dans mon assiette
+**QCM** — J’ai un peu de riz.
+
+- ❌ **I have some rice.** (J’ai du riz.) — **Some** (du) n’indique pas que la quantité de riz est petite.
+- ✅ **I have a little rice.** (J’ai un peu de riz.)
+- ❌ **I have a few rice.** (Sens voulu : j’ai un peu de riz.) — **A few** (quelques) sert pour des éléments au pluriel. Ici, on parle de **rice** (riz) sans compter les grains.
+
+### ÉCRAN 30 — QCM — Le sucre pour le thé
+**QCM** — Ils ont un peu de sucre.
+
+- ❌ **They have a little of sugar.** (Sens voulu : ils ont un peu de sucre.) — **Of** (de) ne fait pas partie du groupe anglais **a little sugar** (un peu de sucre).
+- ❌ **They have some sugar.** (Ils ont du sucre.) — **Some** (du) ne précise pas la quantité. « Un peu de » indique une petite quantité.
+- ✅ **They have a little sugar.** (Ils ont un peu de sucre.)
+
+### ÉCRAN 31 — QCM — Quelques livres près de toi
+**QCM** — Tu as quelques livres.
+
+- ✅ **You have a few books.** (Tu as quelques livres.)
+- ❌ **You have a few of books.** (Sens voulu : tu as quelques livres.) — **Of** (de) ne se met pas entre **a few** (quelques) et **books** (livres) dans ce groupe.
+- ❌ **You have a little books.** (Sens voulu : tu as quelques livres.) — **A little** (un peu de) accompagne une matière, et un livre se compte.
+
+### ÉCRAN 32 — QCM — Le choix du groupe devant « eau »
+**QCM** — Emma a un peu d’eau.
+
+- ❌ **Emma has a few water.** (Sens voulu : Emma a un peu d’eau.) — **A few** (quelques) sert à compter des unités. Le nom **water** (eau) désigne ici ce qu’on verse.
+- ✅ **Emma has a little water.** (Emma a un peu d’eau.)
+- ❌ **Emma has a little of water.** (Sens voulu : Emma a un peu d’eau.) — Le français dit « d’eau ». En anglais, on n’ajoute pas **of** (de) dans **a little water** (un peu d’eau).
+
+### ÉCRAN 33 — Puzzle — Des pommes sans nombre indiqué
+**Phrase française** — J’ai des pommes.  
+**Blocs attendus** — 🟦 **I** (je) · 🟥 **have** (j’ai) · 🟨 **some** (des) · 🟩 **apples** (pommes).  
+**Piège** — 🟨 **a little** (un peu de). Ce mot de quantité accompagne une matière. Les pommes entières se comptent.
+
+### ÉCRAN 34 — Puzzle — Le lait d’Emma
+**Phrase française** — Emma a du lait.  
+**Blocs attendus** — 🟦 **Emma** (Emma) · 🟥 **has** (elle a) · 🟨 **some** (du) · 🟩 **milk** (lait).  
+**Piège** — 🟨 **a few** (quelques). Ce mot de quantité annonce un petit nombre. Ici, on parle de lait sans compter de portions.
+
+### ÉCRAN 35 — Puzzle — Les tasses de Tom
+**Phrase française** — Tom a quelques tasses.  
+**Blocs attendus** — 🟦 **Tom** (Tom) · 🟥 **has** (il a) · 🟨 **a few** (quelques) · 🟩 **cups** (tasses).  
+**Piège** — 🟩 **cup** (tasse). Ce nom est au singulier. Après **a few** (quelques), le nom est au pluriel.
+
+### ÉCRAN 36 — Puzzle — Des jouets en petit nombre
+**Phrase française** — Vous avez quelques jouets.  
+**Blocs attendus** — 🟦 **You** (vous) · 🟥 **have** (vous avez) · 🟨 **a few** (quelques) · 🟩 **toys** (jouets).  
+**Pièges** — 🟨 **some** (des) laisse le nombre ouvert. 🟨 **a little** (un peu de) convient à une matière, tandis qu’on peut compter les jouets.
+
+### ÉCRAN 37 — Puzzle — Ce qu’il reste dans le bol
+**Phrase française** — Elle a un peu de riz.  
+**Blocs attendus** — 🟦 **She** (elle) · 🟥 **has** (elle a) · 🟨 **a little** (un peu de) · 🟩 **rice** (riz).  
+**Piège** — 🟨 **some** (du). Ce mot laisse la quantité ouverte. La phrase indique qu’elle est petite.
+
+### ÉCRAN 38 — Puzzle — Une petite quantité pour la recette
+**Phrase française** — Tu as un peu de sucre.  
+**Blocs attendus** — 🟦 **You** (tu) · 🟥 **have** (tu as) · 🟨 **a little** (un peu de) · 🟩 **sugar** (sucre).  
+**Pièges** — 🟨 **a few** (quelques) annonce un nombre d’unités. 🟨 **of** (de) ne s’ajoute pas entre **a little** (un peu de) et **sugar** (sucre).
+
+### ÉCRAN 39 — Bilan — Tu sais parler d’une quantité
+
+- Tu sais maintenant utiliser **some** (des, du, ou de l’) quand tu laisses la quantité ouverte.
+- Tu sais maintenant utiliser **a few** (quelques) pour un petit nombre.
+- Tu sais maintenant utiliser **a little** (un peu de) pour une petite quantité de matière.
+- Tu sais maintenant placer le mot de quantité devant le nom.

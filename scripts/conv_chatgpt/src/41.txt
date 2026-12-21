@@ -1,0 +1,312 @@
+# DodoLingua — A1, cours 41 — Dire ce qu’on aime
+
+## ÉCRAN 1 — Bienvenue — Parler de tes goûts
+
+- Texte affiché :
+  - **Pavé 1.** Tu peux dire ce que tu aimes et demander à quelqu’un ce qu’il aime. **I like music.** (J’aime la musique.) Pour parler de tes goûts, on utilise ici le présent simple.
+  - **Pavé 2.** Il y a 4 formes : dire un goût avec **I like apples.** (J’aime les pommes.), parler du goût d’une personne avec **She likes bread.** (Elle aime le pain.), poser une question avec **Do you like rice?** (Est-ce que tu aimes le riz ?) ou **Does he like rice?** (Est-ce qu’il aime le riz ?), et exprimer un goût plus fort avec **We love chocolate.** (Nous adorons le chocolat.).
+  - **Pavé 3.** Pour dire un goût, les blocs sont « sujet », « verbe de goût », et « complément d’objet ». Pour poser une question, commence par le bloc « auxiliaire ». Les blocs suivants sont « sujet », « base du verbe », et « complément d’objet ».
+
+## ÉCRAN 2 — Découverte — Dire un goût avec je, tu, nous, ou ils
+
+- Texte affiché : Utilise **like** (aimer) avec **I** (je), **you** (tu ou vous), **we** (nous), ou **they** (ils ou elles). Dis ensuite ce que la personne ou le groupe aime. Avec la structure complète, ça donne :
+- Exemples :
+  - **I like bread.** | J’aime le pain.
+  - **They like dogs.** | Ils aiment les chiens.
+- À retenir : **like** (aimer).
+- Six mots à réutiliser : **bread** (pain), **rice** (riz), **apples** (pommes), **bananas** (bananes), **books** (livres), et **dogs** (chiens).
+
+## ÉCRAN 3 — Structure — Le verbe de goût garde sa base
+
+- Formule : [sujet — bleu] + [verbe de goût — rouge] + [complément d’objet — vert].
+- Exemple décomposé : **We like bananas.** (Nous aimons les bananes.)
+  - **We** (nous) — sujet — bleu.
+  - **like** (nous aimons) — verbe de goût — rouge.
+  - **bananas** (bananes) — complément d’objet — vert.
+- Astuce : Pour parler des bananes en général, le français dit « les bananes ». Dans cet exemple anglais, **bananas** (bananes) suffit. Écoute les deux phrases dans leur entier.
+
+## ÉCRAN 4 — Découverte — Dire le goût d’une personne ou d’un animal
+
+- Texte affiché : Ajoute la lettre S au verbe quand tu parles de quelqu’un avec **he** (il), **she** (elle), ou d’un animal avec **it** (il ou elle). Tu fais le même changement quand tu donnes un prénom ou le nom d’un seul animal comme sujet. Avec la structure complète, ça donne :
+- Exemples :
+  - **Mia likes cheese.** | Mia aime le fromage.
+  - **The rabbit likes carrots.** | Le lapin aime les carottes.
+- À retenir : **likes** (il aime, elle aime).
+- Six mots à réutiliser : **cheese** (fromage), **carrots** (carottes), **milk** (lait), **fish** (poisson), **eggs** (œufs), et **cake** (gâteau).
+
+## ÉCRAN 5 — Structure — Le verbe de goût prend un S
+
+- Formule : [sujet — bleu] + [verbe de goût à la troisième personne du singulier — rouge] + [complément d’objet — vert].
+- Exemple décomposé : **He likes eggs.** (Il aime les œufs.)
+  - **He** (il) — sujet — bleu.
+  - **likes** (il aime) — verbe de goût à la troisième personne du singulier — rouge.
+  - **eggs** (œufs) — complément d’objet — vert.
+- Astuce : Le nombre d’œufs ne décide pas de la forme du verbe. Pour choisir, écoute qui a ce goût. Dans l’exemple, c’est **he** (il).
+
+## ÉCRAN 6 — Découverte — Demander si quelqu’un aime
+
+- Texte affiché : Commence par **Do** avec **I** (je), **you** (tu ou vous), **we** (nous), ou **they** (ils ou elles). Commence par **Does** avec **he** (il), **she** (elle), **it** (il ou elle), un prénom, ou le nom d’un seul animal. Dans les deux cas, garde **like** (aimer) après le sujet. Avec la structure complète, ça donne :
+- Exemples :
+  - **Do you like tea?** | Est-ce que tu aimes le thé ?
+  - **Does she like soup?** | Est-ce qu’elle aime la soupe ?
+- À retenir : **Do…?** et **Does…?** introduisent ici une question au présent. Ils n’ont pas de traduction mot à mot dans ces questions. En français, on peut commencer par « est-ce que ».
+- Six mots à réutiliser : **tea** (thé), **soup** (soupe), **pizza** (pizza), **football** (football), **music** (musique), et **books** (livres).
+
+## ÉCRAN 7 — Structure — L’auxiliaire au début de la question
+
+- Formule : [auxiliaire — violet] + [sujet — bleu] + [base du verbe — rouge] + [complément d’objet — vert] ?
+- Exemple décomposé : **Does Tom like pizza?** (Est-ce que Tom aime la pizza ?)
+  - **Does** — auxiliaire — violet — introduit la question au présent.
+  - **Tom** (Tom) — sujet — bleu.
+  - **like** (aimer) — base du verbe — rouge.
+  - **pizza** (pizza) — complément d’objet — vert.
+- Astuce : Repère d’abord le nom ou le pronom. Tu peux remplacer mentalement **Tom** (Tom) par **he** (il). Cela t’aide à choisir le premier bloc lorsque tu poses la question sur une personne nommée.
+
+## ÉCRAN 8 — Découverte — Dire qu’on adore
+
+- Texte affiché : Pour dire que tu aimes beaucoup, utilise **love** (adorer). Le verbe prend la lettre S avec **he** (il), **she** (elle), **it** (il ou elle), un prénom, ou le nom d’un seul animal. Avec la structure complète, ça donne :
+- Exemples :
+  - **We love music.** | Nous adorons la musique.
+  - **Ben loves football.** | Ben adore le football.
+- À retenir : **love** (adorer) et **loves** (il adore, elle adore).
+- Six mots à réutiliser : **music** (musique), **football** (football), **chocolate** (chocolat), **pizza** (pizza), **books** (livres), et **cats** (chats).
+
+## ÉCRAN 9 — Structure — Un verbe pour un goût plus fort
+
+- Formule : [sujet — bleu] + [verbe de goût — rouge] + [complément d’objet — vert].
+- Exemple décomposé : **Lily loves chocolate.** (Lily adore le chocolat.)
+  - **Lily** (Lily) — sujet — bleu.
+  - **loves** (Lily adore) — verbe de goût — rouge.
+  - **chocolate** (chocolat) — complément d’objet — vert.
+- Astuce : Pour demander si le goût est aussi fort, tu peux garder l’ordre de la question déjà appris. **Do they love chocolate?** (Est-ce qu’ils adorent le chocolat ?) Dans la question, le verbe garde sa base.
+
+## ÉCRAN 10 — Erreur — Le verbe avec « nous »
+
+- Texte affiché : ❌ **We likes soup.** (Sens voulu : nous aimons la soupe.) C’est une erreur.
+- Pourquoi ? **Likes** (il aime, elle aime) prend un S pour une personne dont on parle à la troisième personne du singulier. Avec **we** (nous), garde **like** (nous aimons).
+- La bonne phrase est **We like soup.** (Nous aimons la soupe.)
+
+## ÉCRAN 11 — Erreur — Le verbe après un prénom
+
+- Texte affiché : ❌ **Lily like apples.** (Sens voulu : Lily aime les pommes.) C’est une erreur.
+- Pourquoi ? **Like** (aimer) est resté à sa base. **Lily** (Lily) peut être remplacé par **she** (elle). Dans cette phrase, le verbe prend un S.
+- La bonne phrase est **Lily likes apples.** (Lily aime les pommes.)
+
+## ÉCRAN 12 — Erreur — Une seule marque dans la question
+
+- Texte affiché : ❌ **Does Ben likes cheese?** (Sens voulu : est-ce que Ben aime le fromage ?) C’est une erreur.
+- Pourquoi ? **Likes** (Ben aime) garde le S de la phrase qui dit son goût. Dans la question, **Does** marque déjà la forme liée à Ben. Reviens à **like** (aimer).
+- La bonne phrase est **Does Ben like cheese?** (Est-ce que Ben aime le fromage ?)
+
+## ÉCRAN 13 — Erreur — Dire qu’elles adorent
+
+- Texte affiché : ❌ **They loves cake.** (Sens voulu : elles adorent le gâteau.) C’est une erreur.
+- Pourquoi ? **Loves** (il adore, elle adore) convient quand tu parles d’une seule personne avec **he** (il) ou **she** (elle). Avec **they** (elles, ici), utilise **love** (elles adorent).
+- La bonne phrase est **They love cake.** (Elles adorent le gâteau.)
+
+## ÉCRAN 14 — Attention — Dire un goût ou poser une question
+
+- Texte affiché :
+  - **Tu dis le goût.** **She likes tea.** (Elle aime le thé.) Tu donnes une information. Le S se trouve dans le verbe de goût.
+  - **Tu demandes le goût.** **Does she like tea?** (Est-ce qu’elle aime le thé ?) La question commence par **Does**. Le verbe de goût reprend sa base.
+  - **Tu exprimes un goût plus fort.** **She loves tea.** (Elle adore le thé.) Tu utilises **loves** (elle adore) si le thé lui plaît beaucoup.
+
+## ÉCRAN 15 — Récap — Récap
+
+- Voix : Voici quatre façons de parler des goûts. Touche chaque ligne pour entendre l’exemple.
+- Texte affiché :
+  - **Aimer, avec je, tu, nous, ou ils.** **I like rice.** (J’aime le riz.) À réutiliser avec **bread** (pain), **rice** (riz), **apples** (pommes), **bananas** (bananes), **books** (livres), et **dogs** (chiens).
+  - **Aimer, avec il, elle, un prénom, ou le nom d’un seul animal.** **She likes milk.** (Elle aime le lait.) À réutiliser avec **cheese** (fromage), **carrots** (carottes), **milk** (lait), **fish** (poisson), **eggs** (œufs), et **cake** (gâteau).
+  - **Demander si quelqu’un aime.** **Do you like football?** (Est-ce que tu aimes le football ?) **Does he like soup?** (Est-ce qu’il aime la soupe ?) À réutiliser avec **tea** (thé), **soup** (soupe), **pizza** (pizza), **football** (football), **music** (musique), et **books** (livres).
+  - **Adorer.** **I love cats.** (J’adore les chats.) **Mia loves pizza.** (Mia adore la pizza.) À réutiliser avec **music** (musique), **football** (football), **chocolate** (chocolat), **pizza** (pizza), **books** (livres), et **cats** (chats).
+
+## ÉCRAN 16 — QCM — Les pommes au goûter
+
+- QCM : J’aime les pommes.
+  - ✅ **I like apples.** (J’aime les pommes.)
+  - ❌ **I likes apples.** (Sens voulu : j’aime les pommes.) **Likes** (il aime, elle aime) a un S. Avec **I** (je), utilise **like** (j’aime).
+  - ❌ **I to like apples.** (Sens voulu : j’aime les pommes.) **To like** (aimer) est la forme du dictionnaire. Après **I** (je), dis **like** (j’aime).
+
+## ÉCRAN 17 — QCM — Le pain sur la table
+
+- QCM : Tu aimes le pain.
+  - ❌ **You likes bread.** (Sens voulu : tu aimes le pain.) **Likes** (il aime, elle aime) a une lettre en trop avec **you** (tu). Garde **like** (tu aimes).
+  - ✅ **You like bread.** (Tu aimes le pain.)
+  - ❌ **You to like bread.** (Sens voulu : tu aimes le pain.) **To like** (aimer) est la forme du dictionnaire. Avec **you** (tu), dis **you like** (tu aimes).
+
+## ÉCRAN 18 — QCM — Des livres pour deux
+
+- QCM : Nous aimons les livres.
+  - ❌ **We likes books.** (Sens voulu : nous aimons les livres.) **Likes** (il aime, elle aime) ne va pas avec **we** (nous). Dis **we like** (nous aimons).
+  - ❌ **We to like books.** (Sens voulu : nous aimons les livres.) **To like** (aimer) sert à nommer le verbe. Pour donner le goût du groupe, dis **we like** (nous aimons).
+  - ✅ **We like books.** (Nous aimons les livres.)
+
+## ÉCRAN 19 — QCM — Des bananes pour les enfants
+
+- QCM : Ils aiment les bananes.
+  - ✅ **They like bananas.** (Ils aiment les bananes.)
+  - ❌ **They likes bananas.** (Sens voulu : ils aiment les bananes.) **Likes** (il aime, elle aime) convient avec **he** (il) ou **she** (elle). Pour plusieurs personnes avec **they** (ils), garde **like** (ils aiment).
+  - ❌ **They to like bananas.** (Sens voulu : ils aiment les bananes.) **To like** (aimer) est la forme du dictionnaire. Après **they** (ils), utilise directement **like** (ils aiment).
+
+## ÉCRAN 20 — QCM — Ses œufs au petit déjeuner
+
+- QCM : Il aime les œufs.
+  - ❌ **He like eggs.** (Sens voulu : il aime les œufs.) **Like** (aimer) est à sa base. Avec **he** (il), la phrase qui donne le goût prend **likes** (il aime).
+  - ✅ **He likes eggs.** (Il aime les œufs.)
+  - ❌ **He does likes eggs.** (Sens voulu : il aime les œufs.) **Does** est ajouté devant **likes** (il aime). Pour dire simplement son goût, place **likes** (il aime) après **he** (il).
+
+## ÉCRAN 21 — QCM — Le lait de Mia
+
+- QCM : Mia aime le lait.
+  - ❌ **Mia like milk.** (Sens voulu : Mia aime le lait.) **Like** (aimer) a besoin d’un S dans cette phrase. Mia est une personne dont on parle. Dis **Mia likes** (Mia aime).
+  - ❌ **Mia is likes milk.** (Sens voulu : Mia aime le lait.) **Is** (Mia est) est ajouté devant le verbe qui donne déjà le goût. Avec Mia, écris directement **Mia likes** (Mia aime).
+  - ✅ **Mia likes milk.** (Mia aime le lait.)
+
+## ÉCRAN 22 — QCM — Le repas du lapin
+
+- QCM : Le lapin aime les carottes.
+  - ✅ **The rabbit likes carrots.** (Le lapin aime les carottes.)
+  - ❌ **The rabbit like carrots.** (Sens voulu : le lapin aime les carottes.) **Like** (aimer) reste sans S. Ici, c’est un seul lapin qui a ce goût. Utilise **likes** (le lapin aime).
+  - ❌ **The rabbit does likes carrots.** (Sens voulu : le lapin aime les carottes.) **Does** est de trop dans la phrase simple qui donne le goût. Dis **the rabbit likes** (le lapin aime).
+
+## ÉCRAN 23 — QCM — Parler du chat
+
+- QCM : Tu parles du chat. Il aime le poisson.
+  - ❌ **It like fish.** (Sens voulu : il aime le poisson.) **Like** (aimer) doit prendre un S avec **it** (il, pour le chat).
+  - ✅ **It likes fish.** (Il aime le poisson.)
+  - ❌ **It to like fish.** (Sens voulu : il aime le poisson.) **To like** (aimer) est la forme du dictionnaire. Avec **it** (il, pour le chat), dis **it likes** (il aime).
+
+## ÉCRAN 24 — QCM — Du thé pour toi ?
+
+- QCM : Est-ce que tu aimes le thé ?
+  - ❌ **Does you like tea?** (Sens voulu : est-ce que tu aimes le thé ?) **Does** convient à une question sur **he** (il) ou **she** (elle). Avec **you** (tu), commence par **Do**.
+  - ❌ **Do you likes tea?** (Sens voulu : est-ce que tu aimes le thé ?) **Likes** (il aime, elle aime) garde un S inutile après **Do** et **you** (tu). Le verbe reprend **like** (aimer).
+  - ✅ **Do you like tea?** (Est-ce que tu aimes le thé ?)
+
+## ÉCRAN 25 — QCM — Le goût de Tom
+
+- QCM : Est-ce que Tom aime la pizza ?
+  - ✅ **Does Tom like pizza?** (Est-ce que Tom aime la pizza ?)
+  - ❌ **Do Tom like pizza?** (Sens voulu : est-ce que Tom aime la pizza ?) **Do** ne correspond pas au sujet. Tu peux remplacer **Tom** (Tom) par **he** (il), alors choisis **Does**.
+  - ❌ **Does Tom likes pizza?** (Sens voulu : est-ce que Tom aime la pizza ?) **Likes** (Tom aime) prend un S dans une phrase qui donne le goût. Ici, c’est une question avec **Does**, donc garde **like** (aimer).
+
+## ÉCRAN 26 — QCM — Des soupes qu’on découvre
+
+- QCM : Est-ce que nous aimons la soupe ?
+  - ❌ **Does we like soup?** (Sens voulu : est-ce que nous aimons la soupe ?) **Does** est la mauvaise forme avec **we** (nous). Ouvre la question avec **Do**.
+  - ✅ **Do we like soup?** (Est-ce que nous aimons la soupe ?)
+  - ❌ **Do like we soup?** (Sens voulu : est-ce que nous aimons la soupe ?) **Like** (aimer) arrive trop tôt. Après **Do**, dis de qui tu parles avec **we** (nous), et donne le verbe.
+
+## ÉCRAN 27 — QCM — Le ballon des enfants
+
+- QCM : Est-ce qu’ils aiment le football ?
+  - ❌ **Does they like football?** (Sens voulu : est-ce qu’ils aiment le football ?) **Does** est destiné à une question à la troisième personne du singulier. Avec **they** (ils), utilise **Do**.
+  - ❌ **Do they likes football?** (Sens voulu : est-ce qu’ils aiment le football ?) **Likes** (il aime, elle aime) n’est pas la base. Après **Do** et **they** (ils), dis **like** (aimer).
+  - ✅ **Do they like football?** (Est-ce qu’ils aiment le football ?)
+
+## ÉCRAN 28 — QCM — Le lapin et son repas
+
+- QCM : Est-ce que le lapin aime les carottes ?
+  - ✅ **Does the rabbit like carrots?** (Est-ce que le lapin aime les carottes ?)
+  - ❌ **Do the rabbit like carrots?** (Sens voulu : est-ce que le lapin aime les carottes ?) **Do** est le mauvais début. Ici, le sujet est un seul lapin, donc ouvre avec **Does**.
+  - ❌ **Does the rabbit likes carrots?** (Sens voulu : est-ce que le lapin aime les carottes ?) **Likes** (le lapin aime) conserve le S de la phrase qui donne le goût. Après **Does** et le sujet, utilise **like** (aimer).
+
+## ÉCRAN 29 — QCM — Des tablettes de chocolat
+
+- QCM : Compare les sens et traduis « J’adore le chocolat. »
+  - ❌ **I loves chocolate.** (Sens voulu : j’adore le chocolat.) **Loves** (il adore, elle adore) porte un S. Avec **I** (je), choisis **love** (j’adore).
+  - ✅ **I love chocolate.** (J’adore le chocolat.)
+  - ❌ **I like chocolate.** (J’aime le chocolat.) **Like** (aimer) exprime un goût moins fort. Pour « j’adore », choisis **I love** (j’adore).
+
+## ÉCRAN 30 — QCM — Une chanson préférée
+
+- QCM : Compare les sens et traduis « Elle adore la musique. »
+  - ❌ **She love music.** (Sens voulu : elle adore la musique.) **Love** (adorer) doit avoir un S quand **she** (elle) est le sujet dans cette phrase.
+  - ❌ **She likes music.** (Elle aime la musique.) **Likes** (elle aime) donne un goût moins fort. Pour « elle adore », utilise **she loves** (elle adore).
+  - ✅ **She loves music.** (Elle adore la musique.)
+
+## ÉCRAN 31 — QCM — Chez des amis qui ont des chats
+
+- QCM : Compare les sens et traduis « Vous adorez les chats. »
+  - ✅ **You love cats.** (Vous adorez les chats.)
+  - ❌ **You loves cats.** (Sens voulu : vous adorez les chats.) **Loves** (il adore, elle adore) ne convient pas avec **you** (vous). Garde **love** (vous adorez).
+  - ❌ **You like cats.** (Vous aimez les chats.) **Like** (aimer) traduit « aimer ». Ici, **you love** (vous adorez) dit que le goût est plus fort.
+
+## ÉCRAN 32 — QCM — Le gâteau de Léo
+
+- QCM : Léo adore le gâteau.
+  - ❌ **Leo love cake.** (Sens voulu : Léo adore le gâteau.) **Love** (adorer) a besoin du S dans cette phrase. Avec **Leo** (Léo), dis **loves** (Léo adore).
+  - ✅ **Leo loves cake.** (Léo adore le gâteau.)
+  - ❌ **Leo is loves cake.** (Sens voulu : Léo adore le gâteau.) **Is** (Léo est) ajoute un verbe qui ne sert pas à exprimer ce goût. **Loves** (Léo adore) vient directement après le prénom.
+
+## ÉCRAN 33 — QCM — J’aime ou est-ce que j’aime ?
+
+- QCM : Compare les sens et traduis « Est-ce que tu aimes les livres ? »
+  - ❌ **You like books.** (Tu aimes les livres.) **You** (tu) commence une phrase qui dit ton goût. Dans la question, place **Do** devant **you** (tu).
+  - ❌ **Do you love books?** (Est-ce que tu adores les livres ?) **Love** (adorer) est plus fort. Pour demander si tu les aimes, garde **like** (aimer).
+  - ✅ **Do you like books?** (Est-ce que tu aimes les livres ?)
+
+## ÉCRAN 34 — QCM — Poser la question à propos de Nina
+
+- QCM : Compare la question et la phrase qui donne le goût. Traduis « Est-ce que Nina aime le riz ? »
+  - ✅ **Does Nina like rice?** (Est-ce que Nina aime le riz ?)
+  - ❌ **Nina does like rice.** (Nina aime bien le riz.) **Does** après **Nina** (Nina) sert ici à insister. Pour demander son goût, place **Does** avant le prénom.
+  - ❌ **Does Nina likes rice?** (Sens voulu : est-ce que Nina aime le riz ?) **Likes** (Nina aime) porte le S de la phrase qui donne le goût. Après **Does** et **Nina** (Nina), garde **like** (aimer).
+
+## ÉCRAN 35 — QCM — Un goût très fort pour le football
+
+- QCM : Compare les sens et traduis « Est-ce qu’elle adore le football ? »
+  - ❌ **Does she loves football?** (Sens voulu : est-ce qu’elle adore le football ?) **Loves** (elle adore) est la forme avec S. Dans la question, le verbe reprend **love** (adorer).
+  - ✅ **Does she love football?** (Est-ce qu’elle adore le football ?)
+  - ❌ **Does she like football?** (Est-ce qu’elle aime le football ?) **Like** (aimer) donne un goût moins fort. Pour « adore », la question emploie la base **love** (adorer).
+
+## ÉCRAN 36 — Puzzle — Nos livres
+
+- Puzzle : Nous aimons les livres.
+- Mots attendus : **We** (nous) — bleu · **like** (nous aimons) — rouge · **books** (livres) — vert.
+- Piège : **likes** (il aime, elle aime) — rouge. Avec **we** (nous), le verbe de goût garde **like** (nous aimons).
+
+## ÉCRAN 37 — Puzzle — Le goût du chat
+
+- Puzzle : Le chat aime le lait.
+- Mots attendus : **The** (le) — jaune · **cat** (chat) — bleu · **likes** (le chat aime) — rouge · **milk** (lait) — vert.
+- Piège : **like** (aimer) — rouge. Le sujet est un seul chat. Pour dire son goût, le verbe prend un S.
+
+## ÉCRAN 38 — Puzzle — La soupe et toi
+
+- Puzzle : Est-ce que tu aimes la soupe ?
+- Mots attendus : **Do** — violet · **you** (tu) — bleu · **like** (aimer) — rouge · **soup** (soupe) — vert.
+- Piège : **Does** — violet. C’est l’auxiliaire de la question à la troisième personne du singulier. Avec **you** (tu), le premier bloc est **Do**.
+
+## ÉCRAN 39 — Puzzle — Du fromage pour Sam
+
+- Puzzle : Est-ce que Sam aime le fromage ?
+- Mots attendus : **Does** — violet · **Sam** (Sam) — bleu · **like** (aimer) — rouge · **cheese** (fromage) — vert.
+- Pièges :
+  - **Do** — violet. Cet auxiliaire sert avec **I** (je), **you** (tu ou vous), **we** (nous), ou **they** (ils ou elles). Avec Sam, choisis **Does**.
+  - **likes** (Sam aime) — rouge. C’est la forme qui annonce le goût de Sam. Ici, derrière **Does** et **Sam** (Sam), utilise la base **like** (aimer).
+
+## ÉCRAN 40 — Puzzle — Une passion pour le chocolat
+
+- Puzzle : Elle adore le chocolat.
+- Mots attendus : **She** (elle) — bleu · **loves** (elle adore) — rouge · **chocolate** (chocolat) — vert.
+- Pièges :
+  - **love** (adorer) — rouge. Avec **she** (elle), l’affirmation demande la forme **loves** (elle adore).
+  - **likes** (elle aime) — rouge. La forme est bonne avec **she** (elle), mais le goût est moins fort. Pour « elle adore », choisis **loves** (elle adore).
+
+## ÉCRAN 41 — Puzzle — Demander à quel point il aime la musique
+
+- Puzzle : Est-ce qu’il adore la musique ?
+- Mots attendus : **Does** — violet · **he** (il) — bleu · **love** (adorer) — rouge · **music** (musique) — vert.
+- Pièges :
+  - **loves** (il adore) — rouge. Cette forme sert quand la phrase dit son goût. Dans la question, garde la base **love** (adorer).
+  - **like** (aimer) — rouge. Ce verbe pose une question sur un goût moins fort. Pour demander s’il adore la musique, choisis **love** (adorer).
+
+## ÉCRAN 42 — Bilan — Tu peux parler de tes goûts
+
+- Texte affiché :
+  - Tu sais maintenant dire ce que tu aimes.
+  - Tu sais maintenant ajouter un S au verbe pour dire ce qu’une autre personne aime, avec « il », « elle », ou son prénom.
+  - Tu sais maintenant choisir le premier mot d’une question sur les goûts.
+  - Tu sais maintenant garder la base du verbe dans cette question.
+  - Tu sais maintenant dire que tu adores.

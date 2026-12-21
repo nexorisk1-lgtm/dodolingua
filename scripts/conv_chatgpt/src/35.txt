@@ -1,0 +1,386 @@
+# DodoLingua · Grammaire A1 · Cours 35
+## Parler du passé
+**Identifiant dans l’application** — a1-15-1
+
+### ÉCRAN 1 — Bienvenue — Dire où tu étais
+
+**Texte affiché**
+
+Voici les trois points que tu vas apprendre dans ce cours.
+
+> **1️⃣ Parler d’un moment passé**  
+> **I was at home yesterday.** (J’étais à la maison hier.) Le mot **yesterday** (hier) situe la phrase dans le passé. **Was** est une forme passée du verbe **to be** (être). Ce temps s’appelle le **prétérit**.
+>
+> **2️⃣ Choisir la forme**  
+> Il y a 4 formes : **was** (j’étais, il était, ou elle était), comme **She was here.** (Elle était ici.), **were** (tu étais, vous étiez, nous étions, ils ou elles étaient), comme **We were outside.** (Nous étions dehors.), la **négation**, comme **He was not at home.** (Il n’était pas à la maison.), et la **question**, comme **Were you at school?** (Étais-tu à l’école ?).
+>
+> **3️⃣ Construire la phrase**  
+> On utilise le **sujet**, le **verbe to be** (être) au prétérit, et une **information de lieu ou de temps** si besoin. Dans la négation, on ajoute **not** (ne… pas) après le verbe. Dans la question, on met le verbe devant le sujet.
+
+👉 Prêt ? On commence.
+
+### ÉCRAN 2 — Découverte — Parler du passé avec « je », « il », « elle » ou « ça »
+
+**Texte affiché**
+
+Au passé, on utilise **was** avec **I** (je), **he** (il), **she** (elle), ou **it** (ça). On l’utilise aussi avec un prénom ou un nom au singulier.
+
+**Six repères à retrouver** — **at home** (à la maison), **at school** (à l’école), **here** (ici), **inside** (à l’intérieur), **outside** (dehors), et **yesterday** (hier).
+
+Avec la structure complète, ça donne :
+
+- **I was at school yesterday.** | J’étais à l’école hier.
+- **The dog was inside.** | Le chien était à l’intérieur.
+
+### ÉCRAN 3 — Structure — Placer le verbe du passé après le sujet
+
+**Formule**  
+[Sujet — bleu] + [Verbe **to be** (être) au prétérit — rouge] + [Information de lieu — vert] + [Information de temps, si besoin — jaune]
+
+**Exemple décomposé** — **Emma was outside yesterday.** (Emma était dehors hier.)
+
+- **Emma** (Emma) — sujet — bleu.
+- **was** (elle était, avec Emma) — verbe **to be** (être) au prétérit — rouge.
+- **outside** (dehors) — information de lieu — vert.
+- **yesterday** (hier) — information de temps — jaune.
+
+**Astuce** — Compare **Emma is outside.** (Emma est dehors.) et la phrase de l’exemple. Dans la deuxième, **was** (elle était, avec Emma) place déjà la scène dans le passé. **Yesterday** (hier) précise de quel moment on parle.
+
+### ÉCRAN 4 — Découverte — Parler du passé avec « tu », « vous », « nous », « ils » ou « elles »
+
+**Texte affiché**
+
+Au passé, on utilise **were** avec **you** (tu ou vous), **we** (nous), et **they** (ils ou elles). **You** garde cette forme même quand on parle à une seule personne.
+
+**Six groupes à retrouver** — **you were** (tu étais, vous étiez), **we were** (nous étions), **they were** (ils ou elles étaient), **the children were** (les enfants étaient), **the dogs were** (les chiens étaient), et **the books were** (les livres étaient).
+
+Avec la structure complète, ça donne :
+
+- **You were at home yesterday.** | Tu étais à la maison hier.
+- **The children were at school.** | Les enfants étaient à l’école.
+
+### ÉCRAN 5 — Structure — Accorder le verbe avec plusieurs éléments
+
+**Formule**  
+[Sujet — bleu] + [Verbe **to be** (être) au prétérit — rouge] + [Information de lieu — vert] + [Information de temps, si besoin — jaune]
+
+**Exemple décomposé** — **The books were here yesterday.** (Les livres étaient ici hier.)
+
+- **The books** (les livres) — sujet — bleu : **the** (les), **books** (livres).
+- **were** (ils étaient, avec les livres) — verbe **to be** (être) au prétérit — rouge.
+- **here** (ici) — information de lieu — vert.
+- **yesterday** (hier) — information de temps — jaune.
+
+**Astuce** — Compare **The books are here.** (Les livres sont ici.) et la phrase de l’exemple. Les livres sont toujours plusieurs. Pour passer de maintenant à hier, tu remplaces **are** (ils sont) par **were** (ils étaient).
+
+### ÉCRAN 6 — Découverte — Dire où quelqu’un n’était pas
+
+**Texte affiché**
+
+Pour dire qu’une personne ou un objet n’était pas à un endroit, on ajoute **not** (ne… pas) après **was** ou **were**. Le sujet reste devant le verbe.
+
+**À retenir** — **I was not** (je n’étais pas), **she was not** (elle n’était pas), **you were not** (tu n’étais pas ou vous n’étiez pas), et **they were not** (ils ou elles n’étaient pas).
+
+Avec la structure complète, ça donne :
+
+- **She was not at school.** | Elle n’était pas à l’école.
+- **They were not inside.** | Ils n’étaient pas à l’intérieur.
+
+### ÉCRAN 7 — Structure — Ajouter la négation après le verbe
+
+**Formule**  
+[Sujet — bleu] + [Verbe **to be** (être) au prétérit — rouge] + [Négation — violet] + [Information de lieu — vert]
+
+**Exemple décomposé** — **We were not outside.** (Nous n’étions pas dehors.)
+
+- **We** (nous) — sujet — bleu.
+- **were** (nous étions) — verbe **to be** (être) au prétérit — rouge.
+- **not** (ne… pas) — négation — violet.
+- **outside** (dehors) — information de lieu — vert.
+
+**Astuce** — **We were not outside.** (Nous n’étions pas dehors.) écarte un lieu sans dire où nous étions. Tu peux préciser le lieu dans une deuxième phrase : **We were inside.** (Nous étions à l’intérieur.)
+
+### ÉCRAN 8 — Découverte — Demander où quelqu’un était
+
+**Texte affiché**
+
+Pour poser une question à laquelle on peut répondre par oui ou non, on place **Was** ou **Were** avant le sujet. On choisit la même forme que quand on indique un lieu.
+
+**À retenir** — **Was I…?** (Étais-je… ?), **Was he…?** (Était-il… ?), **Were you…?** (Étais-tu… ? ou Étiez-vous… ?), et **Were they…?** (Étaient-ils… ? ou Étaient-elles… ?).
+
+Avec la structure complète, ça donne :
+
+- **Was Tom at home yesterday?** | Tom était-il à la maison hier ?
+- **Were the dogs outside?** | Les chiens étaient-ils dehors ?
+
+### ÉCRAN 9 — Structure — Mettre le verbe du passé au début de la question
+
+**Formule**  
+[Verbe **to be** (être) au prétérit — rouge] + [Sujet — bleu] + [Information de lieu — vert] + [Information de temps, si besoin — jaune] + [Point d’interrogation]
+
+**Exemple décomposé** — **Were you here yesterday?** (Étais-tu ici hier ?)
+
+- **Were** (étais-tu, avec **you**) — verbe **to be** (être) au prétérit — rouge.
+- **you** (tu) — sujet — bleu.
+- **here** (ici) — information de lieu — vert.
+- **yesterday** (hier) — information de temps — jaune.
+- **?** — point d’interrogation.
+
+**Astuce** — Compare **Are you here?** (Es-tu ici ?) et la question de l’exemple. Dans les deux questions, le verbe est en premier. La forme **Were** (étais-tu, avec **you**) permet de poser la question sur hier.
+
+### ÉCRAN 10 — Erreur — Choisir la forme du passé avec « je »
+
+❌ **I were inside.** (Sens voulu : j’étais à l’intérieur.)  
+C’est une erreur.
+
+**Pourquoi ?** **Were** est la forme qu’on utilise notamment avec **you** (tu ou vous), **we** (nous), et **they** (ils ou elles). Ici, le sujet est **I** (je). Au prétérit du verbe **to be** (être), on utilise **was** (j’étais).
+
+**La bonne phrase est :** **I was inside.** (J’étais à l’intérieur.)
+
+### ÉCRAN 11 — Erreur — Choisir la forme du passé avec plusieurs objets
+
+❌ **The cups was here.** (Sens voulu : les tasses étaient ici.)  
+C’est une erreur.
+
+**Pourquoi ?** **The cups** (les tasses) désigne plusieurs objets. Au prétérit du verbe **to be** (être), on utilise **were** (elles étaient) avec ce sujet au pluriel.
+
+**La bonne phrase est :** **The cups were here.** (Les tasses étaient ici.)
+
+### ÉCRAN 12 — Erreur — Placer la négation au bon endroit
+
+❌ **He not was outside.** (Sens voulu : il n’était pas dehors.)  
+C’est une erreur.
+
+**Pourquoi ?** **Not** (ne… pas) marque la négation. Avec **he** (il), on met **was** (il était) au prétérit, et on place **not** juste après.
+
+**La bonne phrase est :** **He was not outside.** (Il n’était pas dehors.)
+
+### ÉCRAN 13 — Erreur — Poser la question sans ajouter un auxiliaire
+
+❌ **Do you were at home?** (Sens voulu : étais-tu à la maison ?)  
+C’est une erreur.
+
+**Pourquoi ?** **Do** est de trop. La question contient déjà le verbe **to be** (être) au prétérit, **were** (tu étais, vous étiez). On place ce verbe devant le sujet **you** (tu ou vous).
+
+**La bonne phrase est :** **Were you at home?** (Étais-tu à la maison ?)
+
+### ÉCRAN 14 — Attention — Aujourd’hui ou hier ?
+
+> **Maintenant, avec une personne**  
+> **Lina is at home.** (Lina est à la maison.)
+>
+> **Hier, avec cette même personne**  
+> **Lina was at home yesterday.** (Lina était à la maison hier.)
+>
+> **Maintenant, avec plusieurs personnes**  
+> **They are here.** (Ils sont ici.)
+>
+> **Hier, avec ces mêmes personnes**  
+> **They were here yesterday.** (Ils étaient ici hier.)
+
+### ÉCRAN 15 — Récap — Récap
+
+**Voix** — Voici les quatre formes du cours pour situer une personne ou un objet dans le passé. Touche chaque ligne pour l’entendre.
+
+| Ce que tu veux dire | Forme à retenir |
+|---|---|
+| Parler de toi, de lui, d’elle, ou d’un objet ou animal | **I was** (j’étais), **he was** (il était), **she was** (elle était), **it was** (c’était, il était ou elle était selon ce qu’on désigne). |
+| Parler à quelqu’un ou parler de plusieurs | **You were** (tu étais ou vous étiez), **we were** (nous étions), **they were** (ils ou elles étaient). |
+| Dire qu’on n’était pas à un endroit | **Emma was not here.** (Emma n’était pas ici.) · **The dogs were not inside.** (Les chiens n’étaient pas à l’intérieur.) |
+| Poser une question sur le passé | **Was she at home?** (Était-elle à la maison ?) · **Were we outside?** (Étions-nous dehors ?) |
+
+**À retrouver**
+
+- **Lieux et moment** — **at home** (à la maison), **at school** (à l’école), **here** (ici), **inside** (à l’intérieur), **outside** (dehors), et **yesterday** (hier).
+- **Groupes au pluriel** — **the children were** (les enfants étaient), **the dogs were** (les chiens étaient), et **the books were** (les livres étaient).
+- **Négation** — **I was not** (je n’étais pas), **she was not** (elle n’était pas), **you were not** (tu n’étais pas ou vous n’étiez pas), et **they were not** (ils ou elles n’étaient pas).
+- **Questions** — **Was I…?** (Étais-je… ?), **Was he…?** (Était-il… ?), **Were you…?** (Étais-tu… ? ou Étiez-vous… ?), et **Were they…?** (Étaient-ils… ? ou Étaient-elles… ?).
+
+### ÉCRAN 16 — QCM — Mon emplacement hier
+**QCM** — J’étais à la maison hier.
+
+- ✅ **I was at home yesterday.** (J’étais à la maison hier.)
+- ❌ **I were at home yesterday.** (Sens voulu : j’étais à la maison hier.) — Avec **I** (je), la forme du verbe **to be** (être) au prétérit est **was** (j’étais).
+- ❌ **I at home yesterday.** (Sens voulu : j’étais à la maison hier.) — Il manque le verbe **was** (j’étais) entre **I** (je) et le lieu.
+
+### ÉCRAN 17 — QCM — Le lieu où était Tom
+**QCM** — Tom était à l’école.
+
+- ❌ **Tom were at school.** (Sens voulu : Tom était à l’école.) — Tom correspond à **he** (il). Au passé, on choisit **was** (il était).
+- ✅ **Tom was at school.** (Tom était à l’école.)
+- ❌ **Tom is at school.** (Tom est à l’école.) — **Is** (il est, avec Tom) est au présent. Pour parler du passé d’une seule personne, on utilise **was** (il était).
+
+### ÉCRAN 18 — QCM — La présence de Lina
+**QCM** — Lina était ici hier.
+
+- ❌ **Lina were here yesterday.** (Sens voulu : Lina était ici hier.) — Lina correspond à **she** (elle). Au passé, on utilise **was** (elle était).
+- ❌ **Lina is here.** (Lina est ici.) — **Is** (elle est, avec Lina) situe Lina au présent. Ici, on parle d’hier avec **was** (elle était).
+- ✅ **Lina was here yesterday.** (Lina était ici hier.)
+
+### ÉCRAN 19 — QCM — Le chien dehors
+**QCM** — Le chien était dehors.
+
+- ✅ **The dog was outside.** (Le chien était dehors.)
+- ❌ **The dog were outside.** (Sens voulu : le chien était dehors.) — **The dog** (le chien) désigne un seul animal. Au prétérit, on emploie **was** (il était).
+- ❌ **The dog is outside.** (Le chien est dehors.) — **Is** (il est, pour le chien) place la scène au présent. Pour dire où il était, on utilise **was** (il était).
+
+### ÉCRAN 20 — QCM — Une personne à l’école
+**QCM** — Tu étais à l’école hier.
+
+- ❌ **You was at school yesterday.** (Sens voulu : tu étais à l’école hier.) — Avec **you** (tu ou vous), on utilise **were** (tu étais, vous étiez), même quand on parle à une seule personne.
+- ✅ **You were at school yesterday.** (Tu étais à l’école hier.)
+- ❌ **You at school yesterday.** (Sens voulu : tu étais à l’école hier.) — Le lieu **at school** (à l’école) ne remplace pas le verbe. Il manque **were** (tu étais).
+
+### ÉCRAN 21 — QCM — Plusieurs personnes à l’intérieur
+**QCM** — Ils étaient à l’intérieur.
+
+- ❌ **They was inside.** (Sens voulu : ils étaient à l’intérieur.) — **They** (ils ou elles) prend **were** (ils étaient, elles étaient).
+- ❌ **They are inside.** (Ils sont à l’intérieur.) — **Are** (ils sont, avec **they**) est le verbe **to be** (être) au présent avec plusieurs personnes. Pour parler du passé, on utilise **were** (ils étaient).
+- ✅ **They were inside.** (Ils étaient à l’intérieur.)
+
+### ÉCRAN 22 — QCM — Notre présence hier
+**QCM** — Nous étions ici hier.
+
+- ✅ **We were here yesterday.** (Nous étions ici hier.)
+- ❌ **We was here yesterday.** (Sens voulu : nous étions ici hier.) — Avec **we** (nous), on choisit **were** (nous étions) au prétérit.
+- ❌ **We are here.** (Nous sommes ici.) — **Are** (nous sommes, avec **we**) est le verbe **to be** (être) au présent. Pour situer le groupe hier, la forme est **were** (nous étions).
+
+### ÉCRAN 23 — QCM — Les livres dans la boîte
+**QCM** — Les livres étaient dans la boîte.
+
+- ❌ **The books was in the box.** (Sens voulu : les livres étaient dans la boîte.) — **The books** (les livres) est au pluriel. Au passé, il faut **were** (ils étaient).
+- ✅ **The books were in the box.** (Les livres étaient dans la boîte.)
+- ❌ **The books are in the box.** (Les livres sont dans la boîte.) — **Are** (ils sont, ici) est le verbe **to be** (être) au présent avec plusieurs livres. Ici, on utilise **were** (ils étaient) pour le passé.
+
+### ÉCRAN 24 — QCM — Dire qu’on n’était pas à l’école
+**QCM** — Je n’étais pas à l’école.
+
+- ❌ **I was at school.** (J’étais à l’école.) — Il manque **not** (ne… pas) après **was** (j’étais) pour exprimer l’absence.
+- ❌ **I not was at school.** (Sens voulu : je n’étais pas à l’école.) — **Not** (ne… pas) se place après **was** (j’étais), le verbe au prétérit.
+- ✅ **I was not at school.** (Je n’étais pas à l’école.)
+
+### ÉCRAN 25 — QCM — Dire qu’elle n’était pas dehors
+**QCM** — Elle n’était pas dehors.
+
+- ✅ **She was not outside.** (Elle n’était pas dehors.)
+- ❌ **She were not outside.** (Sens voulu : elle n’était pas dehors.) — Avec **she** (elle), la forme du prétérit est **was** (elle était).
+- ❌ **She was outside.** (Elle était dehors.) — Il manque le mot **not** (ne… pas). La phrase proposée dit qu’elle était dehors.
+
+### ÉCRAN 26 — QCM — Le groupe n’était pas à l’école
+**QCM** — Nous n’étions pas à l’école.
+
+- ❌ **We not were at school.** (Sens voulu : nous n’étions pas à l’école.) — **Not** (ne… pas) vient après **were** (nous étions).
+- ✅ **We were not at school.** (Nous n’étions pas à l’école.)
+- ❌ **We was not at school.** (Sens voulu : nous n’étions pas à l’école.) — Avec **we** (nous), on utilise **were** (nous étions), même dans la négation.
+
+### ÉCRAN 27 — QCM — Les chiens n’étaient pas dehors
+**QCM** — Les chiens n’étaient pas dehors.
+
+- ❌ **The dogs was not outside.** (Sens voulu : les chiens n’étaient pas dehors.) — **The dogs** (les chiens) désigne plusieurs animaux. On choisit **were** (ils étaient) au prétérit.
+- ❌ **The dogs were outside.** (Les chiens étaient dehors.) — Il manque **not** (ne… pas) après **were** (ils étaient).
+- ✅ **The dogs were not outside.** (Les chiens n’étaient pas dehors.)
+
+### ÉCRAN 28 — QCM — Demander où Emma était
+**QCM** — Emma était-elle à la maison ?
+
+- ✅ **Was Emma at home?** (Emma était-elle à la maison ?)
+- ❌ **Were Emma at home?** (Sens voulu : Emma était-elle à la maison ?) — Emma désigne une seule personne. La question commence par **was** (elle était, avec Emma).
+- ❌ **Emma was at home.** (Emma était à la maison.) — Pour demander, on place **was** (elle était, avec Emma) devant le prénom.
+
+### ÉCRAN 29 — QCM — Interroger un ami
+**QCM** — Tu parles à une seule personne. « Étais-tu dehors ? »
+
+- ❌ **Was you outside?** (Sens voulu : étais-tu dehors ?) — Même avec une seule personne, **you** (tu ou vous) s’emploie avec **were** (tu étais, vous étiez).
+- ✅ **Were you outside?** (Étais-tu dehors ?)
+- ❌ **You were outside.** (Tu étais dehors.) — Pour demander plutôt que dire, on place **were** (tu étais, avec **you**) devant le sujet.
+
+### ÉCRAN 30 — QCM — Vérifier la présence des enfants
+**QCM** — Les enfants étaient-ils ici ?
+
+- ❌ **Was the children here?** (Sens voulu : les enfants étaient-ils ici ?) — **Children** (enfants) est au pluriel. On place **were** (ils étaient, elles étaient) au début.
+- ❌ **Were here the children?** (Sens voulu : les enfants étaient-ils ici ?) — Le groupe **the children** (les enfants) est le sujet. Il se place directement après **were** dans cette question.
+- ✅ **Were the children here?** (Les enfants étaient-ils ici ?)
+
+### ÉCRAN 31 — QCM — Demander si le sac était ici
+**QCM** — Le sac était-il ici hier ?
+
+- ✅ **Was the bag here yesterday?** (Le sac était-il ici hier ?)
+- ❌ **Were the bag here yesterday?** (Sens voulu : le sac était-il ici hier ?) — **The bag** (le sac) désigne un seul objet. Le verbe au prétérit est **was** (il était).
+- ❌ **The bag was here yesterday.** (Le sac était ici hier.) — Cette phrase donne l’information. Pour la demander, place **was** (il était, avec le sac) avant **the bag** (le sac).
+
+### ÉCRAN 32 — QCM — Vérifier notre présence dans le passé
+**QCM** — Étions-nous à la maison ?
+
+- ❌ **Was we at home?** (Sens voulu : étions-nous à la maison ?) — On parle de **we** (nous). La question commence par **were** (nous étions).
+- ✅ **Were we at home?** (Étions-nous à la maison ?)
+- ❌ **Are we at home?** (Sommes-nous à la maison ?) — **Are** (nous sommes, avec **we**) est le verbe **to be** (être) au présent. Pour une question au passé, on choisit **were** (nous étions).
+
+### ÉCRAN 33 — QCM — Le chat n’était pas à l’intérieur
+**QCM** — Le chat n’était pas à l’intérieur.
+
+- ❌ **The cat were not inside.** (Sens voulu : le chat n’était pas à l’intérieur.) — **The cat** (le chat) désigne un seul animal. Au prétérit, on utilise **was** (il était).
+- ❌ **The cat was inside.** (Le chat était à l’intérieur.) — Il manque **not** (ne… pas) après **was** (il était).
+- ✅ **The cat was not inside.** (Le chat n’était pas à l’intérieur.)
+
+### ÉCRAN 34 — QCM — Les stylos sur la table
+**QCM** — Les stylos étaient sur la table.
+
+- ✅ **The pens were on the table.** (Les stylos étaient sur la table.)
+- ❌ **The pens was on the table.** (Sens voulu : les stylos étaient sur la table.) — **The pens** (les stylos) désigne plusieurs objets. Au passé, on utilise **were** (ils étaient).
+- ❌ **The pens are on the table.** (Les stylos sont sur la table.) — **Are** (ils sont, ici) est le verbe **to be** (être) au présent avec plusieurs objets. Pour le passé, on choisit **were** (ils étaient).
+
+### ÉCRAN 35 — QCM — Demander si elle était ici
+**QCM** — Était-elle ici hier ?
+
+- ❌ **Is she here?** (Est-elle ici ?) — **Is** (elle est, avec **she**) donne une question au présent. Pour hier, on commence par **was** (elle était).
+- ✅ **Was she here yesterday?** (Était-elle ici hier ?)
+- ❌ **Were she here yesterday?** (Sens voulu : était-elle ici hier ?) — Avec **she** (elle), la forme du verbe **to be** (être) au prétérit est **was** (elle était).
+
+### ÉCRAN 36 — Puzzle — Dire où tu étais
+**Phrase française** — J’étais dehors hier.  
+**Blocs attendus** — 🟦 **I** (je) · 🟥 **was** (j’étais) · 🟩 **outside** (dehors) · 🟨 **yesterday** (hier).  
+**Piège** — 🟥 **were** (tu étais, nous étions, entre autres). Avec **I** (je), la forme du verbe au prétérit est **was** (j’étais).
+
+### ÉCRAN 37 — Puzzle — Situer plusieurs animaux
+**Phrase française** — Les chiens étaient à la maison.  
+**Blocs attendus** — 🟦 **The dogs** (les chiens) · 🟥 **were** (ils étaient) · 🟩 **at home** (à la maison).  
+**Piège** — 🟥 **was** (il était, elle était). Le sujet désigne plusieurs chiens. On emploie **were** (ils étaient).
+
+### ÉCRAN 38 — Puzzle — Dire qu’il n’était pas ici
+**Phrase française** — Il n’était pas ici.  
+**Blocs attendus** — 🟦 **He** (il) · 🟥 **was** (il était) · 🟪 **not** (ne… pas) · 🟩 **here** (ici).  
+**Piège** — 🟥 **were** (tu étais, ils étaient, entre autres). Avec **he** (il), on utilise **was** (il était), avant **not** (ne… pas).
+
+### ÉCRAN 39 — Puzzle — Dire qu’elles n’étaient pas à la maison
+**Phrase française** — Elles n’étaient pas à la maison.  
+**Blocs attendus** — 🟦 **They** (elles) · 🟥 **were** (elles étaient) · 🟪 **not** (ne… pas) · 🟩 **at home** (à la maison).  
+**Piège** — 🟥 **are** (elles sont, ici). Avec **they** (elles), **are** est la forme du verbe **to be** (être) au présent. Pour le passé, on choisit **were** (elles étaient).
+
+### ÉCRAN 40 — Puzzle — Demander où était Lina
+**Phrase française** — Lina était-elle à l’école hier ?  
+**Blocs attendus** — 🟥 **Was** (elle était, avec Lina) · 🟦 **Lina** (Lina) · 🟩 **at school** (à l’école) · 🟨 **yesterday** (hier) · ?  
+**Piège** — 🟥 **Were** (tu étais, elles étaient, entre autres). Lina désigne une seule personne. Au prétérit, la question commence par **Was** (elle était).
+
+### ÉCRAN 41 — Puzzle — Demander si vous étiez ici
+**Phrase française** — Tu parles à plusieurs personnes. « Étiez-vous ici hier ? »  
+**Blocs attendus** — 🟥 **Were** (vous étiez, avec **you**) · 🟦 **you** (vous) · 🟩 **here** (ici) · 🟨 **yesterday** (hier) · ?  
+**Pièges** — 🟥 **Was** (il était, elle était) ne va pas avec **you** (tu ou vous). 🟪 **Do** est de trop : le verbe du passé, **Were** (vous étiez), ouvre lui-même la question.
+
+### ÉCRAN 42 — En raccourci — Reconnaître la négation à l’oral
+
+**Texte affiché**
+
+Écoute les formes longues et les formes courtes. Le sens reste le même.
+
+| Forme longue | Forme courte | Traduction |
+|---|---|---|
+| **I was not at home.** | **I wasn’t at home.** | Je n’étais pas à la maison. |
+| **They were not at school.** | **They weren’t at school.** | Ils n’étaient pas à l’école. |
+
+### ÉCRAN 43 — Bilan — Tu sais dire où une personne ou un objet était
+
+- Tu sais maintenant utiliser **was** (j’étais, il était, elle était) et **were** (tu étais, vous étiez, nous étions, ils ou elles étaient) au prétérit du verbe **to be** (être).
+- Tu sais maintenant choisir la forme du passé en regardant le sujet.
+- Tu sais maintenant placer **not** (ne… pas) après le verbe pour construire une négation.
+- Tu sais maintenant placer **Was** ou **Were** devant le sujet pour poser une question au passé.
+- Tu sais maintenant reconnaître **wasn’t** et **weren’t**, les formes courtes de la négation.

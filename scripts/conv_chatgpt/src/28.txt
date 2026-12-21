@@ -1,0 +1,288 @@
+# A1 n° 28 — Parler d’un moment
+**Identifiant** — a1-12-2
+
+## ÉCRAN 1 — Bienvenue — À quel moment ?
+> **1️⃣ Dire quand une action a lieu**  
+> **I work on Monday.** (Je travaille lundi.) Les petits mots qui servent ici à situer une action s’appellent les **prépositions de temps**.
+>
+> **2️⃣ Choisir la préposition**  
+> Il y a 3 formes : **at** (à) avec l’heure, comme **at eight o’clock** (à huit heures), **on** (le) avec un jour, comme **on Monday** (lundi), et **in** (en, au, ou dans certaines expressions « le »), comme **in May** (en mai).
+>
+> **3️⃣ Construire la phrase**  
+> On utilise un **sujet**, un **verbe**, et un **groupe de temps**. Dans ce groupe, on place la **préposition de temps** devant le **repère de temps**.
+
+👉 Prêt ? On commence.
+
+## ÉCRAN 2 — Découverte — Donner l’heure avec **at** (à)
+On place **at** (à) devant l’heure. Écoute les repères suivants.
+
+- **at six o’clock** (à six heures)
+- **at seven o’clock** (à sept heures)
+- **at eight o’clock** (à huit heures)
+- **at nine o’clock** (à neuf heures)
+- **at ten o’clock** (à dix heures)
+- **at noon** (à midi)
+
+Avec la structure complète, ça donne :
+
+- **We eat at six o’clock.** | Nous mangeons à six heures.
+- **Emma starts at noon.** | Emma commence à midi.
+
+## ÉCRAN 3 — Structure — Placer le repère d’heure
+**Formule** — [Sujet — bleu] + [Verbe — rouge] + [Groupe de temps — jaune]. Dans le groupe : [Préposition de temps] + [Repère de temps].
+
+**Exemple décomposé** — **I start at nine o’clock.** (Je commence à neuf heures.)
+
+- **I** (je) — sujet — bleu.
+- **start** (je commence) — verbe — rouge.
+- **at nine o’clock** (à neuf heures) — groupe de temps — jaune. Il contient **at** (à) et **nine o’clock** (neuf heures).
+
+**Astuce** — Imagine le cadran d’une horloge. Si tu peux montrer l’heure du doigt, pense à **at** (à).
+
+## ÉCRAN 4 — Découverte — Situer une action un jour donné
+On place **on** (le) devant un jour de la semaine. En anglais, le nom du jour commence par une majuscule.
+
+**À retenir** — **on Monday** (lundi), **on Tuesday** (mardi), **on Wednesday** (mercredi), **on Thursday** (jeudi), **on Friday** (vendredi), **on Saturday** (samedi), et **on Sunday** (dimanche).
+
+Avec la structure complète, ça donne :
+
+- **They play on Saturday.** | Ils jouent samedi.
+- **You study on Wednesday.** | Tu étudies mercredi.
+
+## ÉCRAN 5 — Structure — Placer le nom du jour
+**Formule** — [Sujet — bleu] + [Verbe — rouge] + [Groupe de temps — jaune : préposition de temps + repère de temps].
+
+**Exemple décomposé** — **Tom works on Friday.** (Tom travaille vendredi.) **Tom** (Tom) — sujet, bleu · **works** (il travaille) — verbe, rouge · **on Friday** (vendredi) — groupe de temps, jaune : **on** (le) + **Friday** (vendredi).
+
+**Astuce** — Dis le jour où tu joues, et remplace seulement le dernier mot : **I play on Tuesday.** (Je joue mardi.) → **I play on Thursday.** (Je joue jeudi.)
+
+## ÉCRAN 6 — Découverte — Situer une action dans une période
+On utilise **in** (en, au, ou le selon l’expression) devant un mois, une saison, une année, ou dans les trois expressions de la journée ci-dessous.
+
+- **in January** (en janvier) ; **in May** (en mai) ; **in July** (en juillet).
+- **in spring** (au printemps) ; **in summer** (en été) ; **in autumn** (en automne) ; **in winter** (en hiver).
+- **in 2027** (en 2027).
+- **in the morning** (le matin) ; **in the afternoon** (l’après-midi) ; **in the evening** (le soir).
+
+Avec la structure complète, ça donne :
+
+- **We swim in summer.** | Nous nageons en été.
+- **Lina reads in the evening.** | Lina lit le soir.
+
+## ÉCRAN 7 — Structure — Garder le groupe de la journée entier
+**Formule** — [Sujet — bleu] + [Verbe — rouge] + [Groupe de temps — jaune : préposition de temps + repère de temps].
+
+**Exemple décomposé** — **I study in the morning.** (J’étudie le matin.) **I** (je) — sujet, bleu · **study** (j’étudie) — verbe, rouge · **in the morning** (le matin) — groupe de temps, jaune : **in** (préposition du groupe), **the** (article de l’expression), **morning** (matin).
+
+**Astuce** — Répète **in the morning** (le matin) d’un seul mouvement. Dans ce groupe, garde **the** (l’article) même si tu n’entends qu’un seul mot avant « matin » en français.
+
+## ÉCRAN 8 — Erreur — Une heure prise pour un jour
+❌ **I start on eight o’clock.** (Sens voulu : je commence à huit heures.)  
+C’est une erreur.  
+**Pourquoi ?** **Eight o’clock** (huit heures) donne l’heure. On utilise **at** (à) ; **on** (le) sert ici à donner un jour.  
+**La bonne phrase est :** **I start at eight o’clock.** (Je commence à huit heures.)
+
+## ÉCRAN 9 — Erreur — Un jour pris pour un mois
+❌ **We play in Sunday.** (Sens voulu : nous jouons dimanche.)  
+C’est une erreur.  
+**Pourquoi ?** **Sunday** (dimanche) est un jour. Devant le jour, on met **on** (le). **In** (en, au, ou le selon l’expression) accompagne notamment un mois ou une saison.  
+**La bonne phrase est :** **We play on Sunday.** (Nous jouons dimanche.)
+
+## ÉCRAN 10 — Erreur — Une saison prise pour une heure
+❌ **They swim at summer.** (Sens voulu : ils nagent en été.)  
+C’est une erreur.  
+**Pourquoi ?** **Summer** (été) est une saison. On dit **in summer** (en été).  
+**La bonne phrase est :** **They swim in summer.** (Ils nagent en été.)
+
+## ÉCRAN 11 — Attention — Le soir et la nuit
+> **Le soir** — **She reads in the evening.** (Elle lit le soir.)
+>
+> **Attention, exception :** **at night** (la nuit). Écoute **The dog sleeps at night.** (Le chien dort la nuit.)
+>
+> Un même mot peut servir dans deux contextes. **The book is on the table.** (Le livre est sur la table.) indique un lieu. **I read on Monday.** (Je lis lundi.) indique un jour.
+
+## ÉCRAN 12 — Récap — Récap
+**Voix** — Voici les repères de temps. Touche chaque ligne pour l’entendre.
+
+- **Une heure** — **at six o’clock** (à six heures), **at seven o’clock** (à sept heures), **at eight o’clock** (à huit heures), **at nine o’clock** (à neuf heures), **at ten o’clock** (à dix heures), et **at noon** (à midi).
+- **Un jour** — **on Monday** (lundi), **on Tuesday** (mardi), **on Wednesday** (mercredi), **on Thursday** (jeudi), **on Friday** (vendredi), **on Saturday** (samedi), et **on Sunday** (dimanche).
+- **Un mois, une saison ou une année** — **in January** (en janvier), **in May** (en mai), **in July** (en juillet), **in spring** (au printemps), **in summer** (en été), **in autumn** (en automne), **in winter** (en hiver), et **in 2027** (en 2027).
+- **Un moment de la journée** — **in the morning** (le matin), **in the afternoon** (l’après-midi), **in the evening** (le soir), et **at night** (la nuit).
+
+## ÉCRAN 13 — QCM — La pause repas
+**QCM** — Nous mangeons à midi.
+
+- ✅ **We eat at noon.** (Nous mangeons à midi.)
+- ❌ **We eat on noon.** (Sens voulu : nous mangeons à midi.) — **On** (le) précède un jour. **Noon** (midi) donne l’heure. On utilise **at** (à).
+- ❌ **We eat in noon.** (Sens voulu : nous mangeons à midi.) — **In** (en, au, ou le selon l’expression) accompagne notamment une période. Pour midi, on dit **at noon** (à midi).
+
+## ÉCRAN 14 — QCM — Le départ en groupe
+**QCM** — Ils partent à sept heures.
+
+- ❌ **They leave in seven o’clock.** (Sens voulu : ils partent à sept heures.) — **In** (en, au, ou le selon l’expression) accompagne des périodes comme les mois. **Seven o’clock** (sept heures) indique une heure, avec **at** (à).
+- ✅ **They leave at seven o’clock.** (Ils partent à sept heures.)
+- ❌ **They leave on seven o’clock.** (Sens voulu : ils partent à sept heures.) — **On** (le) s’emploie devant un jour. Ici, on indique l’heure du départ avec **at** (à).
+
+## ÉCRAN 15 — QCM — L’ouverture de l’atelier
+**QCM** — Emma commence à neuf heures.
+
+- ❌ **Emma starts on nine o’clock.** (Sens voulu : Emma commence à neuf heures.) — **On** (le) introduit un jour. **Nine o’clock** (neuf heures) appelle **at** (à).
+- ❌ **Emma starts nine o’clock.** (Sens voulu : Emma commence à neuf heures.) — Il manque **at** (à) devant le repère d’heure **nine o’clock** (neuf heures).
+- ✅ **Emma starts at nine o’clock.** (Emma commence à neuf heures.)
+
+## ÉCRAN 16 — QCM — Le planning de travail
+**QCM** — Je travaille lundi.
+
+- ✅ **I work on Monday.** (Je travaille lundi.)
+- ❌ **I work at Monday.** (Sens voulu : je travaille lundi.) — **At** (à) annonce ici une heure. **Monday** (lundi) est un jour, avec **on**.
+- ❌ **I work in Monday.** (Sens voulu : je travaille lundi.) — **In** (en, au, ou le selon l’expression) sert notamment devant un mois. Pour lundi, on choisit **on**.
+
+## ÉCRAN 17 — QCM — Une séance de lecture
+**QCM** — Elle lit mardi.
+
+- ❌ **She reads in Tuesday.** (Sens voulu : elle lit mardi.) — **In** (en, au, ou le selon l’expression) n’introduit pas le nom d’un jour. On dit **on Tuesday** (mardi).
+- ✅ **She reads on Tuesday.** (Elle lit mardi.)
+- ❌ **She reads at Tuesday.** (Sens voulu : elle lit mardi.) — **At** (à) donne ici une heure. **Tuesday** (mardi) donne le jour, avec **on**.
+
+## ÉCRAN 18 — QCM — Le programme de Sam
+**QCM** — Sam joue samedi.
+
+- ❌ **Sam plays at Saturday.** (Sens voulu : Sam joue samedi.) — **At** (à) s’emploie ici pour une heure. Devant **Saturday** (samedi), on met **on**.
+- ❌ **Sam plays in Saturday.** (Sens voulu : Sam joue samedi.) — **In** (en, au, ou le selon l’expression) introduit notamment une saison. Pour samedi, un jour de la semaine, on choisit **on**.
+- ✅ **Sam plays on Saturday.** (Sam joue samedi.)
+
+## ÉCRAN 19 — QCM — La séance d’étude
+**QCM** — Nous étudions mercredi.
+
+- ✅ **We study on Wednesday.** (Nous étudions mercredi.)
+- ❌ **We study in Wednesday.** (Sens voulu : nous étudions mercredi.) — **In** (en, au, ou le selon l’expression) s’emploie notamment avec un mois. **Wednesday** (mercredi) est un jour.
+- ❌ **We study at Wednesday.** (Sens voulu : nous étudions mercredi.) — **At** (à) indique ici l’heure. Pour donner le jour, on utilise **on**.
+
+## ÉCRAN 20 — QCM — Le mois de travail
+**QCM** — Tu travailles en mai.
+
+- ❌ **You work on May.** (Sens voulu : tu travailles en mai.) — **On** (le, dans une expression de jour) précède ici un jour. **May** (mai) est un mois.
+- ✅ **You work in May.** (Tu travailles en mai.)
+- ❌ **You work at May.** (Sens voulu : tu travailles en mai.) — **At** (à) indique ici une heure. Devant le mois, on utilise **in** (en).
+
+## ÉCRAN 21 — QCM — Le planning de Tom
+**QCM** — Tom travaille en janvier.
+
+- ❌ **Tom works at January.** (Sens voulu : Tom travaille en janvier.) — **At** (à) sert ici devant une heure. **January** (janvier) est un mois, avec **in** (en).
+- ❌ **Tom works on January.** (Sens voulu : Tom travaille en janvier.) — **On** (le, dans une expression de jour) s’emploie ici pour un jour. Le nom du mois seul prend **in** (en).
+- ✅ **Tom works in January.** (Tom travaille en janvier.)
+
+## ÉCRAN 22 — QCM — La saison de la baignade
+**QCM** — Ils nagent en été.
+
+- ✅ **They swim in summer.** (Ils nagent en été.)
+- ❌ **They swim on summer.** (Sens voulu : ils nagent en été.) — **On** (le, dans une expression de jour) s’emploie avec un jour. **Summer** (été) est une saison.
+- ❌ **They swim at summer.** (Sens voulu : ils nagent en été.) — **At** (à) donne ici une heure. Avec la saison, on utilise **in** (en).
+
+## ÉCRAN 23 — QCM — La saison de la course
+**QCM** — Elle court au printemps.
+
+- ❌ **She runs at spring.** (Sens voulu : elle court au printemps.) — **At** (à) indique ici une heure. **Spring** (printemps) est une saison.
+- ✅ **She runs in spring.** (Elle court au printemps.)
+- ❌ **She runs on spring.** (Sens voulu : elle court au printemps.) — **On** (le, dans une expression de jour) se place devant un jour. On dit **in spring** (au printemps).
+
+## ÉCRAN 24 — QCM — L’année du programme
+**QCM** — Le cours commence en 2027.
+
+- ❌ **The course starts on 2027.** (Sens voulu : le cours commence en 2027.) — **On** (le, dans une expression de jour) accompagne ici un jour. Pour l’année, on choisit **in** (en).
+- ❌ **The course starts at 2027.** (Sens voulu : le cours commence en 2027.) — **At** (à) introduit un repère d’heure. Devant cette année, il faut **in** (en).
+- ✅ **The course starts in 2027.** (Le cours commence en 2027.)
+
+## ÉCRAN 25 — QCM — L’heure du thé
+**QCM** — Je bois du thé le matin.
+
+- ✅ **I drink tea in the morning.** (Je bois du thé le matin.)
+- ❌ **I drink tea in morning.** (Sens voulu : je bois du thé le matin.) — Il manque **the**, l’article du groupe **in the morning** (le matin).
+- ❌ **I drink tea at the morning.** (Sens voulu : je bois du thé le matin.) — **At** (à) ne fait pas partie du groupe du matin. On dit **in the morning** (le matin).
+
+## ÉCRAN 26 — QCM — Une partie de la journée pour étudier
+**QCM** — Nous étudions l’après-midi.
+
+- ❌ **We study on the afternoon.** (Sens voulu : nous étudions l’après-midi.) — **On** (le, dans une expression de jour) introduit ici un jour. Pour cette partie de la journée, on mémorise **in the afternoon** (l’après-midi).
+- ✅ **We study in the afternoon.** (Nous étudions l’après-midi.)
+- ❌ **We study in afternoon.** (Sens voulu : nous étudions l’après-midi.) — Il manque **the**, l’article de l’expression **in the afternoon** (l’après-midi).
+
+## ÉCRAN 27 — QCM — La lecture de Lina
+**QCM** — Lina lit le soir.
+
+- ❌ **Lina reads in evening.** (Sens voulu : Lina lit le soir.) — Le groupe du soir garde l’article **the**. On dit **in the evening** (le soir).
+- ❌ **Lina reads at the evening.** (Sens voulu : Lina lit le soir.) — **At** (à) sert notamment pour l’heure. Le soir se dit **in the evening** (le soir).
+- ✅ **Lina reads in the evening.** (Lina lit le soir.)
+
+## ÉCRAN 28 — QCM — Le sommeil du chat
+**QCM** — Le chat dort la nuit.
+
+- ✅ **The cat sleeps at night.** (Le chat dort la nuit.)
+- ❌ **The cat sleeps on night.** (Sens voulu : le chat dort la nuit.) — **On** (le, dans une expression de jour) précède un jour comme lundi. Ici, le groupe est **at night** (la nuit).
+- ❌ **The cat sleeps in night.** (Sens voulu : le chat dort la nuit.) — On utilise **in** dans **in the morning** (le matin). Pour « la nuit » en général, on dit **at night** (la nuit).
+
+## ÉCRAN 29 — QCM — Le jour de jeu
+**QCM** — Tu joues jeudi.
+
+- ❌ **You play in Thursday.** (Sens voulu : tu joues jeudi.) — **In** (en, au, ou le selon l’expression) convient notamment avec un mois. **Thursday** (jeudi) demande **on**.
+- ✅ **You play on Thursday.** (Tu joues jeudi.)
+- ❌ **You play at Thursday.** (Sens voulu : tu joues jeudi.) — **At** (à) donne ici une heure. Un jour de la semaine demande **on**.
+
+## ÉCRAN 30 — QCM — Le travail pendant la saison froide
+**QCM** — Elle travaille en hiver.
+
+- ❌ **She works on winter.** (Sens voulu : elle travaille en hiver.) — **On** (le, dans une expression de jour) précède un jour. Avec **winter** (hiver), une saison, on utilise **in** (en).
+- ❌ **She works at winter.** (Sens voulu : elle travaille en hiver.) — **At** (à) ne convient pas à cette saison. Le groupe est **in winter** (en hiver).
+- ✅ **She works in winter.** (Elle travaille en hiver.)
+
+## ÉCRAN 31 — QCM — L’heure de début du cours
+**QCM** — Le cours commence à six heures.
+
+- ✅ **The course starts at six o’clock.** (Le cours commence à six heures.)
+- ❌ **The course starts on six o’clock.** (Sens voulu : le cours commence à six heures.) — **On** (le, dans une expression de jour) introduit un jour. Ici, **six o’clock** (six heures) appelle **at** (à).
+- ❌ **The course starts in six o’clock.** (Sens voulu : le cours commence à six heures.) — **In** (en, au, ou le selon l’expression) sert notamment devant une période. Pour l’heure du début, on choisit **at** (à).
+
+## ÉCRAN 32 — QCM — Le mois de reprise
+**QCM** — Nous travaillons en juillet.
+
+- ❌ **We work on July.** (Sens voulu : nous travaillons en juillet.) — **On** (le, dans une expression de jour) s’emploie devant un jour. **July** (juillet) est un mois.
+- ✅ **We work in July.** (Nous travaillons en juillet.)
+- ❌ **We work at July.** (Sens voulu : nous travaillons en juillet.) — **At** (à) donne ici une heure précise. Avec le mois, on emploie **in** (en).
+
+## ÉCRAN 33 — Puzzle — Retrouver l’heure du départ
+**Phrase française** — Je pars à dix heures.  
+**Blocs attendus** — 🟦 **I** (je) · 🟥 **leave** (je pars) · 🟨 **at ten o’clock** (à dix heures).  
+**Piège** — 🟨 **on ten o’clock** (sens voulu : à dix heures). **On** (le, pour un jour) ne donne pas l’heure. Il faut **at** (à).
+
+## ÉCRAN 34 — Puzzle — Le jour de Lina
+**Phrase française** — Lina danse jeudi.  
+**Blocs attendus** — 🟦 **Lina** (Lina) · 🟥 **dances** (elle danse) · 🟨 **on Thursday** (jeudi).  
+**Piège** — 🟨 **in Thursday** (sens voulu : jeudi). Avec un jour de la semaine, la préposition est **on**.
+
+## ÉCRAN 35 — Puzzle — Le mois où l’on commence
+**Phrase française** — Nous commençons en janvier.  
+**Blocs attendus** — 🟦 **We** (nous) · 🟥 **start** (nous commençons) · 🟨 **in January** (en janvier).  
+**Piège** — 🟨 **at January** (sens voulu : en janvier). Le nom du mois prend **in** (en). **At** (à) donne ici une heure.
+
+## ÉCRAN 36 — Puzzle — Garder le groupe du matin
+**Phrase française** — Ils lisent le matin.  
+**Blocs attendus** — 🟦 **They** (ils) · 🟥 **read** (ils lisent) · 🟨 **in the morning** (le matin).  
+**Piège** — 🟨 **in morning** (sens voulu : le matin). L’article **the** fait partie du groupe à retenir.
+
+## ÉCRAN 37 — Puzzle — La nuit du chien
+**Phrase française** — Mon chien dort la nuit.  
+**Blocs attendus** — 🟦 **My dog** (mon chien) · 🟥 **sleeps** (il dort) · 🟨 **at night** (la nuit).  
+**Piège** — 🟨 **in night** (sens voulu : la nuit). On mémorise le groupe **at night** (la nuit).
+
+## ÉCRAN 38 — Puzzle — La saison du jeu
+**Phrase française** — Emma joue en automne.  
+**Blocs attendus** — 🟦 **Emma** (Emma) · 🟥 **plays** (elle joue) · 🟨 **in autumn** (en automne).  
+**Piège** — 🟨 **on autumn** (sens voulu : en automne). **On** (le, pour un jour) ne convient pas à la saison. On dit **in autumn** (en automne).
+
+## ÉCRAN 39 — Bilan — Tu sais situer une action dans le temps
+
+- Tu sais maintenant utiliser **at** (à) devant l’heure.
+- Tu sais maintenant utiliser **on** devant un jour de la semaine.
+- Tu sais maintenant utiliser **in** (en ou au) devant un mois, une saison, ou une année.
+- Tu sais maintenant dire **in the morning** (le matin), **in the afternoon** (l’après-midi), et **in the evening** (le soir).
+- Tu sais maintenant reconnaître **at night** (la nuit).

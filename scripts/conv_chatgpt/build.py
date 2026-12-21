@@ -1,0 +1,75 @@
+"""Applique les corrections d'un cours (fixes/NN.py), convertit, écrit out/NN.json + out/NN.sql"""
+import re, json, sys, importlib.util, os
+sys.path.insert(0, os.path.dirname(__file__))
+from conv import convert
+from common import RX_COMMON
+
+TOPIC = {11: '04_2', 12: '05_1', 13: '05_2', 14: '06_1', 15: '06_2', 16: '06_3', 17: '07_1', 18: '07_2', 19: '08_1', 20: '08_2',
+         21: '08_3', 22: '09_1', 23: '10_1', 24: '10_2', 25: '10_3', 26: '11_1', 27: '12_1', 28: '12_2', 29: '13_1', 30: '13_2',
+         31: '13_3', 32: '13_4', 33: '13_5', 34: '14_1', 35: '15_1', 36: '15_2', 37: '15_3', 38: '15_4', 39: '16_1', 40: '17_1',
+         41: '18_1', 42: '18_2', 43: '18_3'}
+HDR = re.compile(r'^\s*(?:#+\s*)?(?:\*\*)?ÉCRAN\s+(\d+)\s*[—–-]', re.M)
+
+
+def split(text):
+    pos = [(m.start(), int(m.group(1))) for m in HDR.finditer(text)]
+    head = text[:pos[0][0]] if pos else text
+    blocks = []
+    for i, (p, n) in enumerate(pos):
+        end = pos[i + 1][0] if i + 1 < len(pos) else len(text)
+        blocks.append([n, text[p:end]])
+    return head, blocks
+
+
+def build(n):
+    base = os.path.dirname(__file__)
+    text = open(f'{base}/src/{n}.txt').read().replace('’', "'")
+    fx = None
+    fp = f'{base}/fixes/{n}.py'
+    if os.path.exists(fp):
+        spec = importlib.util.spec_from_file_location(f'fix{n}', fp)
+        fx = importlib.util.module_from_spec(spec); spec.loader.exec_module(fx)
+    head, blocks = split(text)
+    if fx:
+        for a, b in getattr(fx, 'REPL', []):
+            hits = sum(blk[1].count(a) for blk in blocks)
+            if hits == 0:
+                print(f'  !! cours {n} : remplacement introuvable : {a[:70]}')
+            for blk in blocks:
+                blk[1] = blk[1].replace(a, b)
+        drop = set(getattr(fx, 'DROP', []))
+        ins = getattr(fx, 'INSERT_BEFORE', {})
+        new = []
+        for num, t in blocks:
+            if num in ins:
+                for extra in (ins[num] if isinstance(ins[num], list) else [ins[num]]):
+                    new.append([0, extra.strip('\n') + '\n\n'])
+            if num not in drop:
+                new.append([num, t])
+        blocks = new
+    src = head + ''.join(t for _, t in blocks)
+    steps = convert(src)
+    RXS = RX_COMMON + (list(fx.RX) if fx and hasattr(fx, 'RX') else [])
+    if RXS:
+        def walk(x):
+            if isinstance(x, str):
+                for a, b in RXS:
+                    x = re.sub(a, b, x)
+                return x
+            if isinstance(x, list): return [walk(v) for v in x]
+            if isinstance(x, dict): return {k: walk(v) for k, v in x.items()}
+            return x
+        steps = walk(steps)
+    if fx and hasattr(fx, 'POST'):
+        steps = fx.POST(steps)
+    tid = f'v3_a1_{TOPIC[n]}'
+    json.dump(steps, open(f'{base}/out/{n}.json', 'w'), ensure_ascii=False, indent=1)
+    arr = [{'topic_id': tid, 'position': i, 'type': s['type'], 'c': s['c']} for i, s in enumerate(steps, 1)]
+    json.dump(arr, open(f'{base}/out/{n}_qc.json', 'w'), ensure_ascii=False)
+    return tid, steps
+
+
+if __name__ == '__main__':
+    for a in sys.argv[1:]:
+        tid, st = build(int(a))
+        print(a, tid, len(st), 'étapes')

@@ -1,0 +1,332 @@
+# DodoLingua — A1, cours 38 — Questions et négations au passé
+
+Identifiant : a1-15-4
+
+## ÉCRAN 1 — Bienvenue — Hier, est-ce que tu as joué ?
+
+- **Texte affiché :**
+  - **Pavé 1.** Tu peux demander si une action a eu lieu ou dire qu’elle n’a pas eu lieu. **Did you play?** (Est-ce que tu as joué ?) On parle ici du prétérit. Le mot qui aide à faire la question ou à dire non s’appelle l’auxiliaire. La personne ou l’animal dont tu parles, c’est le sujet. La forme du dictionnaire sans le petit mot qui la précède, c’est la base du verbe. Une phrase qui dit non, c’est une négation.
+  - **Pavé 2.** Il y a 4 formes : dire qu’une action n’a pas eu lieu, **I did not swim.** (Je n’ai pas nagé.), demander si elle a eu lieu, **Did she swim?** (Est-ce qu’elle a nagé ?), demander une information, **What did she eat?** (Qu’est-ce qu’elle a mangé ?), et demander un lieu, **Where did she swim?** (Où est-ce qu’elle a nagé ?).
+  - **Pavé 3.** Pour dire non, place le sujet, le bloc auxiliaire + négation, et la base du verbe. Pour demander si l’action a eu lieu, place l’auxiliaire, le sujet, et la base du verbe. Pour demander une information ou un lieu, ajoute un mot interrogatif au début. Une information peut suivre la base du verbe.
+- **À écouter.** Dans ces phrases, **did** marque le passé. Il n’a pas de mot à lui en français. **Not** apporte le sens de « ne… pas ». La traduction du verbe se comprend avec son sujet et le reste de la phrase.
+
+## ÉCRAN 2 — Découverte — Une action qui n’a pas eu lieu
+
+- **Texte affiché :** Après le sujet, mets **did not** (ne… pas, au passé). Garde la base du verbe, même quand sa forme au passé change beaucoup. Avec la structure complète, ça donne :
+- **Exemples :**
+  - **We did not walk.** | Nous n’avons pas marché.
+  - **Mia did not see Tom.** | Mia n’a pas vu Tom.
+- **À retenir :** **did not** (ne… pas, au passé).
+- **Six verbes à reprendre :** **walk** (marcher), **play** (jouer), **swim** (nager), **see** (voir), **eat** (manger), et **drink** (boire).
+
+## ÉCRAN 3 — Structure — Dire non à propos du passé
+
+- **Formule :** [sujet — bleu] + [auxiliaire + négation — violet] + [base du verbe — rouge] + [information, si nécessaire — vert].
+- **Exemple décomposé :** **Leo did not eat bread.** (Léo n’a pas mangé de pain.)
+  - **Leo** — sujet — bleu — Léo.
+  - **did not** — auxiliaire + négation — violet — ne… pas, au passé. Les deux mots forment un seul bloc.
+  - **eat** — base du verbe — rouge — manger.
+  - **bread** — information — vert — pain.
+- **Astuce :** Pour faire entendre la différence, prononce **Leo ate bread.** (Léo a mangé du pain.), et **Leo did not eat bread.** (Léo n’a pas mangé de pain.). Écoute le changement de **ate** (il a mangé) à **eat** (manger).
+
+## ÉCRAN 4 — Découverte — Une question à laquelle on peut dire oui ou non
+
+- **Texte affiché :** Commence par **Did** (marque du passé), et place le sujet devant la base du verbe. Le premier mot reste le même avec tous les sujets. Avec la structure complète, ça donne :
+- **Exemples :**
+  - **Did you sleep?** | Est-ce que tu as dormi ?
+  - **Did the dog bark?** | Est-ce que le chien a aboyé ?
+- **À retenir :** **Did…?** (Est-ce que… ?, au passé).
+- **Six verbes à reprendre :** **sleep** (dormir), **bark** (aboyer), **help** (aider), **finish** (finir), **cook** (cuisiner), et **run** (courir).
+
+## ÉCRAN 5 — Structure — Poser une question sur une action passée
+
+- **Formule :** [auxiliaire — violet] + [sujet — bleu] + [base du verbe — rouge] + [information, si nécessaire — vert] ?
+- **Exemple décomposé :** **Did they finish?** (Est-ce qu’ils ont fini ?)
+  - **Did** — auxiliaire — violet — marque du passé.
+  - **they** — sujet — bleu — ils.
+  - **finish** — base du verbe — rouge — finir.
+- **Astuce :** Place ton doigt sur le sujet. Dans une question, le bloc violet se trouve à sa gauche. Dans une négation, le bloc violet se trouve à sa droite.
+
+## ÉCRAN 6 — Découverte — Demander ce que quelqu’un a fait
+
+- **Texte affiché :** Pour demander « quoi ? », commence par **What** (qu’est-ce que). Le reste suit l’ordre d’une question au passé. Avec la structure complète, ça donne :
+- **Exemples :**
+  - **What did you drink?** | Qu’est-ce que tu as bu ?
+  - **What did Nina make?** | Qu’est-ce que Nina a fait ?
+- **À retenir :** **What did…?** (Qu’est-ce que… ?, au passé).
+- **Six verbes à reprendre :** **drink** (boire), **make** (faire), **eat** (manger), **read** (lire), **see** (voir), et **say** (dire).
+
+## ÉCRAN 7 — Structure — Demander une information sur le passé
+
+- **Formule :** [mot interrogatif — jaune] + [auxiliaire — violet] + [sujet — bleu] + [base du verbe — rouge] ?
+- **Exemple décomposé :** **What did Sam read?** (Qu’est-ce que Sam a lu ?)
+  - **What** — mot interrogatif — jaune — qu’est-ce que.
+  - **did** — auxiliaire — violet — marque du passé.
+  - **Sam** — sujet — bleu — Sam.
+  - **read** — base du verbe — rouge — lire.
+- **Astuce :** Dans une réponse complète, le nom de ce que Sam a lu vient après le verbe. Écoute **Sam read a book.** (Sam a lu un livre.).
+
+## ÉCRAN 8 — Découverte — Demander où une action a eu lieu
+
+- **Texte affiché :** Pour demander « où ? », mets **Where** (où) devant la question au passé. Avec la structure complète, ça donne :
+- **Exemples :**
+  - **Where did we stop?** | Où est-ce que nous nous sommes arrêtés ?
+  - **Where did the cat sleep?** | Où est-ce que le chat a dormi ?
+- **À retenir :** **Where did…?** (Où est-ce que… ?, au passé).
+- **Six verbes à reprendre :** **stop** (s’arrêter), **sleep** (dormir), **go** (aller), **sit** (s’asseoir), **play** (jouer), et **swim** (nager).
+
+## ÉCRAN 9 — Structure — Demander le lieu au passé
+
+- **Formule :** [mot interrogatif — jaune] + [auxiliaire — violet] + [sujet — bleu] + [base du verbe — rouge] ?
+- **Exemple décomposé :** **Where did she go?** (Où est-ce qu’elle est allée ?)
+  - **Where** — mot interrogatif — jaune — où.
+  - **did** — auxiliaire — violet — marque du passé.
+  - **she** — sujet — bleu — elle.
+  - **go** — base du verbe — rouge — aller.
+- **Astuce :** Imagine l’endroit que tu cherches. Pour **Where did he sit?** (Où est-ce qu’il s’est assis ?), tu peux répondre **On the chair.** (Sur la chaise.).
+
+## ÉCRAN 10 — Erreur — Le passé n’a besoin que d’une marque
+
+- **Texte affiché :** ❌ **She did not went.** (Sens voulu : elle n’est pas allée.) C’est une erreur.
+- **Pourquoi ?** **Went** (elle est allée) est déjà au passé. Le bloc **did not** (ne… pas, au passé) donne déjà ce sens. Le verbe revient à **go** (aller).
+- **La bonne phrase est :** **She did not go.** (Elle n’est pas allée.)
+
+## ÉCRAN 11 — Erreur — Le bon ordre dans une question
+
+- **Texte affiché :** ❌ **Did help they?** (Sens voulu : est-ce qu’ils ont aidé ?) C’est une erreur.
+- **Pourquoi ?** **Help** (aider) est à la place du sujet. Après **Did** (marque du passé), dis qui a aidé avec **they** (ils), et donne l’action.
+- **La bonne phrase est :** **Did they help?** (Est-ce qu’ils ont aidé ?)
+
+## ÉCRAN 12 — Erreur — Un mot manque après « qu’est-ce que »
+
+- **Texte affiché :** ❌ **What you ate?** (Sens voulu : qu’est-ce que tu as mangé ?) C’est une erreur.
+- **Pourquoi ?** **Ate** (tu as mangé) porte le passé dans une phrase qui raconte l’action. Dans cette question, il faut **did** (marque du passé) devant **you** (tu), et **eat** (manger) à la fin.
+- **La bonne phrase est :** **What did you eat?** (Qu’est-ce que tu as mangé ?)
+
+## ÉCRAN 13 — Erreur — « Où » ouvre la question
+
+- **Texte affiché :** ❌ **Where Tom did stop?** (Sens voulu : où est-ce que Tom s’est arrêté ?) C’est une erreur.
+- **Pourquoi ?** **Did** (marque du passé) est trop loin. Après **Where** (où), l’auxiliaire se place avant **Tom** (Tom).
+- **La bonne phrase est :** **Where did Tom stop?** (Où est-ce que Tom s’est arrêté ?)
+
+## ÉCRAN 14 — Attention — Dire une action, poser une question, dire où on était
+
+- **Texte affiché :**
+  - **Raconter.** **Lily walked.** (Lily a marché.) Le verbe porte le passé.
+  - **Demander.** **Did Lily walk?** (Est-ce que Lily a marché ?) L’auxiliaire porte le passé et le verbe garde sa base.
+  - **Attention, exception :** le verbe **to be** (être) au passé garde ses propres formes. **Was** (il était, elle était) devient **was not** (il n’était pas, elle n’était pas) dans une négation et se met au début dans une question. **Were** (tu étais, nous étions, ils étaient) suit le même principe, avec **were not** (tu n’étais pas, nous n’étions pas, ils n’étaient pas) ou **Were…?** (Est-ce que… ?, au passé de ce verbe).
+- **Exemples :** **Was Lily at home?** | Est-ce que Lily était à la maison ?  
+  **Were they at home?** | Est-ce qu’ils étaient à la maison ?
+
+## ÉCRAN 15 — Récap — Récap
+
+- **Voix :** Voici les quatre façons de parler d’une action passée. Touche chaque ligne pour entendre.
+- **Texte affiché :**
+  - **Ne… pas, au passé.** **did not**. **I did not cook.** (Je n’ai pas cuisiné.)
+  - **Est-ce que… ?, au passé.** **Did…?** **Did you run?** (Est-ce que tu as couru ?)
+  - **Qu’est-ce que… ?, au passé.** **What did…?** **What did they see?** (Qu’est-ce qu’ils ont vu ?)
+  - **Où est-ce que… ?, au passé.** **Where did…?** **Where did Ben play?** (Où est-ce que Ben a joué ?)
+  - **Le verbe reprend sa base.** **went** (il est allé) → **go** (aller).
+  - **Dire non.** **walk** (marcher), **play** (jouer), **swim** (nager), **see** (voir), **eat** (manger), et **drink** (boire).
+  - **Demander si.** **sleep** (dormir), **bark** (aboyer), **help** (aider), **finish** (finir), **cook** (cuisiner), et **run** (courir).
+  - **Demander quoi.** **drink** (boire), **make** (faire), **eat** (manger), **read** (lire), **see** (voir), et **say** (dire).
+  - **Demander où.** **stop** (s’arrêter), **sleep** (dormir), **go** (aller), **sit** (s’asseoir), **play** (jouer), et **swim** (nager).
+
+## ÉCRAN 16 — QCM — La promenade
+
+- **QCM :** Je n’ai pas marché.
+  - ✅ **I did not walk.** (Je n’ai pas marché.)
+  - ❌ **I do not walk.** (Je ne marche pas.) **Do not** (ne… pas, au présent) parle du présent. Pour l’action passée, utilise **did not** (ne… pas, au passé).
+  - ❌ **I did not walked.** (Sens voulu : je n’ai pas marché.) **Walked** (j’ai marché) indique déjà le passé. Après **did not** (ne… pas, au passé), dis **walk** (marcher).
+
+## ÉCRAN 17 — QCM — Un match
+
+- **QCM :** Est-ce que tu as joué ?
+  - ❌ **Do you play?** (Est-ce que tu joues ?) **Do** aide à poser la question au présent. Pour le match passé, utilise **Did** (marque du passé).
+  - ✅ **Did you play?** (Est-ce que tu as joué ?)
+  - ❌ **Did you played?** (Sens voulu : est-ce que tu as joué ?) **Played** (tu as joué) porte aussi le passé. Avec **Did** (marque du passé), garde **play** (jouer).
+
+## ÉCRAN 18 — QCM — La piscine
+
+- **QCM :** Nous n’avons pas nagé.
+  - ❌ **We did swim.** (Nous avons bien nagé.) **Did** (marque du passé) seul ne veut pas dire « non ». Il faut le bloc **did not** (ne… pas, au passé).
+  - ❌ **We did not swam.** (Sens voulu : nous n’avons pas nagé.) **Swam** (nous avons nagé) est la forme du passé. Ici, **did not** (ne… pas, au passé) est suivi de **swim** (nager).
+  - ✅ **We did not swim.** (Nous n’avons pas nagé.)
+
+## ÉCRAN 19 — QCM — Le sommeil de Mia
+
+- **QCM :** Est-ce que Mia a dormi ?
+  - ❌ **Does Mia sleep?** (Est-ce que Mia dort ?) **Does** sert ici à demander ce qui se passe au présent. Le sommeil dont tu parles est passé. Choisis **Did** (marque du passé).
+  - ✅ **Did Mia sleep?** (Est-ce que Mia a dormi ?)
+  - ❌ **Did Mia slept?** (Sens voulu : est-ce que Mia a dormi ?) **Slept** (Mia a dormi) est déjà au passé. L’auxiliaire **Did** (marque du passé) appelle **sleep** (dormir).
+
+## ÉCRAN 20 — QCM — Le repas
+
+- **QCM :** Elle n’a pas mangé.
+  - ✅ **She did not eat.** (Elle n’a pas mangé.)
+  - ❌ **She did not ate.** (Sens voulu : elle n’a pas mangé.) **Ate** (elle a mangé) raconte l’action passée. Avec le bloc **did not** (ne… pas, au passé), la base est **eat** (manger).
+  - ❌ **She not eat.** (Sens voulu : elle n’a pas mangé.) **Not** (ne… pas) a besoin de **did** (marque du passé) dans cette phrase. Place **did not** (ne… pas, au passé) devant **eat** (manger).
+
+## ÉCRAN 21 — QCM — Le chien
+
+- **QCM :** Est-ce que le chien a aboyé ?
+  - ❌ **Did the dog barked?** (Sens voulu : est-ce que le chien a aboyé ?) **Barked** (le chien a aboyé) est la forme du passé. Avec **Did** (marque du passé), utilise **bark** (aboyer).
+  - ❌ **The dog did bark.** (Le chien a bien aboyé.) **Did** (marque du passé) se trouve après le sujet ici. Pour poser la question attendue, mets-le avant **the dog** (le chien).
+  - ✅ **Did the dog bark?** (Est-ce que le chien a aboyé ?)
+
+## ÉCRAN 22 — QCM — La boisson
+
+- **QCM :** Qu’est-ce que tu as bu ?
+  - ❌ **What do you drink?** (Qu’est-ce que tu bois ?) **Do** place la question au présent. Il faut **did** (marque du passé) pour demander ce que tu as bu.
+  - ✅ **What did you drink?** (Qu’est-ce que tu as bu ?)
+  - ❌ **What did you drank?** (Sens voulu : qu’est-ce que tu as bu ?) **Drank** (tu as bu) est au passé. Après **did** (marque du passé) et **you** (tu), mets **drink** (boire).
+
+## ÉCRAN 23 — QCM — La page lue
+
+- **QCM :** Qu’est-ce qu’elle a lu ?
+  - ✅ **What did she read?** (Qu’est-ce qu’elle a lu ?)
+  - ❌ **What does she read?** (Qu’est-ce qu’elle lit ?) **Does** est employé pour le présent. **Did** (marque du passé) indique que la lecture a déjà eu lieu.
+  - ❌ **Where did she read?** (Où est-ce qu’elle a lu ?) **Where** (où) demande le lieu de la lecture. Pour demander ce qu’elle a lu, commence par **What** (qu’est-ce que).
+
+## ÉCRAN 24 — QCM — Le lieu du jeu
+
+- **QCM :** Où est-ce qu’ils ont joué ?
+  - ❌ **Where did they played?** (Sens voulu : où est-ce qu’ils ont joué ?) **Played** (ils ont joué) porte une deuxième marque du passé. Avec **did** (marque du passé), termine par **play** (jouer).
+  - ❌ **What did they play?** (Qu’est-ce qu’ils ont joué ?) **What** (qu’est-ce que) demande le jeu ou ce qui a été joué. Pour le lieu, choisis **Where** (où).
+  - ✅ **Where did they play?** (Où est-ce qu’ils ont joué ?)
+
+## ÉCRAN 25 — QCM — Un départ
+
+- **QCM :** Où est-ce que Léo est allé ?
+  - ✅ **Where did Leo go?** (Où est-ce que Léo est allé ?)
+  - ❌ **Where does Leo go?** (Où est-ce que Léo va ?) **Does** correspond au présent. Place **did** (marque du passé) devant **Leo** (Léo).
+  - ❌ **Where did Leo went?** (Sens voulu : où est-ce que Léo est allé ?) **Went** (Léo est allé) raconte l’action au passé. Avec **did** (marque du passé), reprends **go** (aller).
+
+## ÉCRAN 26 — QCM — Une réponse entendue
+
+- **QCM :** Qu’est-ce que Sam a dit ?
+  - ❌ **What did Sam said?** (Sens voulu : qu’est-ce que Sam a dit ?) **Said** (Sam a dit) est la forme du passé. Le passé est déjà dans **did** (marque du passé). Utilise **say** (dire).
+  - ✅ **What did Sam say?** (Qu’est-ce que Sam a dit ?)
+  - ❌ **What Sam did say?** (Sens voulu : qu’est-ce que Sam a dit ?) **Did** (marque du passé) se place juste après **What** (qu’est-ce que), avant **Sam** (Sam).
+
+## ÉCRAN 27 — QCM — Le chat et sa sieste
+
+- **QCM :** Où est-ce que le chat a dormi ?
+  - ❌ **Where the cat did sleep?** (Sens voulu : où est-ce que le chat a dormi ?) **Did** (marque du passé) doit venir juste après **Where** (où). Le chat vient après l’auxiliaire.
+  - ❌ **Did the cat sleep?** (Est-ce que le chat a dormi ?) **Did** (marque du passé) au début donne une question sur l’action. Ajoute **Where** (où) devant pour demander le lieu.
+  - ✅ **Where did the cat sleep?** (Où est-ce que le chat a dormi ?)
+
+## ÉCRAN 28 — QCM — Le livre resté fermé
+
+- **QCM :** Nous n’avons pas lu le livre.
+  - ✅ **We did not read the book.** (Nous n’avons pas lu le livre.)
+  - ❌ **We do not read the book.** (Nous ne lisons pas le livre.) **Do not** (ne… pas, au présent) change le moment. Pour parler de la lecture passée, choisis **did not** (ne… pas, au passé).
+  - ❌ **We did read the book.** (Nous avons bien lu le livre.) **Did** (marque du passé) seul peut insister sur le fait qu’on a lu. Ajoute **not** (ne… pas) après lui pour dire que la lecture n’a pas eu lieu.
+
+## ÉCRAN 29 — QCM — Un morceau de pain
+
+- **QCM :** Qu’est-ce que le chien a mangé ?
+  - ❌ **Did the dog eat?** (Est-ce que le chien a mangé ?) Cette question commence par **Did** (marque du passé) et demande si le chien a mangé. Ajoute **What** (qu’est-ce que) pour demander ce qu’il a mangé.
+  - ✅ **What did the dog eat?** (Qu’est-ce que le chien a mangé ?)
+  - ❌ **What did the dog ate?** (Sens voulu : qu’est-ce que le chien a mangé ?) **Ate** (le chien a mangé) est déjà au passé. Garde **eat** (manger) car **did** (marque du passé) est présent.
+
+## ÉCRAN 30 — QCM — Le travail terminé
+
+- **QCM :** Est-ce que Nina a fini ?
+  - ❌ **Nina did finish.** (Nina a bien fini.) **Did** (marque du passé) arrive après **Nina** (Nina). Pour poser la question, démarre avec l’auxiliaire.
+  - ❌ **Did Nina finished?** (Sens voulu : est-ce que Nina a fini ?) **Finished** (Nina a fini) est au passé. Avec **Did** (marque du passé), le verbe reprend la base **finish** (finir).
+  - ✅ **Did Nina finish?** (Est-ce que Nina a fini ?)
+
+## ÉCRAN 31 — QCM — Le retour de Tom
+
+- **QCM :** Tom n’est pas venu.
+  - ❌ **Tom does not come.** (Tom ne vient pas.) **Does not** (ne… pas, au présent) décrit le présent. Le bloc pour ce retour passé est **did not** (ne… pas, au passé).
+  - ✅ **Tom did not come.** (Tom n’est pas venu.)
+  - ❌ **Tom did not came.** (Sens voulu : Tom n’est pas venu.) **Came** (Tom est venu) porte le passé. Garde **come** (venir) derrière **did not** (ne… pas, au passé).
+
+## ÉCRAN 32 — QCM — La course
+
+- **QCM :** Où est-ce qu’elle a couru ?
+  - ✅ **Where did she run?** (Où est-ce qu’elle a couru ?)
+  - ❌ **Where did she ran?** (Sens voulu : où est-ce qu’elle a couru ?) **Ran** (elle a couru) marque le passé. Le mot **did** (marque du passé) suffit. Termine avec **run** (courir).
+  - ❌ **Where does she run?** (Où est-ce qu’elle court ?) **Does** situe la question au présent. Pour la course passée, mets **did** (marque du passé).
+
+## ÉCRAN 33 — QCM — Le gâteau
+
+- **QCM :** Est-ce que vous avez fait le gâteau ?
+  - ❌ **Did you made the cake?** (Sens voulu : est-ce que vous avez fait le gâteau ?) **Made** (vous avez fait) contient le passé. Le verbe à mettre après **Did** (marque du passé) et **you** (vous) est **make** (faire).
+  - ❌ **Do you make the cake?** (Est-ce que vous faites le gâteau ?) **Do** introduit une question au présent. Le gâteau dont on parle a peut-être déjà été fait. Utilise **Did** (marque du passé).
+  - ✅ **Did you make the cake?** (Est-ce que vous avez fait le gâteau ?)
+
+## ÉCRAN 34 — QCM — Ce que tu as vu
+
+- **QCM :** Qu’est-ce que tu as vu ?
+  - ❌ **What did you saw?** (Sens voulu : qu’est-ce que tu as vu ?) **Saw** (tu as vu) met aussi le verbe au passé. Avec **did** (marque du passé), la base **see** (voir) revient.
+  - ✅ **What did you see?** (Qu’est-ce que tu as vu ?)
+  - ❌ **What do you see?** (Qu’est-ce que tu vois ?) **Do** pose la question au présent. Pour demander ce que tu as vu, emploie **did** (marque du passé).
+
+## ÉCRAN 35 — QCM — Le lieu où nous nous sommes assis
+
+- **QCM :** Où est-ce que nous nous sommes assis ?
+  - ✅ **Where did we sit?** (Où est-ce que nous nous sommes assis ?)
+  - ❌ **Did we sit where?** (Sens voulu : où est-ce que nous nous sommes assis ?) À l’oral, cet ordre peut servir à faire répéter un lieu. Pour demander le lieu une première fois, mets **Where** (où) au début.
+  - ❌ **Where did we sat?** (Sens voulu : où est-ce que nous nous sommes assis ?) **Sat** (nous nous sommes assis) porte le passé. Après **did** (marque du passé) et **we** (nous), choisis **sit** (s’asseoir).
+
+## ÉCRAN 36 — Puzzle — La cuisine est restée vide
+
+- **Puzzle :** Je n’ai pas cuisiné.
+- **À placer :** **I** (je) — bleu · **did not** (ne… pas, au passé) — violet · **cook** (cuisiner) — rouge.
+- **Piège :** **do not** (ne… pas, au présent) — violet. Ce bloc dit non au présent. Ici, le bloc **did not** (ne… pas, au passé) dit que l’action n’a pas eu lieu.
+
+## ÉCRAN 37 — Puzzle — Une aide après le repas
+
+- **Puzzle :** Est-ce que Mia a aidé ?
+- **À placer :** **Did** (marque du passé) — violet · **Mia** (Mia) — bleu · **help** (aider) — rouge.
+- **Piège :** **helped** (Mia a aidé) — rouge. C’est la forme qui raconte l’action au passé. Dans la question, le passé est dans **Did** (marque du passé). Place **help** (aider) à la fin.
+
+## ÉCRAN 38 — Puzzle — Rien à boire
+
+- **Puzzle :** Ils n’ont pas bu.
+- **À placer :** **They** (ils) — bleu · **did not** (ne… pas, au passé) — violet · **drink** (boire) — rouge.
+- **Piège :** **drank** (ils ont bu) — rouge. Cette forme sert quand le verbe porte lui-même le passé. Le bloc **did not** (ne… pas, au passé) laisse la base **drink** (boire).
+
+## ÉCRAN 39 — Puzzle — Dans l’atelier
+
+- **Puzzle :** Qu’est-ce que Léo a fait ?
+- **À placer :** **What** (qu’est-ce que) — jaune · **did** (marque du passé) — violet · **Leo** (Léo) — bleu · **make** (faire) — rouge.
+- **Pièges :**
+  - **Where** (où) — jaune. Ce mot demande le lieu. Ici, tu veux savoir ce que Léo a fait. Choisis **What** (qu’est-ce que).
+  - **made** (Léo a fait) — rouge. Ce verbe est déjà au passé. Après **did** (marque du passé) et **Leo** (Léo), reviens à **make** (faire).
+
+## ÉCRAN 40 — Puzzle — Le trajet de Sam
+
+- **Puzzle :** Où est-ce que Sam est allé ?
+- **À placer :** **Where** (où) — jaune · **did** (marque du passé) — violet · **Sam** (Sam) — bleu · **go** (aller) — rouge.
+- **Pièges :**
+  - **does** (auxiliaire du présent) — violet. Il sert à poser une question au présent avec Sam. L’action passée demande **did** (marque du passé).
+  - **went** (Sam est allé) — rouge. L’auxiliaire marque déjà le passé. Le verbe à placer est **go** (aller).
+
+## ÉCRAN 41 — Puzzle — Un livre à retrouver
+
+- **Puzzle :** Est-ce que vous avez vu mon livre ?
+- **À placer :** **Did** (marque du passé) — violet · **you** (vous) — bleu · **see** (voir) — rouge · **my** (mon) — jaune · **book** (livre) — vert.
+- **Piège :** **saw** (vous avez vu) — rouge. Cette forme raconte ce que vous avez vu. Dans la question, **Did** (marque du passé) précède **you** (vous), et le verbe garde la base **see** (voir).
+
+## ÉCRAN 42 — Attention — En raccourci
+
+- **Texte affiché :** À l’oral, tu entendras souvent la forme courte. Les deux façons de le dire ont le même sens.
+
+| Forme longue | Forme courte |
+| --- | --- |
+| **did not** (ne… pas, au passé) | **didn't** (ne… pas, au passé) |
+| **I did not play.** (Je n’ai pas joué.) | **I didn't play.** (Je n’ai pas joué.) |
+| **She did not see it.** (Elle ne l’a pas vu.) | **She didn't see it.** (Elle ne l’a pas vu.) |
+
+## ÉCRAN 43 — Bilan — Tu peux poser tes questions sur hier
+
+- **Texte affiché :**
+  - Tu sais maintenant dire qu’une action n’a pas eu lieu.
+  - Tu sais maintenant demander si une action a eu lieu.
+  - Tu sais maintenant demander ce que quelqu’un a fait ou où l’action a eu lieu.
+  - Tu sais maintenant garder la base du verbe quand **did** (marque du passé) est déjà dans la phrase.
+  - Tu sais maintenant reconnaître **didn't** (ne… pas, au passé) quand tu l’entends.

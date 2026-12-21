@@ -1,0 +1,440 @@
+# DodoLingua · Grammaire A1 · Cours 27
+## Dire où est une chose
+**Identifiant dans l’application** — a1-12-1
+
+### ÉCRAN 1 — Bienvenue — Dire où se trouve quelqu’un ou quelque chose
+
+**Texte affiché**
+
+Voici les trois points que tu vas apprendre dans ce cours.
+
+> **1️⃣ Situer un objet, une personne, ou un animal**  
+> **The book is on the table.** (Le livre est sur la table.) La table sert de repère. Le mot **on** (sur) indique où se trouve le livre par rapport à ce repère. On appelle ces mots des **prépositions de lieu**.
+>
+> **2️⃣ Choisir la préposition**  
+> Il y a 6 formes : **in** (dans), comme **in the box** (dans la boîte), **on** (sur), comme **on the chair** (sur la chaise), **under** (sous), comme **under the table** (sous la table), **next to** (à côté de), comme **next to Emma** (à côté d’Emma), **behind** (derrière), comme **behind the door** (derrière la porte), et **in front of** (devant), comme **in front of me** (devant moi).
+>
+> **3️⃣ Construire la phrase**  
+> On place le **sujet**, le **verbe to be** (être), la **préposition de lieu**, et le **repère de lieu**.
+
+👉 Prêt ? On commence.
+
+### ÉCRAN 2 — Découverte — Situer à l’intérieur
+
+**Texte affiché**
+
+On utilise **in** (dans) quand le sujet se trouve à l’intérieur du repère. Imagine un stylo dans une boîte ouverte : il est à l’intérieur, même si tu peux le voir.
+
+**À retenir** — **in the box** (dans la boîte), **in the bag** (dans le sac).
+
+Avec la structure complète, ça donne :
+
+- **The pen is in the box.** | Le stylo est dans la boîte.
+- **The apples are in the bag.** | Les pommes sont dans le sac.
+
+### ÉCRAN 3 — Structure — Indiquer ce qui contient l’objet
+
+**Formule**  
+[Sujet — bleu] + [Verbe **to be** (être) — rouge] + [Préposition de lieu — jaune] + [Repère de lieu — vert]
+
+**Exemple décomposé** — **It is in the cup.** (Il est dans la tasse, en parlant du stylo.)
+
+- **It** (il, pour le stylo) — sujet — bleu.
+- **is** (il est) — verbe **to be** (être) — rouge.
+- **in** (dans) — préposition de lieu — jaune.
+- **the cup** (la tasse) — repère de lieu — vert : **the** (la), **cup** (tasse).
+
+**Astuce** — Ouvre la main et place un petit objet au creux de ta paume. Referme la main autour de l’objet pour te représenter l’intérieur.
+
+### ÉCRAN 4 — Découverte — Situer sur une surface
+
+**Texte affiché**
+
+On utilise **on** (sur) quand le sujet repose sur le repère. Pour une table ou une chaise, imagine le contact avec le dessus.
+
+**À retenir** — **on the table** (sur la table), **on the chair** (sur la chaise).
+
+Avec la structure complète, ça donne :
+
+- **The cup is on the table.** | La tasse est sur la table.
+- **The toy is on the chair.** | Le jouet est sur la chaise.
+
+### ÉCRAN 5 — Structure — Indiquer ce qui porte l’objet
+
+**Formule**  
+[Sujet — bleu] + [Verbe **to be** (être) — rouge] + [Préposition de lieu — jaune] + [Repère de lieu — vert]
+
+**Exemple décomposé** — **The pen is on the book.** (Le stylo est sur le livre.)
+
+- **The pen** (le stylo) — sujet — bleu : **the** (le), **pen** (stylo).
+- **is** (il est) — verbe **to be** (être) — rouge.
+- **on** (sur) — préposition de lieu — jaune.
+- **the book** (le livre) — repère de lieu — vert : **the** (le), **book** (livre).
+
+**Astuce** — Pose un stylo sur un livre. Demande-toi quel objet porte l’autre. Celui qui porte le stylo vient après **on** (sur).
+
+### ÉCRAN 6 — Découverte — Situer en dessous
+
+**Texte affiché**
+
+On utilise **under** (sous) quand le sujet est plus bas que le repère et se trouve en dessous.
+
+**À retenir** — **under the table** (sous la table), **under the chair** (sous la chaise).
+
+Avec la structure complète, ça donne :
+
+- **The cat is under the table.** | Le chat est sous la table.
+- **The pens are under the chair.** | Les stylos sont sous la chaise.
+
+### ÉCRAN 7 — Structure — Indiquer le repère au-dessus
+
+**Formule**  
+[Sujet — bleu] + [Verbe **to be** (être) — rouge] + [Préposition de lieu — jaune] + [Repère de lieu — vert]
+
+**Exemple décomposé** — **The toy is under the table.** (Le jouet est sous la table.)
+
+- **The toy** (le jouet) — sujet — bleu : **the** (le), **toy** (jouet).
+- **is** (il est) — verbe **to be** (être) — rouge.
+- **under** (sous) — préposition de lieu — jaune.
+- **the table** (la table) — repère de lieu — vert : **the** (la), **table** (table).
+
+**Astuce** — Fais glisser un jouet sous une table. Il peut rester par terre. Pour employer **under** (sous), le jouet n’a pas besoin de toucher la table.
+
+### ÉCRAN 8 — Découverte — Situer côte à côte
+
+**Texte affiché**
+
+On utilise **next to** (à côté de) quand le sujet se trouve sur le côté du repère. Les deux mots forment une seule préposition de lieu.
+
+**À retenir** — **next to Emma** (à côté d’Emma), **next to the box** (à côté de la boîte).
+
+Avec la structure complète, ça donne :
+
+- **Tom is next to Emma.** | Tom est à côté d’Emma.
+- **It is next to the box.** | Il est à côté de la boîte, en parlant du jouet.
+
+### ÉCRAN 9 — Structure — Relier deux voisins dans l’espace
+
+**Formule**  
+[Sujet — bleu] + [Verbe **to be** (être) — rouge] + [Préposition de lieu — jaune] + [Repère de lieu — vert]
+
+**Exemple décomposé** — **She is next to me.** (Elle est à côté de moi.)
+
+- **She** (elle) — sujet — bleu.
+- **is** (elle est) — verbe **to be** (être) — rouge.
+- **next to** (à côté de) — préposition de lieu — jaune. Les deux mots se lisent ensemble.
+- **me** (moi) — repère de lieu — vert.
+
+**Astuce** — Place deux livres côte à côte et écarte-les légèrement. Tu peux toujours utiliser **next to** (à côté de) même si les livres ne se touchent plus.
+
+### ÉCRAN 10 — Découverte — Situer derrière un repère
+
+**Texte affiché**
+
+On utilise **behind** (derrière) quand le sujet est à l’arrière du repère. Imagine une file : la personne derrière toi est plus loin dans la file.
+
+**À retenir** — **behind the door** (derrière la porte), **behind the chair** (derrière la chaise).
+
+Avec la structure complète, ça donne :
+
+- **The dog is behind the door.** | Le chien est derrière la porte.
+- **The bag is behind the chair.** | Le sac est derrière la chaise.
+
+### ÉCRAN 11 — Structure — Identifier le repère placé devant
+
+**Formule**  
+[Sujet — bleu] + [Verbe **to be** (être) — rouge] + [Préposition de lieu — jaune] + [Repère de lieu — vert]
+
+**Exemple décomposé** — **We are behind Tom.** (Nous sommes derrière Tom.)
+
+- **We** (nous) — sujet — bleu.
+- **are** (nous sommes) — verbe **to be** (être) — rouge.
+- **behind** (derrière) — préposition de lieu — jaune.
+- **Tom** (Tom) — repère de lieu — vert.
+
+**Astuce** — Dans une file, tu peux être derrière Tom tout en voyant sa tête. **Behind** (derrière) indique la position. La personne ou l’objet peut rester visible.
+
+### ÉCRAN 12 — Découverte — Situer devant un repère
+
+**Texte affiché**
+
+On utilise **in front of** (devant) quand le sujet se trouve à l’avant du repère. Les trois mots se prononcent ensemble.
+
+**À retenir** — **in front of me** (devant moi), **in front of Tom** (devant Tom).
+
+Avec la structure complète, ça donne :
+
+- **Emma is in front of Tom.** | Emma est devant Tom.
+- **He is in front of me.** | Il est devant moi.
+
+### ÉCRAN 13 — Structure — Utiliser les trois mots pour dire « devant »
+
+**Formule**  
+[Sujet — bleu] + [Verbe **to be** (être) — rouge] + [Préposition de lieu — jaune] + [Repère de lieu — vert]
+
+**Exemple décomposé** — **I am in front of you.** (Je suis devant toi.)
+
+- **I** (je) — sujet — bleu.
+- **am** (je suis) — verbe **to be** (être) — rouge.
+- **in front of** (devant) — préposition de lieu — jaune. Les trois mots forment un seul bloc.
+- **you** (toi) — repère de lieu — vert.
+
+**Astuce** — Imagine Lina et Tom dans une file. Si Lina est devant Tom, Tom est derrière Lina. Pour passer d’une phrase à l’autre, échange les deux personnes et change la préposition.
+
+### ÉCRAN 14 — Erreur — Confondre l’intérieur et le dessus
+
+❌ **The book is on the bag.** (Le livre est sur le sac.)  
+Tu veux dire que le livre est à l’intérieur. C’est une erreur dans cette situation.
+
+**Pourquoi ?** **On** (sur) place le livre sur le dessus du sac. Pour dire que le sac contient le livre, on choisit **in** (dans).
+
+**La bonne phrase est :** **The book is in the bag.** (Le livre est dans le sac.)
+
+### ÉCRAN 15 — Erreur — Placer le stylo dans la boîte au lieu de le poser dessus
+
+❌ **The pen is in the box.** (Le stylo est dans la boîte.)  
+Tu vois le stylo posé sur le couvercle. C’est une erreur dans cette situation.
+
+**Pourquoi ?** **In** (dans) indique l’intérieur. Ici, le stylo repose sur la boîte. On utilise **on** (sur).
+
+**La bonne phrase est :** **The pen is on the box.** (Le stylo est sur la boîte.)
+
+### ÉCRAN 16 — Erreur — Confondre la chaise et l’espace en dessous
+
+❌ **The cat is on the chair.** (Le chat est sur la chaise.)  
+Le chat est par terre, sous la chaise. C’est une erreur dans cette situation.
+
+**Pourquoi ?** **On** (sur) place le chat sur le siège. Le chat se trouve en dessous de la chaise. On utilise **under** (sous).
+
+**La bonne phrase est :** **The cat is under the chair.** (Le chat est sous la chaise.)
+
+### ÉCRAN 17 — Erreur — Oublier un mot dans « à côté de »
+
+❌ **Lina is next Tom.** (Sens voulu : Lina est à côté de Tom.)  
+C’est une erreur.
+
+**Pourquoi ?** Devant le repère **Tom** (Tom), il manque **to** dans le groupe **next to** (à côté de). On utilise les deux mots ensemble.
+
+**La bonne phrase est :** **Lina is next to Tom.** (Lina est à côté de Tom.)
+
+### ÉCRAN 18 — Erreur — Confondre le côté et l’arrière
+
+❌ **The toy is next to Emma.** (Le jouet est à côté d’Emma.)  
+Le jouet est derrière elle. C’est une erreur dans cette situation.
+
+**Pourquoi ?** **Next to** (à côté de) place le jouet sur le côté. Pour le situer à l’arrière d’Emma, on choisit **behind** (derrière).
+
+**La bonne phrase est :** **The toy is behind Emma.** (Le jouet est derrière Emma.)
+
+### ÉCRAN 19 — Erreur — Oublier le dernier mot de « devant »
+
+❌ **Tom is in front Emma.** (Sens voulu : Tom est devant Emma.)  
+C’est une erreur.
+
+**Pourquoi ?** Il manque **of** dans le groupe **in front of** (devant). On prononce les trois mots avant le repère **Emma** (Emma).
+
+**La bonne phrase est :** **Tom is in front of Emma.** (Tom est devant Emma.)
+
+### ÉCRAN 20 — Attention — Dire qu’un objet est présent ou dire où il est
+
+> **Annoncer ce qu’on trouve**  
+> **There is a bag.** (Il y a un sac.) On annonce la présence du sac.
+>
+> **Situer le sac**  
+> **The bag is under the table.** (Le sac est sous la table.) On parle du sac et on précise sa position.
+>
+> **Une seule chose, une seule personne, ou un seul animal**  
+> **The dog is behind Tom.** (Le chien est derrière Tom.) Avec le chien, on utilise le verbe **to be** (être) au singulier, **is** (il est, elle est).
+>
+> **Plusieurs choses, plusieurs personnes, ou plusieurs animaux**  
+> **The dogs are behind Tom.** (Les chiens sont derrière Tom.) Avec les chiens, on utilise le verbe **to be** (être) au pluriel, **are** (ils sont, elles sont).
+
+### ÉCRAN 21 — Récap — Récap
+
+**Voix** — Voici les six positions à retenir. Touche chaque ligne pour l’entendre.
+
+| Position | Préposition | Repères à retenir |
+|---|---|---|
+| À l’intérieur | **in** (dans) | **in the box** (dans la boîte), **in the bag** (dans le sac) |
+| Sur le dessus | **on** (sur) | **on the table** (sur la table), **on the chair** (sur la chaise) |
+| En dessous | **under** (sous) | **under the table** (sous la table), **under the chair** (sous la chaise) |
+| Sur le côté | **next to** (à côté de) | **next to Emma** (à côté d’Emma), **next to the box** (à côté de la boîte) |
+| À l’arrière | **behind** (derrière) | **behind the door** (derrière la porte), **behind the chair** (derrière la chaise) |
+| À l’avant | **in front of** (devant) | **in front of me** (devant moi), **in front of Tom** (devant Tom) |
+
+### ÉCRAN 22 — QCM — Le jouet rangé
+**QCM** — Le jouet est dans la boîte.
+
+- ✅ **The toy is in the box.** (Le jouet est dans la boîte.)
+- ❌ **The toy is on the box.** (Le jouet est sur la boîte.) — **On** (sur) place le jouet sur le dessus. Pour le placer à l’intérieur, on utilise **in** (dans).
+- ❌ **The toy is under the box.** (Le jouet est sous la boîte.) — **Under** (sous) place le jouet en dessous. La boîte doit le contenir.
+
+### ÉCRAN 23 — QCM — La tasse sur la chaise
+**QCM** — La tasse est sur la chaise.
+
+- ❌ **The cup is under the chair.** (La tasse est sous la chaise.) — **Under** (sous) place la tasse en dessous. Pour la situer sur le siège, on choisit **on** (sur).
+- ✅ **The cup is on the chair.** (La tasse est sur la chaise.)
+- ❌ **The cup is behind the chair.** (La tasse est derrière la chaise.) — **Behind** (derrière) place la tasse à l’arrière de la chaise. La phrase demande une position sur le siège.
+
+### ÉCRAN 24 — QCM — Un stylo tombé par terre
+**QCM** — Le stylo est sous la table.
+
+- ❌ **The pen is on the table.** (Le stylo est sur la table.) — **On** (sur) place le stylo sur le dessus. Le stylo se trouve en dessous.
+- ❌ **The pen is behind the table.** (Le stylo est derrière la table.) — **Behind** (derrière) donne une position à l’arrière. Ici, on utilise **under** (sous).
+- ✅ **The pen is under the table.** (Le stylo est sous la table.)
+
+### ÉCRAN 25 — QCM — Deux personnes côte à côte
+**QCM** — Emma est à côté de Lina.
+
+- ✅ **Emma is next to Lina.** (Emma est à côté de Lina.)
+- ❌ **Emma is behind Lina.** (Emma est derrière Lina.) — **Behind** (derrière) place Emma à l’arrière. Elle doit être sur le côté.
+- ❌ **Emma is next Lina.** (Sens voulu : Emma est à côté de Lina.) — Il manque **to** dans **next to** (à côté de). Les deux mots restent ensemble devant le repère.
+
+### ÉCRAN 26 — QCM — Le livre derrière le sac
+**QCM** — Le livre est derrière le sac.
+
+- ❌ **The book is under the bag.** (Le livre est sous le sac.) — **Under** (sous) place le livre en dessous. La phrase demande un emplacement à l’arrière.
+- ✅ **The book is behind the bag.** (Le livre est derrière le sac.)
+- ❌ **The book is in the bag.** (Le livre est dans le sac.) — **In** (dans) place le livre à l’intérieur du sac. Pour l’arrière, on utilise **behind** (derrière).
+
+### ÉCRAN 27 — QCM — La première personne de la file
+**QCM** — Lina est devant Tom.
+
+- ❌ **Lina is behind Tom.** (Lina est derrière Tom.) — **Behind** (derrière) place Lina après Tom dans la file. Elle est devant lui.
+- ❌ **Lina is in front Tom.** (Sens voulu : Lina est devant Tom.) — Il manque **of** dans la préposition **in front of** (devant).
+- ✅ **Lina is in front of Tom.** (Lina est devant Tom.)
+
+### ÉCRAN 28 — QCM — Les livres dans le sac
+**QCM** — Les livres sont dans le sac.
+
+- ✅ **The books are in the bag.** (Les livres sont dans le sac.)
+- ❌ **The books are under the bag.** (Les livres sont sous le sac.) — **Under** (sous) place les livres en dessous. Le sac est leur contenant.
+- ❌ **The books are on the bag.** (Les livres sont sur le sac.) — **On** (sur) place les livres sur le dessus. Pour l’intérieur, choisis **in** (dans).
+
+### ÉCRAN 29 — QCM — Les pommes posées sur la table
+**QCM** — Les pommes sont sur la table.
+
+- ❌ **The apples are under the table.** (Les pommes sont sous la table.) — **Under** (sous) indique le dessous. Ici, la table porte les pommes.
+- ✅ **The apples are on the table.** (Les pommes sont sur la table.)
+- ❌ **The apples are behind the table.** (Les pommes sont derrière la table.) — **Behind** (derrière) désigne l’arrière. La phrase situe les pommes sur la surface.
+
+### ÉCRAN 30 — QCM — Le chien sous la chaise
+**QCM** — Le chien est sous la chaise.
+
+- ❌ **The dog is on the chair.** (Le chien est sur la chaise.) — **On** (sur) place le chien sur le siège. Ici, il se trouve en dessous.
+- ❌ **The dog is behind the chair.** (Le chien est derrière la chaise.) — **Behind** (derrière) situe le chien à l’arrière. Pour le dessous de la chaise, utilise **under** (sous).
+- ✅ **The dog is under the chair.** (Le chien est sous la chaise.)
+
+### ÉCRAN 31 — QCM — Le sac à côté du livre
+**QCM** — Tu parles du sac. « Il est à côté du livre. »
+
+- ✅ **It is next to the book.** (Il est à côté du livre.)
+- ❌ **It is next the book.** (Sens voulu : il est à côté du livre.) — Il manque **to** dans **next to** (à côté de). Ce groupe précède le repère **the book** (le livre).
+- ❌ **It is under the book.** (Il est sous le livre.) — **Under** (sous) place le sac en dessous. La phrase demande le côté.
+
+### ÉCRAN 32 — QCM — Plus loin dans la file
+**QCM** — Ils sont derrière Emma.
+
+- ❌ **They are next to Emma.** (Ils sont à côté d’Emma.) — **Next to** (à côté de) place les personnes sur le côté. Elles doivent être à l’arrière.
+- ✅ **They are behind Emma.** (Ils sont derrière Emma.)
+- ❌ **They are in front of Emma.** (Ils sont devant Emma.) — **In front of** (devant) indique la position inverse. Il faut **behind** (derrière).
+
+### ÉCRAN 33 — QCM — Tout devant toi
+**QCM** — Je suis devant toi.
+
+- ❌ **I am behind you.** (Je suis derrière toi.) — **Behind** (derrière) indique l’arrière. La phrase situe la personne à l’avant.
+- ❌ **I am in front you.** (Sens voulu : je suis devant toi.) — Il manque **of** dans **in front of** (devant), avant **you** (toi).
+- ✅ **I am in front of you.** (Je suis devant toi.)
+
+### ÉCRAN 34 — QCM — Le stylo à l’intérieur de la tasse
+**QCM** — Le stylo est dans la tasse.
+
+- ✅ **The pen is in the cup.** (Le stylo est dans la tasse.)
+- ❌ **The pen is on the cup.** (Le stylo est sur la tasse.) — **On** (sur) indique que le stylo repose sur la tasse. Ici, elle le contient.
+- ❌ **The pen is behind the cup.** (Le stylo est derrière la tasse.) — **Behind** (derrière) place le stylo à l’arrière de la tasse. Il se trouve à l’intérieur.
+
+### ÉCRAN 35 — QCM — Le sac posé sur la chaise
+**QCM** — Le sac est sur la chaise.
+
+- ❌ **The bag is under the chair.** (Le sac est sous la chaise.) — **Under** (sous) indique qu’il se trouve plus bas. Ici, le siège porte le sac.
+- ✅ **The bag is on the chair.** (Le sac est sur la chaise.)
+- ❌ **The bag is behind the chair.** (Le sac est derrière la chaise.) — **Behind** (derrière) situe le sac à l’arrière. On demande une position sur le siège.
+
+### ÉCRAN 36 — QCM — Les jouets sous la table
+**QCM** — Les jouets sont sous la table.
+
+- ❌ **The toys are on the table.** (Les jouets sont sur la table.) — **On** (sur) place les jouets sur le dessus. Il faut les situer en dessous.
+- ❌ **The toys are behind the table.** (Les jouets sont derrière la table.) — **Behind** (derrière) désigne l’arrière de la table. Pour « sous », on utilise **under** (sous).
+- ✅ **The toys are under the table.** (Les jouets sont sous la table.)
+
+### ÉCRAN 37 — QCM — Le chat près de Tom
+**QCM** — Le chat est à côté de Tom.
+
+- ✅ **The cat is next to Tom.** (Le chat est à côté de Tom.)
+- ❌ **The cat is next Tom.** (Sens voulu : le chat est à côté de Tom.) — **Next** seul ne forme pas cette préposition. Il faut garder **next to** (à côté de) avant le repère.
+- ❌ **The cat is behind Tom.** (Le chat est derrière Tom.) — **Behind** (derrière) place le chat à l’arrière. On doit le placer sur le côté.
+
+### ÉCRAN 38 — QCM — Derrière une personne
+**QCM** — Nous sommes derrière Lina.
+
+- ❌ **We are in front of Lina.** (Nous sommes devant Lina.) — **In front of** (devant) inverse la position. Ici, nous sommes à l’arrière.
+- ✅ **We are behind Lina.** (Nous sommes derrière Lina.)
+- ❌ **We are next to Lina.** (Nous sommes à côté de Lina.) — **Next to** (à côté de) situe les personnes sur le côté. Pour l’arrière, on choisit **behind** (derrière).
+
+### ÉCRAN 39 — QCM — La place d’Emma dans la file
+**QCM** — Emma est devant moi.
+
+- ❌ **Emma is behind me.** (Emma est derrière moi.) — **Behind** (derrière) place Emma après moi dans la file. La phrase dit qu’elle est devant.
+- ❌ **Emma is in front me.** (Sens voulu : Emma est devant moi.) — Il manque **of** dans le groupe **in front of** (devant).
+- ✅ **Emma is in front of me.** (Emma est devant moi.)
+
+### ÉCRAN 40 — QCM — Le chien à l’intérieur
+**QCM** — Le chien est dans la maison.
+
+- ✅ **The dog is in the house.** (Le chien est dans la maison.)
+- ❌ **The dog is behind the house.** (Le chien est derrière la maison.) — **Behind** (derrière) place le chien à l’arrière de la maison. Ici, il est à l’intérieur.
+- ❌ **The dog is on the house.** (Le chien est sur la maison.) — **On** (sur) le place sur la surface de la maison. Ici, on utilise **in** (dans).
+
+### ÉCRAN 41 — QCM — Au même niveau dans la file
+**QCM** — Ils sont à côté de Tom.
+
+- ❌ **They are in front of Tom.** (Ils sont devant Tom.) — **In front of** (devant) leur donne une place à l’avant. Ici, ils sont sur son côté.
+- ✅ **They are next to Tom.** (Ils sont à côté de Tom.)
+- ❌ **They are behind Tom.** (Ils sont derrière Tom.) — **Behind** (derrière) leur donne une place à l’arrière. Pour les situer près de son côté, on choisit **next to** (à côté de).
+
+### ÉCRAN 42 — Puzzle — Ranger les stylos
+**Phrase française** — Les stylos sont dans le sac.  
+**Blocs attendus** — 🟦 **The pens** (les stylos) · 🟥 **are** (ils sont) · 🟨 **in** (dans) · 🟩 **the bag** (le sac).  
+**Piège** — 🟨 **on** (sur). Cette préposition place les stylos sur le dessus. Le sac doit les contenir.
+
+### ÉCRAN 43 — Puzzle — Poser le jouet
+**Phrase française** — Le jouet est sur la table.  
+**Blocs attendus** — 🟦 **The toy** (le jouet) · 🟥 **is** (il est) · 🟨 **on** (sur) · 🟩 **the table** (la table).  
+**Piège** — 🟨 **under** (sous). Cette préposition placerait le jouet en dessous. Ici, la table le porte.
+
+### ÉCRAN 44 — Puzzle — Chercher sous la table
+**Phrase française** — Les livres sont sous la table.  
+**Blocs attendus** — 🟦 **The books** (les livres) · 🟥 **are** (ils sont) · 🟨 **under** (sous) · 🟩 **the table** (la table).  
+**Pièges** — 🟨 **behind** (derrière) place les livres à l’arrière. 🟨 **on** (sur) les place sur le dessus. Ici, on les cherche en dessous.
+
+### ÉCRAN 45 — Puzzle — Se placer à côté de Lina
+**Phrase française** — Je suis à côté de Lina.  
+**Blocs attendus** — 🟦 **I** (je) · 🟥 **am** (je suis) · 🟨 **next to** (à côté de) · 🟩 **Lina** (Lina).  
+**Piège** — 🟨 **next** seul (groupe incomplet pour « à côté de »). La préposition comprend aussi **to**.
+
+### ÉCRAN 46 — Puzzle — Le chat derrière la porte
+**Phrase française** — Le chat est derrière la porte.  
+**Blocs attendus** — 🟦 **The cat** (le chat) · 🟥 **is** (il est) · 🟨 **behind** (derrière) · 🟩 **the door** (la porte).  
+**Pièges** — 🟨 **under** (sous) désigne le dessous. 🟨 **in** (dans) désigne l’intérieur. Ici, le chat est à l’arrière de la porte.
+
+### ÉCRAN 47 — Puzzle — Changer de place dans la file
+**Phrase française** — Tu es devant Emma.  
+**Blocs attendus** — 🟦 **You** (tu) · 🟥 **are** (tu es) · 🟨 **in front of** (devant) · 🟩 **Emma** (Emma).  
+**Pièges** — 🟨 **behind** (derrière) inverse la position. 🟨 **in front** (groupe incomplet ici pour « devant ») : devant le repère **Emma** (Emma), on garde **of** dans **in front of** (devant).
+
+### ÉCRAN 48 — Bilan — Tu sais situer un objet, une personne, ou un animal
+
+- Tu sais maintenant distinguer **in** (dans), **on** (sur), et **under** (sous).
+- Tu sais maintenant utiliser **next to** (à côté de) pour situer sur le côté.
+- Tu sais maintenant distinguer **behind** (derrière) et **in front of** (devant).
+- Tu sais maintenant placer la préposition de lieu avant le repère.

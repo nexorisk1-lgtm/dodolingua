@@ -1,0 +1,446 @@
+# DodoLingua · Grammaire A1 · Cours 26
+## Dire ce qu’il y a
+**Identifiant dans l’application** — a1-11-1
+
+### ÉCRAN 1 — Bienvenue — Dire ce qu’on trouve
+
+**Texte affiché**
+
+Voici les trois points que tu vas apprendre dans ce cours.
+
+> **1️⃣ Dire si quelque chose est présent**  
+> **There is a book.** (Il y a un livre.) Cette **tournure de présentation** sert à annoncer ce qu’on trouve. On la construit avec **there** et le verbe **to be** (être). Ensemble, **there is** et **there are** correspondent à « il y a ».
+>
+> **2️⃣ Choisir la forme**  
+> Il y a 6 formes :
+> - Annoncer une présence au singulier — **There is a dog.** (Il y a un chien.)
+> - Annoncer une présence au pluriel — **There are three cups.** (Il y a trois tasses.)
+> - Dire qu’un élément est absent — **There is not a pen.** (Il n’y a pas de stylo.)
+> - Dire qu’il n’y en a aucun au pluriel — **There are not any books.** (Il n’y a pas de livres.)
+> - Demander au singulier — **Is there a toy?** (Est-ce qu’il y a un jouet ?)
+> - Demander au pluriel — **Are there any apples?** (Est-ce qu’il y a des pommes ?)
+>
+> **3️⃣ Construire la phrase**  
+> Pour annoncer, on place le **mot de présentation** devant le **verbe to be** (être), et on ajoute le **groupe du nom**. Pour la **négation**, on ajoute le bloc violet après le verbe. Pour une **question**, on place le verbe devant le mot de présentation.
+
+👉 Prêt ? On commence.
+
+### ÉCRAN 2 — Découverte — Annoncer une seule présence
+
+**Texte affiché**
+
+Quand on annonce une seule chose, une seule personne, ou un seul animal, on commence par **there is** (il y a). Le nom qui suit est au singulier.
+
+**Six groupes pour s’entraîner** — **a book** (un livre), **a pen** (un stylo), **a cup** (une tasse), **an apple** (une pomme), **a toy** (un jouet), et **a dog** (un chien).
+
+Avec la structure complète, ça donne :
+
+- **There is a cup.** | Il y a une tasse.
+- **There is an apple.** | Il y a une pomme.
+
+### ÉCRAN 3 — Structure — Présenter un élément au singulier
+
+**Formule**  
+[Mot de présentation — bleu] + [Verbe **to be** au singulier — rouge] + [Article — jaune] + [Nom — vert]
+
+**Exemple décomposé** — **There is a toy.** (Il y a un jouet.)
+
+- **There** — mot de présentation — bleu. Avec **is**, il donne **there is** (il y a).
+- **is** — verbe **to be** au singulier — rouge. Ici, il fait partie de **there is** (il y a).
+- **a** (un) — article — jaune.
+- **toy** (jouet) — nom — vert.
+
+**Astuce** — Écoute **a toy** (un jouet) et **an apple** (une pomme). L’article change devant le nom. Le début **there is** (il y a) reste identique.
+
+### ÉCRAN 4 — Découverte — Annoncer plusieurs présences
+
+**Texte affiché**
+
+Quand on annonce plusieurs choses, plusieurs personnes, ou plusieurs animaux, on commence par **there are** (il y a). On peut indiquer combien il y en a avec un nombre devant le nom au pluriel.
+
+**Six groupes pour s’entraîner** — **two books** (deux livres), **three pens** (trois stylos), **two cups** (deux tasses), **three apples** (trois pommes), **two toys** (deux jouets), et **three dogs** (trois chiens).
+
+Avec la structure complète, ça donne :
+
+- **There are two books.** | Il y a deux livres.
+- **There are three dogs.** | Il y a trois chiens.
+
+### ÉCRAN 5 — Structure — Présenter un groupe au pluriel
+
+**Formule**  
+[Mot de présentation — bleu] + [Verbe **to be** au pluriel — rouge] + [Nombre — jaune] + [Nom — vert]
+
+**Exemple décomposé** — **There are three pens.** (Il y a trois stylos.)
+
+- **There** — mot de présentation — bleu. Avec **are**, il donne **there are** (il y a).
+- **are** — verbe **to be** au pluriel — rouge. Ici, il fait partie de **there are** (il y a).
+- **three** (trois) — nombre — jaune.
+- **pens** (stylos) — nom — vert.
+
+**Astuce** — Tu peux aussi annoncer des objets sans les compter. Écoute **There are some cups.** (Il y a des tasses.) Le nombre laisse la place à **some** (des), déjà appris.
+
+### ÉCRAN 6 — Découverte — Dire qu’un élément est absent
+
+**Texte affiché**
+
+Pour dire qu’un élément est absent, on ajoute **not** après **there is** (il y a). Le groupe **there is not** signifie ici « il n’y a pas ».
+
+Avec la structure complète, ça donne :
+
+- **There is not a cup.** | Il n’y a pas de tasse.
+- **There is not an apple.** | Il n’y a pas de pomme.
+
+### ÉCRAN 7 — Structure — Placer la négation au singulier
+
+**Formule**  
+[Mot de présentation — bleu] + [Verbe **to be** au singulier — rouge] + [Négation — violet] + [Article — jaune] + [Nom — vert]
+
+**Exemple décomposé** — **There is not a dog.** (Il n’y a pas de chien.)
+
+- **There** — mot de présentation — bleu, dans **there is not** (il n’y a pas).
+- **is** — verbe **to be** au singulier — rouge, dans **there is not** (il n’y a pas).
+- **not** (ne… pas) — négation — violet.
+- **a** (un) — article — jaune.
+- **dog** (chien) — nom — vert.
+
+**Astuce** — Dans « il n’y a pas de chien », le français dit « de chien ». En anglais, on garde **a dog** (un chien) après le bloc négatif.
+
+### ÉCRAN 8 — Découverte — Dire qu’il n’y en a aucun
+
+**Texte affiché**
+
+Avec un nom au pluriel, on peut dire **there are not any** (il n’y a pas de). Dans cette phrase, **any**, avec **not**, indique qu’il n’y en a aucun.
+
+Avec la structure complète, ça donne :
+
+- **There are not any pens.** | Il n’y a pas de stylos.
+- **There are not any toys.** | Il n’y a pas de jouets.
+
+### ÉCRAN 9 — Structure — Annoncer une absence au pluriel
+
+**Formule**  
+[Mot de présentation — bleu] + [Verbe **to be** au pluriel — rouge] + [Négation — violet] + [Mot de quantité — jaune] + [Nom — vert]
+
+**Exemple décomposé** — **There are not any dogs.** (Il n’y a pas de chiens.)
+
+- **There** — mot de présentation — bleu, dans **there are not** (il n’y a pas).
+- **are** — verbe **to be** au pluriel — rouge, dans **there are not** (il n’y a pas).
+- **not** (ne… pas) — négation — violet.
+- **any** (de, dans la tournure négative) — mot de quantité — jaune.
+- **dogs** (chiens) — nom — vert.
+
+**Astuce** — Écoute la différence entre « il n’y a pas de chiens » et « il n’y a pas deux chiens ». La première phrase dit qu’il n’y en a aucun. La seconde laisse ouverte la possibilité qu’il y en ait un.
+
+### ÉCRAN 10 — Découverte — Demander s’il y a un élément
+
+**Texte affiché**
+
+Pour demander s’il y a une seule chose, une seule personne, ou un seul animal, on commence par **Is there…?** (Est-ce qu’il y a… ?).
+
+Avec la structure complète, ça donne :
+
+- **Is there a cup?** | Est-ce qu’il y a une tasse ?
+- **Is there a dog?** | Est-ce qu’il y a un chien ?
+
+### ÉCRAN 11 — Structure — Ouvrir la question au singulier
+
+**Formule**  
+[Verbe **to be** au singulier — rouge] + [Mot de présentation — bleu] + [Article — jaune] + [Nom — vert] + [Point d’interrogation]
+
+**Exemple décomposé** — **Is there a book?** (Est-ce qu’il y a un livre ?)
+
+- **Is** — verbe **to be** au singulier — rouge, dans **Is there…?** (Est-ce qu’il y a… ?).
+- **there** — mot de présentation — bleu, dans le même groupe.
+- **a** (un) — article — jaune.
+- **book** (livre) — nom — vert.
+- **?** — point d’interrogation.
+
+**Astuce** — Si tu cherches une pomme, garde le groupe **an apple** (une pomme) entier. L’ordre change au début de la question, devant le groupe du nom.
+
+### ÉCRAN 12 — Découverte — Demander s’il y a plusieurs éléments
+
+**Texte affiché**
+
+Devant un nom au pluriel, on commence la question par **Are there…?** (Est-ce qu’il y a… ?). On peut utiliser **any** (des, dans cette question) quand on ne demande pas un nombre précis.
+
+Avec la structure complète, ça donne :
+
+- **Are there any toys?** | Est-ce qu’il y a des jouets ?
+- **Are there two cups?** | Est-ce qu’il y a deux tasses ?
+
+### ÉCRAN 13 — Structure — Demander un nombre précis
+
+**Formule**  
+[Verbe **to be** au pluriel — rouge] + [Mot de présentation — bleu] + [Nombre — jaune] + [Nom — vert] + [Point d’interrogation]
+
+**Exemple décomposé** — **Are there three books?** (Est-ce qu’il y a trois livres ?)
+
+- **Are** — verbe **to be** au pluriel — rouge, dans **Are there…?** (Est-ce qu’il y a… ?).
+- **there** — mot de présentation — bleu, dans le même groupe.
+- **three** (trois) — nombre — jaune.
+- **books** (livres) — nom — vert.
+- **?** — point d’interrogation.
+
+**Astuce** — Pour demander simplement s’il y a des livres, remplace le nombre par **any** (des, dans la question). Tu gardes **Are there…?** (Est-ce qu’il y a… ?) au début.
+
+### ÉCRAN 14 — Erreur — Présenter un seul stylo
+
+❌ **There are a pen.** (Sens voulu : il y a un stylo.)  
+C’est une erreur.
+
+**Pourquoi ?** Ici, **a pen** (un stylo) désigne une seule chose. On utilise le verbe **to be** (être) au singulier, **is** (il est, elle est), dans **there is** (il y a).
+
+**La bonne phrase est :** **There is a pen.** (Il y a un stylo.)
+
+### ÉCRAN 15 — Erreur — Présenter plusieurs tasses
+
+❌ **There is two cups.** (Sens voulu : il y a deux tasses.)  
+C’est une erreur.
+
+**Pourquoi ?** Ici, **two cups** (deux tasses) désigne plusieurs objets. On utilise le verbe **to be** (être) au pluriel, **are** (ils sont, elles sont), dans **there are** (il y a).
+
+**La bonne phrase est :** **There are two cups.** (Il y a deux tasses.)
+
+### ÉCRAN 16 — Erreur — Mettre la négation après le verbe
+
+❌ **There not is a book.** (Sens voulu : il n’y a pas de livre.)  
+C’est une erreur.
+
+**Pourquoi ?** **Not** (ne… pas) marque la négation. Avec un seul livre, la forme du verbe **to be** (être) est **is** (il est, elle est). On place **not** après ce verbe.
+
+**La bonne phrase est :** **There is not a book.** (Il n’y a pas de livre.)
+
+### ÉCRAN 17 — Erreur — Utiliser le pluriel dans une phrase négative
+
+❌ **There is not any apples.** (Sens voulu : il n’y a pas de pommes.)  
+C’est une erreur.
+
+**Pourquoi ?** **Apples** (pommes) est au pluriel, même si on dit qu’il n’y en a aucune. On utilise le verbe **to be** (être) au pluriel, **are** (ils sont, elles sont), devant **not** (ne… pas).
+
+**La bonne phrase est :** **There are not any apples.** (Il n’y a pas de pommes.)
+
+### ÉCRAN 18 — Erreur — Garder l’ordre de l’annonce dans la question
+
+❌ **There is a toy.** (Il y a un jouet.)  
+C’est une erreur si tu veux poser la question.
+
+**Pourquoi ?** **There is** (il y a) annonce une présence. Pour demander s’il y a un seul jouet, on place **is** (il est, elle est), le verbe **to be** (être) au singulier, en premier.
+
+**La bonne phrase est :** **Is there a toy?** (Est-ce qu’il y a un jouet ?)
+
+### ÉCRAN 19 — Erreur — Poser la question avec plusieurs stylos
+
+❌ **Is there three pens?** (Sens voulu : est-ce qu’il y a trois stylos ?)  
+C’est une erreur.
+
+**Pourquoi ?** Ici, **three pens** (trois stylos) désigne plusieurs objets. Dans cette question, on place en premier le verbe **to be** (être) au pluriel, **are** (ils sont, elles sont).
+
+**La bonne phrase est :** **Are there three pens?** (Est-ce qu’il y a trois stylos ?)
+
+### ÉCRAN 20 — Attention — Dire ce qu’il y a ou parler de personnes
+
+> **Annoncer ce qu’on trouve** — **There are three children.** (Il y a trois enfants.)
+>
+> **Présenter des personnes déjà montrées** — **They are children.** (Ce sont des enfants.) **They** (ils ou elles) désigne les personnes. Avec plusieurs enfants, on utilise le verbe **to be** (être) au pluriel, **are** (ils sont, elles sont). **They is** est une forme incorrecte pour « ils sont ».
+>
+> **Dire ce qu’on a** — **I have a cup.** (J’ai une tasse.) Cette phrase indique qui a la tasse.
+
+### ÉCRAN 21 — Récap — Récap
+
+**Voix** — Voici les formes pour annoncer, nier, et demander une présence. Touche chaque ligne pour l’entendre.
+
+| Ce que tu veux dire | Avec un nom au singulier | Avec un nom au pluriel |
+|---|---|---|
+| Annoncer une présence | **There is a cup.** (Il y a une tasse.) | **There are two cups.** (Il y a deux tasses.) |
+| Dire qu’il n’y en a pas | **There is not a cup.** (Il n’y a pas de tasse.) | **There are not any cups.** (Il n’y a pas de tasses.) |
+| Poser une question | **Is there a cup?** (Est-ce qu’il y a une tasse ?) | **Are there any cups?** (Est-ce qu’il y a des tasses ?) |
+
+### ÉCRAN 22 — QCM — Un livre à lire
+**QCM** — Il y a un livre.
+
+- ✅ **There is a book.** (Il y a un livre.)
+- ❌ **There are a book.** (Sens voulu : il y a un livre.) — Avec **a book** (un livre), on choisit **is** (il est, elle est), le verbe **to be** (être) au singulier.
+- ❌ **Is there a book?** (Est-ce qu’il y a un livre ?) — Le groupe **Is there…?** ouvre une question. Ici, on annonce une présence avec **there is** (il y a).
+
+### ÉCRAN 23 — QCM — Les pommes du goûter
+**QCM** — Il y a trois pommes.
+
+- ❌ **There is three apples.** (Sens voulu : il y a trois pommes.) — **Three apples** (trois pommes) est au pluriel. On utilise le verbe **to be** (être) au pluriel, **are** (ils sont, elles sont).
+- ✅ **There are three apples.** (Il y a trois pommes.)
+- ❌ **Are there three apples?** (Est-ce qu’il y a trois pommes ?) — **Are there…?** sert à demander. Pour annoncer, on commence par **there are** (il y a).
+
+### ÉCRAN 24 — QCM — Le stylo manque
+**QCM** — Il n’y a pas de stylo.
+
+- ❌ **There is a pen.** (Il y a un stylo.) — **There is** (il y a) indique une présence. Pour l’absence, ajoute **not** (ne… pas).
+- ❌ **There is a pen not.** (Sens voulu : il n’y a pas de stylo.) — **Not** (ne… pas) se place juste après le verbe **to be** (être) au singulier, **is** (il est, elle est), quand on parle d’un stylo.
+- ✅ **There is not a pen.** (Il n’y a pas de stylo.)
+
+### ÉCRAN 25 — QCM — Des livres introuvables
+**QCM** — Il n’y a pas de livres.
+
+- ✅ **There are not any books.** (Il n’y a pas de livres.)
+- ❌ **There is not any books.** (Sens voulu : il n’y a pas de livres.) — **Books** (livres) est au pluriel. Il faut le verbe **to be** (être) au pluriel, **are** (ils sont, elles sont).
+- ❌ **There are some books.** (Il y a des livres.) — **Some** (des) annonce ici une présence. La phrase demandée indique l’absence avec **there are not any** (il n’y a pas de).
+
+### ÉCRAN 26 — QCM — Chercher une pomme
+**QCM** — Est-ce qu’il y a une pomme ?
+
+- ❌ **Are there an apple?** (Sens voulu : est-ce qu’il y a une pomme ?) — **An apple** (une pomme) désigne un seul fruit. La question commence par **is** (il est, elle est), le verbe **to be** (être) au singulier.
+- ✅ **Is there an apple?** (Est-ce qu’il y a une pomme ?)
+- ❌ **There is an apple.** (Il y a une pomme.) — Pour demander, place devant **there** le verbe **to be** (être) au singulier, **is** (il est, elle est), car il s’agit d’une pomme.
+
+### ÉCRAN 27 — QCM — Compter les tasses à table
+**QCM** — Est-ce qu’il y a deux tasses ?
+
+- ❌ **Is there two cups?** (Sens voulu : est-ce qu’il y a deux tasses ?) — **Two cups** (deux tasses) est au pluriel. Le verbe **to be** (être) au pluriel, **are** (ils sont, elles sont), passe au début.
+- ❌ **There are two cups.** (Il y a deux tasses.) — Pour poser la question sur ces deux tasses, mets le verbe **to be** (être) au pluriel, **are** (ils sont, elles sont), devant **there**.
+- ✅ **Are there two cups?** (Est-ce qu’il y a deux tasses ?)
+
+### ÉCRAN 28 — QCM — Un chien devant toi
+**QCM** — Il y a un chien.
+
+- ✅ **There is a dog.** (Il y a un chien.)
+- ❌ **There are a dog.** (Sens voulu : il y a un chien.) — **A dog** (un chien) désigne un seul animal. On utilise le verbe **to be** (être) au singulier, **is** (il est, elle est).
+- ❌ **There is not a dog.** (Il n’y a pas de chien.) — **Not** (ne… pas) annonce l’absence du chien. La phrase demandée dit que le chien est présent.
+
+### ÉCRAN 29 — QCM — Deux jouets à disposition
+**QCM** — Il y a deux jouets.
+
+- ❌ **There is two toys.** (Sens voulu : il y a deux jouets.) — Avec **two toys** (deux jouets), on emploie le verbe **to be** (être) au pluriel, **are** (ils sont, elles sont).
+- ✅ **There are two toys.** (Il y a deux jouets.)
+- ❌ **There are not two toys.** (Il n’y a pas deux jouets.) — **Not** (ne… pas) conteste le nombre. Ici, on affirme qu’il y en a deux.
+
+### ÉCRAN 30 — QCM — La tasse absente
+**QCM** — Il n’y a pas de tasse.
+
+- ❌ **There are not a cup.** (Sens voulu : il n’y a pas de tasse.) — Le groupe **a cup** (une tasse) est au singulier. Il faut le verbe **to be** (être) au singulier, **is** (il est, elle est).
+- ❌ **There is a cup.** (Il y a une tasse.) — **There is** (il y a) annonce la présence. Ajoute **not** (ne… pas) pour dire que la tasse est absente.
+- ✅ **There is not a cup.** (Il n’y a pas de tasse.)
+
+### ÉCRAN 31 — QCM — Aucun chien dans le jardin
+**QCM** — Il n’y a pas de chiens.
+
+- ✅ **There are not any dogs.** (Il n’y a pas de chiens.)
+- ❌ **There are any dogs.** (Sens voulu : il n’y a pas de chiens.) — Il manque **not** (ne… pas) devant **any** (de, ici). Ensemble, ils indiquent qu’il n’y en a aucun.
+- ❌ **Are there any dogs?** (Est-ce qu’il y a des chiens ?) — **Are there…?** demande si les chiens sont présents. Ici, tu dis qu’ils sont absents.
+
+### ÉCRAN 32 — QCM — Le stylo de secours
+**QCM** — Est-ce qu’il y a un stylo ?
+
+- ❌ **Are there a pen?** (Sens voulu : est-ce qu’il y a un stylo ?) — Il s’agit d’un seul stylo. On met le verbe **to be** (être) au singulier, **is** (il est, elle est), au début.
+- ✅ **Is there a pen?** (Est-ce qu’il y a un stylo ?)
+- ❌ **Is there not a pen?** (Est-ce qu’il n’y a pas de stylo ?) — **Not** (ne… pas) introduit une négation. La question demandée porte simplement sur la présence d’un stylo.
+
+### ÉCRAN 33 — QCM — Chercher des pommes
+**QCM** — Est-ce qu’il y a des pommes ?
+
+- ❌ **Is there any apples?** (Sens voulu : est-ce qu’il y a des pommes ?) — **Apples** (pommes) est au pluriel. On commence par le verbe **to be** (être) au pluriel, **are** (ils sont, elles sont).
+- ❌ **There are some apples.** (Il y a des pommes.) — Pour demander, le verbe **to be** (être) au pluriel, **are** (ils sont, elles sont), se place avant **there**. On peut employer **any** (des) dans la question.
+- ✅ **Are there any apples?** (Est-ce qu’il y a des pommes ?)
+
+### ÉCRAN 34 — QCM — Une annonce sans parler de « ils »
+**QCM** — Il y a une tasse.
+
+- ✅ **There is a cup.** (Il y a une tasse.)
+- ❌ **They is a cup.** (Sens voulu : il y a une tasse.) — **They** (ils ou elles) désigne plusieurs éléments et prend normalement **are** (ils sont, elles sont). Ici, on annonce une seule tasse avec le verbe **to be** (être) au singulier, dans **there is** (il y a).
+- ❌ **There are a cup.** (Sens voulu : il y a une tasse.) — **A cup** (une tasse) désigne un seul objet. Il faut le verbe **to be** (être) au singulier, **is** (il est, elle est).
+
+### ÉCRAN 35 — QCM — Trois chiens annoncés
+**QCM** — Il y a trois chiens.
+
+- ❌ **They are three dogs.** (Ce sont trois chiens.) — **They** (ils ou elles) renvoie à des animaux déjà montrés. Pour annoncer une présence, utilise le mot de présentation dans **there are** (il y a).
+- ✅ **There are three dogs.** (Il y a trois chiens.)
+- ❌ **There are not three dogs.** (Il n’y a pas trois chiens.) — **Not** (ne… pas) change l’annonce en négation.
+
+### ÉCRAN 36 — QCM — Aucun jouet dans le sac
+**QCM** — Il n’y a pas de jouets.
+
+- ❌ **There are some toys.** (Il y a des jouets.) — **Some** (des) accompagne ici une annonce de présence. Le groupe **there are not any** (il n’y a pas de) indique l’absence.
+- ❌ **There are any not toys.** (Sens voulu : il n’y a pas de jouets.) — Place **not** (ne… pas) après le verbe, avant **any** (de, dans cette négation).
+- ✅ **There are not any toys.** (Il n’y a pas de jouets.)
+
+### ÉCRAN 37 — QCM — La pomme qu’on cherche
+**QCM** — Il n’y a pas de pomme.
+
+- ✅ **There is not an apple.** (Il n’y a pas de pomme.)
+- ❌ **There are not an apple.** (Sens voulu : il n’y a pas de pomme.) — **An apple** (une pomme) est au singulier. Ici, le verbe **to be** (être) est **is** (il est, elle est).
+- ❌ **There is an apple.** (Il y a une pomme.) — Il manque **not** (ne… pas) pour dire qu’il n’y a pas de pomme.
+
+### ÉCRAN 38 — QCM — Un chien dans le jardin ?
+**QCM** — Est-ce qu’il y a un chien ?
+
+- ❌ **There is a dog.** (Il y a un chien.) — Pour poser la question, place **is** (il est, elle est), la forme du verbe **to be** (être) pour un seul chien, devant **there**.
+- ✅ **Is there a dog?** (Est-ce qu’il y a un chien ?)
+- ❌ **Are there a dog?** (Sens voulu : est-ce qu’il y a un chien ?) — Un seul animal demande le verbe **to be** (être) au singulier, **is** (il est, elle est).
+
+### ÉCRAN 39 — QCM — Vérifier s’il y a des stylos
+**QCM** — Est-ce qu’il y a des stylos ?
+
+- ❌ **Is there any pens?** (Sens voulu : est-ce qu’il y a des stylos ?) — **Pens** (stylos) est au pluriel. La question commence par le verbe **to be** (être) au pluriel, **are** (ils sont, elles sont).
+- ❌ **There are not any pens.** (Il n’y a pas de stylos.) — **Not** (ne… pas) indique ici une absence. La question demandée commence par **Are there…?** (Est-ce qu’il y a… ?).
+- ✅ **Are there any pens?** (Est-ce qu’il y a des stylos ?)
+
+### ÉCRAN 40 — QCM — Compter les livres
+**QCM** — Est-ce qu’il y a trois livres ?
+
+- ✅ **Are there three books?** (Est-ce qu’il y a trois livres ?)
+- ❌ **Are there any books?** (Est-ce qu’il y a des livres ?) — **Any** (des, dans la question) laisse le nombre ouvert. Ici, la question précise **three** (trois).
+- ❌ **Is there three books?** (Sens voulu : est-ce qu’il y a trois livres ?) — **Three books** (trois livres) est au pluriel. Commence la question par le verbe **to be** (être) au pluriel, **are** (ils sont, elles sont).
+
+### ÉCRAN 41 — QCM — Des tasses absentes
+**QCM** — Il n’y a pas de tasses.
+
+- ❌ **There are some cups.** (Il y a des tasses.) — **Some** (des) accompagne ici une annonce de présence. Pour l’absence, on utilise **there are not any** (il n’y a pas de).
+- ✅ **There are not any cups.** (Il n’y a pas de tasses.)
+- ❌ **There is not any cups.** (Sens voulu : il n’y a pas de tasses.) — **Cups** (tasses) est au pluriel. Même dans la négation, on utilise le verbe **to be** (être) au pluriel, **are** (ils sont, elles sont).
+
+### ÉCRAN 42 — Puzzle — Annoncer une pomme
+**Phrase française** — Il y a une pomme.  
+**Blocs attendus** — 🟦 **There** (avec le verbe : il y a) · 🟥 **is** (avec le mot de présentation : il y a) · 🟨 **an** (une) · 🟩 **apple** (pomme).  
+**Piège** — 🟥 **are** (ils sont, elles sont). Ici, on annonce un seul fruit. On utilise le verbe **to be** (être) au singulier, **is** (il est, elle est).
+
+### ÉCRAN 43 — Puzzle — Annoncer trois stylos
+**Phrase française** — Il y a trois stylos.  
+**Blocs attendus** — 🟦 **There** (avec le verbe : il y a) · 🟥 **are** (avec le mot de présentation : il y a) · 🟨 **three** (trois) · 🟩 **pens** (stylos).  
+**Piège** — 🟥 **is** (il est, elle est). Avec plusieurs stylos, on utilise le verbe **to be** (être) au pluriel, **are** (ils sont, elles sont).
+
+### ÉCRAN 44 — Puzzle — Dire qu’il manque un jouet
+**Phrase française** — Il n’y a pas de jouet.  
+**Blocs attendus** — 🟦 **There** · 🟥 **is** (ensemble : il y a) · 🟪 **not** (ne… pas) · 🟨 **a** (un) · 🟩 **toy** (jouet).  
+**Piège** — 🟥 **are** (ils sont, elles sont). **A toy** (un jouet) indique une seule unité. On garde le verbe **to be** (être) au singulier, **is** (il est, elle est), devant la négation.
+
+### ÉCRAN 45 — Puzzle — Dire qu’il n’y a aucun livre
+**Phrase française** — Il n’y a pas de livres.  
+**Blocs attendus** — 🟦 **There** · 🟥 **are** (ensemble : il y a) · 🟪 **not** (ne… pas) · 🟨 **any** (de, ici) · 🟩 **books** (livres).  
+**Pièges** — 🟨 **some** (des) accompagne ici la phrase qui annonce une présence. 🟥 **is** (il est, elle est) est au singulier. Avec **books** (livres), utilise le verbe **to be** (être) au pluriel, **are** (ils sont, elles sont).
+
+### ÉCRAN 46 — Puzzle — Poser la question sur une tasse
+**Phrase française** — Est-ce qu’il y a une tasse ?  
+**Blocs attendus** — 🟥 **Is** · 🟦 **there** (ensemble : est-ce qu’il y a) · 🟨 **a** (une) · 🟩 **cup** (tasse) · ?  
+**Piège** — 🟥 **Are** (ils sont, elles sont). Ici, on demande s’il y a une seule tasse. La question commence avec le verbe **to be** (être) au singulier, **is** (il est, elle est).
+
+### ÉCRAN 47 — Puzzle — Poser la question sur des chiens
+**Phrase française** — Est-ce qu’il y a des chiens ?  
+**Blocs attendus** — 🟥 **Are** · 🟦 **there** (ensemble : est-ce qu’il y a) · 🟨 **any** (des, ici) · 🟩 **dogs** (chiens) · ?  
+**Pièges** — 🟪 **not** (ne… pas) ajouterait une négation à la question. 🟥 **Is** (il est, elle est) est au singulier. Avec **dogs** (chiens), on commence par le verbe **to be** (être) au pluriel, **are** (ils sont, elles sont).
+
+### ÉCRAN 48 — En raccourci — Écouter les formes courtes
+
+**Texte affiché**
+
+Dans une conversation, tu entendras souvent ces formes courtes. Le sens reste le même.
+
+| Forme longue | Forme courte | Traduction |
+|---|---|---|
+| **There is a pen.** | **There’s a pen.** | Il y a un stylo. |
+| **There is not a cup.** | **There isn’t a cup.** | Il n’y a pas de tasse. |
+| **There are not any apples.** | **There aren’t any apples.** | Il n’y a pas de pommes. |
+
+### ÉCRAN 49 — Bilan — Tu sais annoncer, nier et demander une présence
+
+- Tu sais maintenant annoncer une présence avec **there is** ou **there are** (il y a).
+- Tu sais maintenant placer **not** (ne… pas) après le verbe pour dire qu’un élément est absent.
+- Tu sais maintenant reconnaître **not any** (pas de) devant un nom au pluriel dans ce cours.
+- Tu sais maintenant commencer une question par **Is there…?** ou **Are there…?** (Est-ce qu’il y a… ?).
+- Tu sais maintenant reconnaître les formes courtes **there’s** (il y a), **there isn’t** (il n’y a pas), et **there aren’t** (il n’y a pas).

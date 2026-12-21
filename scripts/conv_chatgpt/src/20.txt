@@ -1,0 +1,398 @@
+DodoLingua · A1 n° 20 — Dire ce qu’on n’a pas
+
+ÉCRAN 1 — Bienvenue — Dire ce qu’on n’a pas
+
+Texte affiché
+
+Voici les trois points que tu vas apprendre dans ce cours.
+
+1️⃣ Dire ce que tu n’as pas
+Pour dire « Je n’ai pas de livre », on dit I do not have a book. (Je n’ai pas de livre.) C’est la négation du verbe to have (avoir) au présent simple.
+
+2️⃣ Choisir la forme qui va avec le sujet
+Il y a 2 formes : do not have (ne pas avoir) et does not have (ne pas avoir).
+
+* Avec I (je), you (tu ou vous), we (nous), et they (ils ou elles, au pluriel), on utilise do not have (ne pas avoir). I do not have a dog. (Je n’ai pas de chien.)
+* Avec he (il), she (elle), et it (ça), on utilise does not have (ne pas avoir). She does not have a dog. (Elle n’a pas de chien.)
+
+3️⃣ Construire la phrase
+On place le sujet, le bloc auxiliaire + négation, et la base du verbe. On ajoute le nom qui dit ce qu’on n’a pas, avec un article devant si besoin, comme a (un ou une).
+
+👉 Prêt ? On commence.
+
+ÉCRAN 2 — Découverte — Dire ce qu’on n’a pas avec do not (ne… pas)
+
+Texte affiché
+
+Avec I (je), you (tu ou vous), we (nous), et they (ils ou elles, au pluriel), on met do not (ne… pas) devant have (avoir).
+
+Six mots pour s’entraîner
+
+Nom	On dit ce qu’on a	On dit ce qu’on n’a pas
+book (livre)	I have a book. (J’ai un livre.)	I do not have a book. (Je n’ai pas de livre.)
+pen (stylo)	You have a pen. (Tu as un stylo.)	You do not have a pen. (Tu n’as pas de stylo.)
+cup (tasse)	We have a cup. (Nous avons une tasse.)	We do not have a cup. (Nous n’avons pas de tasse.)
+dog (chien)	They have a dog. (Ils ont un chien.)	They do not have a dog. (Ils n’ont pas de chien.)
+cat (chat)	I have a cat. (J’ai un chat.)	I do not have a cat. (Je n’ai pas de chat.)
+toy (jouet)	We have a toy. (Nous avons un jouet.)	We do not have a toy. (Nous n’avons pas de jouet.)
+
+Avec la structure complète, ça donne :
+
+Exemples
+
+* 🔊 I do not have a book. | Je n’ai pas de livre.
+* 🔊 They do not have a dog. | Ils n’ont pas de chien.
+
+ÉCRAN 3 — Structure — Construire avec do not (ne… pas)
+
+Formule
+[Sujet — bleu] + [Auxiliaire + négation — violet] + [Base du verbe — rouge] + [Article, si besoin — jaune] + [Nom — vert]
+
+Exemple
+🔊 I do not have a book. | Je n’ai pas de livre.
+
+Exemple décomposé
+
+Mot ou groupe de mots	Bloc	Couleur	Traduction
+I	Sujet	Bleu	je
+do not	Auxiliaire + négation	Violet	ne… pas
+have	Base du verbe	Rouge	avoir
+a	Article	Jaune	un
+book	Nom	Vert	livre
+
+Astuce
+Écoute I have a book. (J’ai un livre.) et I do not have a book. (Je n’ai pas de livre.) En français, « un livre » devient « de livre » dans cette phrase. En anglais, tu entends a book (un livre) dans les deux versions. Garde a (un) devant book (livre).
+
+ÉCRAN 4 — Découverte — Dire ce qu’on n’a pas avec does not (ne… pas)
+
+Texte affiché
+
+Avec he (il), she (elle), et it (ça), on met does not (ne… pas) devant la base have (avoir). Dans la phrase qui dit ce qu’on a, on utilise has (il a, elle a). Après does not (ne… pas), on revient à have (avoir).
+
+Six mots pour s’entraîner
+
+Nom	On dit ce qu’on a	On dit ce qu’on n’a pas
+book (livre)	She has a book. (Elle a un livre.)	She does not have a book. (Elle n’a pas de livre.)
+pen (stylo)	He has a pen. (Il a un stylo.)	He does not have a pen. (Il n’a pas de stylo.)
+cup (tasse)	She has a cup. (Elle a une tasse.)	She does not have a cup. (Elle n’a pas de tasse.)
+dog (chien)	He has a dog. (Il a un chien.)	He does not have a dog. (Il n’a pas de chien.)
+cat (chat)	She has a cat. (Elle a un chat.)	She does not have a cat. (Elle n’a pas de chat.)
+toy (jouet)	He has a toy. (Il a un jouet.)	He does not have a toy. (Il n’a pas de jouet.)
+
+Avec la structure complète, ça donne :
+
+Exemples
+
+* 🔊 She does not have a book. | Elle n’a pas de livre.
+* 🔊 He does not have a pen. | Il n’a pas de stylo.
+
+ÉCRAN 5 — Structure — Construire avec does not (ne… pas)
+
+Formule
+[Sujet — bleu] + [Auxiliaire + négation — violet] + [Base du verbe — rouge] + [Article, si besoin — jaune] + [Nom — vert]
+
+Exemple
+🔊 She does not have a book. | Elle n’a pas de livre.
+
+Exemple décomposé
+
+Mot ou groupe de mots	Bloc	Couleur	Traduction
+She	Sujet	Bleu	elle
+does not	Auxiliaire + négation	Violet	ne… pas
+have	Base du verbe	Rouge	avoir
+a	Article	Jaune	un
+book	Nom	Vert	livre
+
+Astuce
+Si tu hésites devant un prénom, essaie de le remplacer par he (il) ou she (elle). Écoute Emma does not have a book. (Emma n’a pas de livre.) et She does not have a book. (Elle n’a pas de livre.) Seul le sujet change.
+
+ÉCRAN 6 — Erreur — Choisir la négation avec « je »
+
+Texte affiché
+
+❌ I does not have a book. (Sens voulu : je n’ai pas de livre.)
+C’est une erreur.
+
+Pourquoi ?
+Does not (ne… pas) va avec he (il), she (elle), ou it (ça). Avec I (je), on choisit le bloc do not (ne… pas).
+
+La bonne phrase est :
+✅ I do not have a book. (Je n’ai pas de livre.)
+
+ÉCRAN 7 — Erreur — Garder la base have (avoir) avec « elle »
+
+Texte affiché
+
+❌ She does not has a book. (Sens voulu : elle n’a pas de livre.)
+C’est une erreur.
+
+Pourquoi ?
+On utilise has (il a, elle a) dans She has a book. (Elle a un livre.) Après does not (ne… pas), on utilise la base du verbe have (avoir).
+
+La bonne phrase est :
+✅ She does not have a book. (Elle n’a pas de livre.)
+
+ÉCRAN 8 — Attention — Dire ce qu’on a ou ce qu’on n’a pas
+
+Texte affiché
+
+Avec « je », le verbe garde la même forme.
+🔊 I have a book. (J’ai un livre.)
+🔊 I do not have a book. (Je n’ai pas de livre.)
+
+Avec « elle », le verbe revient à sa base.
+🔊 She has a book. (Elle a un livre.)
+🔊 She does not have a book. (Elle n’a pas de livre.)
+
+ÉCRAN 9 — Récap — Récap
+
+Voix
+Voici comment dire ce qu’on n’a pas. Touche chaque ligne pour entendre.
+
+Texte affiché
+
+* Pour parler de moi, de toi, de nous, ou d’eux. Avec I (je), you (tu ou vous), we (nous), et they (ils ou elles, au pluriel), on utilise do not have (ne pas avoir).
+* Pour parler de lui, d’elle, ou de ça. Avec he (il), she (elle), et it (ça), on utilise does not have (ne pas avoir).
+* Dans les deux cas, après le bloc de négation, on garde la base have (avoir).
+
+Ce qu’on n’a pas	Avec do not (ne… pas)	Avec does not (ne… pas)
+Un livre	I do not have a book. (Je n’ai pas de livre.)	She does not have a book. (Elle n’a pas de livre.)
+Un stylo	You do not have a pen. (Tu n’as pas de stylo.)	He does not have a pen. (Il n’a pas de stylo.)
+Une tasse	We do not have a cup. (Nous n’avons pas de tasse.)	She does not have a cup. (Elle n’a pas de tasse.)
+Un chien	They do not have a dog. (Ils n’ont pas de chien.)	He does not have a dog. (Il n’a pas de chien.)
+Un chat	I do not have a cat. (Je n’ai pas de chat.)	She does not have a cat. (Elle n’a pas de chat.)
+Un jouet	We do not have a toy. (Nous n’avons pas de jouet.)	He does not have a toy. (Il n’a pas de jouet.)
+
+ÉCRAN 10 — QCM — Dire « je n’ai pas de livre »
+
+QCM — Je n’ai pas de livre.
+
+* ✅ I do not have a book. (Je n’ai pas de livre.)
+* ❌ I does not have a book. (Sens voulu : je n’ai pas de livre.) — Avec I (je), on utilise do not (ne… pas). Does not (ne… pas) va avec he (il), she (elle), ou it (ça).
+* ❌ I have a book. (J’ai un livre.) — Have (j’ai, avec I) dit ici que tu as un livre. Pour dire que tu n’en as pas, on ajoute do not (ne… pas) devant have (avoir).
+
+ÉCRAN 11 — QCM — Dire « tu n’as pas de stylo »
+
+QCM — Tu n’as pas de stylo.
+
+* ❌ You does not have a pen. (Sens voulu : tu n’as pas de stylo.) — Avec you (tu ou vous), on utilise do not (ne… pas), pas does not (ne… pas).
+* ✅ You do not have a pen. (Tu n’as pas de stylo.)
+* ❌ You not have a pen. (Sens voulu : tu n’as pas de stylo.) — Not marque la négation. Avec you (tu ou vous), on garde le bloc entier do not (ne… pas).
+
+ÉCRAN 12 — QCM — Dire « nous n’avons pas de tasse »
+
+QCM — Nous n’avons pas de tasse.
+
+* ❌ We does not have a cup. (Sens voulu : nous n’avons pas de tasse.) — Avec we (nous), on choisit do not (ne… pas).
+* ❌ We do not has a cup. (Sens voulu : nous n’avons pas de tasse.) — Has (il a, elle a) est une forme du verbe. Après do not (ne… pas), on utilise la base have (avoir).
+* ✅ We do not have a cup. (Nous n’avons pas de tasse.)
+
+ÉCRAN 13 — QCM — Dire « ils n’ont pas de chien »
+
+QCM — Ils n’ont pas de chien.
+
+* ✅ They do not have a dog. (Ils n’ont pas de chien.)
+* ❌ They does not have a dog. (Sens voulu : ils n’ont pas de chien.) — Avec they (ils ou elles, au pluriel), le bloc de négation est do not (ne… pas).
+* ❌ They have a dog. (Ils ont un chien.) — Avec they (ils ou elles, au pluriel), have (ils ont, elles ont) dit ici qu’ils ont un chien. On ajoute do not (ne… pas) pour dire qu’ils n’en ont pas.
+
+ÉCRAN 14 — QCM — Dire « elle n’a pas de livre »
+
+QCM — Elle n’a pas de livre.
+
+* ❌ She do not have a book. (Sens voulu : elle n’a pas de livre.) — Avec she (elle), on utilise does not (ne… pas).
+* ✅ She does not have a book. (Elle n’a pas de livre.)
+* ❌ She does not has a book. (Sens voulu : elle n’a pas de livre.) — Has (il a, elle a) s’utilise ici quand on dit ce qu’elle a. Après does not (ne… pas), on reprend have (avoir).
+
+ÉCRAN 15 — QCM — Dire « il n’a pas de stylo »
+
+QCM — Il n’a pas de stylo.
+
+* ❌ He do not have a pen. (Sens voulu : il n’a pas de stylo.) — Avec he (il), le bloc de négation est does not (ne… pas).
+* ❌ He does not has a pen. (Sens voulu : il n’a pas de stylo.) — Has (il a, elle a) change de forme ici. Après does not (ne… pas), on utilise have (avoir).
+* ✅ He does not have a pen. (Il n’a pas de stylo.)
+
+ÉCRAN 16 — QCM — Garder l’article devant « chat »
+
+QCM — Je n’ai pas de chat.
+
+* ✅ I do not have a cat. (Je n’ai pas de chat.)
+* ❌ I do not have cat. (Sens voulu : je n’ai pas de chat.) — Devant cat (chat), on garde l’article a (un) dans cette phrase.
+* ❌ I does not have a cat. (Sens voulu : je n’ai pas de chat.) — Avec I (je), on choisit do not (ne… pas), pas does not (ne… pas).
+
+ÉCRAN 17 — QCM — Garder l’article devant « tasse »
+
+QCM — Elle n’a pas de tasse.
+
+* ❌ She does not have cup. (Sens voulu : elle n’a pas de tasse.) — Devant cup (tasse), on garde l’article a (une) dans cette phrase.
+* ✅ She does not have a cup. (Elle n’a pas de tasse.)
+* ❌ She does not has a cup. (Sens voulu : elle n’a pas de tasse.) — Après does not (ne… pas), has (il a, elle a) laisse la place à la base have (avoir).
+
+ÉCRAN 18 — QCM — Parler à plusieurs personnes
+
+QCM — Tu parles à plusieurs personnes. « Vous n’avez pas de jouet. »
+
+* ❌ You does not have a toy. (Sens voulu : vous n’avez pas de jouet.) — Avec you (tu ou vous), le bloc reste do not (ne… pas), même quand on parle à plusieurs personnes.
+* ❌ They do not have a toy. (Ils n’ont pas de jouet.) — They (ils ou elles, au pluriel) parle d’autres personnes. Pour parler directement aux personnes devant toi, on dit you (vous).
+* ✅ You do not have a toy. (Vous n’avez pas de jouet.)
+
+ÉCRAN 19 — QCM — Choisir la forme avec un prénom
+
+QCM — Emma n’a pas de chat.
+
+* ✅ Emma does not have a cat. (Emma n’a pas de chat.)
+* ❌ Emma do not have a cat. (Sens voulu : Emma n’a pas de chat.) — Emma correspond à she (elle). On choisit does not (ne… pas).
+* ❌ Emma does not has a cat. (Sens voulu : Emma n’a pas de chat.) — Après does not (ne… pas), on utilise have (avoir). Has (il a, elle a) sert ici à dire ce qu’Emma a.
+
+ÉCRAN 20 — QCM — Parler d’un chien
+
+QCM — Le chien n’a pas de jouet.
+
+* ❌ The dog do not have a toy. (Sens voulu : le chien n’a pas de jouet.) — The dog (le chien) correspond ici à it (ça). On utilise does not (ne… pas).
+* ✅ The dog does not have a toy. (Le chien n’a pas de jouet.)
+* ❌ The dog does not has a toy. (Sens voulu : le chien n’a pas de jouet.) — Après does not (ne… pas), on choisit have (avoir). Has (il a, elle a) n’est pas la base du verbe.
+
+ÉCRAN 21 — QCM — Parler de plusieurs chiens
+
+QCM — Les chiens n’ont pas de jouet.
+
+* ❌ The dogs does not have a toy. (Sens voulu : les chiens n’ont pas de jouet.) — The dogs (les chiens) désigne plusieurs chiens et correspond à they (ils ou elles, au pluriel). On utilise do not (ne… pas).
+* ❌ The dog does not have a toy. (Le chien n’a pas de jouet.) — The dog (le chien) désigne un seul chien. Pour plusieurs chiens, on dit the dogs (les chiens) avec do not (ne… pas).
+* ✅ The dogs do not have a toy. (Les chiens n’ont pas de jouet.)
+
+ÉCRAN 22 — QCM — Placer le bloc de négation
+
+QCM — Je n’ai pas de jouet.
+
+* ✅ I do not have a toy. (Je n’ai pas de jouet.)
+* ❌ I have do not a toy. (Sens voulu : je n’ai pas de jouet.) — Do not (ne… pas) se place devant have (avoir).
+* ❌ I do have not a toy. (Sens voulu : je n’ai pas de jouet.) — Not marque la négation. On garde le bloc do not (ne… pas) ensemble, devant have (avoir).
+
+ÉCRAN 23 — QCM — Garder le bloc ensemble avec « elle »
+
+QCM — Elle n’a pas de chien.
+
+* ❌ She does have not a dog. (Sens voulu : elle n’a pas de chien.) — Not marque la négation. Il reste avec does dans le bloc does not (ne… pas), devant have (avoir).
+* ✅ She does not have a dog. (Elle n’a pas de chien.)
+* ❌ She not has a dog. (Sens voulu : elle n’a pas de chien.) — Not marque la négation. Avec she (elle), on utilise does not (ne… pas) et la base have (avoir).
+
+ÉCRAN 24 — QCM — Garder la base après « nous »
+
+QCM — Nous n’avons pas de jouet.
+
+* ❌ We do not to have a toy. (Sens voulu : nous n’avons pas de jouet.) — To have (avoir) est la forme qu’on peut voir dans le dictionnaire. Après do not (ne… pas), on utilise have (avoir), sans to.
+* ❌ We does not have a toy. (Sens voulu : nous n’avons pas de jouet.) — Avec we (nous), on choisit do not (ne… pas).
+* ✅ We do not have a toy. (Nous n’avons pas de jouet.)
+
+ÉCRAN 25 — QCM — Garder la base après « il »
+
+QCM — Il n’a pas de jouet.
+
+* ✅ He does not have a toy. (Il n’a pas de jouet.)
+* ❌ He does not to have a toy. (Sens voulu : il n’a pas de jouet.) — To have (avoir) est la forme du dictionnaire. Après does not (ne… pas), on garde have (avoir), sans to.
+* ❌ He does not has a toy. (Sens voulu : il n’a pas de jouet.) — Has (il a, elle a) n’est pas la base du verbe. Après does not (ne… pas), on utilise have (avoir).
+
+ÉCRAN 26 — QCM — Changer la personne
+
+QCM — Tu parlais de toi. Maintenant, tu parles d’Emma. « Elle n’a pas de tasse. »
+
+* ❌ I do not have a cup. (Je n’ai pas de tasse.) — I (je) sert à parler de toi. Pour Emma, on utilise she (elle) avec does not (ne… pas).
+* ✅ She does not have a cup. (Elle n’a pas de tasse.)
+* ❌ She do not have a cup. (Sens voulu : elle n’a pas de tasse.) — Avec she (elle), on utilise does not (ne… pas).
+
+ÉCRAN 27 — QCM — Passer d’une personne à plusieurs
+
+QCM — Ils n’ont pas de stylo.
+
+* ❌ He does not have a pen. (Il n’a pas de stylo.) — He (il) désigne une seule personne. Pour « ils », on utilise they (ils ou elles, au pluriel) avec do not (ne… pas).
+* ❌ They does not have a pen. (Sens voulu : ils n’ont pas de stylo.) — Avec they (ils ou elles, au pluriel), on utilise do not (ne… pas).
+* ✅ They do not have a pen. (Ils n’ont pas de stylo.)
+
+ÉCRAN 28 — QCM — Transformer « il a » en « il n’a pas »
+
+QCM — Il n’a pas de chien.
+
+* ✅ He does not have a dog. (Il n’a pas de chien.)
+* ❌ He has a dog. (Il a un chien.) — Has (il a, elle a) dit qu’il a un chien. Pour dire qu’il n’en a pas, on utilise does not have (ne pas avoir).
+* ❌ He does not has a dog. (Sens voulu : il n’a pas de chien.) — Après does not (ne… pas), on ne garde pas has (il a, elle a). On reprend la base have (avoir).
+
+ÉCRAN 29 — QCM — Vérifier les blocs de la phrase
+
+QCM — Elle n’a pas de chat.
+
+* ❌ She does not have cat. (Sens voulu : elle n’a pas de chat.) — On garde l’article a (un) devant cat (chat) dans cette phrase.
+* ✅ She does not have a cat. (Elle n’a pas de chat.)
+* ❌ She do not have a cat. (Sens voulu : elle n’a pas de chat.) — Avec she (elle), on choisit le bloc does not (ne… pas).
+
+ÉCRAN 30 — Puzzle — Construire avec « je »
+
+Puzzle
+
+* Phrase française — Je n’ai pas de livre.
+* Mots attendus — 🟦 I (je) · 🟪 do not (ne… pas) · 🟥 have (avoir) · 🟨 a (un) · 🟩 book (livre).
+* Piège — 🟪 does not (ne… pas). Ce bloc va avec he (il), she (elle), ou it (ça). Avec I (je), on utilise do not (ne… pas).
+
+ÉCRAN 31 — Puzzle — Construire avec « nous »
+
+Puzzle
+
+* Phrase française — Nous n’avons pas de tasse.
+* Mots attendus — 🟦 We (nous) · 🟪 do not (ne… pas) · 🟥 have (avoir) · 🟨 a (une) · 🟩 cup (tasse).
+* Piège — 🟦 They (ils ou elles, au pluriel). Ce sujet parle d’autres personnes. Pour « nous », on utilise we (nous).
+
+ÉCRAN 32 — Puzzle — Garder la base avec « elle »
+
+Puzzle
+
+* Phrase française — Elle n’a pas de chat.
+* Mots attendus — 🟦 She (elle) · 🟪 does not (ne… pas) · 🟥 have (avoir) · 🟨 a (un) · 🟩 cat (chat).
+* Pièges
+    * 🟪 do not (ne… pas). Avec le sujet she (elle), on choisit does not (ne… pas).
+    * 🟥 has (il a, elle a). Après does not (ne… pas), on retrouve la base du verbe have (avoir).
+
+ÉCRAN 33 — Puzzle — Choisir le bloc avec un prénom
+
+Puzzle
+
+* Phrase française — Emma n’a pas de stylo.
+* Mots attendus — 🟦 Emma (Emma) · 🟪 does not (ne… pas) · 🟥 have (avoir) · 🟨 a (un) · 🟩 pen (stylo).
+* Piège — 🟪 do not (ne… pas). Le sujet Emma correspond à she (elle). On utilise does not (ne… pas).
+
+ÉCRAN 34 — Puzzle — Choisir la base du verbe
+
+Puzzle
+
+* Phrase française — Il n’a pas de jouet.
+* Mots attendus — 🟦 He (il) · 🟪 does not (ne… pas) · 🟥 have (avoir) · 🟨 a (un) · 🟩 toy (jouet).
+* Pièges
+    * 🟥 has (il a, elle a). Cette forme sert ici à dire ce qu’il a. Après does not (ne… pas), on choisit have (avoir).
+    * 🟥 to have (avoir). C’est la forme du dictionnaire. Ici, on utilise la base have (avoir), sans to.
+
+ÉCRAN 35 — Puzzle — Garder le bloc avec « ils »
+
+Puzzle
+
+* Phrase française — Ils n’ont pas de chien.
+* Mots attendus — 🟦 They (ils) · 🟪 do not (ne… pas) · 🟥 have (avoir) · 🟨 a (un) · 🟩 dog (chien).
+* Pièges
+    * 🟪 does not (ne… pas). Avec le sujet they (ils ou elles, au pluriel), on utilise do not (ne… pas).
+    * 🟥 has (il a, elle a). Après le bloc de négation, on garde la base du verbe have (avoir).
+
+ÉCRAN 36 — En raccourci — Dire la même phrase à l’oral
+
+Texte affiché
+
+Tu as déjà entendu ces formes courtes dans « Dire ce qu’on ne fait pas ». Écoute-les avec le verbe to have (avoir). Le sens reste le même.
+
+Forme longue	Forme courte	Traduction
+🔊 I do not have a book.	🔊 I don’t have a book.	Je n’ai pas de livre.
+🔊 She does not have a book.	🔊 She doesn’t have a book.	Elle n’a pas de livre.
+
+ÉCRAN 37 — Bilan — Tu sais dire ce que tu n’as pas
+
+Texte affiché
+
+* Tu sais maintenant dire ce que tu n’as pas au présent simple.
+* Tu sais maintenant choisir do not have (ne pas avoir) ou does not have (ne pas avoir) en regardant le sujet.
+* Tu sais maintenant retrouver la base have (avoir) après le bloc de négation.
+* Tu sais maintenant garder l’article dans un groupe comme a book (un livre), même quand la phrase française dit « pas de livre ».
+* Tu sais maintenant reconnaître don’t have (ne pas avoir) et doesn’t have (ne pas avoir) quand tu les entends.

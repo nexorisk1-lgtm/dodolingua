@@ -1,0 +1,355 @@
+# DodoLingua · Grammaire A1 · Cours 25
+## Compter les objets et matières
+**Identifiant dans l’application** — a1-10-3
+
+### ÉCRAN 1 — Bienvenue — Compter ou mesurer
+
+**Texte affiché**
+
+Voici les trois points que tu vas apprendre dans ce cours.
+
+> **1️⃣ Savoir ce qu’on peut compter directement**  
+> **I have two apples.** (J’ai deux pommes.) Tu peux compter les pommes une par une. **Apple** (pomme) est un **nom dénombrable**. Pour parler de l’eau comme matière, on dit **water** (eau). C’est un **nom indénombrable**.
+>
+> **2️⃣ Choisir comment exprimer la quantité**  
+> Il y a 3 formes : compter avec un **nombre**, comme **two apples** (deux pommes), nommer la matière, comme **milk** (lait), et compter un **contenant ou une portion**, comme **a piece of bread** (un morceau de pain).
+>
+> **3️⃣ Construire le groupe de quantité**  
+> On utilise un **nombre** devant un **nom dénombrable**. On peut employer un **nom indénombrable** sans **article** quand on nomme simplement la matière. Pour mesurer une quantité, on indique le **contenant ou la portion**, la **préposition**, et le **nom indénombrable**.
+
+👉 Prêt ? On commence.
+
+### ÉCRAN 2 — Découverte — Compter directement
+
+**Texte affiché**
+
+Pour compter des objets, des personnes, ou des animaux un par un, on place le nombre devant le nom. Avec deux ou plus, on met le nom au pluriel.
+
+**Six groupes à retenir**
+
+- **two apples** (deux pommes)
+- **three books** (trois livres)
+- **two cups** (deux tasses)
+- **three pens** (trois stylos)
+- **two toys** (deux jouets)
+- **three dogs** (trois chiens)
+
+Avec la structure complète, ça donne :
+
+- **We have two apples.** | Nous avons deux pommes.
+- **Lina has three pens.** | Lina a trois stylos.
+
+### ÉCRAN 3 — Structure — Mettre le nombre avant le nom
+
+**Formule**  
+[Nombre — jaune] + [Nom dénombrable au pluriel — vert]
+
+**Exemple décomposé**  
+**two cups** (deux tasses)  
+**two** (deux) — nombre — jaune.  
+**cups** (tasses) — nom dénombrable au pluriel — vert.
+
+**Astuce**  
+Pose deux tasses devant toi. Touche-les du doigt en comptant. Si tu peux montrer chaque tasse séparément, tu peux compter les tasses directement.
+
+### ÉCRAN 4 — Découverte — Nommer une matière
+
+**Texte affiché**
+
+On peut dire **I drink water.** (Je bois de l’eau.) Ici, on nomme le liquide sans compter de portions. On emploie **water** (eau) sans **a** (un ou une) et sans **-s** de pluriel.
+
+**Six noms à retenir**
+
+- **water** (eau)
+- **milk** (lait)
+- **bread** (pain)
+- **rice** (riz)
+- **tea** (thé)
+- **sugar** (sucre)
+
+Avec la structure complète, ça donne :
+
+- **Tom drinks milk.** | Tom boit du lait.
+- **They eat bread.** | Ils mangent du pain.
+
+### ÉCRAN 5 — Structure — Garder le nom de la matière tel quel
+
+**Formule**  
+[Sujet — bleu] + [Verbe — rouge] + [Nom indénombrable — vert]
+
+**Exemple**  
+**She eats rice.** (Elle mange du riz.)
+
+**Exemple décomposé**
+
+| Mot | Bloc | Couleur | Traduction |
+|---|---|---|---|
+| **She** | Sujet | Bleu | elle |
+| **eats** | Verbe | Rouge | elle mange |
+| **rice** | Nom indénombrable | Vert | riz |
+
+**Astuce**  
+En français, tu entends « du » dans « du riz ». Dans cet exemple anglais, le nom **rice** (riz) suffit pour dire ce qu’elle mange.
+
+### ÉCRAN 6 — Découverte — Compter un contenant ou une portion
+
+**Texte affiché**
+
+Pour mesurer une quantité, on compte le contenant ou la portion. On place **of** (de) entre ce qu’on compte et la matière.
+
+**Six groupes à retenir**
+
+- **a glass of water** (un verre d’eau)
+- **a bottle of milk** (une bouteille de lait)
+- **a piece of bread** (un morceau de pain)
+- **a cup of tea** (une tasse de thé)
+- **a bag of rice** (un sac de riz)
+- **a bag of sugar** (un sac de sucre)
+
+Avec la structure complète, ça donne :
+
+- **Emma has a bottle of milk.** | Emma a une bouteille de lait.
+- **He eats a piece of bread.** | Il mange un morceau de pain.
+
+### ÉCRAN 7 — Structure — Relier la portion ou le contenant à la matière
+
+**Formule**  
+[Article ou nombre — jaune] + [Contenant ou portion — vert] + [Préposition — jaune] + [Nom indénombrable — vert]
+
+**Exemple décomposé**
+
+| Mot | Bloc | Couleur | Traduction |
+|---|---|---|---|
+| **a** | Article | Jaune | un |
+| **glass** | Contenant | Vert | verre |
+| **of** | Préposition | Jaune | de |
+| **water** | Nom indénombrable | Vert | eau |
+
+**Exemple** — **a glass of water** (un verre d’eau).
+
+**Astuce**  
+Quand tu ajoutes un deuxième verre, **a glass of water** (un verre d’eau) devient **two glasses of water** (deux verres d’eau). C’est le mot qui désigne le contenant qui passe au pluriel.
+
+### ÉCRAN 8 — Erreur — Garder le singulier après « trois »
+
+❌ **He has three book.** (Sens voulu : il a trois livres.)  
+C’est une erreur.
+
+**Pourquoi ?** **Book** (livre) désigne un seul livre. Après **three** (trois), le nom qu’on compte s’écrit au pluriel, **books** (livres).
+
+**La bonne phrase est :** **He has three books.** (Il a trois livres.)
+
+### ÉCRAN 9 — Erreur — Ajouter « un » devant la matière
+
+❌ **We drink a milk.** (Sens voulu : nous buvons du lait.)  
+C’est une erreur.
+
+**Pourquoi ?** L’article **a** (un ou une) annonce une unité. Ici, on parle du lait lui-même, sans compter de bouteilles ni de portions. Le nom **milk** (lait) suffit.
+
+**La bonne phrase est :** **We drink milk.** (Nous buvons du lait.)
+
+### ÉCRAN 10 — Erreur — Oublier le lien entre le contenant et la matière
+
+❌ **Lina has a glass water.** (Sens voulu : Lina a un verre d’eau.)  
+C’est une erreur.
+
+**Pourquoi ?** **Glass** (verre) indique ce qu’on compte. Pour dire ce que le verre contient, on relie **glass** (verre) et **water** (eau) avec **of** (de).
+
+**La bonne phrase est :** **Lina has a glass of water.** (Lina a un verre d’eau.)
+
+### ÉCRAN 11 — Attention — Quantité vague ou mesure précise
+
+> **Quantité vague**  
+> **I have some milk.** (J’ai du lait.) **Some** (du) indique ici que j’ai du lait, sans dire combien.
+>
+> **Contenant compté**  
+> **I have two bottles of milk.** (J’ai deux bouteilles de lait.) Ici, **bottles** (bouteilles) dit ce qu’on compte, et **milk** (lait) dit ce qu’elles contiennent.
+>
+> **Objet compté directement**  
+> **You have two apples.** (Tu as deux pommes.) Le nombre indique directement combien de pommes tu as.
+
+### ÉCRAN 12 — Récap — Récap
+
+**Voix** — Voici les groupes à retenir. Touche chaque ligne pour l’entendre.
+
+- **Objets ou animaux qu’on compte directement** — **two apples** (deux pommes), **three books** (trois livres), **two cups** (deux tasses), **three pens** (trois stylos), **two toys** (deux jouets), et **three dogs** (trois chiens).
+- **Matières qu’on nomme directement** — **water** (eau), **milk** (lait), **bread** (pain), **rice** (riz), **tea** (thé), et **sugar** (sucre).
+- **Contenants ou portions qu’on compte** — **a glass of water** (un verre d’eau), **a bottle of milk** (une bouteille de lait), **a piece of bread** (un morceau de pain), **a cup of tea** (une tasse de thé), **a bag of rice** (un sac de riz), et **a bag of sugar** (un sac de sucre).
+
+### ÉCRAN 13 — QCM — Les pommes du goûter
+**QCM** — J’ai deux pommes.
+
+- ✅ **I have two apples.** (J’ai deux pommes.)
+- ❌ **I have two apple.** (Sens voulu : j’ai deux pommes.) — **Apple** (pomme) est au singulier. Après **two** (deux), le nom est au pluriel.
+- ❌ **I have a two apples.** (Sens voulu : j’ai deux pommes.) — **A** (un ou une) annonce une unité. Le nombre **two** (deux) suffit devant **apples** (pommes).
+
+### ÉCRAN 14 — QCM — Les livres dans le cartable
+**QCM** — Elle a trois livres.
+
+- ❌ **She has three book.** (Sens voulu : elle a trois livres.) — Après **three** (trois), on choisit **books** (livres), la forme du pluriel de **book** (livre).
+- ✅ **She has three books.** (Elle a trois livres.)
+- ❌ **She has books three.** (Sens voulu : elle a trois livres.) — Le nombre **three** (trois) se place devant le nom **books** (livres).
+
+### ÉCRAN 15 — QCM — Les tasses du placard
+**QCM** — Nous avons deux tasses.
+
+- ❌ **We have a two cups.** (Sens voulu : nous avons deux tasses.) — L’article **a** (un ou une) indique une seule unité. Devant **cups** (tasses), **two** (deux) donne déjà le nombre.
+- ❌ **We have two cup.** (Sens voulu : nous avons deux tasses.) — **Cup** (tasse) est au singulier. Après **two** (deux), on utilise **cups** (tasses).
+- ✅ **We have two cups.** (Nous avons deux tasses.)
+
+### ÉCRAN 16 — QCM — La trousse de Noah
+**QCM** — Noah a trois stylos.
+
+- ✅ **Noah has three pens.** (Noah a trois stylos.)
+- ❌ **Noah has three pen.** (Sens voulu : Noah a trois stylos.) — **Pen** (stylo) désigne un seul objet. Après **three** (trois), on met **pens** (stylos).
+- ❌ **Noah has some pens.** (Noah a des stylos.) — **Some** (des) ne donne pas de nombre exact. Ici, il faut garder **three** (trois).
+
+### ÉCRAN 17 — QCM — Les jouets dans le salon
+**QCM** — Tu as deux jouets.
+
+- ❌ **You have toys two.** (Sens voulu : tu as deux jouets.) — **Two** (deux) se place avant ce qu’on compte, **toys** (jouets).
+- ✅ **You have two toys.** (Tu as deux jouets.)
+- ❌ **You have two toy.** (Sens voulu : tu as deux jouets.) — **Toy** (jouet) est au singulier. Le nombre **two** (deux) demande ici **toys** (jouets).
+
+### ÉCRAN 18 — QCM — La promenade des chiens
+**QCM** — Ils ont trois chiens.
+
+- ❌ **They have a three dogs.** (Sens voulu : ils ont trois chiens.) — **A** (un ou une) indique une seule unité. Ici, **three** (trois) précède directement **dogs** (chiens).
+- ❌ **They have three dog.** (Sens voulu : ils ont trois chiens.) — **Dog** (chien) désigne un seul animal. Après **three** (trois), on utilise **dogs** (chiens).
+- ✅ **They have three dogs.** (Ils ont trois chiens.)
+
+### ÉCRAN 19 — QCM — L’eau que je bois
+**QCM** — Je bois de l’eau.
+
+- ✅ **I drink water.** (Je bois de l’eau.)
+- ❌ **I drink a water.** (Sens voulu : je bois de l’eau.) — **A** (un ou une) annonce une unité. Ici, tu nommes le liquide que tu bois, sans commander ni compter un verre.
+- ❌ **I drink waters.** (Sens voulu : je bois de l’eau.) — **Waters** ne désigne pas le liquide dans cette phrase. On garde **water** (eau), sans marque du pluriel.
+
+### ÉCRAN 20 — QCM — Le lait du matin
+**QCM** — Tu bois du lait.
+
+- ❌ **You drink milks.** (Sens voulu : tu bois du lait.) — Ici, on parle du liquide. Le nom reste **milk** (lait), sans **-s**.
+- ✅ **You drink milk.** (Tu bois du lait.)
+- ❌ **You drink a milk.** (Sens voulu : tu bois du lait.) — **A** (un ou une) ferait compter une unité. Ici, on nomme la boisson.
+
+### ÉCRAN 21 — QCM — Le pain du repas
+**QCM** — Il mange du pain.
+
+- ❌ **He eats a bread.** (Sens voulu : il mange du pain.) — **A** (un ou une) annonce une unité. Ici, on nomme l’aliment sans compter de portion.
+- ❌ **He eats breads.** (Sens voulu : il mange du pain.) — Ici, on ne parle pas de plusieurs variétés. On utilise **bread** (pain) pour nommer l’aliment.
+- ✅ **He eats bread.** (Il mange du pain.)
+
+### ÉCRAN 22 — QCM — Le riz dans l’assiette
+**QCM** — Nous mangeons du riz.
+
+- ✅ **We eat rice.** (Nous mangeons du riz.)
+- ❌ **We eat rices.** (Sens voulu : nous mangeons du riz.) — **Rice** (riz) désigne ici l’aliment, sans compter les grains. On n’ajoute pas de **-s**.
+- ❌ **We eat a rice.** (Sens voulu : nous mangeons du riz.) — **A** (un ou une) annonce une unité. Ici, on parle du riz sans donner de portion.
+
+### ÉCRAN 23 — QCM — Le thé de Lina
+**QCM** — Lina boit du thé.
+
+- ❌ **Lina drinks a tea.** (Sens voulu : Lina boit du thé.) — **A** (un ou une) peut désigner une consommation quand on commande. Ici, la phrase nomme simplement la boisson **tea** (thé).
+- ✅ **Lina drinks tea.** (Lina boit du thé.)
+- ❌ **Lina drinks teas.** (Sens voulu : Lina boit du thé.) — Ici, on ne parle ni de sortes de thé ni de tasses comptées. On dit **tea** (thé).
+
+### ÉCRAN 24 — QCM — Le sucre pour le gâteau
+**QCM** — Nous avons du sucre.
+
+- ❌ **We have a sugar.** (Sens voulu : nous avons du sucre.) — **A** (un ou une) annoncerait une unité. Ici, on parle du sucre comme ingrédient, sans compter de morceaux.
+- ❌ **We have sugars.** (Sens voulu : nous avons du sucre.) — Pour le sucre de la recette, le nom reste **sugar** (sucre), sans **-s**.
+- ✅ **We have sugar.** (Nous avons du sucre.)
+
+### ÉCRAN 25 — QCM — Un verre pour moi
+**QCM** — J’ai un verre d’eau.
+
+- ✅ **I have a glass of water.** (J’ai un verre d’eau.)
+- ❌ **I have a glass water.** (Sens voulu : j’ai un verre d’eau.) — Il manque **of** (de) entre le contenant **glass** (verre) et son contenu **water** (eau).
+- ❌ **I have water.** (J’ai de l’eau.) — **Water** (eau) dit ce que tu as. Pour donner la quantité demandée, on ajoute **a glass of** (un verre de).
+
+### ÉCRAN 26 — QCM — La bouteille dans le sac
+**QCM** — Tom a une bouteille de lait.
+
+- ❌ **Tom has a bottle milk.** (Sens voulu : Tom a une bouteille de lait.) — On relie **bottle** (bouteille) à **milk** (lait) avec **of** (de).
+- ✅ **Tom has a bottle of milk.** (Tom a une bouteille de lait.)
+- ❌ **Tom has milk.** (Tom a du lait.) — **Milk** (lait) nomme le liquide sans préciser son contenant. La phrase demande **a bottle of milk** (une bouteille de lait).
+
+### ÉCRAN 27 — QCM — La portion du goûter
+**QCM** — Tu as un morceau de pain.
+
+- ❌ **You have a piece bread.** (Sens voulu : tu as un morceau de pain.) — Il manque **of** (de) après **piece** (morceau) pour dire de quoi est faite la portion.
+- ❌ **You have a piece of breads.** (Sens voulu : tu as un morceau de pain.) — On compte la portion **piece** (morceau). Pour nommer le pain de cette portion, on garde **bread** (pain).
+- ✅ **You have a piece of bread.** (Tu as un morceau de pain.)
+
+### ÉCRAN 28 — QCM — La tasse servie
+**QCM** — Elle a une tasse de thé.
+
+- ✅ **She has a cup of tea.** (Elle a une tasse de thé.)
+- ❌ **She has a cup tea.** (Sens voulu : elle a une tasse de thé.) — Entre **cup** (tasse) et **tea** (thé), on utilise **of** (de) pour indiquer le contenu.
+- ❌ **She has tea.** (Elle a du thé.) — **Tea** (thé) nomme la boisson. La phrase demande aussi la mesure **a cup** (une tasse).
+
+### ÉCRAN 29 — QCM — Deux verres sur la table
+**QCM** — Nous avons deux verres d’eau.
+
+- ❌ **We have two glass of water.** (Sens voulu : nous avons deux verres d’eau.) — Après **two** (deux), le contenant **glass** (verre) passe au pluriel, **glasses** (verres).
+- ✅ **We have two glasses of water.** (Nous avons deux verres d’eau.)
+- ❌ **We have two glasses of waters.** (Sens voulu : nous avons deux verres d’eau.) — On compte **glasses** (verres). Leur contenu reste **water** (eau).
+
+### ÉCRAN 30 — QCM — Deux bouteilles dans le frigo
+**QCM** — Elles ont deux bouteilles de lait.
+
+- ❌ **They have two bottle of milk.** (Sens voulu : elles ont deux bouteilles de lait.) — Le nombre **two** (deux) demande **bottles** (bouteilles), au pluriel.
+- ❌ **They have two bottles milk.** (Sens voulu : elles ont deux bouteilles de lait.) — Après **bottles** (bouteilles), il manque **of** (de) pour annoncer le contenu.
+- ✅ **They have two bottles of milk.** (Elles ont deux bouteilles de lait.)
+
+### ÉCRAN 31 — QCM — Trois morceaux à partager
+**QCM** — J’ai trois morceaux de pain.
+
+- ✅ **I have three pieces of bread.** (J’ai trois morceaux de pain.)
+- ❌ **I have three piece of bread.** (Sens voulu : j’ai trois morceaux de pain.) — Après **three** (trois), la portion **piece** (morceau) devient **pieces** (morceaux).
+- ❌ **I have three pieces of breads.** (Sens voulu : j’ai trois morceaux de pain.) — Le nombre compte **pieces** (morceaux). Le nom **bread** (pain) désigne ce qui compose les morceaux.
+
+### ÉCRAN 32 — QCM — Le sac dans le placard
+**QCM** — Il a un sac de riz.
+
+- ❌ **He has a bag rice.** (Sens voulu : il a un sac de riz.) — Après **bag** (sac), on ajoute **of** (de) pour introduire ce que contient le sac.
+- ✅ **He has a bag of rice.** (Il a un sac de riz.)
+- ❌ **He has rice.** (Il a du riz.) — **Rice** (riz) nomme l’aliment. Pour indiquer la quantité demandée, on ajoute **a bag of** (un sac de).
+
+### ÉCRAN 33 — Puzzle — Compter les pommes de Lina
+**Phrase française** — Lina a deux pommes.  
+**Blocs attendus** — 🟦 **Lina** (Lina) · 🟥 **has** (elle a) · 🟨 **two** (deux) · 🟩 **apples** (pommes).  
+**Piège** — 🟩 **apple** (pomme). C’est le nom au singulier. Après deux, il faut le pluriel.
+
+### ÉCRAN 34 — Puzzle — Nommer la boisson
+**Phrase française** — Ils boivent de l’eau.  
+**Blocs attendus** — 🟦 **They** (ils) · 🟥 **drink** (ils boivent) · 🟩 **water** (eau).  
+**Piège** — 🟨 **a** (un ou une). Cet article annonce une unité. Ici, la phrase nomme la boisson sans compter de portions.
+
+### ÉCRAN 35 — Puzzle — Nommer l’aliment
+**Phrase française** — Tu manges du riz.  
+**Blocs attendus** — 🟦 **You** (tu) · 🟥 **eat** (tu manges) · 🟩 **rice** (riz).  
+**Piège** — 🟩 **rices** (forme incorrecte ici pour « du riz »). Le nom **rice** (riz) désigne ici l’aliment et garde sa forme.
+
+### ÉCRAN 36 — Puzzle — Relier la bouteille au lait
+**Phrase française** — Nous avons une bouteille de lait.  
+**Blocs attendus** — 🟦 **We** (nous) · 🟥 **have** (nous avons) · 🟨 **a** (une) · 🟩 **bottle** (bouteille) · 🟨 **of** (de) · 🟩 **milk** (lait).  
+**Piège** — 🟩 **bottles** (bouteilles). Ce nom désigne plusieurs contenants. L’article **a** (une) annonce ici une seule bouteille.
+
+### ÉCRAN 37 — Puzzle — Compter deux portions
+**Phrase française** — Elle a deux morceaux de pain.  
+**Blocs attendus** — 🟦 **She** (elle) · 🟥 **has** (elle a) · 🟨 **two** (deux) · 🟩 **pieces** (morceaux) · 🟨 **of** (de) · 🟩 **bread** (pain).  
+**Pièges** — 🟩 **piece** (morceau) est au singulier, alors qu’on compte deux portions. 🟩 **breads** ne convient pas pour « pain » ici : le nombre compte les morceaux et le nom de leur contenu reste **bread** (pain).
+
+### ÉCRAN 38 — Puzzle — Compter les verres, garder « eau »
+**Phrase française** — Noah a deux verres d’eau.  
+**Blocs attendus** — 🟦 **Noah** (Noah) · 🟥 **has** (il a) · 🟨 **two** (deux) · 🟩 **glasses** (verres) · 🟨 **of** (de) · 🟩 **water** (eau).  
+**Pièges** — 🟩 **glass** (verre) est au singulier. 🟩 **waters** ne convient pas pour « eau » ici : on compte les verres et **water** (eau) garde sa forme.
+
+### ÉCRAN 39 — Bilan — Tu sais compter les objets et mesurer les matières
+
+- Tu sais maintenant reconnaître ce que tu peux compter un par un.
+- Tu sais maintenant mettre un nombre devant un nom dénombrable et utiliser le pluriel à partir de deux.
+- Tu sais maintenant nommer une matière comme **water** (eau), **milk** (lait), ou **bread** (pain).
+- Tu sais maintenant relier un contenant ou une portion à son contenu avec **of** (de).
+- Tu sais maintenant mettre le contenant au pluriel quand tu en comptes plusieurs.

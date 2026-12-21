@@ -1,0 +1,431 @@
+# DodoLingua · Grammaire A1 · Cours 34
+## Parler de ses projets
+**Identifiant dans l’application** — a1-14-1
+
+### ÉCRAN 1 — Bienvenue — Dire ce qu’on a prévu
+
+**Texte affiché**
+
+Voici les trois points que tu vas apprendre dans ce cours.
+
+> **1️⃣ Dire ce que tu as prévu de faire**  
+> **I am going to read.** (Je vais lire.) Tu as prévu de lire. On appelle cette construction le **futur proche**. Dans ce cours, elle sert à parler de tes projets.
+>
+> **2️⃣ Choisir la forme**  
+> Il y a 5 formes : **am going to** avec « je », comme **I am going to swim.** (Je vais nager.), **is going to** avec « il » ou « elle », comme **She is going to read.** (Elle va lire.), et **are going to** avec « tu », « vous », « nous », « ils » ou « elles », comme **We are going to play.** (Nous allons jouer.) On apprend aussi la **négation**, comme **I am not going to run.** (Je ne vais pas courir.), et la **question**, comme **Are you going to study?** (Est-ce que tu vas étudier ?).
+>
+> **3️⃣ Construire la phrase**  
+> On place le **sujet**, le **verbe to be** (être), le **groupe du futur proche**, et la **base du verbe**. Pour dire ce qui n’est pas prévu, on ajoute la **négation** après le verbe **to be** (être). Pour poser une question, on met ce verbe devant le sujet.
+
+👉 Prêt ? On commence.
+
+### ÉCRAN 2 — Découverte — Dire ce que tu as prévu de faire
+
+**Texte affiché**
+
+Pour parler de ton projet avec **I** (je), on dit **I am going to…** (Je vais…). On ajoute la base du verbe qui nomme ce que tu comptes faire.
+
+**Six actions à retrouver** — **read** (lire), **study** (étudier), **work** (travailler), **swim** (nager), **cook** (cuisiner), et **play** (jouer).
+
+Avec la structure complète, ça donne :
+
+- **I am going to cook.** | Je vais cuisiner.
+- **I am going to work tomorrow.** | Je vais travailler demain.
+
+### ÉCRAN 3 — Structure — Partir de « je » pour parler de ton projet
+
+**Formule**  
+[Sujet — bleu] + [Verbe **to be** (être) — rouge] + [Groupe du futur proche — violet] + [Base du verbe — rouge]
+
+**Exemple décomposé** — **I am going to study.** (Je vais étudier.)
+
+- **I** (je) — sujet — bleu.
+- **am** — verbe **to be** (être) — rouge. Dans cette construction, le français traduit **I am going to** par « je vais ».
+- **going to** — groupe du futur proche — violet. Les deux mots restent ensemble. On les traduit avec le verbe **to be** : **I am going to** (je vais).
+- **study** (étudier) — base du verbe — rouge.
+
+**Astuce** — Tu peux dire **I am going to study.** (Je vais étudier.) sans préciser l’heure ni le jour. La personne comprend que tu as le projet d’étudier.
+
+### ÉCRAN 4 — Découverte — Parler du projet d’une autre personne
+
+**Texte affiché**
+
+Avec **he** (il), **she** (elle), ou un prénom comme Emma, on utilise **is** dans le futur proche. La base du verbe vient après **going to**, le groupe du futur proche.
+
+**Six actions à retrouver** — **run** (courir), **swim** (nager), **read** (lire), **eat** (manger), **study** (étudier), et **work** (travailler).
+
+Avec la structure complète, ça donne :
+
+- **He is going to run.** | Il va courir.
+- **Emma is going to swim tomorrow.** | Emma va nager demain.
+
+### ÉCRAN 5 — Structure — Reprendre la base du verbe avec « elle »
+
+**Formule**  
+[Sujet — bleu] + [Verbe **to be** (être) — rouge] + [Groupe du futur proche — violet] + [Base du verbe — rouge]
+
+**Exemple décomposé** — **She is going to eat.** (Elle va manger.)
+
+- **She** (elle) — sujet — bleu.
+- **is** — verbe **to be** (être) — rouge. Dans cette construction, **She is going to** signifie « elle va ».
+- **going to** — groupe du futur proche — violet, dans **She is going to** (elle va).
+- **eat** (manger) — base du verbe — rouge.
+
+**Astuce** — Compare **She eats.** (Elle mange.) et la phrase de l’exemple. Dans le futur proche, **eats** (elle mange, avec **she**) laisse la place à **eat** (manger), la forme qu’on trouve après **going to**.
+
+### ÉCRAN 6 — Découverte — Parler d’un projet avec « tu », « nous » ou « ils »
+
+**Texte affiché**
+
+Avec **you** (tu ou vous), **we** (nous), ou **they** (ils ou elles), on utilise **are** dans le futur proche. La forme reste la même si **you** (tu) désigne une seule personne.
+
+**Six actions à retrouver** — **read** (lire), **study** (étudier), **work** (travailler), **run** (courir), **eat** (manger), et **play** (jouer).
+
+Avec la structure complète, ça donne :
+
+- **They are going to study.** | Ils vont étudier.
+- **You are going to run.** | Tu vas courir.
+
+### ÉCRAN 7 — Structure — Garder la même construction quand le sujet change
+
+**Formule**  
+[Sujet — bleu] + [Verbe **to be** (être) — rouge] + [Groupe du futur proche — violet] + [Base du verbe — rouge]
+
+**Exemple décomposé** — **We are going to eat.** (Nous allons manger.)
+
+- **We** (nous) — sujet — bleu.
+- **are** — verbe **to be** (être) — rouge. Dans cette construction, **We are going to** signifie « nous allons ».
+- **going to** — groupe du futur proche — violet, dans **We are going to** (nous allons).
+- **eat** (manger) — base du verbe — rouge.
+
+**Astuce** — Écoute **You are going to eat.** (Tu vas manger. / Vous allez manger.) Tu peux dire la même phrase à une personne ou à plusieurs. En français, le sujet et le verbe changent, alors que la formule anglaise reste identique.
+
+### ÉCRAN 8 — Découverte — Dire ce que tu ne prévois pas de faire
+
+**Texte affiché**
+
+Pour dire qu’une action n’est pas prévue, on place **not** (ne… pas) après le verbe **to be** (être). On garde ensuite le groupe du futur proche et la base du verbe.
+
+**Trois débuts à retenir**
+
+- **I am not going to…** (Je ne vais pas…)
+- **She is not going to…** (Elle ne va pas…)
+- **We are not going to…** (Nous n’allons pas…)
+
+Avec la structure complète, ça donne :
+
+- **He is not going to swim.** | Il ne va pas nager.
+- **They are not going to play.** | Ils ne vont pas jouer.
+
+### ÉCRAN 9 — Structure — Mettre la négation après le premier verbe
+
+**Formule**  
+[Sujet — bleu] + [Verbe **to be** (être) — rouge] + [Bloc du futur proche avec négation — violet] + [Base du verbe — rouge]
+
+**Exemple décomposé** — **I am not going to cook.** (Je ne vais pas cuisiner.)
+
+- **I** (je) — sujet — bleu.
+- **am** — verbe **to be** (être) — rouge, dans **I am not going to** (je ne vais pas).
+- **not going to** — bloc du futur proche avec négation — violet. **Not** (ne… pas) vient devant **going to**, à l’intérieur du même bloc de couleur.
+- **cook** (cuisiner) — base du verbe — rouge.
+
+**Astuce** — Dis **I am going to cook.** (Je vais cuisiner.) Fais une courte pause après le premier verbe pour entendre où tu pourrais glisser **not** (ne… pas). Les autres mots gardent leur place.
+
+### ÉCRAN 10 — Découverte — Demander quel est le projet
+
+**Texte affiché**
+
+Pour poser une question sur un projet, on met le verbe **to be** (être) devant le sujet. Le groupe du futur proche et la base du verbe restent après le sujet.
+
+**Trois débuts à retenir**
+
+- **Am I going to…?** (Est-ce que je vais… ?)
+- **Is she going to…?** (Est-ce qu’elle va… ?)
+- **Are they going to…?** (Est-ce qu’ils vont… ?)
+
+Avec la structure complète, ça donne :
+
+- **Is he going to read?** | Est-ce qu’il va lire ?
+- **Are we going to work tomorrow?** | Est-ce que nous allons travailler demain ?
+
+### ÉCRAN 11 — Structure — Faire passer le premier verbe devant le sujet
+
+**Formule**  
+[Verbe **to be** (être) — rouge] + [Sujet — bleu] + [Groupe du futur proche — violet] + [Base du verbe — rouge] + [Point d’interrogation]
+
+**Exemple décomposé** — **Are they going to swim?** (Est-ce qu’ils vont nager ?)
+
+- **Are** — verbe **to be** (être) — rouge, dans **Are they going to…?** (Est-ce qu’ils vont… ?).
+- **they** (ils) — sujet — bleu.
+- **going to** — groupe du futur proche — violet.
+- **swim** (nager) — base du verbe — rouge.
+- **?** — point d’interrogation.
+
+**Astuce** — Compare **They are going to swim.** (Ils vont nager.) et la question de l’exemple. Affiche le projet sous forme de blocs. Pour poser la question, déplace seulement le bloc rouge du début devant le bloc bleu.
+
+### ÉCRAN 12 — Erreur — Choisir la forme avec « je »
+
+❌ **I is going to play.** (Sens voulu : je vais jouer.)  
+C’est une erreur.
+
+**Pourquoi ?** **Is** est la forme du verbe **to be** (être) au singulier avec **he** (il), **she** (elle), ou **it** (ça). Avec **I** (je), on utilise **am**. Le groupe **I am going to** signifie « je vais ».
+
+**La bonne phrase est :** **I am going to play.** (Je vais jouer.)
+
+### ÉCRAN 13 — Erreur — Garder le verbe à sa base avec « elle »
+
+❌ **She is going to reads.** (Sens voulu : elle va lire.)  
+C’est une erreur.
+
+**Pourquoi ?** **Reads** (elle lit, avec **she**) porte **-s** dans le présent simple. Après le groupe du futur proche, on utilise la base **read** (lire).
+
+**La bonne phrase est :** **She is going to read.** (Elle va lire.)
+
+### ÉCRAN 14 — Erreur — Choisir la forme avec « nous »
+
+❌ **We is going to study.** (Sens voulu : nous allons étudier.)  
+C’est une erreur.
+
+**Pourquoi ?** **We** (nous) désigne plusieurs personnes. On utilise le verbe **to be** (être) au pluriel, **are** (nous sommes), et pas **is**, la forme avec **he** (il), **she** (elle), ou **it** (ça).
+
+**La bonne phrase est :** **We are going to study.** (Nous allons étudier.)
+
+### ÉCRAN 15 — Erreur — Placer la négation après le premier verbe
+
+❌ **He not is going to work.** (Sens voulu : il ne va pas travailler.)  
+C’est une erreur.
+
+**Pourquoi ?** **Not** (ne… pas) se place après le verbe **to be** (être), **is** (il est, avec **he**), et avant le groupe du futur proche.
+
+**La bonne phrase est :** **He is not going to work.** (Il ne va pas travailler.)
+
+### ÉCRAN 16 — Erreur — Poser la question sans ajouter un autre auxiliaire
+
+❌ **Do you are going to swim?** (Sens voulu : est-ce que tu vas nager ?)  
+C’est une erreur.
+
+**Pourquoi ?** Ici, **do** est de trop. Dans cette question, le verbe **to be** (être) est déjà présent. Avec **you** (tu ou vous), même pour une seule personne, on place **are** (tu es, vous êtes) devant le sujet.
+
+**La bonne phrase est :** **Are you going to swim?** (Est-ce que tu vas nager ?)
+
+### ÉCRAN 17 — Attention — Ce que tu fais maintenant ou ce que tu as prévu
+
+> **L’action se déroule sous tes yeux.**  
+> **I am reading.** (Je suis en train de lire.)
+>
+> **Tu as prévu de commencer la lecture**.  
+> **I am going to read.** (Je vais lire.)
+>
+> **Le projet a un moment précis.**  
+> **We are going to swim tomorrow.** (Nous allons nager demain.) Le groupe du futur proche indique le projet. **Tomorrow** (demain) précise le moment.
+
+### ÉCRAN 18 — Récap — Récap
+
+**Voix** — Voici comment parler d’un projet, dire qu’il n’est pas prévu, et poser la question. Touche chaque ligne pour l’entendre.
+
+| Ce que tu veux dire | Exemple |
+|---|---|
+| Mon projet | **I am going to run.** (Je vais courir.) |
+| Le projet d’une personne | **Tom is going to study.** (Tom va étudier.) |
+| Le projet d’un groupe | **They are going to eat.** (Ils vont manger.) |
+| Une action qui n’est pas prévue | **She is not going to work.** (Elle ne va pas travailler.) |
+| Une question sur un projet | **Are you going to play?** (Est-ce que tu vas jouer ?) |
+
+**À retrouver**
+
+- Les bases du cours — **read** (lire), **study** (étudier), **work** (travailler), **swim** (nager), **cook** (cuisiner), **play** (jouer), **run** (courir), et **eat** (manger).
+- Pour nier — **I am not going to…** (Je ne vais pas…), **She is not going to…** (Elle ne va pas…), et **We are not going to…** (Nous n’allons pas…).
+- Pour demander — **Am I going to…?** (Est-ce que je vais… ?), **Is she going to…?** (Est-ce qu’elle va… ?), et **Are they going to…?** (Est-ce qu’ils vont… ?).
+
+### ÉCRAN 19 — QCM — Une lecture prévue
+**QCM** — Je vais lire.
+
+- ✅ **I am going to read.** (Je vais lire.)
+- ❌ **I are going to read.** (Sens voulu : je vais lire.) — Avec **I** (je), la forme du verbe **to be** (être) est **am** (je suis), et non **are**.
+- ❌ **I am going read.** (Sens voulu : je vais lire.) — Il manque **to** dans le groupe du futur proche. Dans **I am going to** (je vais), garde **going to** ensemble.
+
+### ÉCRAN 20 — QCM — Le projet d’Emma
+**QCM** — Emma va cuisiner.
+
+- ❌ **Emma are going to cook.** (Sens voulu : Emma va cuisiner.) — Emma désigne une seule personne. On utilise le verbe **to be** (être) au singulier, **is** (elle est).
+- ✅ **Emma is going to cook.** (Emma va cuisiner.)
+- ❌ **Emma is going to cooks.** (Sens voulu : Emma va cuisiner.) — **Cooks** (elle cuisine, avec Emma) porte **-s**. Après le groupe du futur proche, il faut la base **cook** (cuisiner).
+
+### ÉCRAN 21 — QCM — Notre prochaine baignade
+**QCM** — Nous allons nager.
+
+- ❌ **We am going to swim.** (Sens voulu : nous allons nager.) — **Am** (je suis) va avec **I** (je). Avec **we** (nous), le verbe **to be** (être) est au pluriel : **are** (nous sommes).
+- ❌ **We are going to swimming.** (Sens voulu : nous allons nager.) — **Swimming** (en train de nager) est la forme en **-ing**. Ici, on utilise la base **swim** (nager).
+- ✅ **We are going to swim.** (Nous allons nager.)
+
+### ÉCRAN 22 — QCM — Le programme de demain
+**QCM** — Ils vont travailler demain.
+
+- ✅ **They are going to work tomorrow.** (Ils vont travailler demain.)
+- ❌ **They is going to work tomorrow.** (Sens voulu : ils vont travailler demain.) — Avec **they** (ils ou elles), on utilise le verbe **to be** (être) au pluriel, **are** (ils sont, elles sont).
+- ❌ **They are going work tomorrow.** (Sens voulu : ils vont travailler demain.) — Il manque **to**. Le bloc **going to** reste entier avant **work** (travailler).
+
+### ÉCRAN 23 — QCM — Une étude prévue avec « tu »
+**QCM** — Tu vas étudier.
+
+- ❌ **You is going to study.** (Sens voulu : tu vas étudier.) — Avec **you** (tu ou vous), la forme du verbe **to be** (être) est **are** (tu es, vous êtes), même pour une seule personne.
+- ✅ **You are going to study.** (Tu vas étudier.)
+- ❌ **You are going to studies.** (Sens voulu : tu vas étudier.) — **Studies** (il étudie, elle étudie) finit en **-ies**. Dans le futur proche, on garde **study** (étudier).
+
+### ÉCRAN 24 — QCM — Le repas du chien
+**QCM** — Le chien va manger.
+
+- ❌ **The dog are going to eat.** (Sens voulu : le chien va manger.) — **The dog** (le chien) désigne un seul animal. On utilise le verbe **to be** (être) au singulier, **is** (il est, ici).
+- ❌ **The dog is going to eats.** (Sens voulu : le chien va manger.) — **Eats** (il mange, pour le chien) porte **-s**. Après le groupe du futur proche, on utilise **eat** (manger).
+- ✅ **The dog is going to eat.** (Le chien va manger.)
+
+### ÉCRAN 25 — QCM — La séance de course annulée
+**QCM** — Je ne vais pas courir.
+
+- ✅ **I am not going to run.** (Je ne vais pas courir.)
+- ❌ **I not am going to run.** (Sens voulu : je ne vais pas courir.) — **Not** (ne… pas) se place après le verbe **to be** (être) avec **I** (je), **am** (je suis).
+- ❌ **I am going to run.** (Je vais courir.) — Il manque **not** (ne… pas) après **am** pour dire que ce n’est pas prévu.
+
+### ÉCRAN 26 — QCM — La baignade écartée
+**QCM** — Elle ne va pas nager.
+
+- ❌ **She is going to swim.** (Elle va nager.) — Sans **not** (ne… pas), la phrase annonce une baignade prévue.
+- ✅ **She is not going to swim.** (Elle ne va pas nager.)
+- ❌ **She is not going to swims.** (Sens voulu : elle ne va pas nager.) — **Swims** (elle nage, avec **she**) porte **-s**. On reprend **swim** (nager) après le groupe du futur proche.
+
+### ÉCRAN 27 — QCM — Pas de travail pour le groupe
+**QCM** — Nous n’allons pas travailler.
+
+- ❌ **We not are going to work.** (Sens voulu : nous n’allons pas travailler.) — **Not** (ne… pas) vient après le verbe **to be** (être) au pluriel, **are** (nous sommes).
+- ❌ **We are going to work.** (Nous allons travailler.) — Il manque **not** (ne… pas) pour indiquer que le travail n’est pas prévu.
+- ✅ **We are not going to work.** (Nous n’allons pas travailler.)
+
+### ÉCRAN 28 — QCM — Demander si la course est prévue
+**QCM** — Est-ce que tu vas courir ?
+
+- ✅ **Are you going to run?** (Est-ce que tu vas courir ?)
+- ❌ **Is you going to run?** (Sens voulu : est-ce que tu vas courir ?) — Avec **you** (tu ou vous), on utilise **are** (tu es, vous êtes), même quand on parle à une seule personne.
+- ❌ **Are you going to runs?** (Sens voulu : est-ce que tu vas courir ?) — **Runs** (il court, elle court) porte **-s**. La base attendue est **run** (courir).
+
+### ÉCRAN 29 — QCM — Demander le projet de Lina
+**QCM** — Est-ce que Lina va lire ?
+
+- ❌ **Are Lina going to read?** (Sens voulu : est-ce que Lina va lire ?) — Lina désigne une seule personne. La question commence par le verbe **to be** (être) au singulier, **is** (elle est).
+- ✅ **Is Lina going to read?** (Est-ce que Lina va lire ?)
+- ❌ **Lina is going to read.** (Lina va lire.) — Pour demander, on met le verbe **to be** (être) au singulier, **is** (elle est), devant le prénom.
+
+### ÉCRAN 30 — QCM — Demander si on va manger
+**QCM** — Est-ce que nous allons manger ?
+
+- ❌ **Is we going to eat?** (Sens voulu : est-ce que nous allons manger ?) — Avec **we** (nous), on place **are** (nous sommes), le verbe **to be** (être) au pluriel, au début.
+- ❌ **Are we going eat?** (Sens voulu : est-ce que nous allons manger ?) — Il manque **to** dans le bloc **going to** devant **eat** (manger).
+- ✅ **Are we going to eat?** (Est-ce que nous allons manger ?)
+
+### ÉCRAN 31 — QCM — Le projet de jeu
+**QCM** — Il va jouer.
+
+- ✅ **He is going to play.** (Il va jouer.)
+- ❌ **He is playing.** (Il est en train de jouer.) — **Playing** (en train de jouer) décrit ici une action en cours. Pour le projet, on utilise **going to** avec **play** (jouer).
+- ❌ **He is going to plays.** (Sens voulu : il va jouer.) — **Plays** (il joue, avec **he**) porte **-s**. Dans cette construction, il faut **play** (jouer).
+
+### ÉCRAN 32 — QCM — Le choix de ne pas étudier
+**QCM** — Ils ne vont pas étudier.
+
+- ❌ **They are going to study.** (Ils vont étudier.) — **Not** (ne… pas) manque après **are** pour dire que l’action n’est pas prévue.
+- ✅ **They are not going to study.** (Ils ne vont pas étudier.)
+- ❌ **They are not going study.** (Sens voulu : ils ne vont pas étudier.) — Il manque **to** dans le groupe **going to**, devant **study** (étudier).
+
+### ÉCRAN 33 — QCM — Vérifier son propre programme
+**QCM** — Est-ce que je vais cuisiner ?
+
+- ❌ **Is I going to cook?** (Sens voulu : est-ce que je vais cuisiner ?) — **Is** ne va pas avec **I** (je). Avec ce sujet, le verbe **to be** (être) est **am** (je suis), même dans la question.
+- ❌ **I am going to cook.** (Je vais cuisiner.) — Cette phrase annonce le projet. Pour poser la question, place **am** (je suis, avec **I**) devant **I** (je).
+- ✅ **Am I going to cook?** (Est-ce que je vais cuisiner ?)
+
+### ÉCRAN 34 — QCM — Une action prévue avec « nous »
+**QCM** — Nous allons lire.
+
+- ✅ **We are going to read.** (Nous allons lire.)
+- ❌ **We are reading.** (Nous sommes en train de lire.) — **Reading** (en train de lire) décrit une action en cours. Pour annoncer le projet, utilise **going to** et la base **read** (lire).
+- ❌ **We are going to reads.** (Sens voulu : nous allons lire.) — **Reads** (il lit, elle lit) porte **-s**. Dans le futur proche, on conserve **read** (lire).
+
+### ÉCRAN 35 — QCM — Tom ne prévoit pas de cuisiner
+**QCM** — Tom ne va pas cuisiner.
+
+- ❌ **Tom is going to cook.** (Tom va cuisiner.) — Sans **not** (ne… pas), cette phrase annonce que Tom prévoit de cuisiner.
+- ✅ **Tom is not going to cook.** (Tom ne va pas cuisiner.)
+- ❌ **Tom not is going to cook.** (Sens voulu : Tom ne va pas cuisiner.) — Avec Tom, on utilise **is** (il est), forme du verbe **to be** (être) au singulier. **Not** (ne… pas) se place après.
+
+### ÉCRAN 36 — QCM — Poser une question au groupe
+**QCM** — Est-ce qu’ils vont courir ?
+
+- ❌ **Is they going to run?** (Sens voulu : est-ce qu’ils vont courir ?) — **They** (ils ou elles) est au pluriel. La question commence par **are** (ils sont, elles sont), le verbe **to be** (être) au pluriel.
+- ❌ **Are they going to running?** (Sens voulu : est-ce qu’ils vont courir ?) — **Running** (en train de courir) est la forme en **-ing**. Pour dire ce qu’ils vont faire, utilise la base **run** (courir).
+- ✅ **Are they going to run?** (Est-ce qu’ils vont courir ?)
+
+### ÉCRAN 37 — QCM — Manger plus tard
+**QCM** — Je vais manger.
+
+- ✅ **I am going to eat.** (Je vais manger.)
+- ❌ **I am eating.** (Je suis en train de manger.) — **Eating** (en train de manger) décrit ce que tu fais déjà. Pour le projet, on emploie le groupe du futur proche devant **eat** (manger).
+- ❌ **I am going eat.** (Sens voulu : je vais manger.) — Il manque **to** dans **I am going to** (je vais).
+
+### ÉCRAN 38 — QCM — Demander si elle va jouer
+**QCM** — Est-ce qu’elle va jouer ?
+
+- ❌ **She is going to play.** (Elle va jouer.) — Cette phrase annonce le projet. Pour demander, place le verbe **to be** (être) au singulier, **is** (elle est), avant **she** (elle).
+- ✅ **Is she going to play?** (Est-ce qu’elle va jouer ?)
+- ❌ **Is she going to plays?** (Sens voulu : est-ce qu’elle va jouer ?) — **Plays** (elle joue, avec **she**) porte **-s**. La base **play** (jouer) vient après le groupe du futur proche.
+
+### ÉCRAN 39 — Puzzle — Construire ton projet de baignade
+**Phrase française** — Je vais nager.  
+**Blocs attendus** — 🟦 **I** (je) · 🟥 **am** · 🟪 **going to** (avec **I am** : je vais) · 🟥 **swim** (nager).  
+**Piège** — 🟥 **are** (tu es, vous êtes, nous sommes, ils ou elles sont). Avec **I** (je), le verbe **to be** (être) est **am** (je suis).
+
+### ÉCRAN 40 — Puzzle — Construire le projet de lecture d’Emma
+**Phrase française** — Emma va lire.  
+**Blocs attendus** — 🟦 **Emma** (Emma) · 🟥 **is** · 🟪 **going to** (avec Emma et **is** : Emma va) · 🟥 **read** (lire).  
+**Piège** — 🟥 **reads** (elle lit, avec Emma). Après le groupe du futur proche, on garde la base **read** (lire).
+
+### ÉCRAN 41 — Puzzle — Construire un projet commun
+**Phrase française** — Nous allons jouer.  
+**Blocs attendus** — 🟦 **We** (nous) · 🟥 **are** · 🟪 **going to** (avec **We are** : nous allons) · 🟥 **play** (jouer).  
+**Pièges** — 🟥 **is** (il est, elle est) est au singulier. Avec **we** (nous), le verbe **to be** (être) est au pluriel, **are** (nous sommes). 🟥 **playing** (en train de jouer) : après le groupe du futur proche, on met **play** (jouer).
+
+### ÉCRAN 42 — Puzzle — Dire qu’il ne va pas lire
+**Phrase française** — Il ne va pas lire.  
+**Blocs attendus** — 🟦 **He** (il) · 🟥 **is** · 🟪 **not going to** (avec **He is** : il ne va pas) · 🟥 **read** (lire).  
+**Pièges** — 🟪 **going to** ne contient pas la négation **not** (ne… pas). 🟥 **reads** (il lit, avec **he**) porte **-s**. La base **read** (lire) est attendue.
+
+### ÉCRAN 43 — Puzzle — Vérifier le projet d’Emma
+**Phrase française** — Est-ce qu’Emma va nager ?  
+**Blocs attendus** — 🟥 **Is** · 🟦 **Emma** (Emma) · 🟪 **going to** (avec **Is Emma** : est-ce qu’Emma va) · 🟥 **swim** (nager) · ?  
+**Piège** — 🟥 **Are**, forme plurielle ou employée avec « tu ». Emma désigne une seule personne. On ouvre la question avec le verbe **to be** (être) au singulier, **Is** (elle est).
+
+### ÉCRAN 44 — Puzzle — Demander si le groupe va travailler
+**Phrase française** — Est-ce que vous allez travailler ?  
+**Blocs attendus** — 🟥 **Are** · 🟦 **you** (vous) · 🟪 **going to** (avec **Are you** : est-ce que vous allez) · 🟥 **work** (travailler) · ?  
+**Pièges** — 🟪 **Do** est de trop dans cette question. On commence avec le verbe **to be** (être), **Are** (vous êtes, avec **you**). 🟥 **works** (il travaille, elle travaille) porte **-s**. On choisit la base **work** (travailler).
+
+### ÉCRAN 45 — En raccourci — Écouter les formes courtes dans une conversation
+
+**Texte affiché**
+
+Pour annoncer un projet, tu peux entendre le sujet et le verbe **to be** (être) se rapprocher. À la négation, tu peux aussi entendre **isn’t** ou **aren’t** dans les exemples ci-dessous.
+
+| Forme longue | Forme courte | Traduction |
+|---|---|---|
+| **I am going to swim.** | **I’m going to swim.** | Je vais nager. |
+| **She is going to read.** | **She’s going to read.** | Elle va lire. |
+| **We are going to eat.** | **We’re going to eat.** | Nous allons manger. |
+| **I am not going to run.** | **I’m not going to run.** | Je ne vais pas courir. |
+| **He is not going to work.** | **He isn’t going to work.** | Il ne va pas travailler. |
+| **They are not going to play.** | **They aren’t going to play.** | Ils ne vont pas jouer. |
+
+### ÉCRAN 46 — Bilan — Tu sais parler de tes projets
+
+- Tu sais maintenant annoncer un projet avec le futur proche.
+- Tu sais maintenant choisir la forme du verbe **to be** (être) qui va avec le sujet.
+- Tu sais maintenant garder la base de l’action après le groupe du futur proche.
+- Tu sais maintenant dire qu’une action n’est pas prévue en plaçant **not** (ne… pas) après le premier verbe.
+- Tu sais maintenant demander ce que quelqu’un prévoit en plaçant le verbe **to be** (être) devant le sujet.

@@ -1,0 +1,413 @@
+DodoLingua · A1 n° 11 — Montrer plusieurs choses
+
+Le cours introduit these (ces…-ci) et those (ces…-là). J’utilise books (livres), pens (stylos) et cups (tasses) comme mots repères, avec leur traduction. L’apprenant les reconnaît dans les exemples. La formation du pluriel sera enseignée au cours 12.
+
+ÉCRAN 1 — Bienvenue — Montrer plusieurs choses
+
+Texte affiché
+
+Voici les trois choses que tu vas apprendre dans ce cours.
+
+1️⃣ Montrer plusieurs choses
+Pour montrer des livres près de soi, on peut dire These are books. (Ce sont des livres, ici.) En anglais, les mots comme these (ces…-ci) et those (ces…-là) s’appellent les démonstratifs.
+
+2️⃣ Choisir entre les deux formes
+On utilise these (ces…-ci) pour plusieurs choses près de soi, et those (ces…-là) pour plusieurs choses plus loin.
+
+3️⃣ Construire la phrase
+On place le démonstratif en premier, le verbe être au pluriel au milieu, et le nom au pluriel à la fin.
+
+👉 Prêt ? On commence.
+
+ÉCRAN 2 — Découverte — Montrer plusieurs choses près de soi
+
+Texte affiché
+
+On montre plusieurs choses près de soi. On commence la phrase avec these (ces…-ci).
+
+Avec la structure complète, ça donne :
+
+Exemples
+
+* 🔊 These are books. | Ce sont des livres, ici.
+* 🔊 These are cups. | Ce sont des tasses, ici.
+
+ÉCRAN 3 — Structure — Montrer plusieurs choses près de soi
+
+Formule
+[🟨 Démonstratif] + [🟥 Verbe to be (être) au pluriel] + [🟩 Nom au pluriel]
+
+Exemple
+🔊 These are books. | Ce sont des livres, ici.
+
+Exemple décomposé
+
+Mot	Bloc	Couleur	Traduction dans la phrase
+These	Démonstratif	🟨 Jaune	Ce, pour ce qu’on montre ici
+are	Verbe to be (être) au pluriel	🟥 Rouge	sont
+books	Nom au pluriel	🟩 Vert	livres
+
+Astuce
+Pour t’entraîner, pose deux livres devant toi. Montre les deux d’un seul geste et dis These are books. (Ce sont des livres, ici.)
+
+ÉCRAN 4 — Découverte — Montrer plusieurs choses plus loin
+
+Texte affiché
+
+On montre plusieurs choses plus loin. On commence la phrase avec those (ces…-là).
+
+Avec la structure complète, ça donne :
+
+Exemples
+
+* 🔊 Those are books. | Ce sont des livres, là-bas.
+* 🔊 Those are pens. | Ce sont des stylos, là-bas.
+
+ÉCRAN 5 — Structure — Montrer plusieurs choses plus loin
+
+Formule
+[🟨 Démonstratif] + [🟥 Verbe to be (être) au pluriel] + [🟩 Nom au pluriel]
+
+Exemple
+🔊 Those are books. | Ce sont des livres, là-bas.
+
+Exemple décomposé
+
+Mot	Bloc	Couleur	Traduction dans la phrase
+Those	Démonstratif	🟨 Jaune	Ce, pour ce qu’on montre là-bas
+are	Verbe to be (être) au pluriel	🟥 Rouge	sont
+books	Nom au pluriel	🟩 Vert	livres
+
+Astuce
+Laisse les livres au même endroit et recule de quelques pas. Passe de These are books. (Ce sont des livres, ici.) à Those are books. (Ce sont des livres, là-bas.) Seul le premier mot change.
+
+ÉCRAN 6 — Erreur — Plusieurs choses près de soi
+
+Texte affiché
+
+Tu montres plusieurs livres près de toi.
+
+❌ These is books. (Sens voulu : ce sont des livres, ici.)
+C’est une erreur.
+
+Pourquoi ?
+Is (est) est la forme du verbe to be (être) pour une seule chose. Ici, on montre plusieurs livres. On utilise are (sont).
+
+La bonne phrase est :
+✅ These are books. (Ce sont des livres, ici.)
+
+ÉCRAN 7 — Erreur — Plusieurs choses plus loin
+
+Texte affiché
+
+Tu montres plusieurs tasses plus loin.
+
+❌ That are cups. (Sens voulu : ce sont des tasses, là-bas.)
+C’est une erreur.
+
+Pourquoi ?
+That (ce…-là) montre une seule chose plus loin. C’est le démonstratif pour une seule chose. Pour plusieurs choses plus loin, on utilise those (ces…-là).
+
+La bonne phrase est :
+✅ Those are cups. (Ce sont des tasses, là-bas.)
+
+ÉCRAN 8 — Attention — Une seule chose ou plusieurs choses ?
+
+Texte affiché
+
+Près de soi
+Pour un livre, on dit This is a book. (C’est un livre, ici.)
+Pour plusieurs livres, on dit These are books. (Ce sont des livres, ici.)
+
+Plus loin
+Pour un livre, on dit That is a book. (C’est un livre, là-bas.)
+Pour plusieurs livres, on dit Those are books. (Ce sont des livres, là-bas.)
+
+ÉCRAN 9 — Récap — Les mots à apprendre par cœur
+
+Texte affiché
+
+* Une seule chose près de soi — this (ce…-ci) devient these (ces…-ci) quand on montre plusieurs choses.
+* Une seule chose plus loin — that (ce…-là) devient those (ces…-là) quand on montre plusieurs choses.
+* Ce sont — avec these (ces…-ci) et those (ces…-là), on utilise are (sont), la forme du verbe to be (être) au pluriel.
+
+Les mots des exemples sont books (livres), pens (stylos), et cups (tasses).
+
+ÉCRAN 10 — QCM — Des livres devant toi
+
+QCM
+
+Tu montres plusieurs livres près de toi. « Ce sont des livres. »
+
+* ✅ These are books. (Ce sont des livres, ici.)
+* ❌ Those are books. (Ce sont des livres, là-bas.) — Those (ces…-là) est le démonstratif pour plusieurs choses plus loin. Ici, on utilise these (ces…-ci).
+* ❌ This is a book. (C’est un livre, ici.) — This (ce…-ci) est le démonstratif pour une seule chose. Ici, il y a plusieurs livres. On utilise these (ces…-ci).
+
+ÉCRAN 11 — QCM — Des stylos plus loin
+
+QCM
+
+Tu montres plusieurs stylos plus loin. « Ce sont des stylos. »
+
+* ❌ These are pens. (Ce sont des stylos, ici.) — These (ces…-ci) montre plusieurs choses près de soi. Ici, on utilise those (ces…-là).
+* ✅ Those are pens. (Ce sont des stylos, là-bas.)
+* ❌ That is a pen. (C’est un stylo, là-bas.) — That (ce…-là) montre une seule chose plus loin. Ici, on montre plusieurs stylos. On utilise those (ces…-là).
+
+ÉCRAN 12 — QCM — Des tasses devant toi
+
+QCM
+
+Tu montres plusieurs tasses près de toi. « Ce sont des tasses. »
+
+* ❌ This is a cup. (C’est une tasse, ici.) — This (ce…-ci) montre une seule chose près de soi. Ici, on utilise these (ces…-ci) pour plusieurs tasses.
+* ❌ Those are cups. (Ce sont des tasses, là-bas.) — Those (ces…-là) montre plusieurs choses plus loin. Ici, on utilise these (ces…-ci).
+* ✅ These are cups. (Ce sont des tasses, ici.)
+
+ÉCRAN 13 — QCM — Des livres plus loin
+
+QCM
+
+Tu montres plusieurs livres plus loin. « Ce sont des livres. »
+
+* ✅ Those are books. (Ce sont des livres, là-bas.)
+* ❌ That is a book. (C’est un livre, là-bas.) — That (ce…-là) montre une seule chose. Pour plusieurs livres plus loin, on utilise those (ces…-là).
+* ❌ These are books. (Ce sont des livres, ici.) — These (ces…-ci) montre des choses près de soi. Ici, on utilise those (ces…-là).
+
+ÉCRAN 14 — QCM — Le verbe avec plusieurs stylos
+
+QCM
+
+Tu montres plusieurs stylos près de toi. « Ce sont des stylos. »
+
+* ❌ These is pens. (Sens voulu : ce sont des stylos, ici.) — Is (est) est la forme du verbe to be (être) pour une seule chose. Pour plusieurs stylos, on utilise are (sont).
+* ✅ These are pens. (Ce sont des stylos, ici.)
+* ❌ This are pens. (Sens voulu : ce sont des stylos, ici.) — This (ce…-ci) montre une seule chose. Pour plusieurs stylos ici, on utilise these (ces…-ci).
+
+ÉCRAN 15 — QCM — Le verbe avec plusieurs tasses
+
+QCM
+
+Tu montres plusieurs tasses plus loin. « Ce sont des tasses. »
+
+* ❌ That are cups. (Sens voulu : ce sont des tasses, là-bas.) — That (ce…-là) montre une seule chose. Pour plusieurs tasses là-bas, on utilise those (ces…-là).
+* ❌ Those is cups. (Sens voulu : ce sont des tasses, là-bas.) — Is (est) va avec une seule chose. Avec those (ces…-là), on utilise le verbe au pluriel are (sont).
+* ✅ Those are cups. (Ce sont des tasses, là-bas.)
+
+ÉCRAN 16 — QCM — Du singulier au pluriel, ici
+
+QCM
+
+Avant, tu montrais un livre. Maintenant, tu en montres plusieurs près de toi. « Ce sont des livres. »
+
+* ❌ This is a book. (C’est un livre, ici.) — This (ce…-ci) montre un seul livre. Pour plusieurs livres près de soi, on utilise these (ces…-ci).
+* ✅ These are books. (Ce sont des livres, ici.)
+* ❌ These are book. (Sens voulu : ce sont des livres, ici.) — Book (livre) est un nom au singulier. Ici, il faut le nom au pluriel books (livres).
+
+ÉCRAN 17 — QCM — Du singulier au pluriel, là-bas
+
+QCM
+
+Avant, tu montrais un stylo. Maintenant, tu en montres plusieurs plus loin. « Ce sont des stylos. »
+
+* ✅ Those are pens. (Ce sont des stylos, là-bas.)
+* ❌ Those are pen. (Sens voulu : ce sont des stylos, là-bas.) — Pen (stylo) est un nom au singulier. Ici, on dit pens (stylos).
+* ❌ That is a pen. (C’est un stylo, là-bas.) — That (ce…-là) montre un seul stylo. Pour plusieurs, on utilise those (ces…-là).
+
+ÉCRAN 18 — QCM — Choisir le bon nom, ici
+
+QCM
+
+Tu montres plusieurs tasses près de toi. « Ce sont des tasses. »
+
+* ❌ These are cup. (Sens voulu : ce sont des tasses, ici.) — Cup (tasse) est au singulier. On utilise le nom au pluriel cups (tasses).
+* ❌ These are a cup. (Sens voulu : ce sont des tasses, ici.) — A (une) annonce une seule tasse dans a cup (une tasse). Ici, on dit cups (tasses).
+* ✅ These are cups. (Ce sont des tasses, ici.)
+
+ÉCRAN 19 — QCM — Choisir le bon nom, là-bas
+
+QCM
+
+Tu montres plusieurs livres plus loin. « Ce sont des livres. »
+
+* ❌ Those are book. (Sens voulu : ce sont des livres, là-bas.) — Book (livre) est au singulier. Ici, le nom au pluriel est books (livres).
+* ✅ Those are books. (Ce sont des livres, là-bas.)
+* ❌ Those are a book. (Sens voulu : ce sont des livres, là-bas.) — A (un) annonce un seul livre dans a book (un livre). Ici, on dit books (livres).
+
+ÉCRAN 20 — QCM — Un seul stylo, ici
+
+QCM
+
+Tu montres un seul stylo près de toi. « C’est un stylo. »
+
+* ✅ This is a pen. (C’est un stylo, ici.)
+* ❌ These are pens. (Ce sont des stylos, ici.) — These (ces…-ci) montre plusieurs choses. Pour un seul stylo ici, on utilise this (ce…-ci).
+* ❌ That is a pen. (C’est un stylo, là-bas.) — That (ce…-là) montre une chose plus loin. Pour un stylo près de soi, on utilise this (ce…-ci).
+
+ÉCRAN 21 — QCM — Une seule tasse, là-bas
+
+QCM
+
+Tu montres une seule tasse plus loin. « C’est une tasse. »
+
+* ❌ Those are cups. (Ce sont des tasses, là-bas.) — Those (ces…-là) montre plusieurs choses. Pour une seule tasse plus loin, on utilise that (ce…-là).
+* ❌ This is a cup. (C’est une tasse, ici.) — This (ce…-ci) montre une chose près de soi. Pour une tasse plus loin, on utilise that (ce…-là).
+* ✅ That is a cup. (C’est une tasse, là-bas.)
+
+ÉCRAN 22 — QCM — Retrouver l’ordre des blocs, ici
+
+QCM
+
+Tu montres plusieurs stylos devant toi. « Ce sont des stylos. »
+
+* ❌ These pens are. (Sens voulu : ce sont des stylos, ici.) — Are (sont) est le verbe. Dans cette phrase, on le place avant pens (stylos).
+* ✅ These are pens. (Ce sont des stylos, ici.)
+* ❌ Pens are these. (Sens voulu : ce sont des stylos, ici.) — Pens (stylos) est le nom au pluriel. On commence par le démonstratif these (ces…-ci).
+
+ÉCRAN 23 — QCM — Retrouver l’ordre des blocs, là-bas
+
+QCM
+
+Tu montres plusieurs tasses plus loin. « Ce sont des tasses. »
+
+* ✅ Those are cups. (Ce sont des tasses, là-bas.)
+* ❌ Those cups are. (Sens voulu : ce sont des tasses, là-bas.) — Are (sont) est le verbe. On le place avant cups (tasses).
+* ❌ Cups are those. (Sens voulu : ce sont des tasses, là-bas.) — Cups (tasses) est le nom au pluriel. On commence par le démonstratif those (ces…-là).
+
+ÉCRAN 24 — QCM — Plusieurs livres à portée de main
+
+QCM
+
+Les livres sont dans tes mains. « Ce sont des livres. »
+
+* ❌ Those are books. (Ce sont des livres, là-bas.) — Those (ces…-là) sert à montrer des choses plus loin. Les livres sont près de toi. On utilise these (ces…-ci).
+* ❌ These is books. (Sens voulu : ce sont des livres, ici.) — Is (est) est le verbe au singulier. Pour plusieurs livres, on utilise are (sont).
+* ✅ These are books. (Ce sont des livres, ici.)
+
+ÉCRAN 25 — QCM — Plusieurs stylos au fond de la pièce
+
+QCM
+
+Les stylos sont sur une table au fond de la pièce. « Ce sont des stylos. »
+
+* ❌ Those is pens. (Sens voulu : ce sont des stylos, là-bas.) — Is (est) est le verbe au singulier. Avec plusieurs stylos, on utilise are (sont).
+* ✅ Those are pens. (Ce sont des stylos, là-bas.)
+* ❌ These are pens. (Ce sont des stylos, ici.) — These (ces…-ci) montre des choses près de soi. Au fond de la pièce, on utilise those (ces…-là).
+
+ÉCRAN 26 — QCM — Les livres sont maintenant près de toi
+
+QCM
+
+Les livres étaient loin. Tu les as posés devant toi. « Ce sont des livres. »
+
+* ✅ These are books. (Ce sont des livres, ici.)
+* ❌ Those are books. (Ce sont des livres, là-bas.) — Those (ces…-là) correspond à des choses plus loin. Les livres sont maintenant près de toi. On utilise these (ces…-ci).
+* ❌ These are a book. (Sens voulu : ce sont des livres, ici.) — A (un) annonce un seul livre dans a book (un livre). Pour plusieurs livres, on dit books (livres).
+
+ÉCRAN 27 — QCM — Les tasses sont maintenant plus loin
+
+QCM
+
+Les tasses étaient devant toi. Elles sont maintenant sur la table d’en face. « Ce sont des tasses. »
+
+* ❌ These are cups. (Ce sont des tasses, ici.) — These (ces…-ci) montre des choses près de soi. Pour les tasses plus loin, on utilise those (ces…-là).
+* ❌ Those are cup. (Sens voulu : ce sont des tasses, là-bas.) — Cup (tasse) est le nom au singulier. Ici, on dit cups (tasses).
+* ✅ Those are cups. (Ce sont des tasses, là-bas.)
+
+ÉCRAN 28 — QCM — Choisir le démonstratif et le verbe, ici
+
+QCM
+
+Tu montres plusieurs stylos dans ta main. « Ce sont des stylos. »
+
+* ❌ Those are pens. (Ce sont des stylos, là-bas.) — Those (ces…-là) est le démonstratif pour ce qui est plus loin. Ici, on utilise these (ces…-ci).
+* ✅ These are pens. (Ce sont des stylos, ici.)
+* ❌ These is pens. (Sens voulu : ce sont des stylos, ici.) — Is (est) est le verbe au singulier. Pour plusieurs stylos, on utilise are (sont).
+
+ÉCRAN 29 — QCM — Choisir le démonstratif et le verbe, là-bas
+
+QCM
+
+Tu montres plusieurs livres sur une étagère plus loin. « Ce sont des livres. »
+
+* ✅ Those are books. (Ce sont des livres, là-bas.)
+* ❌ Those is books. (Sens voulu : ce sont des livres, là-bas.) — Is (est) est le verbe au singulier. Pour plusieurs livres, on utilise are (sont).
+* ❌ That is a book. (C’est un livre, là-bas.) — That (ce…-là) montre une seule chose. Pour plusieurs livres plus loin, on utilise those (ces…-là).
+
+ÉCRAN 30 — Puzzle — Des livres ici
+
+Puzzle
+
+Phrase française — Ce sont des livres, ici.
+Mots attendus — 🟨 These (ce, ici) · 🟥 are (sont) · 🟩 books (livres)
+
+Piège
+
+* 🟨 Those (ce, là-bas) — Ce démonstratif montre plusieurs choses plus loin. Ici, on utilise these (ces…-ci).
+
+ÉCRAN 31 — Puzzle — Des stylos là-bas
+
+Puzzle
+
+Phrase française — Ce sont des stylos, là-bas.
+Mots attendus — 🟨 Those (ce, là-bas) · 🟥 are (sont) · 🟩 pens (stylos)
+
+Piège
+
+* 🟨 These (ce, ici) — Ce démonstratif montre plusieurs choses près de soi. Ici, on utilise those (ces…-là).
+
+ÉCRAN 32 — Puzzle — Des tasses ici
+
+Puzzle
+
+Phrase française — Ce sont des tasses, ici.
+Mots attendus — 🟨 These (ce, ici) · 🟥 are (sont) · 🟩 cups (tasses)
+
+Pièges
+
+* 🟨 This (ce…-ci) — Ce démonstratif montre une seule chose. Pour plusieurs tasses ici, on utilise these (ces…-ci).
+* 🟥 is (est) — C’est le verbe to be (être) au singulier. On utilise la forme du pluriel are (sont).
+
+ÉCRAN 33 — Puzzle — Des livres là-bas
+
+Puzzle
+
+Phrase française — Ce sont des livres, là-bas.
+Mots attendus — 🟨 Those (ce, là-bas) · 🟥 are (sont) · 🟩 books (livres)
+
+Pièges
+
+* 🟨 That (ce…-là) — Ce démonstratif montre une seule chose. Pour plusieurs livres là-bas, on utilise those (ces…-là).
+* 🟩 book (livre) — Ce nom est au singulier. Il faut le nom au pluriel books (livres).
+
+ÉCRAN 34 — Puzzle — Une seule tasse ici
+
+Puzzle
+
+Phrase française — C’est une tasse, ici.
+Mots attendus — 🟨 This (ce, ici) · 🟥 is (est) · 🟨 a (une) · 🟩 cup (tasse)
+
+Pièges
+
+* 🟨 These (ces…-ci) — Ce démonstratif montre plusieurs choses. Pour une seule tasse près de soi, on utilise this (ce…-ci).
+* 🟥 are (sont) — C’est le verbe to be (être) au pluriel. Pour cette seule tasse, on utilise is (est).
+
+ÉCRAN 35 — Puzzle — Des stylos au fond de la pièce
+
+Puzzle
+
+Phrase française — Ce sont des stylos, là-bas.
+Mots attendus — 🟨 Those (ce, là-bas) · 🟥 are (sont) · 🟩 pens (stylos)
+
+Pièges
+
+* 🟥 is (est) — C’est le verbe to be (être) au singulier. Avec plusieurs stylos, on utilise are (sont).
+* 🟨 a (un) — Cet article annonce une seule chose. Ici, on montre plusieurs stylos et on dit pens (stylos).
+
+ÉCRAN 36 — Bilan — Tu sais montrer plusieurs choses
+
+Texte affiché
+
+* Tu sais maintenant montrer plusieurs choses près de toi avec these (ces…-ci).
+* Tu sais maintenant montrer plusieurs choses plus loin avec those (ces…-là).
+* Tu sais maintenant utiliser are (sont) quand tu montres plusieurs choses.
+* Tu sais maintenant construire une phrase comme These are books. (Ce sont des livres, ici.)

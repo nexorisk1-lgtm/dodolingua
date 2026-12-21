@@ -1,0 +1,284 @@
+{
+ "v3_a1_05_1_18": {
+  "note_fr": "Regarde la fin du nom pour savoir s'il faut ajouter juste un [[s::esse]], ajouter [[es::e, esse]], ou changer le [[y::i grec]] en [[ies::i, e, esse]].",
+  "title_fr": "Récap : le pluriel des noms",
+  "audio_intro": "Voici des noms au singulier et au pluriel. Touche chaque ligne pour entendre.",
+  "pattern_rows": [
+   {
+    "fr": "ça veut dire chien",
+    "verb": "",
+    "marker": "dogs",
+    "subject": "dog",
+    "subject_color": "blue",
+    "marker_label_fr": "au pluriel",
+    "subject_label_fr": "au singulier"
+   },
+   {
+    "fr": "ça veut dire livre",
+    "verb": "",
+    "marker": "books",
+    "subject": "book",
+    "subject_color": "blue",
+    "marker_label_fr": "au pluriel",
+    "subject_label_fr": "au singulier"
+   },
+   {
+    "fr": "ça veut dire boîte",
+    "verb": "",
+    "marker": "boxes",
+    "subject": "box",
+    "subject_color": "blue",
+    "marker_label_fr": "au pluriel",
+    "subject_label_fr": "au singulier"
+   },
+   {
+    "fr": "ça veut dire bus",
+    "verb": "",
+    "marker": "buses",
+    "subject": "bus",
+    "subject_color": "blue",
+    "marker_label_fr": "au pluriel",
+    "subject_label_fr": "au singulier"
+   },
+   {
+    "fr": "ça veut dire montre",
+    "verb": "",
+    "marker": "watches",
+    "subject": "watch",
+    "subject_color": "blue",
+    "marker_label_fr": "au pluriel",
+    "subject_label_fr": "au singulier"
+   },
+   {
+    "fr": "ça veut dire bébé",
+    "verb": "",
+    "marker": "babies",
+    "subject": "baby",
+    "subject_color": "blue",
+    "marker_label_fr": "au pluriel",
+    "subject_label_fr": "au singulier"
+   },
+   {
+    "fr": "ça veut dire ville",
+    "verb": "",
+    "marker": "cities",
+    "subject": "city",
+    "subject_color": "blue",
+    "marker_label_fr": "au pluriel",
+    "subject_label_fr": "au singulier"
+   }
+  ],
+  "mode_complete": true,
+  "mode_speaking": true,
+  "lesson_format_version": "v6"
+ },
+ "v3_a1_05_1_19": {
+  "note_fr": "Attention : une seule chose, une seule personne, ou un seul animal : **is**. Plusieurs choses, plusieurs personnes, ou plusieurs animaux : **are**.",
+  "title_fr": "Récap : une chose ou plusieurs choses",
+  "audio_intro": "Voici le verbe avec un nom au singulier, puis avec le même nom au pluriel. Touche chaque ligne pour entendre.",
+  "pattern_rows": [
+   {
+    "fr": "le chien est",
+    "verb": "is",
+    "subject": "The dog"
+   },
+   {
+    "fr": "les chiens sont",
+    "verb": "are",
+    "subject": "The dogs"
+   },
+   {
+    "fr": "cette boîte-ci est",
+    "verb": "is",
+    "subject": "This box"
+   },
+   {
+    "fr": "ces boîtes-ci sont",
+    "verb": "are",
+    "subject": "These boxes"
+   },
+   {
+    "fr": "ce bébé-là est",
+    "verb": "is",
+    "subject": "That baby"
+   },
+   {
+    "fr": "ces bébés-là sont",
+    "verb": "are",
+    "subject": "Those babies"
+   }
+  ],
+  "mode_complete": true,
+  "mode_speaking": true,
+  "lesson_format_version": "v6"
+ },
+ "v3_a1_05_2_18": {
+  "note_fr": "Ces noms ne suivent pas la règle : il faut les apprendre par cœur.",
+  "title_fr": "Récap : les pluriels spéciaux",
+  "audio_intro": "Voici les noms au singulier et au pluriel. Touche chaque ligne pour entendre.",
+  "pattern_rows": [
+   {
+    "fr": "ça veut dire enfant",
+    "verb": "",
+    "marker": "children",
+    "subject": "child",
+    "subject_color": "blue",
+    "marker_label_fr": "au pluriel",
+    "subject_label_fr": "au singulier"
+   },
+   {
+    "fr": "ça veut dire personne, gens",
+    "verb": "",
+    "marker": "people",
+    "subject": "person",
+    "subject_color": "blue",
+    "marker_label_fr": "au pluriel",
+    "subject_label_fr": "au singulier"
+   },
+   {
+    "fr": "ça veut dire homme",
+    "verb": "",
+    "marker": "men",
+    "subject": "man",
+    "subject_color": "blue",
+    "marker_label_fr": "au pluriel",
+    "subject_label_fr": "au singulier"
+   },
+   {
+    "fr": "ça veut dire femme",
+    "verb": "",
+    "marker": "women",
+    "subject": "woman",
+    "subject_color": "blue",
+    "marker_label_fr": "au pluriel",
+    "subject_label_fr": "au singulier"
+   },
+   {
+    "fr": "ça veut dire pied",
+    "verb": "",
+    "marker": "feet",
+    "subject": "foot",
+    "subject_color": "blue",
+    "marker_label_fr": "au pluriel",
+    "subject_label_fr": "au singulier"
+   },
+   {
+    "fr": "ça veut dire dent",
+    "verb": "",
+    "marker": "teeth",
+    "subject": "tooth",
+    "subject_color": "blue",
+    "marker_label_fr": "au pluriel",
+    "subject_label_fr": "au singulier"
+   },
+   {
+    "fr": "ça veut dire souris",
+    "verb": "",
+    "marker": "mice",
+    "subject": "mouse",
+    "subject_color": "blue",
+    "marker_label_fr": "au pluriel",
+    "subject_label_fr": "au singulier"
+   },
+   {
+    "fr": "ça veut dire mouton",
+    "verb": "",
+    "marker": "sheep",
+    "link_fr": "reste",
+    "subject": "sheep",
+    "subject_color": "blue",
+    "marker_label_fr": "au pluriel",
+    "subject_label_fr": "au singulier"
+   },
+   {
+    "fr": "ça veut dire poisson",
+    "verb": "",
+    "marker": "fish",
+    "link_fr": "reste",
+    "subject": "fish",
+    "subject_color": "blue",
+    "marker_label_fr": "au pluriel",
+    "subject_label_fr": "au singulier"
+   },
+   {
+    "fr": "ça veut dire garçon",
+    "verb": "",
+    "marker": "boys",
+    "subject": "boy",
+    "subject_color": "blue",
+    "marker_label_fr": "au pluriel",
+    "subject_label_fr": "au singulier"
+   },
+   {
+    "fr": "ça veut dire jouet",
+    "verb": "",
+    "marker": "toys",
+    "subject": "toy",
+    "subject_color": "blue",
+    "marker_label_fr": "au pluriel",
+    "subject_label_fr": "au singulier"
+   },
+   {
+    "fr": "ça veut dire clé",
+    "verb": "",
+    "marker": "keys",
+    "subject": "key",
+    "subject_color": "blue",
+    "marker_label_fr": "au pluriel",
+    "subject_label_fr": "au singulier"
+   },
+   {
+    "fr": "ça veut dire jour",
+    "verb": "",
+    "marker": "days",
+    "subject": "day",
+    "subject_color": "blue",
+    "marker_label_fr": "au pluriel",
+    "subject_label_fr": "au singulier"
+   }
+  ],
+  "mode_complete": true,
+  "mode_speaking": true,
+  "lesson_format_version": "v6"
+ },
+ "v3_a1_05_2_19": {
+  "note_fr": "Attention : une seule chose, une seule personne, ou un seul animal : **is**. Plusieurs choses, plusieurs personnes, ou plusieurs animaux : **are**.",
+  "title_fr": "Récap : une chose ou plusieurs choses",
+  "audio_intro": "Voici le verbe avec un nom au singulier, puis avec le même nom au pluriel. Touche chaque ligne pour entendre.",
+  "pattern_rows": [
+   {
+    "fr": "l'enfant est",
+    "verb": "is",
+    "subject": "The child"
+   },
+   {
+    "fr": "les enfants sont",
+    "verb": "are",
+    "subject": "The children"
+   },
+   {
+    "fr": "l'homme est",
+    "verb": "is",
+    "subject": "The man"
+   },
+   {
+    "fr": "les hommes sont",
+    "verb": "are",
+    "subject": "The men"
+   },
+   {
+    "fr": "le mouton est",
+    "verb": "is",
+    "subject": "The sheep"
+   },
+   {
+    "fr": "les moutons sont",
+    "verb": "are",
+    "subject": "The sheep"
+   }
+  ],
+  "mode_complete": true,
+  "mode_speaking": true,
+  "lesson_format_version": "v6"
+ }
+}

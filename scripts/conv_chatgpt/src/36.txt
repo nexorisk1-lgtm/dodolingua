@@ -1,0 +1,398 @@
+# DodoLingua · Grammaire A1 · Cours 36
+## Raconter une action terminée
+**Identifiant dans l’application** — a1-15-2
+
+### ÉCRAN 1 — Bienvenue — Dire ce qu’on a fait
+
+**Texte affiché**
+
+Voici les trois points que tu vas apprendre dans ce cours.
+
+> **1️⃣ Raconter une action terminée**  
+> **I worked yesterday.** (J’ai travaillé hier.) Pour raconter cette action terminée, on utilise le **prétérit**. Dans ce cours, on apprend à écrire les **verbes réguliers** à ce temps.
+>
+> **2️⃣ Regarder la fin du verbe**  
+> Il y a 4 formes : on ajoute **-ed** à **work** (travailler) pour écrire **worked** (avec **I** : j’ai travaillé), on ajoute **-d** à **dance** (danser) pour écrire **danced** (avec **I** : j’ai dansé), on remplace le **y** de **study** (étudier) par **-ied** pour écrire **studied** (avec **I** : j’ai étudié), ou on double la dernière consonne de **stop** (s’arrêter) avant **-ed** pour écrire **stopped** (avec **I** : je me suis arrêté ou arrêtée).
+>
+> **3️⃣ Construire la phrase**  
+> On place le **sujet**, le **verbe au prétérit**, et une **information sur l’action** si besoin. On peut ajouter un **repère de temps**, comme **yesterday** (hier). Le verbe garde la même forme avec tous les sujets.
+
+👉 Prêt ? On commence.
+
+### ÉCRAN 2 — Découverte — Ajouter **-ed** directement
+
+**Texte affiché**
+
+Pour beaucoup de verbes réguliers, on garde toutes les lettres de la base et on ajoute **-ed**. Le lendemain, tu peux raconter ce que tu as fait avec cette nouvelle forme.
+
+| Action | Phrase à retenir |
+|---|---|
+| **work** (travailler) | **I worked.** (J’ai travaillé.) |
+| **play** (jouer) | **You played.** (Tu as joué.) |
+| **watch** (regarder) | **She watched.** (Elle a regardé.) |
+| **help** (aider) | **We helped.** (Nous avons aidé.) |
+| **call** (appeler) | **He called.** (Il a appelé.) |
+| **visit** (rendre visite à) | **They visited Emma.** (Ils ont rendu visite à Emma.) |
+
+Avec la structure complète, ça donne :
+
+- **We watched television yesterday.** | Nous avons regardé la télé hier.
+- **Lina helped Tom.** | Lina a aidé Tom.
+
+### ÉCRAN 3 — Structure — Garder la base entière
+
+**Formule**  
+[Sujet — bleu] + [Verbe au prétérit — rouge] + [Information sur l’action, si besoin — vert] + [Repère de temps, si besoin — jaune]
+
+Dans le bloc rouge : [Base du verbe] + [Terminaison **-ed**].
+
+**Exemple décomposé** — **They played football yesterday.** (Ils ont joué au football hier.)
+
+- **They** (ils) — sujet — bleu.
+- **played** (ils ont joué, avec **They**) — verbe au prétérit — rouge : **play** (jouer) + **-ed**.
+- **football** (football) — information sur l’action — vert.
+- **yesterday** (hier) — repère de temps — jaune.
+
+**Astuce** — Écoute **worked** (j’ai travaillé, avec **I**) et **visited** (j’ai rendu visite, avec **I**). La fin s’écrit **-ed** dans les deux mots. Dans **visited** (j’ai rendu visite, avec **I**), la fin **-ed** ajoute une syllabe à **visit** (rendre visite à). Dans **worked** (j’ai travaillé, avec **I**), elle n’ajoute pas de syllabe à **work** (travailler).
+
+### ÉCRAN 4 — Découverte — Ajouter **-d** après un **e**
+
+**Texte affiché**
+
+Quand la base du verbe finit déjà par **e**, on ajoute seulement la lettre **d**. Le **e** est déjà en place.
+
+| Action | Phrase à retenir |
+|---|---|
+| **dance** (danser) | **I danced.** (J’ai dansé.) |
+| **smile** (sourire) | **You smiled.** (Tu as souri.) |
+| **close** (fermer) | **He closed the door.** (Il a fermé la porte.) |
+| **arrive** (arriver) | **We arrived.** (Nous sommes arrivés.) |
+| **move** (déménager) | **They moved.** (Ils ont déménagé.) |
+| **live** (habiter) | **She lived here.** (Elle a habité ici.) |
+
+Avec la structure complète, ça donne :
+
+- **Emma danced yesterday.** | Emma a dansé hier.
+- **The children arrived at noon.** | Les enfants sont arrivés à midi.
+
+### ÉCRAN 5 — Structure — Conserver le **e** déjà écrit
+
+**Formule**  
+[Sujet — bleu] + [Verbe au prétérit — rouge] + [Information sur l’action, si besoin — vert] + [Repère de temps, si besoin — jaune]
+
+Dans le bloc rouge : [Base du verbe qui finit par **e**] + [Lettre **d**].
+
+**Exemple décomposé** — **She closed the box yesterday.** (Elle a fermé la boîte hier.)
+
+- **She** (elle) — sujet — bleu.
+- **closed** (elle a fermé, avec **She**) — verbe au prétérit — rouge : **close** (fermer) + **d**.
+- **the box** (la boîte) — information sur l’action — vert : **the** (la), **box** (boîte).
+- **yesterday** (hier) — repère de temps — jaune.
+
+**Astuce** — Compare **close** (fermer) et **closed** (elle a fermé, avec **she**). À l’écrit, tu peux tracer un trait juste avant le **d** : tu retrouveras le verbe entier du côté gauche.
+
+### ÉCRAN 6 — Découverte — Remplacer le **y** par **-ied**
+
+**Texte affiché**
+
+Quand le verbe finit par **y** et que la lettre juste devant est une consonne, on remplace le **y** par **-ied**. Dans **study** (étudier), cette lettre est **d**.
+
+| Action | Phrase à retenir |
+|---|---|
+| **study** (étudier) | **I studied.** (J’ai étudié.) |
+| **try** (essayer) | **You tried.** (Tu as essayé.) |
+| **cry** (pleurer) | **He cried.** (Il a pleuré.) |
+| **carry** (porter) | **She carried a bag.** (Elle a porté un sac.) |
+| **tidy** (ranger) | **We tidied the room.** (Nous avons rangé la pièce.) |
+| **hurry** (se dépêcher) | **They hurried.** (Ils se sont dépêchés.) |
+
+Avec la structure complète, ça donne :
+
+- **Lina studied yesterday.** | Lina a étudié hier.
+- **Tom carried the box.** | Tom a porté la boîte.
+
+### ÉCRAN 7 — Structure — Vérifier la lettre juste avant le **y**
+
+**Formule**  
+[Sujet — bleu] + [Verbe au prétérit — rouge] + [Information sur l’action, si besoin — vert] + [Repère de temps, si besoin — jaune]
+
+Dans le bloc rouge : [Base du verbe sans le **y** final] + [Terminaison **-ied**].
+
+**Exemple décomposé** — **You tidied the room yesterday.** (Tu as rangé la pièce hier.)
+
+- **You** (tu) — sujet — bleu.
+- **tidied** (tu as rangé, avec **You**) — verbe au prétérit — rouge. On remplace le **y** de **tidy** (ranger) par **-ied**.
+- **the room** (la pièce) — information sur l’action — vert : **the** (la), **room** (pièce).
+- **yesterday** (hier) — repère de temps — jaune.
+
+**Astuce** — Compare **tidy** (ranger) et **play** (jouer). Dans le premier, le **y** suit la consonne **d**. Dans le second, il suit la voyelle **a** : on garde alors le **y** dans **played** (tu as joué, avec **you**).
+
+### ÉCRAN 8 — Découverte — Doubler la dernière consonne
+
+**Texte affiché**
+
+Dans les verbes courts de cette liste, le dernier son de voyelle est bref, et l’écrit se termine par une voyelle suivie d’une seule consonne. On double cette consonne avant d’ajouter **-ed**.
+
+| Action | Phrase à retenir |
+|---|---|
+| **stop** (s’arrêter) | **I stopped.** (Je me suis arrêté ou arrêtée.) |
+| **plan** (préparer) | **We planned a party.** (Nous avons préparé une fête.) |
+| **shop** (faire des courses) | **She shopped.** (Elle a fait des courses.) |
+| **chat** (bavarder) | **They chatted.** (Ils ont bavardé.) |
+| **drop** (faire tomber) | **He dropped the pen.** (Il a fait tomber le stylo.) |
+| **clap** (applaudir) | **You clapped.** (Tu as applaudi.) |
+
+Avec la structure complète, ça donne :
+
+- **The dog stopped here.** | Le chien s’est arrêté ici.
+- **Emma dropped the book.** | Emma a fait tomber le livre.
+
+### ÉCRAN 9 — Structure — Écrire deux fois la dernière consonne
+
+**Formule**  
+[Sujet — bleu] + [Verbe au prétérit — rouge] + [Information sur l’action, si besoin — vert] + [Repère de temps, si besoin — jaune]
+
+Dans le bloc rouge : [Base du verbe] + [Dernière consonne répétée] + [Terminaison **-ed**].
+
+**Exemple décomposé** — **They chatted yesterday.** (Ils ont bavardé hier.)
+
+- **They** (ils) — sujet — bleu.
+- **chatted** (ils ont bavardé, avec **They**) — verbe au prétérit — rouge : **chat** (bavarder) + un deuxième **t** + **-ed**.
+- **yesterday** (hier) — repère de temps — jaune.
+
+**Astuce** — Tu as déjà vu **stopping** (en train de s’arrêter) au présent continu. Dans **stopped** (je me suis arrêté ou arrêtée, avec **I**), tu retrouves le même double **p**. La fin du mot te permet de distinguer les deux formes.
+
+### ÉCRAN 10 — Erreur — Garder la base après « hier »
+
+❌ **He work yesterday.** (Sens voulu : il a travaillé hier.)  
+C’est une erreur.
+
+**Pourquoi ?** **Work** (travailler) est la base du verbe. Pour cette action terminée, on ajoute **-ed** à la base.
+
+**La bonne phrase est :** **He worked yesterday.** (Il a travaillé hier.)
+
+### ÉCRAN 11 — Erreur — Ajouter un deuxième **e**
+
+❌ **We danceed yesterday.** (Sens voulu : nous avons dansé hier.)  
+C’est une erreur.
+
+**Pourquoi ?** **Dance** (danser) finit déjà par **e**. Pour écrire « nous avons dansé », on ajoute seulement **d**.
+
+**La bonne phrase est :** **We danced yesterday.** (Nous avons dansé hier.)
+
+### ÉCRAN 12 — Erreur — Garder le **y** après une consonne
+
+❌ **They studyed yesterday.** (Sens voulu : ils ont étudié hier.)  
+C’est une erreur.
+
+**Pourquoi ?** Dans **study** (étudier), le **y** suit la consonne **d**. Pour écrire « ils ont étudié », on remplace ce **y** par **-ied**.
+
+**La bonne phrase est :** **They studied yesterday.** (Ils ont étudié hier.)
+
+### ÉCRAN 13 — Erreur — Oublier la consonne doublée
+
+❌ **Lina droped the pen.** (Sens voulu : Lina a fait tomber le stylo.)  
+C’est une erreur.
+
+**Pourquoi ?** **Drop** (faire tomber) se termine par la voyelle **o** suivie du **p**. Dans ce verbe court, on double le **p** avant **-ed**.
+
+**La bonne phrase est :** **Lina dropped the pen.** (Lina a fait tomber le stylo.)
+
+### ÉCRAN 14 — Attention — Dire où tu étais ou ce que tu as fait
+
+> **Dire où tu étais**  
+> **I was at home yesterday.** (J’étais à la maison hier.) Ici, on retrouve **was**, le prétérit du verbe **to be** (être), travaillé au cours 35.
+>
+> **Raconter ce que tu as fait**  
+> **I played football yesterday.** (J’ai joué au football hier.) Ici, **played** (j’ai joué, avec **I**) suffit pour raconter l’action. En français, on dit « j’ai joué ». En anglais, on utilise directement le verbe au prétérit.
+>
+> Certains verbes ont une forme passée à mémoriser. Tu les verras dans le cours « Apprendre les verbes irréguliers ».
+
+### ÉCRAN 15 — Récap — Récap
+
+**Voix** — Voici les quatre façons d’écrire un verbe régulier au prétérit. Touche chaque ligne pour l’entendre.
+
+| Ce que tu changes | Verbes à retrouver |
+|---|---|
+| Ajouter **-ed** | **work → worked** (travailler → j’ai travaillé, avec **I**) ; **play → played** (jouer → j’ai joué, avec **I**) ; **watch → watched** (regarder → j’ai regardé, avec **I**) ; **help → helped** (aider → j’ai aidé, avec **I**) ; **call → called** (appeler → j’ai appelé, avec **I**) ; **visit → visited** (rendre visite à → j’ai rendu visite, avec **I**). |
+| Ajouter **-d** après **e** | **dance → danced** (danser → j’ai dansé, avec **I**) ; **smile → smiled** (sourire → j’ai souri, avec **I**) ; **close → closed** (fermer → j’ai fermé, avec **I**) ; **arrive → arrived** (arriver → je suis arrivé ou arrivée, avec **I**) ; **move → moved** (déménager → j’ai déménagé, avec **I**) ; **live → lived** (habiter → j’ai habité, avec **I**). |
+| Remplacer **y** par **-ied** | **study → studied** (étudier → j’ai étudié, avec **I**) ; **try → tried** (essayer → j’ai essayé, avec **I**) ; **cry → cried** (pleurer → j’ai pleuré, avec **I**) ; **carry → carried** (porter → j’ai porté, avec **I**) ; **tidy → tidied** (ranger → j’ai rangé, avec **I**) ; **hurry → hurried** (se dépêcher → je me suis dépêché ou dépêchée, avec **I**). |
+| Doubler la dernière consonne et ajouter **-ed** | **stop → stopped** (s’arrêter → je me suis arrêté ou arrêtée, avec **I**) ; **plan → planned** (préparer → j’ai préparé, avec **I**) ; **shop → shopped** (faire des courses → j’ai fait des courses, avec **I**) ; **chat → chatted** (bavarder → j’ai bavardé, avec **I**) ; **drop → dropped** (faire tomber → j’ai fait tomber, avec **I**) ; **clap → clapped** (applaudir → j’ai applaudi, avec **I**). |
+
+### ÉCRAN 16 — QCM — Une journée de travail
+**QCM** — J’ai travaillé hier.
+
+- ✅ **I worked yesterday.** (J’ai travaillé hier.)
+- ❌ **I work yesterday.** (Sens voulu : j’ai travaillé hier.) — **Work** (travailler) est la base. Pour l’action terminée, on ajoute **-ed**.
+- ❌ **I workd yesterday.** (Sens voulu : j’ai travaillé hier.) — **Work** (travailler) ne finit pas déjà par **e**. On ajoute **-ed** en entier pour écrire **worked** (j’ai travaillé, avec **I**).
+
+### ÉCRAN 17 — QCM — Le jeu d’Emma
+**QCM** — Emma a joué hier.
+
+- ❌ **Emma playied yesterday.** (Sens voulu : Emma a joué hier.) — Le **y** de **play** (jouer) suit une voyelle, **a**. On le garde et on ajoute **-ed**.
+- ✅ **Emma played yesterday.** (Emma a joué hier.)
+- ❌ **Emma plays yesterday.** (Sens voulu : Emma a joué hier.) — **Plays** (elle joue, avec Emma) est au présent simple. Pour hier, on utilise le prétérit **played** (elle a joué).
+
+### ÉCRAN 18 — QCM — Le programme à la télé
+**QCM** — Tu as regardé la télé hier.
+
+- ❌ **You watch television yesterday.** (Sens voulu : tu as regardé la télé hier.) — **Watch** (regarder) est la base. Pour raconter l’action terminée, on écrit **watched** (tu as regardé, avec **You**).
+- ❌ **You watchd television yesterday.** (Sens voulu : tu as regardé la télé hier.) — **Watch** (regarder) ne finit pas par **e**. Il faut ajouter **-ed** en entier.
+- ✅ **You watched television yesterday.** (Tu as regardé la télé hier.)
+
+### ÉCRAN 19 — QCM — L’aide donnée à Lina
+**QCM** — Ils ont aidé Lina.
+
+- ✅ **They helped Lina.** (Ils ont aidé Lina.)
+- ❌ **They help Lina.** (Ils aident Lina.) — **Help** (ils aident, avec **They**) est ici au présent. Pour l’action terminée, on dit **helped** (ils ont aidé, avec **They**).
+- ❌ **They helpd Lina.** (Sens voulu : ils ont aidé Lina.) — **Help** (aider) finit par **p**. On ajoute **-ed**, et pas seulement **d**.
+
+### ÉCRAN 20 — QCM — L’appel passé à Tom
+**QCM** — Elle a appelé Tom hier.
+
+- ❌ **She calls Tom yesterday.** (Sens voulu : elle a appelé Tom hier.) — **Calls** (elle appelle, avec **She**) est au présent simple. Pour raconter l’action terminée, on utilise **called** (elle a appelé, avec **She**).
+- ✅ **She called Tom yesterday.** (Elle a appelé Tom hier.)
+- ❌ **She calld Tom yesterday.** (Sens voulu : elle a appelé Tom hier.) — La base **call** (appeler) finit par **l**. La terminaison à ajouter est **-ed**.
+
+### ÉCRAN 21 — QCM — La danse de samedi
+**QCM** — Nous avons dansé samedi.
+
+- ❌ **We danceed on Saturday.** (Sens voulu : nous avons dansé samedi.) — **Dance** (danser) a déjà un **e** final. Ajoute seulement **d**.
+- ❌ **We dance on Saturday.** (Nous dansons samedi.) — **Dance** (nous dansons, avec **We**) est au présent. Pour raconter ce samedi passé, choisis **danced** (nous avons dansé).
+- ✅ **We danced on Saturday.** (Nous avons dansé samedi.)
+
+### ÉCRAN 22 — QCM — Le sourire de Tom
+**QCM** — Tom a souri.
+
+- ✅ **Tom smiled.** (Tom a souri.)
+- ❌ **Tom smileed.** (Sens voulu : Tom a souri.) — **Smile** (sourire) finit déjà par **e**. On écrit **smiled** (il a souri, avec Tom) en ajoutant seulement **d**.
+- ❌ **Tom smiles.** (Tom sourit.) — **Smiles** (il sourit, avec Tom) est au présent. Pour raconter son sourire passé, on choisit **smiled** (il a souri).
+
+### ÉCRAN 23 — QCM — La boîte refermée
+**QCM** — J’ai fermé la boîte.
+
+- ❌ **I closeed the box.** (Sens voulu : j’ai fermé la boîte.) — Dans **close** (fermer), le **e** est déjà écrit. Pour le prétérit, on ajoute **d**.
+- ✅ **I closed the box.** (J’ai fermé la boîte.)
+- ❌ **I close the box.** (Je ferme la boîte.) — **Close** (je ferme, avec **I**) est au présent ici. Pour l’action terminée, on utilise **closed** (j’ai fermé, avec **I**).
+
+### ÉCRAN 24 — QCM — L’arrivée de Lina
+**QCM** — Lina est arrivée à midi.
+
+- ❌ **Lina arriveed at noon.** (Sens voulu : Lina est arrivée à midi.) — **Arrive** (arriver) finit par **e**. On ajoute seulement **d**.
+- ❌ **Lina arrives at noon.** (Lina arrive à midi.) — **Arrives** (elle arrive, avec Lina) est au présent. Pour raconter son arrivée, on utilise **arrived** (elle est arrivée, avec Lina).
+- ✅ **Lina arrived at noon.** (Lina est arrivée à midi.)
+
+### ÉCRAN 25 — QCM — Le déménagement
+**QCM** — Ils ont déménagé hier.
+
+- ✅ **They moved yesterday.** (Ils ont déménagé hier.)
+- ❌ **They moveed yesterday.** (Sens voulu : ils ont déménagé hier.) — **Move** (déménager) finit déjà par **e**. La lettre à ajouter est **d**.
+- ❌ **They move yesterday.** (Sens voulu : ils ont déménagé hier.) — **Move** (déménager) est la base. Pour le prétérit, on utilise **moved** (ils ont déménagé, avec **They**).
+
+### ÉCRAN 26 — QCM — L’étude d’hier
+**QCM** — Tu as étudié hier.
+
+- ❌ **You studyed yesterday.** (Sens voulu : tu as étudié hier.) — Dans **study** (étudier), le **y** suit la consonne **d**. On remplace le **y** par **-ied**.
+- ✅ **You studied yesterday.** (Tu as étudié hier.)
+- ❌ **You study yesterday.** (Sens voulu : tu as étudié hier.) — **Study** (étudier) est la base. Au prétérit, la forme est **studied** (tu as étudié, avec **You**).
+
+### ÉCRAN 27 — QCM — Un essai terminé
+**QCM** — Elle a essayé.
+
+- ❌ **She tryed.** (Sens voulu : elle a essayé.) — Dans **try** (essayer), le **y** suit la consonne **r**. On le remplace par **-ied**.
+- ❌ **She tries.** (Elle essaie.) — **Tries** (elle essaie, avec **She**) est au présent. Pour une action terminée, on écrit **tried** (elle a essayé, avec **She**).
+- ✅ **She tried.** (Elle a essayé.)
+
+### ÉCRAN 28 — QCM — Le bébé et ses larmes
+**QCM** — Le bébé a pleuré hier.
+
+- ✅ **The baby cried yesterday.** (Le bébé a pleuré hier.)
+- ❌ **The baby cryed yesterday.** (Sens voulu : le bébé a pleuré hier.) — Dans **cry** (pleurer), le **y** suit **r**, une consonne. On le remplace par **-ied**.
+- ❌ **The baby cries yesterday.** (Sens voulu : le bébé a pleuré hier.) — **Cries** (il pleure, pour le bébé) est au présent simple. Au passé, on écrit **cried** (il a pleuré).
+
+### ÉCRAN 29 — QCM — Un sac porté
+**QCM** — Nous avons porté le sac.
+
+- ❌ **We carryed the bag.** (Sens voulu : nous avons porté le sac.) — Dans **carry** (porter), le **y** suit **r**. Pour le prétérit, on remplace le **y** par **-ied**.
+- ✅ **We carried the bag.** (Nous avons porté le sac.)
+- ❌ **We carry the bag.** (Nous portons le sac.) — **Carry** (nous portons, avec **We**) est au présent ici. Pour raconter l’action terminée, on dit **carried** (nous avons porté, avec **We**).
+
+### ÉCRAN 30 — QCM — La pièce rangée
+**QCM** — Ils ont rangé la pièce hier.
+
+- ❌ **They tidyed the room yesterday.** (Sens voulu : ils ont rangé la pièce hier.) — Dans **tidy** (ranger), le **y** suit **d**. Au passé, cette fin devient **-ied**.
+- ❌ **They tidy the room yesterday.** (Sens voulu : ils ont rangé la pièce hier.) — **Tidy** (ranger) est la base. Pour raconter ce qu’ils ont fait hier, on utilise **tidied** (ils ont rangé, avec **They**).
+- ✅ **They tidied the room yesterday.** (Ils ont rangé la pièce hier.)
+
+### ÉCRAN 31 — QCM — Le chien qui s’arrête
+**QCM** — Le chien s’est arrêté hier.
+
+- ✅ **The dog stopped yesterday.** (Le chien s’est arrêté hier.)
+- ❌ **The dog stoped yesterday.** (Sens voulu : le chien s’est arrêté hier.) — **Stop** (s’arrêter) prend deux **p** avant **-ed**.
+- ❌ **The dog stops yesterday.** (Sens voulu : le chien s’est arrêté hier.) — **Stops** (il s’arrête, pour le chien) est au présent simple. Pour hier, on utilise **stopped** (il s’est arrêté).
+
+### ÉCRAN 32 — QCM — La fête préparée
+**QCM** — Emma a préparé une fête.
+
+- ❌ **Emma planed a party.** (Sens voulu : Emma a préparé une fête.) — Dans **plan** (préparer), on double le **n** avant **-ed**. On écrit **planned** (elle a préparé, avec Emma).
+- ✅ **Emma planned a party.** (Emma a préparé une fête.)
+- ❌ **Emma plans a party.** (Emma prépare une fête.) — **Plans** (elle prépare, avec Emma) est au présent. Pour raconter la préparation terminée, on utilise **planned** (elle a préparé).
+
+### ÉCRAN 33 — QCM — Les courses terminées
+**QCM** — Nous avons fait des courses hier.
+
+- ❌ **We shoped yesterday.** (Sens voulu : nous avons fait des courses hier.) — Dans **shop** (faire des courses), on double le **p** avant **-ed**.
+- ❌ **We shop yesterday.** (Sens voulu : nous avons fait des courses hier.) — **Shop** (faire des courses) est la base. Pour raconter hier, on choisit **shopped** (nous avons fait des courses, avec **We**).
+- ✅ **We shopped yesterday.** (Nous avons fait des courses hier.)
+
+### ÉCRAN 34 — QCM — Le stylo tombé
+**QCM** — Tu as fait tomber le stylo.
+
+- ✅ **You dropped the pen.** (Tu as fait tomber le stylo.)
+- ❌ **You droped the pen.** (Sens voulu : tu as fait tomber le stylo.) — Dans **drop** (faire tomber), on double le **p** avant **-ed**.
+- ❌ **You drop the pen.** (Tu fais tomber le stylo.) — **Drop** (tu fais tomber, avec **You**) est ici au présent. Pour raconter l’action terminée, on emploie **dropped** (tu as fait tomber).
+
+### ÉCRAN 35 — QCM — Les applaudissements
+**QCM** — Les enfants ont applaudi.
+
+- ❌ **The children claped.** (Sens voulu : les enfants ont applaudi.) — **Clap** (applaudir) prend deux **p** avant **-ed**.
+- ✅ **The children clapped.** (Les enfants ont applaudi.)
+- ❌ **The children clap.** (Les enfants applaudissent.) — **Clap** (ils applaudissent, avec **The children**) est au présent. Au passé, on utilise **clapped** (ils ont applaudi).
+
+### ÉCRAN 36 — Puzzle — Raconter une journée de travail
+**Phrase française** — Nous avons travaillé hier.  
+**Blocs attendus** — 🟦 **We** (nous) · 🟥 **worked** (nous avons travaillé) · 🟨 **yesterday** (hier).  
+**Piège** — 🟥 **work** (travailler) : pour cette action terminée, la base prend **-ed**.
+
+### ÉCRAN 37 — Puzzle — Garder le **e** de « sourire »
+**Phrase française** — Lina a souri hier.  
+**Blocs attendus** — 🟦 **Lina** (Lina) · 🟥 **smiled** (elle a souri) · 🟨 **yesterday** (hier).  
+**Piège** — 🟥 **smileed** (sens voulu : elle a souri) : **smile** (sourire) finit par **e**. Ajoute seulement **d**.
+
+### ÉCRAN 38 — Puzzle — Remplacer le **y** de « étudier »
+**Phrase française** — Nous avons étudié hier.  
+**Blocs attendus** — 🟦 **We** (nous) · 🟥 **studied** (nous avons étudié) · 🟨 **yesterday** (hier).  
+**Piège** — 🟥 **studyed** (sens voulu : nous avons étudié) : le **y** de **study** (étudier) suit **d**. On le remplace par **-ied**.
+
+### ÉCRAN 39 — Puzzle — Garder le **y** de « jouer »
+**Phrase française** — Il a joué hier.  
+**Blocs attendus** — 🟦 **He** (il) · 🟥 **played** (il a joué) · 🟨 **yesterday** (hier).  
+**Pièges** — 🟥 **plaied** (sens voulu : il a joué) : le **y** de **play** (jouer) suit **a**, une voyelle, donc on le garde. 🟥 **plays** (il joue) est le présent simple.
+
+### ÉCRAN 40 — Puzzle — Doubler la consonne du verbe
+**Phrase française** — Je me suis arrêté ici.  
+**Blocs attendus** — 🟦 **I** (je) · 🟥 **stopped** (je me suis arrêté) · 🟩 **here** (ici).  
+**Piège** — 🟥 **stoped** (sens voulu : je me suis arrêté) : le **p** de **stop** (s’arrêter) se double avant **-ed**.
+
+### ÉCRAN 41 — Puzzle — Raconter le rangement de la pièce
+**Phrase française** — Emma a rangé la pièce.  
+**Blocs attendus** — 🟦 **Emma** (Emma) · 🟥 **tidied** (elle a rangé) · 🟩 **the room** (la pièce).  
+**Pièges** — 🟥 **tidyed** (sens voulu : elle a rangé) : le **y** de **tidy** (ranger) se remplace par **-ied** après la consonne **d**. 🟥 **tidies** (elle range) est la forme du présent simple.
+
+### ÉCRAN 42 — Bilan — Tu sais raconter une action terminée
+
+- Tu sais maintenant ajouter **-ed** à des verbes comme **work** (travailler).
+- Tu sais maintenant ajouter seulement **-d** à des verbes comme **dance** (danser).
+- Tu sais maintenant regarder la lettre avant le **y** pour écrire des formes comme **studied** (j’ai étudié, avec **I**).
+- Tu sais maintenant doubler la dernière consonne dans des verbes comme **stopped** (je me suis arrêté ou arrêtée, avec **I**).
+- Tu sais maintenant garder la même forme du verbe au prétérit quand le sujet change.

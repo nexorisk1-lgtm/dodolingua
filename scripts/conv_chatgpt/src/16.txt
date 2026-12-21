@@ -1,0 +1,394 @@
+DodoLingua · A1 n° 16 — Poser une question simple
+
+Le cours reprend les deux groupes de sujets et les six verbes du cours « Dire ce qu’on ne fait pas ». Dans la question, l’auxiliaire do ou does se place devant le sujet. Le verbe garde sa base. Les réponses courtes sont prévues au cours 48.
+
+ÉCRAN 1 — Bienvenue — Poser une question simple
+
+Texte affiché
+
+Voici les trois points que tu vas apprendre dans ce cours.
+
+1️⃣ Poser une question à laquelle on peut répondre par oui ou non
+Pour demander « Est-ce que tu bois du thé ? », on dit Do you drink tea? (Est-ce que tu bois du thé ?) C’est une question au présent simple.
+
+2️⃣ Choisir le mot qui ouvre la question
+Il y a 2 formes : Do et Does. Dans les questions de ce cours, ils jouent le rôle de « est-ce que ». On les appelle des auxiliaires.
+
+* Avec I (je), you (tu ou vous), we (nous), et they (ils ou elles, au pluriel), on utilise Do. Do you play? (Est-ce que tu joues ?)
+* Avec he (il), she (elle), et it (ça), on utilise Does. Does she play? (Est-ce qu’elle joue ?)
+
+3️⃣ Construire la question
+On place l’auxiliaire, le sujet, et la base du verbe. On ajoute une information sur l’action si besoin. À l’écrit, on termine par un point d’interrogation.
+
+👉 Prêt ? On commence.
+
+ÉCRAN 2 — Découverte — Poser une question avec Do
+
+Texte affiché
+
+Avec I (je), you (tu ou vous), we (nous), et they (ils ou elles, au pluriel), on place Do (est-ce que) devant le sujet. Après le sujet, on met le verbe à sa base.
+
+Six verbes pour s’entraîner
+
+Action	Phrase qui dit ce qu’on fait	Question
+Travailler	You work. (Tu travailles.)	Do you work? (Est-ce que tu travailles ?)
+Boire	You drink tea. (Tu bois du thé.)	Do you drink tea? (Est-ce que tu bois du thé ?)
+Jouer	We play. (Nous jouons.)	Do we play? (Est-ce que nous jouons ?)
+Regarder	They watch television. (Ils regardent la télé.)	Do they watch television? (Est-ce qu’ils regardent la télé ?)
+Étudier	They study. (Ils étudient.)	Do they study? (Est-ce qu’ils étudient ?)
+Rentrer à la maison	We go home. (Nous rentrons à la maison.)	Do we go home? (Est-ce que nous rentrons à la maison ?)
+
+Avec la structure complète, ça donne :
+
+Exemples
+
+* 🔊 Do you drink tea? | Est-ce que tu bois du thé ?
+* 🔊 Do they watch television? | Est-ce qu’ils regardent la télé ?
+
+ÉCRAN 3 — Structure — Construire une question avec Do
+
+Formule
+[Auxiliaire — violet] + [Sujet — bleu] + [Base du verbe — rouge] + [Information sur l’action, si besoin — vert] + [Point d’interrogation]
+
+Exemple
+🔊 Do you drink tea? | Est-ce que tu bois du thé ?
+
+Exemple décomposé
+
+Mot	Bloc	Couleur	Traduction
+Do	Auxiliaire	Violet	est-ce que
+you	Sujet	Bleu	tu
+drink	Base du verbe	Rouge	boire
+tea	Information sur l’action	Vert	thé
+?	Point d’interrogation	—	—
+
+Astuce
+Écoute Do you drink tea? (Est-ce que tu bois du thé ?) Cette même phrase peut aussi vouloir dire « Est-ce que vous buvez du thé ? » En anglais, on garde you (tu ou vous) et on garde la même question.
+
+ÉCRAN 4 — Découverte — Poser une question avec Does
+
+Texte affiché
+
+Avec he (il), she (elle), et it (ça), on place Does (est-ce que) devant le sujet. Après le sujet, on reprend la base du verbe.
+
+Six verbes pour s’entraîner
+
+Action	Phrase qui dit ce qu’on fait	Question
+Travailler	She works. (Elle travaille.)	Does she work? (Est-ce qu’elle travaille ?)
+Boire	She drinks tea. (Elle boit du thé.)	Does she drink tea? (Est-ce qu’elle boit du thé ?)
+Jouer	He plays. (Il joue.)	Does he play? (Est-ce qu’il joue ?)
+Regarder	He watches television. (Il regarde la télé.)	Does he watch television? (Est-ce qu’il regarde la télé ?)
+Étudier	She studies. (Elle étudie.)	Does she study? (Est-ce qu’elle étudie ?)
+Rentrer à la maison	He goes home. (Il rentre à la maison.)	Does he go home? (Est-ce qu’il rentre à la maison ?)
+
+Avec la structure complète, ça donne :
+
+Exemples
+
+* 🔊 Does she drink tea? | Est-ce qu’elle boit du thé ?
+* 🔊 Does he watch television? | Est-ce qu’il regarde la télé ?
+
+ÉCRAN 5 — Structure — Construire une question avec Does
+
+Formule
+[Auxiliaire — violet] + [Sujet — bleu] + [Base du verbe — rouge] + [Information sur l’action, si besoin — vert] + [Point d’interrogation]
+
+Exemple
+🔊 Does she drink tea? | Est-ce qu’elle boit du thé ?
+
+Exemple décomposé
+
+Mot	Bloc	Couleur	Traduction
+Does	Auxiliaire	Violet	est-ce que
+she	Sujet	Bleu	elle
+drink	Base du verbe	Rouge	boire
+tea	Information sur l’action	Vert	thé
+?	Point d’interrogation	—	—
+
+Astuce
+Tu peux mettre un prénom à la place de she (elle). Écoute Does she drink tea? (Est-ce qu’elle boit du thé ?) et Does Emma drink tea? (Est-ce qu’Emma boit du thé ?) Seul le sujet change.
+
+ÉCRAN 6 — Erreur — Choisir l’auxiliaire avec « tu »
+
+Texte affiché
+
+❌ Does you play? (Sens voulu : est-ce que tu joues ?)
+C’est une erreur.
+
+Pourquoi ?
+Does (est-ce que) va avec he (il), she (elle), ou it (ça). Avec you (tu ou vous), on utilise l’auxiliaire Do (est-ce que).
+
+La bonne phrase est :
+✅ Do you play? (Est-ce que tu joues ?)
+
+ÉCRAN 7 — Erreur — Garder la base du verbe avec « elle »
+
+Texte affiché
+
+❌ Does she drinks tea? (Sens voulu : est-ce qu’elle boit du thé ?)
+C’est une erreur.
+
+Pourquoi ?
+Drinks (boit) est la forme qu’on utilise dans She drinks tea. (Elle boit du thé.) Dans la question qui commence par Does (est-ce que), on utilise la base du verbe drink (boire) après she (elle).
+
+La bonne phrase est :
+✅ Does she drink tea? (Est-ce qu’elle boit du thé ?)
+
+ÉCRAN 8 — Attention — Dire qu’on ne fait pas une action ou poser une question
+
+Texte affiché
+
+Pour dire qu’on ne fait pas une action
+On commence par le sujet. Le bloc de négation vient après.
+🔊 You do not drink tea. (Tu ne bois pas de thé.)
+🔊 She does not drink tea. (Elle ne boit pas de thé.)
+
+Pour poser une question simple sur l’action
+On commence par l’auxiliaire Do ou Does (est-ce que). Le sujet vient après.
+🔊 Do you drink tea? (Est-ce que tu bois du thé ?)
+🔊 Does she drink tea? (Est-ce qu’elle boit du thé ?)
+
+ÉCRAN 9 — Récap — Récap
+
+Voix
+Voici comment poser une question simple. Touche chaque ligne pour entendre.
+
+Texte affiché
+
+* Pour une question avec « je », « tu », « vous », « nous », « ils » ou « elles » — on commence par Do (est-ce que).
+* Pour une question avec « il », « elle » ou « ça » — on commence par Does (est-ce que).
+* Dans les deux cas, on place la base du verbe après le sujet.
+
+Action	Question avec Do (est-ce que)	Question avec Does (est-ce que)
+Travailler	Do you work? (Est-ce que tu travailles ?)	Does she work? (Est-ce qu’elle travaille ?)
+Boire	Do you drink tea? (Est-ce que tu bois du thé ?)	Does she drink tea? (Est-ce qu’elle boit du thé ?)
+Jouer	Do we play? (Est-ce que nous jouons ?)	Does he play? (Est-ce qu’il joue ?)
+Regarder	Do they watch television? (Est-ce qu’ils regardent la télé ?)	Does he watch television? (Est-ce qu’il regarde la télé ?)
+Étudier	Do they study? (Est-ce qu’ils étudient ?)	Does she study? (Est-ce qu’elle étudie ?)
+Rentrer à la maison	Do we go home? (Est-ce que nous rentrons à la maison ?)	Does he go home? (Est-ce qu’il rentre à la maison ?)
+
+ÉCRAN 10 — QCM — Poser une question avec « tu »
+
+QCM — Est-ce que tu joues ?
+
+* ✅ Do you play? (Est-ce que tu joues ?)
+* ❌ Does you play? (Sens voulu : est-ce que tu joues ?) — Does (est-ce que) va avec he (il), she (elle), ou it (ça). Avec you (tu ou vous), on choisit Do (est-ce que).
+* ❌ You do play? (Sens voulu : est-ce que tu joues ?) — Do (est-ce que) se place devant le sujet you (tu ou vous) dans la question simple qu’on apprend ici.
+
+ÉCRAN 11 — QCM — Poser une question avec « vous »
+
+QCM — Tu parles à plusieurs personnes. « Est-ce que vous travaillez ? »
+
+* ❌ Does you work? (Sens voulu : est-ce que vous travaillez ?) — Does (est-ce que) ne va pas avec you (tu ou vous). On utilise Do (est-ce que), même quand on parle à plusieurs personnes.
+* ✅ Do you work? (Est-ce que vous travaillez ?)
+* ❌ Do they work? (Est-ce qu’ils travaillent ?) — They (ils ou elles, au pluriel) parle d’autres personnes. Pour parler directement aux personnes devant toi, on utilise you (tu ou vous).
+
+ÉCRAN 12 — QCM — Poser une question avec « nous »
+
+QCM — Est-ce que nous jouons ?
+
+* ❌ Does we play? (Sens voulu : est-ce que nous jouons ?) — Avec we (nous), on choisit l’auxiliaire Do (est-ce que).
+* ❌ Do we plays? (Sens voulu : est-ce que nous jouons ?) — Plays (joue) se termine par -s. Dans cette question, après we (nous), on utilise la base play (jouer).
+* ✅ Do we play? (Est-ce que nous jouons ?)
+
+ÉCRAN 13 — QCM — Poser une question avec « ils »
+
+QCM — Est-ce qu’ils étudient ?
+
+* ✅ Do they study? (Est-ce qu’ils étudient ?)
+* ❌ Does they study? (Sens voulu : est-ce qu’ils étudient ?) — Does (est-ce que) ne va pas avec they (ils ou elles, au pluriel). On utilise Do (est-ce que).
+* ❌ Do they studies? (Sens voulu : est-ce qu’ils étudient ?) — Studies (étudie) finit en -ies. Dans cette question, on utilise la base study (étudier).
+
+ÉCRAN 14 — QCM — Poser une question avec « elle »
+
+QCM — Est-ce qu’elle travaille ?
+
+* ❌ Do she work? (Sens voulu : est-ce qu’elle travaille ?) — Do (est-ce que) ne va pas avec she (elle). On utilise Does (est-ce que).
+* ✅ Does she work? (Est-ce qu’elle travaille ?)
+* ❌ Does she works? (Sens voulu : est-ce qu’elle travaille ?) — Works (travaille) a un -s. Dans la question, on utilise la base work (travailler).
+
+ÉCRAN 15 — QCM — Poser une question avec « il »
+
+QCM — Est-ce qu’il joue ?
+
+* ❌ Does he plays? (Sens voulu : est-ce qu’il joue ?) — Plays (joue) a un -s. Après Does he (est-ce qu’il), on utilise la base play (jouer).
+* ❌ Do he play? (Sens voulu : est-ce qu’il joue ?) — Do (est-ce que) ne va pas avec he (il). On utilise Does (est-ce que).
+* ✅ Does he play? (Est-ce qu’il joue ?)
+
+ÉCRAN 16 — QCM — Demander si elle boit du thé
+
+QCM — Est-ce qu’elle boit du thé ?
+
+* ✅ Does she drink tea? (Est-ce qu’elle boit du thé ?)
+* ❌ Does she drinks tea? (Sens voulu : est-ce qu’elle boit du thé ?) — Drinks (boit) a un -s. Avec Does (est-ce que) au début de la question, on utilise la base drink (boire) après le sujet.
+* ❌ Do she drink tea? (Sens voulu : est-ce qu’elle boit du thé ?) — Avec she (elle), on choisit Does (est-ce que).
+
+ÉCRAN 17 — QCM — Retrouver la base de « regarder »
+
+QCM — Est-ce qu’il regarde la télé ?
+
+* ❌ Does he watches television? (Sens voulu : est-ce qu’il regarde la télé ?) — Watches (regarde) finit en -es. Dans cette question, on utilise la base watch (regarder).
+* ✅ Does he watch television? (Est-ce qu’il regarde la télé ?)
+* ❌ Does watch he television? (Sens voulu : est-ce qu’il regarde la télé ?) — Watch (regarder) est la base du verbe. On place d’abord le sujet he (il) après Does (est-ce que), et le verbe vient après le sujet.
+
+ÉCRAN 18 — QCM — Retrouver le y de « étudier »
+
+QCM — Est-ce qu’elle étudie ?
+
+* ❌ Does she studies? (Sens voulu : est-ce qu’elle étudie ?) — Studies (étudie) finit en -ies. Dans la question avec Does (est-ce que), on retrouve la base study (étudier).
+* ❌ Do she study? (Sens voulu : est-ce qu’elle étudie ?) — Avec she (elle), l’auxiliaire est Does (est-ce que).
+* ✅ Does she study? (Est-ce qu’elle étudie ?)
+
+ÉCRAN 19 — QCM — Retrouver la base de « rentrer »
+
+QCM — Est-ce qu’il rentre à la maison ?
+
+* ✅ Does he go home? (Est-ce qu’il rentre à la maison ?)
+* ❌ Does he goes home? (Sens voulu : est-ce qu’il rentre à la maison ?) — Goes home (rentre à la maison) s’utilise dans He goes home. (Il rentre à la maison.) Dans la question, on reprend go home (rentrer à la maison).
+* ❌ Do he go home? (Sens voulu : est-ce qu’il rentre à la maison ?) — Do (est-ce que) ne va pas avec he (il). On utilise Does (est-ce que).
+
+ÉCRAN 20 — QCM — Garder la base sans to
+
+QCM — Est-ce que tu bois du thé ?
+
+* ❌ Do you to drink tea? (Sens voulu : est-ce que tu bois du thé ?) — To drink (boire) est la forme qu’on peut voir dans le dictionnaire. Dans la question, après you (tu ou vous), on utilise drink (boire), sans to.
+* ✅ Do you drink tea? (Est-ce que tu bois du thé ?)
+* ❌ Do you drinks tea? (Sens voulu : est-ce que tu bois du thé ?) — Drinks (boit) a un -s. Ici, on utilise drink (boire).
+
+ÉCRAN 21 — QCM — Poser une question avec « je »
+
+QCM — Tu vérifies tes jours de travail. « Est-ce que je travaille tous les jours ? »
+
+* ❌ Does I work every day? (Sens voulu : est-ce que je travaille tous les jours ?) — Does (est-ce que) ne va pas avec I (je). Avec I (je), on utilise Do (est-ce que).
+* ❌ Do I works every day? (Sens voulu : est-ce que je travaille tous les jours ?) — Works (travaille) a un -s. Après I (je), on utilise la base work (travailler).
+* ✅ Do I work every day? (Est-ce que je travaille tous les jours ?)
+
+ÉCRAN 22 — QCM — Demander ce qu’ils regardent comme habitude
+
+QCM — Est-ce qu’ils regardent la télé ?
+
+* ✅ Do they watch television? (Est-ce qu’ils regardent la télé ?)
+* ❌ Does they watch television? (Sens voulu : est-ce qu’ils regardent la télé ?) — Avec they (ils ou elles, au pluriel), on choisit Do (est-ce que).
+* ❌ Do they watches television? (Sens voulu : est-ce qu’ils regardent la télé ?) — Watches (regarde) finit en -es. Dans la question, après le sujet, on utilise watch (regarder).
+
+ÉCRAN 23 — QCM — Demander si nous rentrons
+
+QCM — Est-ce que nous rentrons à la maison ?
+
+* ❌ Does we go home? (Sens voulu : est-ce que nous rentrons à la maison ?) — Avec we (nous), l’auxiliaire est Do (est-ce que).
+* ✅ Do we go home? (Est-ce que nous rentrons à la maison ?)
+* ❌ Do we goes home? (Sens voulu : est-ce que nous rentrons à la maison ?) — Goes home (rentre à la maison) a -es. Après we (nous), on garde la base dans go home (rentrer à la maison).
+
+ÉCRAN 24 — QCM — Utiliser un prénom
+
+QCM — Est-ce qu’Emma travaille ?
+
+* ❌ Do Emma work? (Sens voulu : est-ce qu’Emma travaille ?) — Emma correspond à she (elle). On choisit Does (est-ce que).
+* ❌ Does Emma works? (Sens voulu : est-ce qu’Emma travaille ?) — Works (travaille) a un -s. Dans la question, on utilise work (travailler) après Emma.
+* ✅ Does Emma work? (Est-ce qu’Emma travaille ?)
+
+ÉCRAN 25 — QCM — Poser une question sur Tom
+
+QCM — Est-ce que Tom regarde la télé ?
+
+* ✅ Does Tom watch television? (Est-ce que Tom regarde la télé ?)
+* ❌ Do Tom watch television? (Sens voulu : est-ce que Tom regarde la télé ?) — Tom correspond à he (il). On choisit Does (est-ce que).
+* ❌ Does Tom watches television? (Sens voulu : est-ce que Tom regarde la télé ?) — Watches (regarde) finit en -es. Dans la question, on utilise watch (regarder) après Tom.
+
+ÉCRAN 26 — QCM — Choisir entre question et négation
+
+QCM — Est-ce que tu bois du thé ?
+
+* ❌ You do not drink tea. (Tu ne bois pas de thé.) — Do not (ne… pas) sert ici à dire que tu ne bois pas de thé. Pour poser la question, on commence par Do you (est-ce que tu).
+* ✅ Do you drink tea? (Est-ce que tu bois du thé ?)
+* ❌ Do drink you tea? (Sens voulu : est-ce que tu bois du thé ?) — Drink (boire) vient après le sujet you (tu ou vous). On commence par Do you (est-ce que tu).
+
+ÉCRAN 27 — QCM — Poser une question sur un animal
+
+QCM — Tu parles d’un chat sans préciser si c’est un mâle ou une femelle. « Est-ce que ça joue ? »
+
+* ❌ Do it play? (Sens voulu : est-ce que ça joue ?) — Avec it (ça), l’auxiliaire est Does (est-ce que).
+* ❌ Does it plays? (Sens voulu : est-ce que ça joue ?) — Plays (joue) a un -s. Dans la question, après it (ça), on utilise la base play (jouer).
+* ✅ Does it play? (Est-ce que ça joue ?)
+
+ÉCRAN 28 — QCM — Garder le sujet avant le verbe
+
+QCM — Est-ce qu’elle étudie tous les jours ?
+
+* ✅ Does she study every day? (Est-ce qu’elle étudie tous les jours ?)
+* ❌ Does study she every day? (Sens voulu : est-ce qu’elle étudie tous les jours ?) — Study (étudier) vient après le sujet she (elle). On commence par Does she (est-ce qu’elle).
+* ❌ Does she studies every day? (Sens voulu : est-ce qu’elle étudie tous les jours ?) — Studies (étudie) finit en -ies. Dans la question, on reprend study (étudier), avec son y.
+
+ÉCRAN 29 — QCM — Changer la personne dont on parle
+
+QCM — Tu parlais à ton ami. Maintenant, tu poses une question au sujet d’Emma. « Est-ce qu’elle boit du thé ? »
+
+* ❌ Do you drink tea? (Est-ce que tu bois du thé ?) — You (tu ou vous) est la personne à qui on parle. Pour poser la question au sujet d’Emma, on dit Does she (est-ce qu’elle).
+* ✅ Does she drink tea? (Est-ce qu’elle boit du thé ?)
+* ❌ Does she drinks tea? (Sens voulu : est-ce qu’elle boit du thé ?) — Drinks (boit) a un -s. Après Does she (est-ce qu’elle), on utilise drink (boire).
+
+ÉCRAN 30 — Puzzle — Placer l’auxiliaire devant « tu »
+
+Puzzle
+
+* Phrase française — Est-ce que tu joues ?
+* Mots attendus — 🟪 Do (est-ce que) · 🟦 you (tu) · 🟥 play (jouer) · ?
+* Piège — 🟪 Does (est-ce que). Cet auxiliaire va avec he (il), she (elle), ou it (ça). Avec you (tu ou vous), on choisit Do (est-ce que).
+
+ÉCRAN 31 — Puzzle — Ajouter ce que nous regardons
+
+Puzzle
+
+* Phrase française — Est-ce que nous regardons la télé ?
+* Mots attendus — 🟪 Do (est-ce que) · 🟦 we (nous) · 🟥 watch (regarder) · 🟩 television (la télé) · ?
+* Piège — 🟥 watches (regarde). Cette forme finit en -es. Dans la question, après le sujet we (nous), on garde la base watch (regarder).
+
+ÉCRAN 32 — Puzzle — Placer l’auxiliaire devant « elle »
+
+Puzzle
+
+* Phrase française — Est-ce qu’elle boit du thé ?
+* Mots attendus — 🟪 Does (est-ce que) · 🟦 she (elle) · 🟥 drink (boire) · 🟩 tea (thé) · ?
+* Pièges
+    * 🟪 Do (est-ce que). Avec le sujet she (elle), on choisit l’auxiliaire Does (est-ce que).
+    * 🟥 drinks (boit). Cette forme a un -s. Dans la question, on utilise la base drink (boire).
+
+ÉCRAN 33 — Puzzle — Retrouver la base après -es
+
+Puzzle
+
+* Phrase française — Est-ce qu’il rentre à la maison ?
+* Mots attendus — 🟪 Does (est-ce que) · 🟦 he (il) · 🟥 go (aller) · 🟩 home (à la maison) · ?
+* Pièges
+    * 🟪 Do (est-ce que). Avec le sujet he (il), on utilise Does (est-ce que).
+    * 🟥 goes (va). Dans la question, on reprend la base go (aller). Avec home (à la maison), le groupe go home veut dire « rentrer à la maison ».
+
+ÉCRAN 34 — Puzzle — Retrouver la base après -ies
+
+Puzzle
+
+* Phrase française — Est-ce qu’Emma étudie ?
+* Mots attendus — 🟪 Does (est-ce que) · 🟦 Emma (Emma) · 🟥 study (étudier) · ?
+* Pièges
+    * 🟪 Do (est-ce que). Le sujet Emma correspond à she (elle). On choisit Does (est-ce que).
+    * 🟥 studies (étudie). Dans la question, on retrouve la base du verbe study (étudier), avec son y.
+
+ÉCRAN 35 — Puzzle — Construire une question complète
+
+Puzzle
+
+* Phrase française — Est-ce qu’ils regardent la télé ?
+* Mots attendus — 🟪 Do (est-ce que) · 🟦 they (ils ou elles, au pluriel) · 🟥 watch (regarder) · 🟩 television (la télé) · ?
+* Pièges
+    * 🟪 Does (est-ce que). Avec le sujet they (ils ou elles, au pluriel), on utilise Do (est-ce que).
+    * 🟥 to watch (regarder). C’est la forme qu’on peut voir dans le dictionnaire. Dans la question, après they (ils ou elles, au pluriel), on utilise watch (regarder), sans to.
+
+ÉCRAN 36 — Bilan — Tu sais poser une question simple
+
+Texte affiché
+
+* Tu sais maintenant poser une question sur une habitude à laquelle on peut répondre par oui ou non.
+* Tu sais maintenant choisir Do (est-ce que) avec I (je), you (tu ou vous), we (nous), ou they (ils ou elles, au pluriel).
+* Tu sais maintenant choisir Does (est-ce que) avec he (il), she (elle), ou it (ça).
+* Tu sais maintenant placer l’auxiliaire devant le sujet et garder la base du verbe après le sujet.
+* Tu sais maintenant terminer ta question par un point d’interrogation quand tu l’écris.

@@ -1,0 +1,463 @@
+DodoLingua · A1 n° 13 — Les pluriels spéciaux
+
+J’ai retenu quatre façons de former un pluriel spécial, avec dix noms à mémoriser. On reprend les phrases de présentation du cours 12 pour que l’apprenant se concentre sur le nom qui change.
+
+ÉCRAN 1 — Bienvenue — Les pluriels spéciaux
+
+Texte affiché
+
+Voici les trois choses que tu vas apprendre dans ce cours.
+
+1️⃣ Reconnaître un pluriel spécial
+En anglais, certains noms ont une forme à apprendre pour parler de plusieurs choses, plusieurs personnes, ou plusieurs animaux. Par exemple, child (enfant) au singulier devient children (enfants) au pluriel. On appelle ces formes des pluriels spéciaux.
+
+2️⃣ Repérer ce qui change dans le nom
+Il y a 4 formes : une voyelle change, le mot prend une autre forme, la fin du mot devient -ves, ou le mot reste identique.
+
+* Une voyelle change. Man (homme) au singulier devient men (hommes) au pluriel.
+* Le mot prend une autre forme. Child (enfant) au singulier devient children (enfants) au pluriel.
+* La fin du mot devient -ves. Leaf (feuille) au singulier devient leaves (feuilles) au pluriel.
+* Le mot reste identique. Sheep (mouton) au singulier devient sheep (moutons) au pluriel.
+
+3️⃣ Utiliser ces noms dans une phrase
+Pour montrer plusieurs choses, plusieurs personnes, ou plusieurs animaux, on place le démonstratif en premier, le verbe au pluriel au milieu, et le nom au pluriel à la fin.
+
+👉 Prêt ? On commence.
+
+ÉCRAN 2 — Découverte — Une voyelle change
+
+Texte affiché
+
+Dans certains noms, une voyelle change quand on parle de plusieurs personnes ou de plusieurs parties du corps. Man (homme) au singulier devient men (hommes) au pluriel, et foot (pied) au singulier devient feet (pieds) au pluriel.
+
+Avec la structure complète, ça donne :
+
+Exemples
+
+* 🔊 These are men. | Ce sont des hommes, ici.
+* 🔊 These are feet. | Ce sont des pieds, ici.
+
+ÉCRAN 3 — Structure — Une voyelle change
+
+Formule
+[Démonstratif — jaune] + [Verbe to be (être) au pluriel — rouge] + [Nom au pluriel — vert]
+
+Exemples
+🔊 These are men. | Ce sont des hommes, ici.
+
+Exemple décomposé
+
+Mot	Bloc	Couleur	Traduction
+These	Démonstratif	Jaune	ces…-ci
+are	Verbe to be (être) au pluriel	Rouge	sont
+men	Nom au pluriel	Vert	hommes
+
+Astuce
+Écoute woman (femme) et women (femmes). À l’écrit, la lettre qui change se trouve dans la deuxième syllabe. À l’oral, écoute surtout le début du mot. Il change aussi.
+
+ÉCRAN 4 — Découverte — Le mot prend une autre forme
+
+Texte affiché
+
+Pour certains noms, on apprend le mot entier au pluriel. Child (enfant) au singulier devient children (enfants) au pluriel, et pour parler de plusieurs personnes, person (personne) au singulier devient people (personnes) au pluriel.
+
+Avec la structure complète, ça donne :
+
+Exemples
+
+* 🔊 These are children. | Ce sont des enfants, ici.
+* 🔊 Those are people. | Ce sont des personnes, là-bas.
+
+ÉCRAN 5 — Structure — Le mot prend une autre forme
+
+Formule
+[Démonstratif — jaune] + [Verbe to be (être) au pluriel — rouge] + [Nom au pluriel — vert]
+
+Exemples
+🔊 These are children. | Ce sont des enfants, ici.
+
+Exemple décomposé
+
+Mot	Bloc	Couleur	Traduction
+These	Démonstratif	Jaune	ces…-ci
+are	Verbe to be (être) au pluriel	Rouge	sont
+children	Nom au pluriel	Vert	enfants
+
+Astuce
+Écoute child (enfant) et children (enfants). Dans children (enfants), le début du mot se prononce autrement. Écoute et répète les deux mots en entier.
+
+ÉCRAN 6 — Découverte — La fin du mot devient -ves
+
+Texte affiché
+
+Pour certains noms qui se terminent par -f ou -fe, la fin du mot devient -ves au pluriel. Leaf (feuille) au singulier devient leaves (feuilles) au pluriel, et knife (couteau) au singulier devient knives (couteaux) au pluriel.
+
+Avec la structure complète, ça donne :
+
+Exemples
+
+* 🔊 These are leaves. | Ce sont des feuilles, ici.
+* 🔊 Those are knives. | Ce sont des couteaux, là-bas.
+
+ÉCRAN 7 — Structure — La fin du mot devient -ves
+
+Formule
+[Démonstratif — jaune] + [Verbe to be (être) au pluriel — rouge] + [Nom au pluriel — vert]
+
+Exemples
+🔊 Those are knives. | Ce sont des couteaux, là-bas.
+
+Exemple décomposé
+
+Mot	Bloc	Couleur	Traduction
+Those	Démonstratif	Jaune	ces…-là
+are	Verbe to be (être) au pluriel	Rouge	sont
+knives	Nom au pluriel	Vert	couteaux
+
+Astuce
+Écoute knife (couteau) et knives (couteaux). Le premier se termine par le son « f ». Dans le deuxième, on entend le son « v », suivi du son « z ».
+
+ÉCRAN 8 — Découverte — Le mot reste identique
+
+Texte affiché
+
+Certains noms gardent la même forme pour un seul animal ou plusieurs animaux. Sheep (mouton) au singulier devient sheep (moutons) au pluriel, et fish (poisson) au singulier devient fish (poissons) au pluriel quand on parle de plusieurs poissons ensemble.
+
+Avec la structure complète, ça donne :
+
+Exemples
+
+* 🔊 Those are sheep. | Ce sont des moutons, là-bas.
+* 🔊 These are fish. | Ce sont des poissons, ici.
+
+ÉCRAN 9 — Structure — Le mot reste identique
+
+Formule
+[Démonstratif — jaune] + [Verbe to be (être) au pluriel — rouge] + [Nom au pluriel — vert]
+
+Exemples
+🔊 Those are sheep. | Ce sont des moutons, là-bas.
+
+Exemple décomposé
+
+Mot	Bloc	Couleur	Traduction
+Those	Démonstratif	Jaune	ces…-là
+are	Verbe to be (être) au pluriel	Rouge	sont
+sheep	Nom au pluriel	Vert	moutons
+
+Astuce
+Sur une image avec plusieurs moutons loin de toi, écoute Those are sheep. (Ce sont des moutons, là-bas.) Le premier mot, those (ces…-là), t’indique déjà qu’il y en a plusieurs, avant même d’entendre le nom.
+
+ÉCRAN 10 — Erreur — Garder la voyelle du singulier
+
+Texte affiché
+
+❌ These are mans. (Sens voulu : ce sont des hommes, ici.)
+C’est une erreur.
+
+Pourquoi ?
+Mans est une forme incorrecte pour « hommes ». Ce nom a un pluriel où une voyelle change. Le a de man (homme) devient un e dans men (hommes).
+
+La bonne phrase est :
+✅ These are men. (Ce sont des hommes, ici.)
+
+ÉCRAN 11 — Erreur — Ajouter -s à un pluriel spécial
+
+Texte affiché
+
+❌ These are childrens. (Sens voulu : ce sont des enfants, ici.)
+C’est une erreur.
+
+Pourquoi ?
+Childrens est une forme incorrecte pour « enfants ». Children (enfants) est déjà le pluriel spécial de child (enfant). On garde children (enfants) tel quel.
+
+La bonne phrase est :
+✅ These are children. (Ce sont des enfants, ici.)
+
+ÉCRAN 12 — Erreur — Garder la fin en -fe
+
+Texte affiché
+
+❌ Those are knifes. (Sens voulu : ce sont des couteaux, là-bas.)
+C’est une erreur.
+
+Pourquoi ?
+Knifes est une forme incorrecte pour « couteaux ». Knife (couteau) fait partie des noms qui changent leur fin au pluriel. On remplace -fe par -ves.
+
+La bonne phrase est :
+✅ Those are knives. (Ce sont des couteaux, là-bas.)
+
+ÉCRAN 13 — Erreur — Ajouter -s à un nom qui reste identique
+
+Texte affiché
+
+❌ Those are sheeps. (Sens voulu : ce sont des moutons, là-bas.)
+C’est une erreur.
+
+Pourquoi ?
+Sheeps est une forme incorrecte pour « moutons ». Le nom sheep (mouton) garde la même forme au pluriel, sheep (moutons).
+
+La bonne phrase est :
+✅ Those are sheep. (Ce sont des moutons, là-bas.)
+
+ÉCRAN 14 — Attention — Pluriel régulier ou pluriel spécial ?
+
+Texte affiché
+
+Le pluriel régulier
+On applique une règle connue. Book (livre) au singulier devient books (livres) au pluriel.
+🔊 These are books. (Ce sont des livres, ici.)
+
+Le pluriel spécial
+On apprend la forme qui va avec le nom. Child (enfant) au singulier devient children (enfants) au pluriel.
+🔊 These are children. (Ce sont des enfants, ici.)
+
+Quand le nom garde la même forme
+une seule chose, une seule personne, ou un seul animal : on utilise le verbe to be au singulier, is (est). Plusieurs choses, plusieurs personnes, ou plusieurs animaux : on utilise le verbe to be au pluriel, are (sont).
+🔊 That is a sheep. (C’est un mouton, là-bas.)
+🔊 Those are sheep. (Ce sont des moutons, là-bas.)
+
+ÉCRAN 15 — Récap — Récap
+
+Voix
+Voici les noms au singulier et au pluriel. Touche chaque ligne pour entendre.
+
+Texte affiché
+
+Forme	Mots à apprendre par cœur
+Une voyelle change	Homme. Man (homme) au singulier devient men (hommes) au pluriel.
+Une voyelle change	Femme. Woman (femme) au singulier devient women (femmes) au pluriel.
+Une voyelle change	Pied. Foot (pied) au singulier devient feet (pieds) au pluriel.
+Une voyelle change	Dent. Tooth (dent) au singulier devient teeth (dents) au pluriel.
+Le mot prend une autre forme	Enfant. Child (enfant) au singulier devient children (enfants) au pluriel.
+Le mot prend une autre forme	Personne. Person (personne) au singulier devient people (personnes) au pluriel.
+La fin devient -ves	Feuille. Leaf (feuille) au singulier devient leaves (feuilles) au pluriel.
+La fin devient -ves	Couteau. Knife (couteau) au singulier devient knives (couteaux) au pluriel.
+Le mot reste identique	Mouton. Sheep (mouton) au singulier devient sheep (moutons) au pluriel.
+Le mot reste identique	Poisson. Fish (poisson) au singulier devient fish (poissons) au pluriel.
+
+ÉCRAN 16 — QCM — Des hommes ici
+
+QCM — Ce sont des hommes, ici.
+
+* ✅ These are men. (Ce sont des hommes, ici.)
+* ❌ These are man. (Sens voulu : ce sont des hommes, ici.) — Man (homme) est le singulier. Pour ce nom, une voyelle change au pluriel. On dit men (hommes).
+* ❌ These are mans. (Sens voulu : ce sont des hommes, ici.) — Mans est incorrect pour « hommes ». Le a de man (homme) devient e dans men (hommes).
+
+ÉCRAN 17 — QCM — Des femmes là-bas
+
+QCM — Ce sont des femmes, là-bas.
+
+* ❌ Those are womans. (Sens voulu : ce sont des femmes, là-bas.) — Womans est incorrect pour « femmes ». Dans ce nom, une voyelle change au pluriel. On dit women (femmes).
+* ✅ Those are women. (Ce sont des femmes, là-bas.)
+* ❌ Those are woman. (Sens voulu : ce sont des femmes, là-bas.) — Woman (femme) désigne une seule femme. Pour plusieurs, on dit women (femmes).
+
+ÉCRAN 18 — QCM — Des pieds sur une image
+
+QCM — Tu montres plusieurs pieds sur l’image devant toi. « Ce sont des pieds. »
+
+* ❌ These are foot. (Sens voulu : ce sont des pieds, ici.) — Foot (pied) est au singulier. Les voyelles changent au pluriel, feet (pieds).
+* ❌ These are foots. (Sens voulu : ce sont des pieds, ici.) — Foots est incorrect pour « pieds ». Dans ce nom, oo devient ee. On dit feet (pieds).
+* ✅ These are feet. (Ce sont des pieds, ici.)
+
+ÉCRAN 19 — QCM — Des dents sur une image
+
+QCM — Tu montres plusieurs dents sur l’image devant toi. « Ce sont des dents. »
+
+* ✅ These are teeth. (Ce sont des dents, ici.)
+* ❌ These are tooths. (Sens voulu : ce sont des dents, ici.) — Tooths est incorrect pour « dents ». Dans ce nom, oo devient ee. On dit teeth (dents).
+* ❌ These are tooth. (Sens voulu : ce sont des dents, ici.) — Tooth (dent) désigne une seule dent. Son pluriel spécial est teeth (dents).
+
+ÉCRAN 20 — QCM — Des enfants ici
+
+QCM — Ce sont des enfants, ici.
+
+* ❌ These are childs. (Sens voulu : ce sont des enfants, ici.) — Childs est incorrect pour « enfants ». Ce nom prend une autre forme au pluriel, children (enfants).
+* ✅ These are children. (Ce sont des enfants, ici.)
+* ❌ These are childrens. (Sens voulu : ce sont des enfants, ici.) — Childrens est incorrect pour « enfants ». Children (enfants) est déjà au pluriel.
+
+ÉCRAN 21 — QCM — Des personnes là-bas
+
+QCM — Ce sont des personnes, là-bas.
+
+* ❌ Those are person. (Sens voulu : ce sont des personnes, là-bas.) — Person (personne) désigne une seule personne. Pour parler d’un groupe, on utilise people (personnes).
+* ❌ Those are peoples. (Sens voulu : ce sont des personnes, là-bas.) — Peoples (peuples) a un autre sens. Pour plusieurs personnes, la forme attendue est people (personnes).
+* ✅ Those are people. (Ce sont des personnes, là-bas.)
+
+ÉCRAN 22 — QCM — Des feuilles ici
+
+QCM — Ce sont des feuilles, ici.
+
+* ✅ These are leaves. (Ce sont des feuilles, ici.)
+* ❌ These are leafs. (Sens voulu : ce sont des feuilles, ici.) — Leafs est incorrect ici pour « feuilles ». Pour ce nom, -f devient -ves au pluriel.
+* ❌ These are leaf. (Sens voulu : ce sont des feuilles, ici.) — Leaf (feuille) est le singulier. Le pluriel de ce nom est leaves (feuilles).
+
+ÉCRAN 23 — QCM — Des couteaux là-bas
+
+QCM — Ce sont des couteaux, là-bas.
+
+* ❌ Those are knife. (Sens voulu : ce sont des couteaux, là-bas.) — Knife (couteau) est au singulier. Ce nom prend la fin -ves au pluriel.
+* ✅ Those are knives. (Ce sont des couteaux, là-bas.)
+* ❌ Those are knifes. (Sens voulu : ce sont des couteaux, là-bas.) — Knifes est incorrect pour « couteaux ». On remplace -fe par -ves dans knives (couteaux).
+
+ÉCRAN 24 — QCM — Des moutons là-bas
+
+QCM — Ce sont des moutons, là-bas.
+
+* ❌ Those are sheeps. (Sens voulu : ce sont des moutons, là-bas.) — Sheeps est incorrect pour « moutons ». Ce nom garde la même forme, sheep (moutons).
+* ❌ That is a sheep. (C’est un mouton, là-bas.) — That (ce…-là) et a sheep (un mouton) désignent un seul animal. Pour plusieurs moutons, on utilise those (ces…-là) et sheep (moutons). une seule chose, une seule personne, ou un seul animal : on utilise le verbe to be au singulier, is (est). Plusieurs choses, plusieurs personnes, ou plusieurs animaux : on utilise le verbe to be au pluriel, are (sont).
+* ✅ Those are sheep. (Ce sont des moutons, là-bas.)
+
+ÉCRAN 25 — QCM — Des poissons ici
+
+QCM — Tu montres plusieurs poissons dans l’aquarium près de toi. « Ce sont des poissons. »
+
+* ✅ These are fish. (Ce sont des poissons, ici.)
+* ❌ These are a fish. (Sens voulu : ce sont des poissons, ici.) — A fish (un poisson) désigne un seul animal. Pour ce groupe, on garde le nom fish (poissons) au pluriel.
+* ❌ Those are fish. (Ce sont des poissons, là-bas.) — Those (ces…-là) montre ce qui est loin de toi. Pour les poissons près de toi, on utilise these (ces…-ci).
+
+ÉCRAN 26 — QCM — Un seul homme là-bas
+
+QCM — C’est un homme, là-bas.
+
+* ❌ That is a men. (Sens voulu : c’est un homme, là-bas.) — Men (hommes) est un pluriel spécial. Après a (un), on utilise man (homme), au singulier.
+* ✅ That is a man. (C’est un homme, là-bas.)
+* ❌ This is a man. (C’est un homme, ici.) — This (ce…-ci) montre ce qui est près de toi. Pour une personne plus loin, on utilise that (ce…-là).
+
+ÉCRAN 27 — QCM — Une seule dent ici
+
+QCM — Tu montres une dent sur l’image devant toi. « C’est une dent. »
+
+* ❌ This is a teeth. (Sens voulu : c’est une dent, ici.) — Teeth (dents) est le pluriel spécial. Pour une seule dent, on utilise tooth (dent).
+* ❌ That is a tooth. (C’est une dent, là-bas.) — That (ce…-là) montre ce qui est plus loin. Ici, on utilise this (ce…-ci).
+* ✅ This is a tooth. (C’est une dent, ici.)
+
+ÉCRAN 28 — QCM — Plusieurs enfants près de toi
+
+QCM — Ce sont des enfants, ici.
+
+* ✅ These are children. (Ce sont des enfants, ici.)
+* ❌ Those are children. (Ce sont des enfants, là-bas.) — Those (ces…-là) montre plusieurs personnes loin de toi. Ici, on utilise these (ces…-ci).
+* ❌ These are child. (Sens voulu : ce sont des enfants, ici.) — Child (enfant) est au singulier. Son pluriel spécial est children (enfants).
+
+ÉCRAN 29 — QCM — Plusieurs personnes près de toi
+
+QCM — Ce sont des personnes, ici.
+
+* ❌ These are a person. (Sens voulu : ce sont des personnes, ici.) — A person (une personne) indique une seule personne. Pour un groupe, on utilise people (personnes).
+* ✅ These are people. (Ce sont des personnes, ici.)
+* ❌ Those are people. (Ce sont des personnes, là-bas.) — Those (ces…-là) correspond à des personnes plus loin. Pour celles qui sont près de toi, on utilise these (ces…-ci).
+
+ÉCRAN 30 — QCM — Plusieurs feuilles plus loin
+
+QCM — Ce sont des feuilles, là-bas.
+
+* ❌ Those are leaf. (Sens voulu : ce sont des feuilles, là-bas.) — Leaf (feuille) est au singulier. Au pluriel, la fin devient -ves, leaves (feuilles).
+* ❌ These are leaves. (Ce sont des feuilles, ici.) — These (ces…-ci) montre ce qui est près de toi. Ici, on utilise those (ces…-là).
+* ✅ Those are leaves. (Ce sont des feuilles, là-bas.)
+
+ÉCRAN 31 — QCM — Plusieurs couteaux près de toi
+
+QCM — Ce sont des couteaux, ici.
+
+* ✅ These are knives. (Ce sont des couteaux, ici.)
+* ❌ These are knifes. (Sens voulu : ce sont des couteaux, ici.) — Knifes est incorrect pour « couteaux ». Pour ce nom, la fin -fe devient -ves.
+* ❌ Those are knives. (Ce sont des couteaux, là-bas.) — Those (ces…-là) montre ce qui est loin de toi. Ici, on utilise these (ces…-ci).
+
+ÉCRAN 32 — QCM — Un seul mouton près de toi
+
+QCM — C’est un mouton, ici.
+
+* ❌ This is a sheeps. (Sens voulu : c’est un mouton, ici.) — Sheeps est incorrect pour « mouton ». Ce nom garde la forme sheep (mouton) au singulier.
+* ✅ This is a sheep. (C’est un mouton, ici.)
+* ❌ That is a sheep. (C’est un mouton, là-bas.) — That (ce…-là) montre ce qui est plus loin. Pour le mouton près de toi, on utilise this (ce…-ci).
+
+ÉCRAN 33 — QCM — Plusieurs poissons plus loin
+
+QCM — Tu montres les poissons dans l’aquarium de l’autre côté de la pièce. « Ce sont des poissons. »
+
+* ❌ These are fish. (Ce sont des poissons, ici.) — These (ces…-ci) montre plusieurs choses, plusieurs personnes, ou plusieurs animaux près de toi. Ici, on utilise those (ces…-là).
+* ❌ Those are a fish. (Sens voulu : ce sont des poissons, là-bas.) — A fish (un poisson) indique un seul animal. Pour le groupe, on garde fish (poissons) au pluriel.
+* ✅ Those are fish. (Ce sont des poissons, là-bas.)
+
+ÉCRAN 34 — QCM — Vérifier le verbe avec un pluriel spécial
+
+QCM — Ce sont des femmes, ici.
+
+* ✅ These are women. (Ce sont des femmes, ici.)
+* ❌ These is women. (Sens voulu : ce sont des femmes, ici.) — Women (femmes) désigne plusieurs personnes. une seule chose, une seule personne, ou un seul animal : on utilise le verbe to be au singulier, is (est). Plusieurs choses, plusieurs personnes, ou plusieurs animaux : on utilise le verbe to be au pluriel, are (sont).
+* ❌ These are woman. (Sens voulu : ce sont des femmes, ici.) — Woman (femme) est au singulier. Dans ce nom, une voyelle change au pluriel, women (femmes).
+
+ÉCRAN 35 — QCM — Vérifier le verbe quand le nom reste identique
+
+QCM — Ce sont des moutons, ici.
+
+* ❌ These are sheeps. (Sens voulu : ce sont des moutons, ici.) — Sheeps est incorrect pour « moutons ». Le nom garde la même forme au pluriel, sheep (moutons).
+* ✅ These are sheep. (Ce sont des moutons, ici.)
+* ❌ These is sheep. (Sens voulu : ce sont des moutons, ici.) — These (ces…-ci) indique ici plusieurs moutons. une seule chose, une seule personne, ou un seul animal : on utilise le verbe to be au singulier, is (est). Plusieurs choses, plusieurs personnes, ou plusieurs animaux : on utilise le verbe to be au pluriel, are (sont).
+
+ÉCRAN 36 — Puzzle — Une voyelle change
+
+Puzzle
+
+* Phrase française — Ce sont des hommes, ici.
+* Mots attendus — 🟨 These (ces…-ci) · 🟥 are (sont) · 🟩 men (hommes).
+* Piège — 🟩 man (homme). Ce nom est au singulier. Une voyelle change au pluriel, men (hommes).
+
+ÉCRAN 37 — Puzzle — Le mot prend une autre forme
+
+Puzzle
+
+* Phrase française — Ce sont des enfants, ici.
+* Mots attendus — 🟨 These (ces…-ci) · 🟥 are (sont) · 🟩 children (enfants).
+* Piège — 🟩 childs (forme incorrecte pour « enfants »). Ce nom a une forme spéciale au pluriel, children (enfants).
+
+ÉCRAN 38 — Puzzle — La fin du mot devient -ves
+
+Puzzle
+
+* Phrase française — Ce sont des couteaux, là-bas.
+* Mots attendus — 🟨 Those (ces…-là) · 🟥 are (sont) · 🟩 knives (couteaux).
+* Pièges
+    * 🟩 knife (couteau). Ce nom est au singulier. Sa fin devient -ves au pluriel.
+    * 🟩 knifes (forme incorrecte pour « couteaux »). Pour ce nom, on remplace -fe par -ves.
+
+ÉCRAN 39 — Puzzle — Le mot reste identique
+
+Puzzle
+
+* Phrase française — Ce sont des moutons, là-bas.
+* Mots attendus — 🟨 Those (ces…-là) · 🟥 are (sont) · 🟩 sheep (moutons).
+* Pièges
+    * 🟩 sheeps (forme incorrecte pour « moutons »). Ce nom garde la même forme au pluriel, sheep (moutons).
+    * 🟨 These (ces…-ci). Ce démonstratif montre ce qui est près de toi. Pour les moutons loin de toi, on utilise those (ces…-là).
+
+ÉCRAN 40 — Puzzle — Choisir le démonstratif et le nom
+
+Puzzle
+
+* Phrase française — Ce sont des personnes, ici.
+* Mots attendus — 🟨 These (ces…-ci) · 🟥 are (sont) · 🟩 people (personnes).
+* Pièges
+    * 🟩 person (personne). Ce nom est au singulier. Pour un groupe, on utilise people (personnes).
+    * 🟨 Those (ces…-là). Ce démonstratif montre ce qui est loin de toi. Pour les personnes près de toi, on utilise these (ces…-ci).
+
+ÉCRAN 41 — Puzzle — Choisir le verbe et le pluriel spécial
+
+Puzzle
+
+* Phrase française — Tu montres plusieurs dents sur une image loin de toi. « Ce sont des dents. »
+* Mots attendus — 🟨 Those (ces…-là) · 🟥 are (sont) · 🟩 teeth (dents).
+* Pièges
+    * 🟩 tooth (dent). Ce nom est au singulier. Les voyelles changent dans teeth (dents).
+    * 🟥 is (est). une seule chose, une seule personne, ou un seul animal : on utilise le verbe to be au singulier, is (est). Plusieurs choses, plusieurs personnes, ou plusieurs animaux : on utilise le verbe to be au pluriel, are (sont).
+
+ÉCRAN 42 — Bilan — Tu connais les pluriels spéciaux du cours
+
+Texte affiché
+
+* Tu sais maintenant reconnaître un pluriel où une voyelle change, comme men (hommes).
+* Tu sais maintenant reconnaître une autre forme du nom au pluriel, comme children (enfants).
+* Tu sais maintenant reconnaître un pluriel qui se termine par -ves, comme leaves (feuilles).
+* Tu sais maintenant reconnaître un nom qui garde la même forme, comme sheep (moutons).
+* Tu sais maintenant utiliser ces noms dans une phrase comme Those are sheep. (Ce sont des moutons, là-bas.)

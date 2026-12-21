@@ -1,0 +1,433 @@
+# DodoLingua · Grammaire A1 · Cours 33
+## Demander une raison
+**Identifiant dans l’application** — a1-13-5
+
+### ÉCRAN 1 — Bienvenue — Demander « pourquoi » et répondre
+
+**Texte affiché**
+
+Voici les trois points que tu vas apprendre dans ce cours.
+
+> **1️⃣ Demander une raison**  
+> **Why are you here?** (Pourquoi es-tu ici ?) **Why** (pourquoi) est le **mot interrogatif** qui demande la raison. Tu peux répondre **Because I work here.** (Parce que je travaille ici.) **Because** (parce que) est une **conjonction** : ici, elle introduit la raison.
+>
+> **2️⃣ Choisir le début de la question ou de la réponse**  
+> Il y a 5 formes : **Why is…?**, comme **Why is Emma here?** (Pourquoi Emma est-elle ici ?), **Why are…?**, comme **Why are they here?** (Pourquoi sont-ils ici ?), **Why do…?**, comme **Why do you study?** (Pourquoi étudies-tu ?), **Why does…?**, comme **Why does Tom run?** (Pourquoi Tom court-il ?), et **Because…**, comme **Because I play football.** (Parce que je joue au football.)
+>
+> **3️⃣ Construire la question et la réponse**  
+> Pour demander, on place le **mot interrogatif**, le **verbe to be** (être) ou l’**auxiliaire**, et le **sujet**. Avec un auxiliaire, on ajoute la **base du verbe** après le sujet. Pour répondre, on place la **conjonction**, le **sujet**, et le **verbe**. On ajoute une **information** si besoin.
+
+👉 Prêt ? On commence.
+
+### ÉCRAN 2 — Découverte — Demander une raison avec « il est » ou « elle est »
+
+**Texte affiché**
+
+Pour demander la raison avec le verbe **to be** (être) et un sujet comme **he** (il), **she** (elle), ou **it** (ça), on commence par **Why is…?** (Pourquoi est-ce que… est… ?). On emploie aussi cette forme avec un prénom ou un nom au singulier.
+
+**Six sujets à retrouver** — **he** (il), **she** (elle), **it** (ça), **Emma** (Emma), **the bag** (le sac), et **the dog** (le chien).
+
+Avec la structure complète, ça donne :
+
+- **Why is he here?** | Pourquoi est-il ici ?
+- **Why is the dog inside?** | Pourquoi le chien est-il à l’intérieur ?
+
+### ÉCRAN 3 — Structure — Poser la question avec un sujet au singulier
+
+**Formule**  
+[Mot interrogatif — jaune] + [Verbe **to be** (être) au singulier — rouge] + [Sujet — bleu] + [Information, si besoin — vert] + [Point d’interrogation]
+
+**Exemple décomposé** — **Why is the bag here?** (Pourquoi le sac est-il ici ?)
+
+- **Why** (pourquoi) — mot interrogatif — jaune.
+- **is** (il est, avec le sac) — verbe **to be** (être) au singulier — rouge.
+- **the bag** (le sac) — sujet — bleu : **the** (le), **bag** (sac).
+- **here** (ici) — information — vert.
+- **?** — point d’interrogation.
+
+**Astuce** — Compare **Where is the bag?** (Où est le sac ?) et la question de l’exemple. Dans la première, tu cherches le sac. Dans la seconde, tu le vois déjà et tu demandes la raison de sa présence.
+
+### ÉCRAN 4 — Découverte — Demander une raison avec « tu es » ou « ils sont »
+
+**Texte affiché**
+
+Pour demander la raison avec le verbe **to be** (être) et **you** (tu ou vous), **we** (nous), ou **they** (ils ou elles), on commence par **Why are…?** (Pourquoi… ? avec le verbe **to be**). La forme **are** reste la même si **you** (tu) désigne une seule personne.
+
+**Six sujets à retrouver** — **you** (tu ou vous), **we** (nous), **they** (ils ou elles), **the children** (les enfants), **the books** (les livres), et **the dogs** (les chiens).
+
+Avec la structure complète, ça donne :
+
+- **Why are we here?** | Pourquoi sommes-nous ici ?
+- **Why are the children outside?** | Pourquoi les enfants sont-ils dehors ?
+
+### ÉCRAN 5 — Structure — Garder le sujet entier après le verbe
+
+**Formule**  
+[Mot interrogatif — jaune] + [Verbe **to be** (être), forme du pluriel ou avec « tu » — rouge] + [Sujet — bleu] + [Information, si besoin — vert] + [Point d’interrogation]
+
+**Exemple décomposé** — **Why are the books here?** (Pourquoi les livres sont-ils ici ?)
+
+- **Why** (pourquoi) — mot interrogatif — jaune.
+- **are** (ils sont, avec les livres) — verbe **to be** (être) au pluriel — rouge.
+- **the books** (les livres) — sujet — bleu : **the** (les), **books** (livres).
+- **here** (ici) — information — vert.
+- **?** — point d’interrogation.
+
+**Astuce** — Imagine d’abord un livre sur la table. Ajoutes-en deux. Tu peux garder la même question en tête. Le verbe et le groupe qui nomme ce que tu vois passent ensemble au pluriel.
+
+### ÉCRAN 6 — Découverte — Demander la raison d’une action avec « je », « tu », « nous » ou « ils »
+
+**Texte affiché**
+
+Avec **I** (je), **you** (tu ou vous), **we** (nous), et **they** (ils ou elles), on ajoute **do** après **Why** (pourquoi). Comme dans les cours précédents, **do** et **does** aident à poser la question. En français, on ne les traduit pas séparément.
+
+**Six bases à retrouver** — **work** (travailler), **study** (étudier), **read** (lire), **run** (courir), **play** (jouer), et **eat** (manger).
+
+Avec la structure complète, ça donne :
+
+- **Why do we read?** | Pourquoi lisons-nous ?
+- **Why do they run?** | Pourquoi courent-ils ?
+
+### ÉCRAN 7 — Structure — Placer le sujet avant l’action dans la question
+
+**Formule**  
+[Mot interrogatif — jaune] + [Auxiliaire — violet] + [Sujet — bleu] + [Base du verbe — rouge] + [Information, si besoin — vert] + [Point d’interrogation]
+
+**Exemple décomposé** — **Why do you read here?** (Pourquoi lis-tu ici ?)
+
+- **Why** (pourquoi) — mot interrogatif — jaune.
+- **do** — auxiliaire — violet.
+- **you** (tu) — sujet — bleu.
+- **read** (lire) — base du verbe — rouge.
+- **here** (ici) — information — vert.
+- **?** — point d’interrogation.
+
+**Astuce** — Dans **Do you read here?** (Est-ce que tu lis ici ?), on cherche à savoir si tu lis à cet endroit. En ajoutant **Why** (pourquoi), on demande ce qui te fait choisir cet endroit.
+
+### ÉCRAN 8 — Découverte — Demander la raison d’une action avec « il », « elle » ou « ça »
+
+**Texte affiché**
+
+Avec **he** (il), **she** (elle), ou **it** (ça), on ajoute **does** après **Why** (pourquoi). Après le sujet, on met le verbe à sa base.
+
+**Six bases à retrouver** — **work** (travailler), **study** (étudier), **read** (lire), **run** (courir), **play** (jouer), et **eat** (manger).
+
+Avec la structure complète, ça donne :
+
+- **Why does Lina study here?** | Pourquoi Lina étudie-t-elle ici ?
+- **Why does the cat eat here?** | Pourquoi le chat mange-t-il ici ?
+
+### ÉCRAN 9 — Structure — Retrouver la base après « elle »
+
+**Formule**  
+[Mot interrogatif — jaune] + [Auxiliaire — violet] + [Sujet — bleu] + [Base du verbe — rouge] + [Information, si besoin — vert] + [Point d’interrogation]
+
+**Exemple décomposé** — **Why does she work here?** (Pourquoi travaille-t-elle ici ?)
+
+- **Why** (pourquoi) — mot interrogatif — jaune.
+- **does** — auxiliaire — violet.
+- **she** (elle) — sujet — bleu.
+- **work** (travailler) — base du verbe — rouge.
+- **here** (ici) — information — vert.
+- **?** — point d’interrogation.
+
+**Astuce** — Écoute **She works here.** (Elle travaille ici.) Dans la question de l’exemple, **works** (elle travaille, avec **she**) laisse la place à **work** (travailler). Le début **Why does she…?** (Pourquoi est-ce qu’elle… ?) te rappelle de reprendre la base.
+
+### ÉCRAN 10 — Découverte — Répondre par une raison
+
+**Texte affiché**
+
+Pour répondre à une question qui commence par **Why** (pourquoi), tu peux commencer par **Because** (parce que). Après ce mot, tu places le sujet et le verbe.
+
+**Six débuts de réponse à écouter**
+
+- **Because I am here.** (Parce que je suis ici.)
+- **Because she is here.** (Parce qu’elle est ici.)
+- **Because they are inside.** (Parce qu’ils sont à l’intérieur.)
+- **Because I work here.** (Parce que je travaille ici.)
+- **Because we play football.** (Parce que nous jouons au football.)
+- **Because he studies here.** (Parce qu’il étudie ici.)
+
+Avec la structure complète, ça donne :
+
+- **Because the cat is inside.** | Parce que le chat est à l’intérieur.
+- **Because I have a book.** | Parce que j’ai un livre.
+
+### ÉCRAN 11 — Structure — Reprendre l’ordre d’une phrase pour répondre
+
+**Formule**  
+[Conjonction — violet] + [Sujet — bleu] + [Verbe — rouge] + [Information, si besoin — vert]
+
+**Exemple décomposé** — **Because we study here.** (Parce que nous étudions ici.)
+
+- **Because** (parce que) — conjonction — violet.
+- **we** (nous) — sujet — bleu.
+- **study** (nous étudions, avec **we**) — verbe — rouge.
+- **here** (ici) — information — vert.
+
+**Astuce** — À la question **Why are you here?** (Pourquoi es-tu ici ?), réponds en parlant de toi. Dans **Because I have a lesson.** (Parce que j’ai un cours.), **I** (je) remplace **you** (tu).
+
+### ÉCRAN 12 — Erreur — Mettre le verbe avant le sujet dans la question
+
+❌ **Why Emma is outside?** (Sens voulu : pourquoi Emma est-elle dehors ?)  
+C’est une erreur.
+
+**Pourquoi ?** Emma désigne une seule personne. Dans cette question directe, le verbe **to be** (être) au singulier, **is** (elle est, ici), se place après **Why** (pourquoi) et avant Emma.
+
+**La bonne phrase est :** **Why is Emma outside?** (Pourquoi Emma est-elle dehors ?)
+
+### ÉCRAN 13 — Erreur — Poser la question sur plusieurs objets
+
+❌ **Why is the cups here?** (Sens voulu : pourquoi les tasses sont-elles ici ?)  
+C’est une erreur.
+
+**Pourquoi ?** **The cups** (les tasses) désigne plusieurs objets. On utilise le verbe **to be** (être) au pluriel, **are** (elles sont, ici), et pas **is** (il est, elle est).
+
+**La bonne phrase est :** **Why are the cups here?** (Pourquoi les tasses sont-elles ici ?)
+
+### ÉCRAN 14 — Erreur — Choisir l’auxiliaire avec « nous »
+
+❌ **Why does we play?** (Sens voulu : pourquoi jouons-nous ?)  
+C’est une erreur.
+
+**Pourquoi ?** **Does** s’utilise avec **he** (il), **she** (elle), ou **it** (ça). Avec **we** (nous), on choisit **do**.
+
+**La bonne phrase est :** **Why do we play?** (Pourquoi jouons-nous ?)
+
+### ÉCRAN 15 — Erreur — Enlever la terminaison du verbe dans la question
+
+❌ **Why does Tom reads?** (Sens voulu : pourquoi Tom lit-il ?)  
+C’est une erreur.
+
+**Pourquoi ?** **Reads** (il lit, avec Tom) porte **-s** quand on dit ce que Tom fait. Avec **does** devant le sujet, on reprend la base **read** (lire).
+
+**La bonne phrase est :** **Why does Tom read?** (Pourquoi Tom lit-il ?)
+
+### ÉCRAN 16 — Erreur — Garder le sujet avant le verbe dans la réponse
+
+❌ **Because work I here.** (Sens voulu : parce que je travaille ici.)  
+C’est une erreur.
+
+**Pourquoi ?** **I** (je) indique qui travaille. Après **Because** (parce que), on met d’abord le sujet, puis le verbe **work** (je travaille, avec **I**).
+
+**La bonne phrase est :** **Because I work here.** (Parce que je travaille ici.)
+
+### ÉCRAN 17 — Attention — Demander le lieu ou demander la raison
+
+> **Le lieu** — **Where do they play?** (Où jouent-ils ?)  
+> **In the garden.** (Dans le jardin.)
+>
+> **La raison** —  **Why are they in the garden?** (Pourquoi sont-ils dans le jardin ?)  
+> **Because they play football.** (Parce qu’ils jouent au football.)
+>
+> **La réponse garde le sujet avant le verbe**  
+> **Why is the pen here?** (Pourquoi le stylo est-il ici ?)  
+> **Because it is my pen.** (Parce que c’est mon stylo.)
+
+### ÉCRAN 18 — Récap — Récap
+
+**Voix** — Voici les débuts de question et de réponse pour parler d’une raison. Touche chaque ligne pour l’entendre.
+
+| Ce que tu veux faire | Exemple |
+|---|---|
+| Demander la raison avec un sujet au singulier | **Why is Lina here?** (Pourquoi Lina est-elle ici ?) |
+| Demander la raison avec plusieurs personnes ou avec « tu » | **Why are you outside?** (Pourquoi es-tu dehors ?) |
+| Demander la raison d’une action avec **I** (je), **you** (tu ou vous), **we** (nous), ou **they** (ils ou elles) | **Why do you play football?** (Pourquoi joues-tu au football ?) |
+| Demander la raison d’une action avec **he** (il), **she** (elle), ou **it** (ça) | **Why does he eat here?** (Pourquoi mange-t-il ici ?) |
+| Donner la raison | **Because I study here.** (Parce que j’étudie ici.) |
+
+**À retrouver**
+
+- Avec la forme du singulier — **he** (il), **she** (elle), **it** (ça), **Emma** (Emma), **the bag** (le sac), et **the dog** (le chien).
+- Avec **are** (tu es, vous êtes, nous sommes, ils ou elles sont) — **you** (tu ou vous), **we** (nous), **they** (ils ou elles), **the children** (les enfants), **the books** (les livres), et **the dogs** (les chiens).
+- Après le sujet d’une question avec **do** ou **does** — **work** (travailler), **study** (étudier), **read** (lire), **run** (courir), **play** (jouer), et **eat** (manger).
+- Pour répondre — **Because I am here.** (Parce que je suis ici.) · **Because she is here.** (Parce qu’elle est ici.) · **Because they are inside.** (Parce qu’ils sont à l’intérieur.) · **Because I work here.** (Parce que je travaille ici.) · **Because we play football.** (Parce que nous jouons au football.) · **Because he studies here.** (Parce qu’il étudie ici.)
+
+### ÉCRAN 19 — QCM — Le sac à cet endroit
+**QCM** — Pourquoi le sac est-il ici ?
+
+- ✅ **Why is the bag here?** (Pourquoi le sac est-il ici ?)
+- ❌ **Why are the bag here?** (Sens voulu : pourquoi le sac est-il ici ?) — **The bag** (le sac) désigne un seul objet. Le verbe **to be** (être) est au singulier : **is** (il est).
+- ❌ **Why the bag is here?** (Sens voulu : pourquoi le sac est-il ici ?) — Dans cette question directe sur un seul sac, le verbe **to be** (être) au singulier, **is** (il est), vient avant le sujet.
+
+### ÉCRAN 20 — QCM — Les livres ici
+**QCM** — Pourquoi les livres sont-ils ici ?
+
+- ❌ **Why is the books here?** (Sens voulu : pourquoi les livres sont-ils ici ?) — **The books** (les livres) désigne plusieurs objets. Il faut le verbe **to be** (être) au pluriel, **are** (ils sont, ici).
+- ✅ **Why are the books here?** (Pourquoi les livres sont-ils ici ?)
+- ❌ **Where are the books?** (Où sont les livres ?) — **Where** (où) demande un lieu. Ici, on connaît le lieu et on demande la raison avec **Why** (pourquoi).
+
+### ÉCRAN 21 — QCM — La raison de la course
+**QCM** — Pourquoi courent-ils ?
+
+- ❌ **Why does they run?** (Sens voulu : pourquoi courent-ils ?) — Avec **they** (ils ou elles), l’auxiliaire est **do**.
+- ❌ **Why do they runs?** (Sens voulu : pourquoi courent-ils ?) — **Runs** (il court, elle court) porte **-s**. Après le sujet de la question, on garde **run** (courir).
+- ✅ **Why do they run?** (Pourquoi courent-ils ?)
+
+### ÉCRAN 22 — QCM — Le chat et son repas
+**QCM** — Pourquoi le chat mange-t-il ici ?
+
+- ✅ **Why does the cat eat here?** (Pourquoi le chat mange-t-il ici ?)
+- ❌ **Why do the cat eat here?** (Sens voulu : pourquoi le chat mange-t-il ici ?) — **The cat** (le chat) désigne un seul animal. On utilise **does**.
+- ❌ **Why does the cat eats here?** (Sens voulu : pourquoi le chat mange-t-il ici ?) — **Eats** (il mange, pour le chat) porte **-s**. Dans la question, on garde la base **eat** (manger).
+
+### ÉCRAN 23 — QCM — La raison de ma présence
+**QCM** — Parce que je travaille ici.
+
+- ❌ **Why do I work here?** (Pourquoi est-ce que je travaille ici ?) — **Why** (pourquoi) demande une raison. La phrase demandée donne la raison avec **Because** (parce que).
+- ✅ **Because I work here.** (Parce que je travaille ici.)
+- ❌ **Because I works here.** (Sens voulu : parce que je travaille ici.) — **Works** (il travaille, elle travaille) porte **-s**. Avec **I** (je), on dit **work** (je travaille, ici).
+
+### ÉCRAN 24 — QCM — Le chien à l’intérieur
+**QCM** — Pourquoi le chien est-il à l’intérieur ?
+
+- ❌ **Why are the dog inside?** (Sens voulu : pourquoi le chien est-il à l’intérieur ?) — Le sujet désigne un seul animal. On utilise le verbe **to be** (être) au singulier, **is** (il est, ici).
+- ❌ **Why the dog is inside?** (Sens voulu : pourquoi le chien est-il à l’intérieur ?) — Dans cette question directe, le verbe **to be** (être) au singulier, **is** (il est, ici), se place devant **the dog** (le chien).
+- ✅ **Why is the dog inside?** (Pourquoi le chien est-il à l’intérieur ?)
+
+### ÉCRAN 25 — QCM — Une personne dehors
+**QCM** — Tu parles à une seule personne. « Pourquoi es-tu dehors ? »
+
+- ✅ **Why are you outside?** (Pourquoi es-tu dehors ?)
+- ❌ **Why is you outside?** (Sens voulu : pourquoi es-tu dehors ?) — Avec **you** (tu ou vous), le verbe **to be** (être) prend **are** (tu es, vous êtes), même quand on parle à une seule personne.
+- ❌ **Why you are outside?** (Sens voulu : pourquoi es-tu dehors ?) — Avec **you** (tu ou vous), on utilise **are** (tu es, vous êtes). Dans la question directe, cette forme du verbe **to be** (être) vient avant le sujet.
+
+### ÉCRAN 26 — QCM — Notre séance de lecture
+**QCM** — Pourquoi lisons-nous ?
+
+- ❌ **Why does we read?** (Sens voulu : pourquoi lisons-nous ?) — Avec **we** (nous), on utilise l’auxiliaire **do**.
+- ✅ **Why do we read?** (Pourquoi lisons-nous ?)
+- ❌ **Why do we reads?** (Sens voulu : pourquoi lisons-nous ?) — **Reads** (il lit, elle lit) porte **-s**. On reprend **read** (lire) après le sujet.
+
+### ÉCRAN 27 — QCM — L’étude à cet endroit
+**QCM** — Pourquoi Lina étudie-t-elle ici ?
+
+- ❌ **Why do Lina study here?** (Sens voulu : pourquoi Lina étudie-t-elle ici ?) — Lina correspond à **she** (elle). On choisit **does**.
+- ❌ **Why does Lina studies here?** (Sens voulu : pourquoi Lina étudie-t-elle ici ?) — **Studies** (elle étudie, avec Lina) finit en **-ies**. Dans la question, reprends la base **study** (étudier).
+- ✅ **Why does Lina study here?** (Pourquoi Lina étudie-t-elle ici ?)
+
+### ÉCRAN 28 — QCM — Ce qui explique le match
+**QCM** — Parce que nous jouons au football.
+
+- ✅ **Because we play football.** (Parce que nous jouons au football.)
+- ❌ **Because play we football.** (Sens voulu : parce que nous jouons au football.) — Après **Because** (parce que), **we** (nous) doit précéder le verbe **play** (nous jouons, ici).
+- ❌ **Why do we play football?** (Pourquoi jouons-nous au football ?) — **Why** (pourquoi) ouvre une question. Pour expliquer, on commence par **Because** (parce que).
+
+### ÉCRAN 29 — QCM — La présence de Lina
+**QCM** — Pourquoi Lina est-elle ici ?
+
+- ❌ **Where is Lina?** (Où est Lina ?) — **Where** (où) cherche le lieu. Ici, la question demande la raison de sa présence avec **Why** (pourquoi).
+- ✅ **Why is Lina here?** (Pourquoi Lina est-elle ici ?)
+- ❌ **Why are Lina here?** (Sens voulu : pourquoi Lina est-elle ici ?) — Lina désigne une seule personne. On utilise le verbe **to be** (être) au singulier, **is** (elle est).
+
+### ÉCRAN 30 — QCM — Les enfants dehors
+**QCM** — Pourquoi les enfants sont-ils dehors ?
+
+- ❌ **Why is the children outside?** (Sens voulu : pourquoi les enfants sont-ils dehors ?) — **Children** (enfants) est au pluriel. On utilise le verbe **to be** (être) au pluriel, **are** (ils sont, elles sont).
+- ❌ **Why the children are outside?** (Sens voulu : pourquoi les enfants sont-ils dehors ?) — Dans cette question directe, le verbe **to be** (être) au pluriel, **are** (ils sont, elles sont), se place avant **the children** (les enfants).
+- ✅ **Why are the children outside?** (Pourquoi les enfants sont-ils dehors ?)
+
+### ÉCRAN 31 — QCM — La raison des études
+**QCM** — Pourquoi étudies-tu ?
+
+- ✅ **Why do you study?** (Pourquoi étudies-tu ?)
+- ❌ **Why does you study?** (Sens voulu : pourquoi étudies-tu ?) — Avec **you** (tu ou vous), l’auxiliaire de la question est **do**.
+- ❌ **What do you study?** (Qu’est-ce que tu étudies ?) — **What** (quoi) demande la matière étudiée. Pour demander la raison, on choisit **Why** (pourquoi).
+
+### ÉCRAN 32 — QCM — La course de Tom
+**QCM** — Pourquoi Tom court-il ?
+
+- ❌ **Why does Tom runs?** (Sens voulu : pourquoi Tom court-il ?) — **Runs** (il court, avec Tom) porte **-s**. Avec **does** avant le sujet, on reprend **run** (courir).
+- ✅ **Why does Tom run?** (Pourquoi Tom court-il ?)
+- ❌ **Why do Tom run?** (Sens voulu : pourquoi Tom court-il ?) — Tom correspond à **he** (il). L’auxiliaire est **does**.
+
+### ÉCRAN 33 — QCM — Donner une raison avec plusieurs personnes
+**QCM** — Parce qu’ils sont à l’intérieur.
+
+- ❌ **Because are they inside.** (Sens voulu : parce qu’ils sont à l’intérieur.) — Dans la réponse, le sujet **they** (ils ou elles) précède le verbe **to be** (être) au pluriel, **are** (ils sont, elles sont).
+- ❌ **Because they is inside.** (Sens voulu : parce qu’ils sont à l’intérieur.) — **They** (ils ou elles) désigne ici plusieurs personnes. Le verbe **to be** (être) se met au pluriel : **are** (ils sont, elles sont).
+- ✅ **Because they are inside.** (Parce qu’ils sont à l’intérieur.)
+
+### ÉCRAN 34 — QCM — Demander la raison de sa présence
+**QCM** — Pourquoi est-elle ici ?
+
+- ✅ **Why is she here?** (Pourquoi est-elle ici ?)
+- ❌ **Why are she here?** (Sens voulu : pourquoi est-elle ici ?) — **She** (elle) désigne une seule personne. On utilise le verbe **to be** (être) au singulier, **is** (elle est).
+- ❌ **Because she is here.** (Parce qu’elle est ici.) — **Because** (parce que) introduit une raison. Ici, on en demande une avec **Why** (pourquoi).
+
+### ÉCRAN 35 — QCM — Les chiens dehors
+**QCM** — Pourquoi les chiens sont-ils dehors ?
+
+- ❌ **Why is the dogs outside?** (Sens voulu : pourquoi les chiens sont-ils dehors ?) — **The dogs** (les chiens) désigne plusieurs animaux. On utilise le verbe **to be** (être) au pluriel, **are** (ils sont, ici).
+- ✅ **Why are the dogs outside?** (Pourquoi les chiens sont-ils dehors ?)
+- ❌ **Why the dogs are outside?** (Sens voulu : pourquoi les chiens sont-ils dehors ?) — Dans cette question directe, le verbe **to be** (être) au pluriel, **are** (ils sont, ici), se place avant le sujet.
+
+### ÉCRAN 36 — QCM — Vérifier la raison du travail
+**QCM** — Pourquoi est-ce que je travaille ici ?
+
+- ❌ **Why does I work here?** (Sens voulu : pourquoi est-ce que je travaille ici ?) — Avec **I** (je), on emploie **do**.
+- ❌ **Where do I work?** (Où est-ce que je travaille ?) — **Where** (où) demande le lieu de travail. Ici, on connaît le lieu et on demande la raison avec **Why** (pourquoi).
+- ✅ **Why do I work here?** (Pourquoi est-ce que je travaille ici ?)
+
+### ÉCRAN 37 — QCM — La raison du repas
+**QCM** — Pourquoi mange-t-il ici ?
+
+- ✅ **Why does he eat here?** (Pourquoi mange-t-il ici ?)
+- ❌ **Why do he eat here?** (Sens voulu : pourquoi mange-t-il ici ?) — Avec **he** (il), on utilise **does**.
+- ❌ **Why does he eats here?** (Sens voulu : pourquoi mange-t-il ici ?) — **Eats** (il mange, avec **he**) porte **-s**. Dans la question, la base est **eat** (manger).
+
+### ÉCRAN 38 — QCM — Expliquer l’endroit où elle travaille
+**QCM** — Parce qu’elle travaille ici.
+
+- ❌ **Why does she work here?** (Pourquoi travaille-t-elle ici ?) — **Why** (pourquoi) demande la raison. Pour la donner, on utilise **Because** (parce que).
+- ✅ **Because she works here.** (Parce qu’elle travaille ici.)
+- ❌ **Because she work here.** (Sens voulu : parce qu’elle travaille ici.) — Dans cette réponse, **she** (elle) est suivi de **works** (elle travaille, ici), avec **-s**.
+
+### ÉCRAN 39 — Puzzle — La tasse à cet endroit
+**Phrase française** — Pourquoi la tasse est-elle ici ?  
+**Blocs attendus** — 🟨 **Why** (pourquoi) · 🟥 **is** (elle est, ici) · 🟦 **the cup** (la tasse) · 🟩 **here** (ici) · ?  
+**Piège** — 🟥 **are** (ils sont, elles sont). On parle d’une seule tasse. Le verbe **to be** (être) est au singulier, **is** (elle est, ici).
+
+### ÉCRAN 40 — Puzzle — Des affaires à l’intérieur
+**Phrase française** — Pourquoi les livres sont-ils à l’intérieur ?  
+**Blocs attendus** — 🟨 **Why** (pourquoi) · 🟥 **are** (ils sont, ici) · 🟦 **the books** (les livres) · 🟩 **inside** (à l’intérieur) · ?  
+**Piège** — 🟥 **is** (il est, elle est). Le sujet désigne plusieurs livres. On utilise le verbe **to be** (être) au pluriel, **are** (ils sont, ici).
+
+### ÉCRAN 41 — Puzzle — Une raison pour courir ici
+**Phrase française** — Pourquoi cours-tu ici ?  
+**Blocs attendus** — 🟨 **Why** (pourquoi) · 🟪 **do** · 🟦 **you** (tu) · 🟥 **run** (courir) · 🟩 **here** (ici) · ?  
+**Piège** — 🟪 **does**. Avec le sujet **you** (tu ou vous), on utilise **do**.
+
+### ÉCRAN 42 — Puzzle — Demander la raison de la lecture
+**Phrase française** — Pourquoi Emma lit-elle ici ?  
+**Blocs attendus** — 🟨 **Why** (pourquoi) · 🟪 **does** · 🟦 **Emma** (Emma) · 🟥 **read** (lire) · 🟩 **here** (ici) · ?  
+**Pièges** — 🟪 **do** : Emma correspond à **she** (elle), donc on emploie **does**. 🟥 **reads** (elle lit, avec Emma) : dans la question, on utilise la base **read** (lire).
+
+### ÉCRAN 43 — Puzzle — Donner une raison avec « elle »
+**Phrase française** — Parce qu’elle est à l’intérieur.  
+**Blocs attendus** — 🟪 **Because** (parce que) · 🟦 **she** (elle) · 🟥 **is** (elle est) · 🟩 **inside** (à l’intérieur).  
+**Pièges** — 🟨 **Why** (pourquoi) sert à demander une raison. 🟥 **are** (ils sont, elles sont) est une autre forme du verbe **to be** (être). Ici, on parle d’une seule personne avec **she** (elle), donc on utilise **is** (elle est).
+
+### ÉCRAN 44 — Puzzle — Expliquer pourquoi Tom est ici
+**Phrase française** — Parce qu’il étudie ici.  
+**Blocs attendus** — 🟪 **Because** (parce que) · 🟦 **he** (il) · 🟥 **studies** (il étudie) · 🟩 **here** (ici).  
+**Pièges** — 🟪 **Does** ouvre une question sur l’action. Ici, on donne la raison avec **Because** (parce que). 🟥 **study** (étudier) est la base. Dans cette réponse avec **he** (il), on utilise **studies** (il étudie).
+
+### ÉCRAN 45 — En raccourci — Reconnaître la question à l’oral
+
+**Texte affiché**
+
+Dans une conversation, **Why** (pourquoi) et **is** peuvent se prononcer ensemble.
+
+| Forme longue | Forme courte | Traduction |
+|---|---|---|
+| **Why is he outside?** | **Why’s he outside?** | Pourquoi est-il dehors ? |
+| **Why is the book here?** | **Why’s the book here?** | Pourquoi le livre est-il ici ? |
+
+### ÉCRAN 46 — Bilan — Tu sais demander et donner une raison
+
+- Tu sais maintenant demander une raison avec **Why** (pourquoi).
+- Tu sais maintenant choisir la forme du verbe **to be** (être) d’après le sujet.
+- Tu sais maintenant choisir **do** ou **does** pour poser une question sur une action et garder la base du verbe.
+- Tu sais maintenant répondre avec **Because** (parce que), suivi du sujet et du verbe.
+- Tu sais maintenant reconnaître **Why’s…?**, la forme courte de **Why is…?** (Pourquoi… ?, avec le verbe **to be**).

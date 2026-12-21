@@ -1,0 +1,284 @@
+# DodoLingua — A1, cours 40 — Construire une phrase simple
+
+## ÉCRAN 1 — Bienvenue — Donne les informations dans l’ordre
+
+- Texte affiché :
+  - **Pavé 1.** Tu peux dire qui fait une action, ce que cette personne fait, et où elle le fait. **Mia reads books at home.** (Mia lit des livres à la maison.) En grammaire, nous travaillons l’ordre des mots dans la phrase simple.
+  - **Pavé 2.** Il y a 3 formes : avec un complément d’objet, **We eat apples.** (Nous mangeons des pommes.), avec un complément de lieu, **She works here.** (Elle travaille ici.), et avec les deux, **They play tennis outside.** (Ils jouent au tennis dehors.).
+  - **Pavé 3.** Dans les phrases de ce cours, place le sujet avant le verbe. Après le verbe, ajoute le complément d’objet, le complément de lieu, ou les deux. Si les deux sont présents, le complément d’objet vient avant le complément de lieu.
+
+## ÉCRAN 2 — Découverte — Dire sur quoi porte l’action
+
+- Texte affiché : Dis qui fait l’action et donne le verbe. Place ce que la personne mange, lit, ou regarde juste après le verbe. Avec la structure complète, ça donne :
+- Exemples :
+  - **I drink water.** | Je bois de l’eau.
+  - **Nina watches TV.** | Nina regarde la télé.
+- Six verbes à pratiquer : **drink** (boire), **watch** (regarder), **eat** (manger), **read** (lire), **open** (ouvrir), et **close** (fermer).
+- Bloc à retenir : le complément d’objet répond ici à la question « quoi ? ».
+
+## ÉCRAN 3 — Structure — L’action suivie de son complément d’objet
+
+- Formule : [sujet — bleu] + [verbe — rouge] + [complément d’objet — vert].
+- Exemple décomposé : **Tom eats rice.** (Tom mange du riz.)
+  - **Tom** (Tom) — sujet — bleu.
+  - **eats** (Tom mange) — verbe — rouge.
+  - **rice** (riz) — complément d’objet — vert.
+- Astuce : Quand le complément contient l’article **the** (le, la, les), place l’article avec le nom. Dans **I open the box.** (J’ouvre la boîte.), **the box** (la boîte) répond en entier à « quoi ? ».
+
+## ÉCRAN 4 — Découverte — Dire où se passe l’action
+
+- Texte affiché : Quand tu veux juste préciser le lieu, donne le sujet et le verbe. Termine avec le lieu de l’action. Avec la structure complète, ça donne :
+- Exemples :
+  - **The dog sleeps outside.** | Le chien dort dehors.
+  - **We play in the garden.** | Nous jouons dans le jardin.
+- Six repères à pratiquer : **here** (ici), **there** (là), **outside** (dehors), **inside** (à l’intérieur), **at home** (à la maison), et **in the garden** (dans le jardin).
+- Bloc à retenir : le complément de lieu répond à « où ? ».
+
+## ÉCRAN 5 — Structure — L’action suivie de son lieu
+
+- Formule : [sujet — bleu] + [verbe — rouge] + [complément de lieu — jaune].
+- Exemple décomposé : **Ben waits here.** (Ben attend ici.)
+  - **Ben** (Ben) — sujet — bleu.
+  - **waits** (Ben attend) — verbe — rouge.
+  - **here** (ici) — complément de lieu — jaune.
+- Astuce : Écoute les deux repères **here** (ici) et **there** (là). Tu peux changer le lieu en gardant les mêmes mots pour dire qui attend et ce que cette personne fait.
+
+## ÉCRAN 6 — Découverte — Dire quoi et où dans la même phrase
+
+- Texte affiché : Quand tu précises à la fois sur quoi porte l’action et où elle se passe, donne d’abord le complément d’objet. Termine par le complément de lieu. Avec la structure complète, ça donne :
+- Exemples :
+  - **She reads books inside.** | Elle lit des livres à l’intérieur.
+  - **Leo eats bread at home.** | Léo mange du pain à la maison.
+- Six groupes à pratiquer :
+  - **read books** (lire des livres), **eat bread** (manger du pain), et **play tennis** (jouer au tennis).
+  - **inside** (à l’intérieur), **at home** (à la maison), et **outside** (dehors).
+
+## ÉCRAN 7 — Structure — Le complément d’objet avant le lieu
+
+- Formule : [sujet — bleu] + [verbe — rouge] + [complément d’objet — vert] + [complément de lieu — jaune].
+- Exemple décomposé : **We play football outside.** (Nous jouons au football dehors.)
+  - **We** (nous) — sujet — bleu.
+  - **play** (nous jouons) — verbe — rouge.
+  - **football** (football) — complément d’objet — vert.
+  - **outside** (dehors) — complément de lieu — jaune.
+- Astuce : Pars d’une phrase que tu sais déjà dire, **We play football.** (Nous jouons au football.) Tu peux ajouter le lieu à la fin sans déplacer les mots que tu as déjà dits.
+
+## ÉCRAN 8 — Erreur — Le riz vient après l’action
+
+- Texte affiché : ❌ **She rice eats.** (Sens voulu : elle mange du riz.) C’est une erreur.
+- Pourquoi ? **Rice** (riz) répond à « elle mange quoi ? ». Dans cette phrase, le complément d’objet se place après **eats** (elle mange).
+- La bonne phrase est **She eats rice.** (Elle mange du riz.)
+
+## ÉCRAN 9 — Erreur — Le lieu reste un groupe
+
+- Texte affiché : ❌ **Tom plays in garden the.** (Sens voulu : Tom joue dans le jardin.) C’est une erreur.
+- Pourquoi ? L’article **the** (le) se met devant **garden** (jardin). Garde le groupe de lieu **in the garden** (dans le jardin) après **plays** (Tom joue).
+- La bonne phrase est **Tom plays in the garden.** (Tom joue dans le jardin.)
+
+## ÉCRAN 10 — Erreur — Ne coupe pas le verbe de son complément
+
+- Texte affiché : ❌ **Mia reads at home books.** (Sens voulu : Mia lit des livres à la maison.) C’est une erreur.
+- Pourquoi ? **At home** (à la maison) indique le lieu. Il se met après **books** (livres), qui répond à « Mia lit quoi ? ».
+- La bonne phrase est **Mia reads books at home.** (Mia lit des livres à la maison.)
+
+## ÉCRAN 11 — Attention — Dire quelque chose ou poser une question
+
+- Texte affiché :
+  - **Tu dis ce que la personne fait.** **Lily reads books.** (Lily lit des livres.) Le sujet commence la phrase et le complément d’objet suit le verbe.
+  - **Tu demandes si elle le fait.** **Does Lily read books?** (Est-ce que Lily lit des livres ?) La question commence par **Does**, le mot qui aide à poser la question au présent avec Lily. Le complément d’objet suit toujours le verbe.
+  - **Tu ajoutes le lieu.** **Lily reads books inside.** (Lily lit des livres à l’intérieur.) Tu peux garder la même phrase et préciser le lieu à la fin.
+
+## ÉCRAN 12 — Récap — Récap
+
+- Voix : Écoute les trois façons de construire ta phrase. Touche chaque ligne pour entendre l’exemple.
+- Texte affiché :
+  - **Dire quoi.** [sujet — bleu] + [verbe — rouge] + [complément d’objet — vert]. **I eat apples.** (Je mange des pommes.)
+  - **Dire où.** [sujet — bleu] + [verbe — rouge] + [complément de lieu — jaune]. **We wait here.** (Nous attendons ici.)
+  - **Dire quoi et où.** [sujet — bleu] + [verbe — rouge] + [complément d’objet — vert] + [complément de lieu — jaune]. **They play tennis outside.** (Ils jouent au tennis dehors.)
+  - **Actions.** **drink** (boire), **watch** (regarder), **eat** (manger), **read** (lire), **open** (ouvrir), et **close** (fermer).
+  - **Lieux.** **here** (ici), **there** (là), **outside** (dehors), **inside** (à l’intérieur), **at home** (à la maison), et **in the garden** (dans le jardin).
+  - **Combinaisons à relire.** **read books** (lire des livres), **eat bread** (manger du pain), et **play tennis** (jouer au tennis). Ajoute **inside** (à l’intérieur), **at home** (à la maison), ou **outside** (dehors).
+
+## ÉCRAN 13 — QCM — Un verre d’eau
+
+- QCM : Je bois de l’eau.
+  - ✅ **I drink water.** (Je bois de l’eau.)
+  - ❌ **I water drink.** (Sens voulu : je bois de l’eau.) **Water** (eau) répond à « je bois quoi ? ». Place ce complément après **drink** (je bois).
+  - ❌ **Drink I water.** (Sens voulu : je bois de l’eau.) **Drink** (je bois, avec **I** [je]) est devant le sujet. Ici, commence par qui boit.
+
+## ÉCRAN 14 — QCM — Des pommes au goûter
+
+- QCM : Nous mangeons des pommes.
+  - ❌ **We apples eat.** (Sens voulu : nous mangeons des pommes.) **Apples** (pommes) vient après l’action **eat** (nous mangeons).
+  - ✅ **We eat apples.** (Nous mangeons des pommes.)
+  - ❌ **Eat we apples.** (Sens voulu : nous mangeons des pommes.) **We** (nous) indique qui mange. Mets ce sujet devant le verbe.
+
+## ÉCRAN 15 — QCM — Une boîte à ouvrir
+
+- QCM : Nina ouvre la boîte.
+  - ❌ **Nina the box opens.** (Sens voulu : Nina ouvre la boîte.) **The box** (la boîte) désigne ce que Nina ouvre. Le groupe vient après **opens** (Nina ouvre).
+  - ❌ **Nina opens box the.** (Sens voulu : Nina ouvre la boîte.) **The** (la) est à l’envers dans le groupe. Mets l’article devant **box** (boîte) et garde le groupe entier après le verbe.
+  - ✅ **Nina opens the box.** (Nina ouvre la boîte.)
+
+## ÉCRAN 16 — QCM — La porte fermée
+
+- QCM : Elle ferme la porte.
+  - ✅ **She closes the door.** (Elle ferme la porte.)
+  - ❌ **Closes she the door.** (Sens voulu : elle ferme la porte.) **She** (elle) est le sujet. Dans cette phrase, elle vient avant **closes** (elle ferme).
+  - ❌ **She the door closes.** (Sens voulu : elle ferme la porte.) **The door** (la porte) répond à « elle ferme quoi ? ». Place ce groupe après le verbe.
+
+## ÉCRAN 17 — QCM — Le livre de Sam
+
+- QCM : Sam lit son livre.
+  - ❌ **Sam his book reads.** (Sens voulu : Sam lit son livre.) **His book** (son livre) est ce que Sam lit. Mets-le derrière **reads** (Sam lit).
+  - ✅ **Sam reads his book.** (Sam lit son livre.)
+  - ❌ **Sam reads book his.** (Sens voulu : Sam lit son livre.) **His** (son) se place devant **book** (livre). Le groupe suit l’action de lire.
+
+## ÉCRAN 18 — QCM — Le chien dehors
+
+- QCM : Le chien dort dehors.
+  - ❌ **The dog outside sleeps.** (Sens voulu : le chien dort dehors.) **Outside** (dehors) indique où il dort. Dans l’ordre simple, garde ce lieu après **sleeps** (le chien dort).
+  - ❌ **Sleeps the dog outside.** (Sens voulu : le chien dort dehors.) **Sleeps** (le chien dort) est trop tôt. Dis d’abord **the dog** (le chien), et donne son action.
+  - ✅ **The dog sleeps outside.** (Le chien dort dehors.)
+
+## ÉCRAN 19 — QCM — Dans le jardin
+
+- QCM : Ils jouent dans le jardin.
+  - ✅ **They play in the garden.** (Ils jouent dans le jardin.)
+  - ❌ **They play the garden in.** (Sens voulu : ils jouent dans le jardin.) **In** (dans) ouvre le groupe de lieu. Place-le devant **the garden** (le jardin).
+  - ❌ **Play they in the garden.** (Sens voulu : ils jouent dans le jardin.) **They** (ils) dit qui joue. Place ce sujet avant **play** (ils jouent).
+
+## ÉCRAN 20 — QCM — Rester à l’intérieur
+
+- QCM : Tu joues à l’intérieur.
+  - ❌ **You inside play.** (Sens voulu : tu joues à l’intérieur.) **Inside** (à l’intérieur) donne le lieu. Dis d’abord ce que tu fais avec **play** (tu joues).
+  - ✅ **You play inside.** (Tu joues à l’intérieur.)
+  - ❌ **Play you inside.** (Sens voulu : tu joues à l’intérieur.) **You** (tu) est la personne qui joue. Elle commence cette phrase, avant le verbe.
+
+## ÉCRAN 21 — QCM — Une place pour attendre
+
+- QCM : Ben attend là.
+  - ❌ **Waits Ben there.** (Sens voulu : Ben attend là.) **Waits** (Ben attend) doit suivre le sujet **Ben** (Ben).
+  - ❌ **Ben there waits.** (Sens voulu : Ben attend là.) **There** (là) précise le lieu. Dans cette phrase simple, mets-le après le verbe.
+  - ✅ **Ben waits there.** (Ben attend là.)
+
+## ÉCRAN 22 — QCM — Le travail à la maison
+
+- QCM : Je travaille à la maison.
+  - ✅ **I work at home.** (Je travaille à la maison.)
+  - ❌ **I at home work.** (Sens voulu : je travaille à la maison.) **At home** (à la maison) se place après **work** (je travaille). Donne l’action avant le lieu.
+  - ❌ **I work home at.** (Sens voulu : je travaille à la maison.) **At** (à, dans ce groupe) ouvre **at home** (à la maison). Garde les deux mots dans cet ordre après le verbe.
+
+## ÉCRAN 23 — QCM — Un livre à la maison
+
+- QCM : Vous lisez des livres à la maison.
+  - ❌ **You read at home books.** (Sens voulu : vous lisez des livres à la maison.) **At home** (à la maison) coupe le lien entre **read** (vous lisez) et **books** (livres). Mets le lieu à la fin.
+  - ✅ **You read books at home.** (Vous lisez des livres à la maison.)
+  - ❌ **You books read at home.** (Sens voulu : vous lisez des livres à la maison.) **Books** (livres) indique ce qui est lu. Ce complément suit le verbe **read** (vous lisez).
+
+## ÉCRAN 24 — QCM — La partie de tennis
+
+- QCM : Elle joue au tennis dehors.
+  - ❌ **She plays outside tennis.** (Sens voulu : elle joue au tennis dehors.) **Outside** (dehors) doit venir après **tennis** (tennis), qui précise à quoi elle joue.
+  - ❌ **She tennis plays outside.** (Sens voulu : elle joue au tennis dehors.) **Tennis** (tennis) se place après **plays** (elle joue), et le lieu termine la phrase.
+  - ✅ **She plays tennis outside.** (Elle joue au tennis dehors.)
+
+## ÉCRAN 25 — QCM — Le pain à l’intérieur
+
+- QCM : Léo mange du pain à l’intérieur.
+  - ✅ **Leo eats bread inside.** (Léo mange du pain à l’intérieur.)
+  - ❌ **Leo eats inside bread.** (Sens voulu : Léo mange du pain à l’intérieur.) **Inside** (à l’intérieur) indique où Léo mange. Place le lieu après **bread** (pain).
+  - ❌ **Eats Leo bread inside.** (Sens voulu : Léo mange du pain à l’intérieur.) **Eats** (Léo mange) doit suivre la personne qui mange. Commence par **Leo** (Léo).
+
+## ÉCRAN 26 — QCM — Un repas dehors
+
+- QCM : Nous mangeons du riz dehors.
+  - ❌ **We rice eat outside.** (Sens voulu : nous mangeons du riz dehors.) **Rice** (riz) indique ce que nous mangeons. Mets-le juste après **eat** (nous mangeons).
+  - ✅ **We eat rice outside.** (Nous mangeons du riz dehors.)
+  - ❌ **We eat outside rice.** (Sens voulu : nous mangeons du riz dehors.) **Outside** (dehors) donne le lieu. Il suit le groupe qui dit ce que nous mangeons.
+
+## ÉCRAN 27 — QCM — Un dessin ici
+
+- QCM : Mia dessine des chats ici.
+  - ❌ **Mia draws here cats.** (Sens voulu : Mia dessine des chats ici.) **Here** (ici) vient après **cats** (chats), qui répond à « Mia dessine quoi ? ».
+  - ❌ **Mia cats draws here.** (Sens voulu : Mia dessine des chats ici.) **Cats** (chats) est le complément d’objet. Le verbe **draws** (Mia dessine) vient avant lui.
+  - ✅ **Mia draws cats here.** (Mia dessine des chats ici.)
+
+## ÉCRAN 28 — QCM — Une question sur la télé
+
+- QCM : Compare les sens et traduis « Est-ce que Nina regarde la télé ? »
+  - ✅ **Does Nina watch TV?** (Est-ce que Nina regarde la télé ?)
+  - ❌ **Nina watches TV.** (Nina regarde la télé.) **Nina** (Nina) commence une phrase qui dit ce qu’elle fait. Pour poser la question attendue, commence par **Does**, le mot qui aide à poser la question au présent avec Nina.
+  - ❌ **Does Nina TV watch?** (Sens voulu : est-ce que Nina regarde la télé ?) **TV** (la télé) désigne ce que Nina regarde. Même dans la question, ce complément suit **watch** (regarder).
+
+## ÉCRAN 29 — QCM — Un ballon dans le jardin
+
+- QCM : Sam attrape le ballon là.
+  - ❌ **Sam catches there the ball.** (Sens voulu : Sam attrape le ballon là.) **There** (là) désigne le lieu. Place-le après **the ball** (le ballon).
+  - ✅ **Sam catches the ball there.** (Sam attrape le ballon là.)
+  - ❌ **Sam the ball catches there.** (Sens voulu : Sam attrape le ballon là.) **The ball** (le ballon) est ce que Sam attrape. Place-le après **catches** (Sam attrape).
+
+## ÉCRAN 30 — QCM — Le chat et sa gamelle
+
+- QCM : Le chat boit de l’eau ici.
+  - ❌ **The cat water drinks here.** (Sens voulu : le chat boit de l’eau ici.) **Water** (eau) vient après **drinks** (le chat boit). Il précise ce que le chat boit.
+  - ❌ **The cat drinks here water.** (Sens voulu : le chat boit de l’eau ici.) **Here** (ici) indique le lieu. Mets-le après le complément d’objet.
+  - ✅ **The cat drinks water here.** (Le chat boit de l’eau ici.)
+
+## ÉCRAN 31 — QCM — Une chanson dehors
+
+- QCM : Elles chantent une chanson dehors.
+  - ✅ **They sing a song outside.** (Elles chantent une chanson dehors.)
+  - ❌ **They sing outside a song.** (Sens voulu : elles chantent une chanson dehors.) **Outside** (dehors) se place après **a song** (une chanson), ce qu’elles chantent.
+  - ❌ **They a song sing outside.** (Sens voulu : elles chantent une chanson dehors.) **A song** (une chanson) doit suivre **sing** (elles chantent). L’action vient d’abord.
+
+## ÉCRAN 32 — QCM — Une invitation au football
+
+- QCM : Compare les sens et traduis « Nous jouons au football dehors. »
+  - ❌ **Let's play football outside.** (Jouons au football dehors.) **Let's** (proposition d’agir ensemble) ouvre une invitation. Pour dire ce que nous faisons, commence par **We** (nous).
+  - ✅ **We play football outside.** (Nous jouons au football dehors.)
+  - ❌ **We play outside football.** (Sens voulu : nous jouons au football dehors.) **Outside** (dehors) précise où nous jouons. Place-le après **football** (football).
+
+## ÉCRAN 33 — Puzzle — Le riz dans l’assiette
+
+- Puzzle : Je mange du riz.
+- Mots attendus : **I** (je) — bleu · **eat** (je mange) — rouge · **rice** (riz) — vert.
+- Piège : **eats** (il mange, elle mange) — rouge. Avec **I** (je), le verbe est **eat** (je mange). Le riz vient ensuite.
+
+## ÉCRAN 34 — Puzzle — Un livre à ouvrir
+
+- Puzzle : Tu ouvres le livre.
+- Mots attendus : **You** (tu) — bleu · **open** (tu ouvres) — rouge · **the** (le) — jaune · **book** (livre) — vert.
+- Piège : **Does** (mot qui aide à poser une question au présent avec il ou elle) — violet. Ici, tu dis ce que la personne fait. Commence par **You** (tu).
+
+## ÉCRAN 35 — Puzzle — Le lieu où nous attendons
+
+- Puzzle : Nous attendons à la maison.
+- Mots attendus : **We** (nous) — bleu · **wait** (nous attendons) — rouge · **at home** (à la maison) — jaune, en un bloc.
+- Piège : **at** (à, dans ce groupe) — jaune. Pris seul, il laisse le lieu incomplet. Place le groupe **at home** (à la maison) après l’action.
+
+## ÉCRAN 36 — Puzzle — Jouer dans le jardin
+
+- Puzzle : Tom joue dans le jardin.
+- Mots attendus : **Tom** (Tom) — bleu · **plays** (Tom joue) — rouge · **in the garden** (dans le jardin) — jaune, en un bloc.
+- Piège : **the garden** (le jardin) — vert. Ce groupe nomme le jardin. Pour dire où Tom joue, il faut aussi **in** (dans), dans le bloc de lieu.
+
+## ÉCRAN 37 — Puzzle — La lecture dehors
+
+- Puzzle : Nina lit des livres dehors.
+- Mots attendus : **Nina** (Nina) — bleu · **reads** (Nina lit) — rouge · **books** (livres) — vert · **outside** (dehors) — jaune.
+- Piège : **does** (mot qui aide à poser une question au présent avec Nina) — violet. Ici, tu donnes une information. Place directement **reads** (Nina lit) après **Nina** (Nina).
+
+## ÉCRAN 38 — Puzzle — Un goûter ici
+
+- Puzzle : Nous mangeons le gâteau ici.
+- Mots attendus : **We** (nous) — bleu · **eat** (nous mangeons) — rouge · **the** (le) — jaune · **cake** (gâteau) — vert · **here** (ici) — jaune.
+- Piège : **Let's** (proposition d’agir ensemble) — violet. Ce bloc invite le groupe à manger. Pour dire ce que nous faisons, commence par **We** (nous), et garde le lieu en dernière position.
+
+## ÉCRAN 39 — Bilan — Tu peux construire ta phrase
+
+- Texte affiché :
+  - Tu sais maintenant dire qui fait l’action avant de donner le verbe.
+  - Tu sais maintenant mettre après le verbe ce sur quoi porte l’action.
+  - Tu sais maintenant ajouter un lieu à la fin de ta phrase.
+  - Tu sais maintenant dire quoi et où dans la même phrase.

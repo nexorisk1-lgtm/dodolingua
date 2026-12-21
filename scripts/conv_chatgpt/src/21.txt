@@ -1,0 +1,397 @@
+Voici les deux cours. Le cours 21 transforme les phrases avec have et has en questions. Le cours 22 apprend à dire ce qu’on sait faire ou ce qu’on ne sait pas faire. J’y inclus can et cannot pour exprimer une capacité, avec can’t à la fin pour l’écoute. Les exercices gardent la forme longue.
+
+DodoLingua · A1 n° 21 — Demander ce qu’on a
+
+ÉCRAN 1 — Bienvenue — Demander ce qu’on a
+
+Texte affiché
+
+Voici les trois points que tu vas apprendre dans ce cours.
+
+1️⃣ Demander si quelqu’un a un objet ou un animal
+Pour demander « Est-ce que tu as un livre ? », on dit Do you have a book? (Est-ce que tu as un livre ?) C’est une question au présent simple avec le verbe to have (avoir).
+
+2️⃣ Choisir le mot qui ouvre la question
+Il y a 2 formes : une question avec Do (est-ce que) et une question avec Does (est-ce que). On appelle ces mots des auxiliaires.
+
+* Avec I (je), you (tu ou vous), we (nous), et they (ils ou elles, au pluriel), on utilise Do (est-ce que). Do you have a pen? (Est-ce que tu as un stylo ?)
+* Avec he (il), she (elle), et it (ça), on utilise Does (est-ce que). Does she have a pen? (Est-ce qu’elle a un stylo ?)
+
+3️⃣ Construire la question
+On place l’auxiliaire, le sujet, et la base du verbe. On ajoute le nom, avec un article devant si besoin. À l’écrit, on termine par un point d’interrogation.
+
+👉 Prêt ? On commence.
+
+ÉCRAN 2 — Découverte — Demander avec Do (est-ce que)
+
+Texte affiché
+
+Avec I (je), you (tu ou vous), we (nous), et they (ils ou elles, au pluriel), on met Do (est-ce que) devant le sujet. Après le sujet, on garde la base have (avoir).
+
+Six mots pour s’entraîner
+
+Nom	Question
+book (livre)	Do you have a book? (Est-ce que tu as un livre ?)
+pen (stylo)	Do you have a pen? (Est-ce que tu as un stylo ?)
+cup (tasse)	Do we have a cup? (Est-ce que nous avons une tasse ?)
+dog (chien)	Do they have a dog? (Est-ce qu’ils ont un chien ?)
+cat (chat)	Do they have a cat? (Est-ce qu’ils ont un chat ?)
+toy (jouet)	Do I have a toy? (Est-ce que j’ai un jouet ?)
+
+Avec la structure complète, ça donne :
+
+Exemples
+
+* 🔊 Do you have a book? | Est-ce que tu as un livre ?
+* 🔊 Do they have a dog? | Est-ce qu’ils ont un chien ?
+
+ÉCRAN 3 — Structure — Construire avec Do (est-ce que)
+
+Formule
+[Auxiliaire — violet] + [Sujet — bleu] + [Base du verbe — rouge] + [Article, si besoin — jaune] + [Nom — vert] + [Point d’interrogation]
+
+Exemple
+🔊 Do you have a book? | Est-ce que tu as un livre ?
+
+Exemple décomposé
+
+Mot	Bloc	Couleur	Traduction
+Do	Auxiliaire	Violet	est-ce que
+you	Sujet	Bleu	tu
+have	Base du verbe	Rouge	avoir
+a	Article	Jaune	un
+book	Nom	Vert	livre
+?	Point d’interrogation	—	—
+
+Astuce
+Tu peux utiliser le même début pour demander plusieurs objets. Écoute Do you have a book? (Est-ce que tu as un livre ?) et Do you have a pen? (Est-ce que tu as un stylo ?) Dans ces deux questions, seul le dernier mot change.
+
+ÉCRAN 4 — Découverte — Demander avec Does (est-ce que)
+
+Texte affiché
+
+Avec he (il), she (elle), et it (ça), on met Does (est-ce que) devant le sujet. Après le sujet, on reprend have (avoir), même si on utilisait has (il a, elle a) pour dire ce que la personne a.
+
+Six mots pour s’entraîner
+
+Nom	Question
+book (livre)	Does she have a book? (Est-ce qu’elle a un livre ?)
+pen (stylo)	Does he have a pen? (Est-ce qu’il a un stylo ?)
+cup (tasse)	Does she have a cup? (Est-ce qu’elle a une tasse ?)
+dog (chien)	Does he have a dog? (Est-ce qu’il a un chien ?)
+cat (chat)	Does she have a cat? (Est-ce qu’elle a un chat ?)
+toy (jouet)	Does it have a toy? (Est-ce qu’il a un jouet, en parlant d’un animal ?)
+
+Avec la structure complète, ça donne :
+
+Exemples
+
+* 🔊 Does she have a book? | Est-ce qu’elle a un livre ?
+* 🔊 Does he have a pen? | Est-ce qu’il a un stylo ?
+
+ÉCRAN 5 — Structure — Construire avec Does (est-ce que)
+
+Formule
+[Auxiliaire — violet] + [Sujet — bleu] + [Base du verbe — rouge] + [Article, si besoin — jaune] + [Nom — vert] + [Point d’interrogation]
+
+Exemple
+🔊 Does she have a book? | Est-ce qu’elle a un livre ?
+
+Exemple décomposé
+
+Mot	Bloc	Couleur	Traduction
+Does	Auxiliaire	Violet	est-ce que
+she	Sujet	Bleu	elle
+have	Base du verbe	Rouge	avoir
+a	Article	Jaune	un
+book	Nom	Vert	livre
+?	Point d’interrogation	—	—
+
+Astuce
+Tu peux retrouver la bonne forme en repensant à la négation. Écoute She does not have a book. (Elle n’a pas de livre.) et Does she have a book? (Est-ce qu’elle a un livre ?) Dans les deux phrases, tu entends have (avoir). Dans la question, Does (est-ce que) passe au début et not, le mot de la négation, disparaît.
+
+ÉCRAN 6 — Erreur — Choisir l’auxiliaire avec « tu »
+
+Texte affiché
+
+❌ Does you have a pen? (Sens voulu : est-ce que tu as un stylo ?)
+C’est une erreur.
+
+Pourquoi ?
+Does (est-ce que) va avec he (il), she (elle), ou it (ça). Avec le sujet you (tu ou vous), on utilise Do (est-ce que).
+
+La bonne phrase est :
+✅ Do you have a pen? (Est-ce que tu as un stylo ?)
+
+ÉCRAN 7 — Erreur — Garder la base have (avoir)
+
+Texte affiché
+
+❌ Does she has a book? (Sens voulu : est-ce qu’elle a un livre ?)
+C’est une erreur.
+
+Pourquoi ?
+Has (il a, elle a) s’utilise dans She has a book. (Elle a un livre.) Dans la question qui commence par Does (est-ce que), on reprend la base have (avoir) après le sujet.
+
+La bonne phrase est :
+✅ Does she have a book? (Est-ce qu’elle a un livre ?)
+
+ÉCRAN 8 — Attention — Dire, nier, ou demander
+
+Texte affiché
+
+Dire ce qu’elle a
+🔊 She has a book. (Elle a un livre.)
+
+Dire ce qu’elle n’a pas
+🔊 She does not have a book. (Elle n’a pas de livre.)
+On commence par le sujet.
+
+Demander si elle a un livre
+🔊 Does she have a book? (Est-ce qu’elle a un livre ?)
+On commence par Does (est-ce que).
+
+ÉCRAN 9 — Récap — Récap
+
+Voix
+Voici comment demander si quelqu’un a un objet ou un animal. Touche chaque ligne pour entendre.
+
+Texte affiché
+
+* Pour une question avec « je », « tu », « vous », « nous », « ils » ou « elles », on commence par Do (est-ce que).
+* Pour une question avec « il », « elle » ou « ça », on commence par Does (est-ce que).
+* Dans les deux cas, on garde have (avoir) après le sujet.
+
+Ce qu’on demande	Avec Do (est-ce que)	Avec Does (est-ce que)
+Un livre	Do you have a book? (Est-ce que tu as un livre ?)	Does she have a book? (Est-ce qu’elle a un livre ?)
+Un stylo	Do you have a pen? (Est-ce que tu as un stylo ?)	Does he have a pen? (Est-ce qu’il a un stylo ?)
+Une tasse	Do we have a cup? (Est-ce que nous avons une tasse ?)	Does she have a cup? (Est-ce qu’elle a une tasse ?)
+Un chien	Do they have a dog? (Est-ce qu’ils ont un chien ?)	Does he have a dog? (Est-ce qu’il a un chien ?)
+Un chat	Do they have a cat? (Est-ce qu’ils ont un chat ?)	Does she have a cat? (Est-ce qu’elle a un chat ?)
+Un jouet	Do I have a toy? (Est-ce que j’ai un jouet ?)	Does it have a toy? (Est-ce qu’il a un jouet, en parlant d’un animal ?)
+
+ÉCRAN 10 — QCM — Demander avec « tu »
+
+QCM — Est-ce que tu as un livre ?
+
+* ✅ Do you have a book? (Est-ce que tu as un livre ?)
+* ❌ Does you have a book? (Sens voulu : est-ce que tu as un livre ?) — Avec you (tu ou vous), l’auxiliaire est Do (est-ce que).
+* ❌ Do you has a book? (Sens voulu : est-ce que tu as un livre ?) — Has (il a, elle a) n’est pas la base du verbe. Dans cette question, on garde have (avoir).
+
+ÉCRAN 11 — QCM — Demander avec « vous »
+
+QCM — Tu parles à plusieurs personnes. « Est-ce que vous avez un stylo ? »
+
+* ❌ Do they have a pen? (Est-ce qu’ils ont un stylo ?) — They (ils ou elles, au pluriel) parle d’autres personnes. Pour parler directement aux personnes devant toi, on utilise you (vous).
+* ✅ Do you have a pen? (Est-ce que vous avez un stylo ?)
+* ❌ Does you have a pen? (Sens voulu : est-ce que vous avez un stylo ?) — Does (est-ce que) ne va pas avec you (tu ou vous). On utilise Do (est-ce que).
+
+ÉCRAN 12 — QCM — Demander avec « nous »
+
+QCM — Est-ce que nous avons une tasse ?
+
+* ❌ Does we have a cup? (Sens voulu : est-ce que nous avons une tasse ?) — Avec we (nous), on choisit Do (est-ce que).
+* ❌ Do we have cup? (Sens voulu : est-ce que nous avons une tasse ?) — Devant cup (tasse), on met l’article a (une) pour dire a cup (une tasse).
+* ✅ Do we have a cup? (Est-ce que nous avons une tasse ?)
+
+ÉCRAN 13 — QCM — Demander avec « ils »
+
+QCM — Est-ce qu’ils ont un chien ?
+
+* ✅ Do they have a dog? (Est-ce qu’ils ont un chien ?)
+* ❌ Does they have a dog? (Sens voulu : est-ce qu’ils ont un chien ?) — Avec they (ils ou elles, au pluriel), on commence par Do (est-ce que).
+* ❌ Do they has a dog? (Sens voulu : est-ce qu’ils ont un chien ?) — Has (il a, elle a) est une autre forme du verbe. Après le sujet de la question, on utilise have (avoir).
+
+ÉCRAN 14 — QCM — Demander avec « elle »
+
+QCM — Est-ce qu’elle a un livre ?
+
+* ❌ Do she have a book? (Sens voulu : est-ce qu’elle a un livre ?) — Avec she (elle), on utilise Does (est-ce que).
+* ✅ Does she have a book? (Est-ce qu’elle a un livre ?)
+* ❌ Does she has a book? (Sens voulu : est-ce qu’elle a un livre ?) — Has (il a, elle a) est la forme qu’on utilise ici pour dire ce qu’elle a. Dans la question, on garde have (avoir).
+
+ÉCRAN 15 — QCM — Demander avec « il »
+
+QCM — Est-ce qu’il a un stylo ?
+
+* ❌ Does he has a pen? (Sens voulu : est-ce qu’il a un stylo ?) — Après Does he (est-ce qu’il), on reprend have (avoir).
+* ❌ Do he have a pen? (Sens voulu : est-ce qu’il a un stylo ?) — Avec he (il), on commence par Does (est-ce que).
+* ✅ Does he have a pen? (Est-ce qu’il a un stylo ?)
+
+ÉCRAN 16 — QCM — Demander avec « je »
+
+QCM — Tu vérifies ce qu’il y a dans ton sac. « Est-ce que j’ai un livre ? »
+
+* ✅ Do I have a book? (Est-ce que j’ai un livre ?)
+* ❌ Does I have a book? (Sens voulu : est-ce que j’ai un livre ?) — Avec I (je), on choisit Do (est-ce que).
+* ❌ Do you have a book? (Est-ce que tu as un livre ?) — You (tu ou vous) désigne les personnes à qui tu parles. Pour parler de toi, on utilise I (je).
+
+ÉCRAN 17 — QCM — Garder l’article devant « chat »
+
+QCM — Est-ce qu’ils ont un chat ?
+
+* ❌ Do they have cat? (Sens voulu : est-ce qu’ils ont un chat ?) — Pour dire « un chat », on place a (un) devant cat (chat).
+* ✅ Do they have a cat? (Est-ce qu’ils ont un chat ?)
+* ❌ Does they have a cat? (Sens voulu : est-ce qu’ils ont un chat ?) — Avec they (ils ou elles, au pluriel), l’auxiliaire est Do (est-ce que).
+
+ÉCRAN 18 — QCM — Garder l’article devant « tasse »
+
+QCM — Est-ce qu’elle a une tasse ?
+
+* ❌ Does she have cup? (Sens voulu : est-ce qu’elle a une tasse ?) — Pour dire a cup (une tasse), on garde l’article a (une) devant cup (tasse).
+* ❌ Does she has a cup? (Sens voulu : est-ce qu’elle a une tasse ?) — Après le sujet de cette question, on garde la base have (avoir).
+* ✅ Does she have a cup? (Est-ce qu’elle a une tasse ?)
+
+ÉCRAN 19 — QCM — Choisir la forme avec un prénom
+
+QCM — Est-ce qu’Emma a un chat ?
+
+* ✅ Does Emma have a cat? (Est-ce qu’Emma a un chat ?)
+* ❌ Do Emma have a cat? (Sens voulu : est-ce qu’Emma a un chat ?) — Emma correspond à she (elle). On utilise Does (est-ce que).
+* ❌ Does Emma has a cat? (Sens voulu : est-ce qu’Emma a un chat ?) — Has (il a, elle a) change ici. Dans la question, on reprend have (avoir).
+
+ÉCRAN 20 — QCM — Demander pour un chien
+
+QCM — Est-ce que le chien a un jouet ?
+
+* ❌ Do the dog have a toy? (Sens voulu : est-ce que le chien a un jouet ?) — The dog (le chien) correspond ici à it (ça). On commence par Does (est-ce que).
+* ✅ Does the dog have a toy? (Est-ce que le chien a un jouet ?)
+* ❌ Does the dog has a toy? (Sens voulu : est-ce que le chien a un jouet ?) — Après the dog (le chien), on reprend la base have (avoir).
+
+ÉCRAN 21 — QCM — Placer le sujet avant le verbe
+
+QCM — Est-ce que tu as un stylo ?
+
+* ❌ Do have you a pen? (Sens voulu : est-ce que tu as un stylo ?) — Have (avoir) vient après le sujet you (tu ou vous). On commence par Do you (est-ce que tu ou est-ce que vous).
+* ❌ You do have a pen? (Sens voulu : est-ce que tu as un stylo ?) — Dans la question construite ici, Do (est-ce que) se place devant le sujet you (tu ou vous).
+* ✅ Do you have a pen? (Est-ce que tu as un stylo ?)
+
+ÉCRAN 22 — QCM — Commencer la question avec Does (est-ce que)
+
+QCM — Est-ce qu’il a un chien ?
+
+* ✅ Does he have a dog? (Est-ce qu’il a un chien ?)
+* ❌ He does have a dog? (Sens voulu : est-ce qu’il a un chien ?) — Dans cette question, Does (est-ce que) se place devant le sujet he (il).
+* ❌ Does have he a dog? (Sens voulu : est-ce qu’il a un chien ?) — Have (avoir) vient après he (il). On commence par Does he (est-ce qu’il).
+
+ÉCRAN 23 — QCM — Parler de plusieurs livres
+
+QCM — Est-ce que tu as des livres ?
+
+* ❌ Do you have a books? (Sens voulu : est-ce que tu as des livres ?) — L’article a (un) annonce un seul livre. Ici, on utilise books (livres) sans cet article.
+* ✅ Do you have books? (Est-ce que tu as des livres ?)
+* ❌ Do you have a book? (Est-ce que tu as un livre ?) — A book (un livre) désigne un seul livre. La question demande books (livres), au pluriel.
+
+ÉCRAN 24 — QCM — Garder le sujet au centre du choix
+
+QCM — Est-ce qu’elle a des stylos ?
+
+* ❌ Do she have pens? (Sens voulu : est-ce qu’elle a des stylos ?) — On regarde she (elle) pour choisir Does (est-ce que), même quand on parle de plusieurs stylos.
+* ❌ Does she has pens? (Sens voulu : est-ce qu’elle a des stylos ?) — Has (il a, elle a) laisse la place à have (avoir) dans la question.
+* ✅ Does she have pens? (Est-ce qu’elle a des stylos ?)
+
+ÉCRAN 25 — QCM — Demander plutôt que dire
+
+QCM — Est-ce qu’elle a un chien ?
+
+* ✅ Does she have a dog? (Est-ce qu’elle a un chien ?)
+* ❌ She has a dog. (Elle a un chien.) — Has (il a, elle a) dit ici ce qu’elle a. Pour le demander, on commence par Does she (est-ce qu’elle).
+* ❌ She does not have a dog. (Elle n’a pas de chien.) — Does not (ne… pas) sert ici à dire ce qu’elle n’a pas. Pour la question, on utilise Does (est-ce que) devant she (elle).
+
+ÉCRAN 26 — QCM — Demander plutôt que nier
+
+QCM — Est-ce que nous avons un jouet ?
+
+* ❌ We do not have a toy. (Nous n’avons pas de jouet.) — Do not (ne… pas) marque la négation. Pour demander, on commence par Do we (est-ce que nous).
+* ✅ Do we have a toy? (Est-ce que nous avons un jouet ?)
+* ❌ Does we have a toy? (Sens voulu : est-ce que nous avons un jouet ?) — Avec we (nous), on commence par Do (est-ce que).
+
+ÉCRAN 27 — QCM — Garder la base sans to
+
+QCM — Est-ce que tu as une tasse ?
+
+* ❌ Do you to have a cup? (Sens voulu : est-ce que tu as une tasse ?) — To have (avoir) est la forme du dictionnaire. Après le sujet de cette question, on utilise have (avoir), sans to.
+* ❌ Does you have a cup? (Sens voulu : est-ce que tu as une tasse ?) — Avec you (tu ou vous), on utilise Do (est-ce que).
+* ✅ Do you have a cup? (Est-ce que tu as une tasse ?)
+
+ÉCRAN 28 — QCM — Changer la personne dont on parle
+
+QCM — Tu ne parles plus à ton ami. Tu poses une question au sujet de Tom. « Est-ce qu’il a un jouet ? »
+
+* ✅ Does he have a toy? (Est-ce qu’il a un jouet ?)
+* ❌ Do you have a toy? (Est-ce que tu as un jouet ?) — You (tu ou vous) désigne la personne à qui on parle. Pour parler de Tom, on utilise he (il) avec Does (est-ce que).
+* ❌ Does he has a toy? (Sens voulu : est-ce qu’il a un jouet ?) — Dans la question, après he (il), on utilise have (avoir).
+
+ÉCRAN 29 — QCM — Vérifier l’auxiliaire et la base
+
+QCM — Est-ce qu’elle a un jouet ?
+
+* ❌ Do she have a toy? (Sens voulu : est-ce qu’elle a un jouet ?) — Avec she (elle), l’auxiliaire est Does (est-ce que).
+* ✅ Does she have a toy? (Est-ce qu’elle a un jouet ?)
+* ❌ Does she has a toy? (Sens voulu : est-ce qu’elle a un jouet ?) — Has (il a, elle a) est la forme déjà connue pour dire ce qu’elle a. Dans la question, on garde la base have (avoir).
+
+ÉCRAN 30 — Puzzle — Construire avec « tu »
+
+Puzzle
+
+* Phrase française — Est-ce que tu as un livre ?
+* Mots attendus — 🟪 Do (est-ce que) · 🟦 you (tu) · 🟥 have (avoir) · 🟨 a (un) · 🟩 book (livre) · ?
+* Piège — 🟪 Does (est-ce que). Avec le sujet you (tu ou vous), on utilise l’auxiliaire Do (est-ce que).
+
+ÉCRAN 31 — Puzzle — Construire avec « nous »
+
+Puzzle
+
+* Phrase française — Est-ce que nous avons une tasse ?
+* Mots attendus — 🟪 Do (est-ce que) · 🟦 we (nous) · 🟥 have (avoir) · 🟨 a (une) · 🟩 cup (tasse) · ?
+* Piège — 🟦 they (ils ou elles, au pluriel). Pour le sujet « nous », on utilise we (nous).
+
+ÉCRAN 32 — Puzzle — Retrouver la base avec « elle »
+
+Puzzle
+
+* Phrase française — Est-ce qu’elle a un chat ?
+* Mots attendus — 🟪 Does (est-ce que) · 🟦 she (elle) · 🟥 have (avoir) · 🟨 a (un) · 🟩 cat (chat) · ?
+* Pièges
+    * 🟪 Do (est-ce que). Avec le sujet she (elle), l’auxiliaire est Does (est-ce que).
+    * 🟥 has (il a, elle a). Dans la question, on garde la base du verbe have (avoir).
+
+ÉCRAN 33 — Puzzle — Construire avec un prénom
+
+Puzzle
+
+* Phrase française — Est-ce qu’Emma a un stylo ?
+* Mots attendus — 🟪 Does (est-ce que) · 🟦 Emma (Emma) · 🟥 have (avoir) · 🟨 a (un) · 🟩 pen (stylo) · ?
+* Piège — 🟪 Do (est-ce que). Le sujet Emma correspond à she (elle). On commence donc par Does (est-ce que).
+
+ÉCRAN 34 — Puzzle — Poser la question sur plusieurs objets
+
+Puzzle
+
+* Phrase française — Est-ce qu’elle a des livres ?
+* Mots attendus — 🟪 Does (est-ce que) · 🟦 she (elle) · 🟥 have (avoir) · 🟩 books (livres) · ?
+* Pièges
+    * 🟥 has (il a, elle a). Après le sujet de la question, on utilise la base have (avoir).
+    * 🟨 a (un). Cet article annonce un seul livre. Ici, le nom books (livres) est au pluriel.
+
+ÉCRAN 35 — Puzzle — Garder le sujet et l’objet bien distincts
+
+Puzzle
+
+* Phrase française — Est-ce qu’ils ont un chien ?
+* Mots attendus — 🟪 Do (est-ce que) · 🟦 they (ils) · 🟥 have (avoir) · 🟨 a (un) · 🟩 dog (chien) · ?
+* Pièges
+    * 🟪 Does (est-ce que). On choisit l’auxiliaire d’après le sujet they (ils ou elles, au pluriel). On utilise Do (est-ce que), même quand on parle d’un seul chien.
+    * 🟥 has (il a, elle a). Dans la question, on reprend la base du verbe have (avoir).
+
+ÉCRAN 36 — Bilan — Tu sais demander ce qu’on a
+
+Texte affiché
+
+* Tu sais maintenant demander si quelqu’un a un objet ou un animal.
+* Tu sais maintenant choisir Do ou Does (est-ce que) d’après le sujet.
+* Tu sais maintenant utiliser la base have (avoir) dans les deux formes de question.
+* Tu sais maintenant placer l’auxiliaire au début et le point d’interrogation à la fin.
+
+⸻
+

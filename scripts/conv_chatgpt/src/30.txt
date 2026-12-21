@@ -1,0 +1,383 @@
+# DodoLingua · Grammaire A1 · Cours 30
+## Demander un lieu
+**Identifiant dans l’application** — a1-13-2
+
+### ÉCRAN 1 — Bienvenue — Poser une question avec « où »
+
+**Texte affiché**
+
+Voici les trois points que tu vas apprendre dans ce cours.
+
+> **1️⃣ Demander un lieu**  
+> **Where is the book?** (Où est le livre ?) On utilise le **mot interrogatif** **where** (où) pour demander où se trouve un objet, une personne, ou un animal, ou pour demander où se déroule une action.
+>
+> **2️⃣ Choisir le début de la question**  
+> Il y a 4 formes : **Where is…?** (Où est… ?), comme **Where is Emma?** (Où est Emma ?), **Where are…?** (Où sont… ?, avec un sujet au pluriel), comme **Where are the cups?** (Où sont les tasses ?), **Where do…?** et **Where does…?** pour demander le lieu d’une action, comme **Where do you work?** (Où travailles-tu ?) et **Where does Tom play?** (Où est-ce que Tom joue ?)
+>
+> **3️⃣ Construire la question**  
+> On commence par le **mot interrogatif**. Pour demander où se trouve le sujet, on met le **verbe to be** (être) avant le **sujet**. Pour demander où se déroule une action, on place l’**auxiliaire**, le **sujet**, et la **base du verbe**. À l’écrit, on termine par un **point d’interrogation**.
+
+👉 Prêt ? On commence.
+
+### ÉCRAN 2 — Découverte — Chercher un objet, une personne, ou un animal
+
+**Texte affiché**
+
+Pour demander où se trouve une seule chose, une seule personne, ou un seul animal avec un nom au singulier, on commence par **Where is…?** (Où est… ?).
+
+**Groupes à retrouver** — **the book** (le livre), **the bag** (le sac), **the cup** (la tasse), **the dog** (le chien), **the cat** (le chat), et **Emma** (Emma).
+
+Avec la structure complète, ça donne :
+
+- **Where is the bag?** | Où est le sac ?
+- **Where is the cat?** | Où est le chat ?
+
+### ÉCRAN 3 — Structure — Placer le verbe avant le sujet au singulier
+
+**Formule**  
+[Mot interrogatif — jaune] + [Verbe **to be** (être) au singulier — rouge] + [Sujet — bleu] + [Point d’interrogation]
+
+**Exemple décomposé** — **Where is the cup?** (Où est la tasse ?)
+
+- **Where** (où) — mot interrogatif — jaune.
+- **is** (elle est, ici) — verbe **to be** (être) au singulier — rouge.
+- **the cup** (la tasse) — sujet — bleu : **the** (la), **cup** (tasse).
+- **?** — point d’interrogation.
+
+**Astuce** — Écoute **The cup is on the table.** (La tasse est sur la table.) La réponse donne un lieu précis. Pour demander ce lieu, on ouvre la question avec **Where** (où), sans nommer la table.
+
+### ÉCRAN 4 — Découverte — Chercher plusieurs éléments ou demander où est ton interlocuteur
+
+**Texte affiché**
+
+Pour chercher plusieurs choses, plusieurs personnes, ou plusieurs animaux, on commence par **Where are…?** (Où sont… ?). On utilise aussi **are** avec **you** (tu ou vous), même quand on parle à une seule personne.
+
+**Groupes à retrouver** — **the books** (les livres), **the pens** (les stylos), **the cups** (les tasses), **the dogs** (les chiens), **the children** (les enfants), et **you** (tu ou vous).
+
+Avec la structure complète, ça donne :
+
+- **Where are the pens?** | Où sont les stylos ?
+- **Where are you?** | Où es-tu ?, si tu parles à une seule personne.
+
+### ÉCRAN 5 — Structure — Garder le sujet entier après le verbe
+
+**Formule**  
+[Mot interrogatif — jaune] + [Verbe **to be** (être), forme du pluriel ou avec « tu » — rouge] + [Sujet — bleu] + [Point d’interrogation]
+
+**Exemple décomposé** — **Where are the children?** (Où sont les enfants ?)
+
+- **Where** (où) — mot interrogatif — jaune.
+- **are** (ils sont, elles sont) — verbe **to be** (être) au pluriel — rouge.
+- **the children** (les enfants) — sujet — bleu : **the** (les), **children** (enfants).
+- **?** — point d’interrogation.
+
+**Astuce** — Dans **the children** (les enfants), tu n’entends pas de **s** ajouté à la fin. Tu as déjà appris que **children** (enfants) est un pluriel. Écoute le mot entier pour savoir quelle forme du verbe choisir.
+
+### ÉCRAN 6 — Découverte — Demander le lieu d’une action avec « je », « tu », « nous » ou « ils »
+
+**Texte affiché**
+
+Avec **I** (je), **you** (tu ou vous), **we** (nous), et **they** (ils ou elles), on ajoute **do** après **Where** (où). Comme au cours 29, **do** et **does** aident à poser la question. En français, on ne les traduit pas séparément.
+
+**Six verbes à retrouver** — **eat** (manger), **read** (lire), **work** (travailler), **play** (jouer), **study** (étudier), et **swim** (nager).
+
+Avec la structure complète, ça donne :
+
+- **Where do we eat?** | Où est-ce que nous mangeons ?
+- **Where do they swim?** | Où est-ce qu’ils nagent ?
+
+### ÉCRAN 7 — Structure — Demander le lieu d’une action avec « tu »
+
+**Formule**  
+[Mot interrogatif — jaune] + [Auxiliaire — violet] + [Sujet — bleu] + [Base du verbe — rouge] + [Point d’interrogation]
+
+**Exemple décomposé** — **Where do you study?** (Où est-ce que tu étudies ?)
+
+- **Where** (où) — mot interrogatif — jaune.
+- **do** — auxiliaire — violet.
+- **you** (tu) — sujet — bleu.
+- **study** (étudier) — base du verbe — rouge.
+- **?** — point d’interrogation.
+
+**Astuce** — Compare **What do you study?** (Qu’est-ce que tu étudies ?) et la question de l’exemple. Dans cette paire, seul le premier mot change. L’une demande la matière étudiée, l’autre demande le lieu.
+
+### ÉCRAN 8 — Découverte — Demander le lieu d’une action avec « il », « elle » ou « ça »
+
+**Texte affiché**
+
+Avec **he** (il), **she** (elle), ou **it** (ça), on ajoute **does** après **Where** (où). Après le sujet, on utilise la base du verbe.
+
+**Six bases à retrouver** — **eat** (manger), **read** (lire), **work** (travailler), **play** (jouer), **study** (étudier), et **swim** (nager).
+
+Avec la structure complète, ça donne :
+
+- **Where does she work?** | Où est-ce qu’elle travaille ?
+- **Where does the dog eat?** | Où est-ce que le chien mange ?
+
+### ÉCRAN 9 — Structure — Garder la base après « il » ou « elle »
+
+**Formule**  
+[Mot interrogatif — jaune] + [Auxiliaire — violet] + [Sujet — bleu] + [Base du verbe — rouge] + [Point d’interrogation]
+
+**Exemple décomposé** — **Where does Lina read?** (Où est-ce que Lina lit ?)
+
+- **Where** (où) — mot interrogatif — jaune.
+- **does** — auxiliaire — violet.
+- **Lina** (Lina) — sujet — bleu.
+- **read** (lire) — base du verbe — rouge.
+- **?** — point d’interrogation.
+
+**Astuce** — Si le sujet est un prénom, remplace-le mentalement par **he** (il) ou **she** (elle). Ici, Lina correspond à **she** (elle). Tu peux ainsi choisir **does** sans avoir à mémoriser une nouvelle formule.
+
+### ÉCRAN 10 — Erreur — Garder le verbe dans la question sur un objet
+
+❌ **Where the toy?** (Sens voulu : où est le jouet ?)  
+C’est une erreur.
+
+**Pourquoi ?** **The toy** (le jouet) désigne un seul objet. Pour demander où il est, il faut le verbe **to be** (être) au singulier, **is** (il est, elle est), avant le sujet.
+
+**La bonne phrase est :** **Where is the toy?** (Où est le jouet ?)
+
+### ÉCRAN 11 — Erreur — Accorder la question avec plusieurs animaux
+
+❌ **Where is the dogs?** (Sens voulu : où sont les chiens ?)  
+C’est une erreur.
+
+**Pourquoi ?** **The dogs** (les chiens) désigne plusieurs animaux. On utilise le verbe **to be** (être) au pluriel, **are** (ils sont, elles sont), et non **is** (il est, elle est).
+
+**La bonne phrase est :** **Where are the dogs?** (Où sont les chiens ?)
+
+### ÉCRAN 12 — Erreur — Choisir l’auxiliaire avec « ils »
+
+❌ **Where does they play?** (Sens voulu : où est-ce qu’ils jouent ?)  
+C’est une erreur.
+
+**Pourquoi ?** **Does** s’utilise avec **he** (il), **she** (elle), ou **it** (ça). Avec **they** (ils ou elles), on utilise **do**.
+
+**La bonne phrase est :** **Where do they play?** (Où est-ce qu’ils jouent ?)
+
+### ÉCRAN 13 — Erreur — Retrouver la base de « étudier »
+
+❌ **Where does Emma studies?** (Sens voulu : où est-ce qu’Emma étudie ?)  
+C’est une erreur.
+
+**Pourquoi ?** **Studies** (elle étudie, avec Emma) est la forme qu’on emploie pour dire ce qu’elle fait. Dans la question avec **does**, on reprend la base **study** (étudier), avec son **y**.
+
+**La bonne phrase est :** **Where does Emma study?** (Où est-ce qu’Emma étudie ?)
+
+### ÉCRAN 14 — Attention — Chercher quelqu’un ou demander où il travaille
+
+> **Demander où est une personne**  
+> **Where is Lina?** (Où est Lina ?) Tu demandes sa position. Tu pourrais répondre **She is in the house.** (Elle est dans la maison.)
+>
+> **Demander où elle travaille**  
+> **Where does Lina work?** (Où est-ce que Lina travaille ?) Tu demandes le lieu de son travail. Elle peut être ailleurs en ce moment.
+>
+> **Situer sans poser de question**  
+> **The books are on the table.** (Les livres sont sur la table.) Le cours sur les prépositions de lieu te donne les mots pour répondre.
+
+### ÉCRAN 15 — Récap — Récap
+
+**Voix** — Voici les quatre débuts de question pour demander un lieu. Touche chaque ligne pour l’entendre.
+
+| Ce que tu demandes | Forme et exemple |
+|---|---|
+| Où se trouve un élément au singulier | **Where is the door?** (Où est la porte ?) |
+| Où se trouvent plusieurs éléments, ou où est ton interlocuteur | **Where are the toys?** (Où sont les jouets ?) · **Where are you?** (Où es-tu ? / Où êtes-vous ?) |
+| Où se déroule l’action avec **I** (je), **you** (tu ou vous), **we** (nous), ou **they** (ils ou elles) | **Where do they work?** (Où est-ce qu’ils travaillent ?) |
+| Où se déroule l’action avec **he** (il), **she** (elle), ou **it** (ça) | **Where does he swim?** (Où est-ce qu’il nage ?) |
+
+**Repères de révision**
+
+- **Au singulier** — **the book** (le livre), **the bag** (le sac), **the cup** (la tasse), **the dog** (le chien), **the cat** (le chat), et **Emma** (Emma).
+- **Au pluriel ou avec l’interlocuteur** — **the books** (les livres), **the pens** (les stylos), **the cups** (les tasses), **the dogs** (les chiens), **the children** (les enfants), et **you** (tu ou vous).
+- **Pour demander le lieu d’une action** — **eat** (manger), **read** (lire), **work** (travailler), **play** (jouer), **study** (étudier), et **swim** (nager).
+
+### ÉCRAN 16 — QCM — Le livre qu’on cherche
+**QCM** — Où est le livre ?
+
+- ✅ **Where is the book?** (Où est le livre ?)
+- ❌ **Where are the book?** (Sens voulu : où est le livre ?) — **The book** (le livre) désigne un seul objet. On utilise le verbe **to be** (être) au singulier, **is** (il est, elle est).
+- ❌ **Where the book is?** (Sens voulu : où est le livre ?) — Dans cette question directe, le verbe **to be** (être) au singulier, **is** (il est, elle est), vient avant le sujet **the book** (le livre).
+
+### ÉCRAN 17 — QCM — Le repas en groupe
+**QCM** — Où est-ce que nous mangeons ?
+
+- ❌ **Where does we eat?** (Sens voulu : où est-ce que nous mangeons ?) — Avec **we** (nous), l’auxiliaire de la question est **do**.
+- ✅ **Where do we eat?** (Où est-ce que nous mangeons ?)
+- ❌ **Where do we eats?** (Sens voulu : où est-ce que nous mangeons ?) — **Eats** (il mange, elle mange) porte **-s**. Dans cette question, on garde la base **eat** (manger).
+
+### ÉCRAN 18 — QCM — Les tasses à retrouver
+**QCM** — Où sont les tasses ?
+
+- ❌ **Where is the cups?** (Sens voulu : où sont les tasses ?) — **The cups** (les tasses) désigne plusieurs objets. Le verbe **to be** (être) est au pluriel, **are** (elles sont, ici).
+- ❌ **Where the cups are?** (Sens voulu : où sont les tasses ?) — Le verbe **to be** (être) au pluriel, **are** (elles sont, ici), se place devant le sujet dans la question directe.
+- ✅ **Where are the cups?** (Où sont les tasses ?)
+
+### ÉCRAN 19 — QCM — Le lieu de travail de Tom
+**QCM** — Où est-ce que Tom travaille ?
+
+- ✅ **Where does Tom work?** (Où est-ce que Tom travaille ?)
+- ❌ **Where do Tom work?** (Sens voulu : où est-ce que Tom travaille ?) — Tom correspond à **he** (il). L’auxiliaire est **does**.
+- ❌ **Where does Tom works?** (Sens voulu : où est-ce que Tom travaille ?) — **Works** (il travaille, avec Tom) porte **-s**. Après le sujet de la question, on choisit **work** (travailler).
+
+### ÉCRAN 20 — QCM — Une personne à retrouver
+**QCM** — Où est Emma ?
+
+- ❌ **Where Emma?** (Sens voulu : où est Emma ?) — Il manque le verbe **to be** (être) au singulier, **is** (elle est, ici), entre **Where** (où) et Emma.
+- ✅ **Where is Emma?** (Où est Emma ?)
+- ❌ **Where are Emma?** (Sens voulu : où est Emma ?) — Emma désigne une seule personne. On utilise le verbe **to be** (être) au singulier, **is** (elle est, ici).
+
+### ÉCRAN 21 — QCM — Demander le lieu de ton interlocuteur
+**QCM** — Tu appelles un ami. « Où es-tu ? »
+
+- ❌ **Where is you?** (Sens voulu : où es-tu ?) — Même si on parle à une seule personne, avec **you** (tu ou vous), la forme du verbe **to be** (être) est **are** (tu es, vous êtes).
+- ❌ **Where you are?** (Sens voulu : où es-tu ?) — Avec **you** (tu ou vous), on emploie **are** (tu es, vous êtes). Dans la question directe, cette forme du verbe **to be** (être) se place avant **you**.
+- ✅ **Where are you?** (Où es-tu ?)
+
+### ÉCRAN 22 — QCM — Leur lieu de lecture
+**QCM** — Où est-ce qu’elles lisent ?
+
+- ✅ **Where do they read?** (Où est-ce qu’elles lisent ?)
+- ❌ **Where does they read?** (Sens voulu : où est-ce qu’elles lisent ?) — **They** (ils ou elles) prend l’auxiliaire **do**.
+- ❌ **Where do they reads?** (Sens voulu : où est-ce qu’elles lisent ?) — **Reads** (il lit, elle lit) porte **-s**. Dans la question, la base est **read** (lire).
+
+### ÉCRAN 23 — QCM — L’endroit où le chat mange
+**QCM** — Où est-ce que le chat mange ?
+
+- ❌ **Where do the cat eat?** (Sens voulu : où est-ce que le chat mange ?) — **The cat** (le chat) désigne un seul animal et correspond ici à **it** (ça). On utilise **does**.
+- ✅ **Where does the cat eat?** (Où est-ce que le chat mange ?)
+- ❌ **Where does the cat eats?** (Sens voulu : où est-ce que le chat mange ?) — **Eats** (il mange, pour le chat) porte **-s**. Il faut reprendre **eat** (manger).
+
+### ÉCRAN 24 — QCM — L’emplacement du chien
+**QCM** — Où est le chien ?
+
+- ❌ **Where are the dog?** (Sens voulu : où est le chien ?) — **The dog** (le chien) désigne un seul animal. On utilise le verbe **to be** (être) au singulier, **is** (il est, ici).
+- ❌ **Where the dog is?** (Sens voulu : où est le chien ?) — Pour poser cette question directement, on met le verbe **to be** (être) au singulier, **is** (il est, ici), devant le sujet **the dog** (le chien).
+- ✅ **Where is the dog?** (Où est le chien ?)
+
+### ÉCRAN 25 — QCM — La place de lecture
+**QCM** — Tu vérifies où tu dois t’installer pour lire. « Où est-ce que je lis ? »
+
+- ✅ **Where do I read?** (Où est-ce que je lis ?)
+- ❌ **Where does I read?** (Sens voulu : où est-ce que je lis ?) — Avec **I** (je), l’auxiliaire est **do**.
+- ❌ **Where do read I?** (Sens voulu : où est-ce que je lis ?) — **I** (je) est le sujet. Il vient avant **read** (lire).
+
+### ÉCRAN 26 — QCM — Le groupe d’enfants
+**QCM** — Où sont les enfants ?
+
+- ❌ **Where is the children?** (Sens voulu : où sont les enfants ?) — **Children** (enfants) est un pluriel. On choisit le verbe **to be** (être) au pluriel, **are** (ils sont, elles sont).
+- ✅ **Where are the children?** (Où sont les enfants ?)
+- ❌ **Where the children are?** (Sens voulu : où sont les enfants ?) — Dans la question directe, on place le verbe **to be** (être) au pluriel, **are** (ils sont, elles sont), devant le sujet **the children** (les enfants).
+
+### ÉCRAN 27 — QCM — L’endroit pour jouer
+**QCM** — Où est-ce que vous jouez ?
+
+- ❌ **What do you play?** (À quoi est-ce que vous jouez ?) — **What** demande le jeu. Pour demander le lieu, on met **Where** (où).
+- ❌ **Where does you play?** (Sens voulu : où est-ce que vous jouez ?) — Avec **you** (tu ou vous), on choisit **do**, même quand on parle à plusieurs personnes.
+- ✅ **Where do you play?** (Où est-ce que vous jouez ?)
+
+### ÉCRAN 28 — QCM — Le lieu où Lina étudie
+**QCM** — Où est-ce que Lina étudie ?
+
+- ✅ **Where does Lina study?** (Où est-ce que Lina étudie ?)
+- ❌ **Where do Lina study?** (Sens voulu : où est-ce que Lina étudie ?) — Lina correspond à **she** (elle). On utilise **does**.
+- ❌ **Where does Lina studies?** (Sens voulu : où est-ce que Lina étudie ?) — **Studies** (elle étudie, avec Lina) finit en **-ies**. Dans cette question, on reprend **study** (étudier).
+
+### ÉCRAN 29 — QCM — Retrouver un sac
+**QCM** — Où est le sac ?
+
+- ❌ **What is the bag?** (Qu’est-ce que le sac ?) — **What** (quoi) demande une identité. Tu sais déjà que c’est un sac. Pour demander son emplacement, choisis **Where** (où).
+- ✅ **Where is the bag?** (Où est le sac ?)
+- ❌ **Where are the bag?** (Sens voulu : où est le sac ?) — **The bag** (le sac) désigne un seul objet. On choisit le verbe **to be** (être) au singulier, **is** (il est, ici).
+
+### ÉCRAN 30 — QCM — À la recherche des jouets
+**QCM** — Où sont les jouets ?
+
+- ❌ **Where is the toys?** (Sens voulu : où sont les jouets ?) — **The toys** (les jouets) désigne plusieurs objets. On utilise le verbe **to be** (être) au pluriel, **are** (ils sont, ici).
+- ❌ **Where the toys?** (Sens voulu : où sont les jouets ?) — Pour ces objets au pluriel, il manque le verbe **to be** (être), **are** (ils sont, ici), devant le sujet.
+- ✅ **Where are the toys?** (Où sont les jouets ?)
+
+### ÉCRAN 31 — QCM — Le lieu où nage le groupe
+**QCM** — Où est-ce que nous nageons ?
+
+- ✅ **Where do we swim?** (Où est-ce que nous nageons ?)
+- ❌ **Where we do swim?** (Sens voulu : où est-ce que nous nageons ?) — L’auxiliaire **do** se place avant le sujet **we** (nous).
+- ❌ **Where do we swims?** (Sens voulu : où est-ce que nous nageons ?) — **Swims** (il nage, elle nage) porte **-s**. Après le sujet de la question, on garde **swim** (nager).
+
+### ÉCRAN 32 — QCM — L’endroit où elle joue
+**QCM** — Où est-ce qu’elle joue ?
+
+- ❌ **Where does she plays?** (Sens voulu : où est-ce qu’elle joue ?) — **Plays** (elle joue, avec **she**) porte **-s**. Dans la question, on reprend la base **play** (jouer).
+- ✅ **Where does she play?** (Où est-ce qu’elle joue ?)
+- ❌ **What does she play?** (À quoi est-ce qu’elle joue ?) — **What** demande le jeu. **Where** (où) demande le lieu.
+
+### ÉCRAN 33 — QCM — Deux animaux à retrouver
+**QCM** — Où sont les chiens ?
+
+- ❌ **Where the dogs?** (Sens voulu : où sont les chiens ?) — Avec **the dogs** (les chiens), il manque le verbe **to be** (être) au pluriel, **are** (ils sont, ici), avant le sujet.
+- ❌ **Where the dogs are?** (Sens voulu : où sont les chiens ?) — Le verbe **to be** (être) au pluriel, **are** (ils sont, ici), se place devant le sujet dans cette question directe.
+- ✅ **Where are the dogs?** (Où sont les chiens ?)
+
+### ÉCRAN 34 — QCM — L’endroit où tu déjeunes
+**QCM** — Où est-ce que tu manges ?
+
+- ✅ **Where do you eat?** (Où est-ce que tu manges ?)
+- ❌ **What do you eat?** (Qu’est-ce que tu manges ?) — **What** (quoi) demande l’aliment. Pour demander le lieu du repas, on utilise **Where** (où).
+- ❌ **Where does you eat?** (Sens voulu : où est-ce que tu manges ?) — Avec **you** (tu ou vous), on emploie **do**.
+
+### ÉCRAN 35 — QCM — Le lieu où Noah nage
+**QCM** — Où est-ce que Noah nage ?
+
+- ❌ **Where do Noah swim?** (Sens voulu : où est-ce que Noah nage ?) — Noah correspond ici à **he** (il). L’auxiliaire est **does**.
+- ✅ **Where does Noah swim?** (Où est-ce que Noah nage ?)
+- ❌ **Where does Noah swims?** (Sens voulu : où est-ce que Noah nage ?) — **Swims** (il nage, avec Noah) porte **-s**. Dans la question, on reprend **swim** (nager).
+
+### ÉCRAN 36 — Puzzle — Retrouver un stylo
+**Phrase française** — Où est le stylo ?  
+**Blocs attendus** — 🟨 **Where** (où) · 🟥 **is** (il est, ici) · 🟦 **the pen** (le stylo) · ?  
+**Piège** — 🟥 **are** (ils sont, elles sont). On cherche un seul objet. On utilise le verbe **to be** (être) au singulier, **is** (il est, elle est).
+
+### ÉCRAN 37 — Puzzle — Retrouver plusieurs livres
+**Phrase française** — Où sont les livres ?  
+**Blocs attendus** — 🟨 **Where** (où) · 🟥 **are** (ils sont, ici) · 🟦 **the books** (les livres) · ?  
+**Piège** — 🟥 **is** (il est, elle est). Le sujet désigne plusieurs objets. On utilise le verbe **to be** (être) au pluriel, **are** (ils sont, elles sont).
+
+### ÉCRAN 38 — Puzzle — Choisir le lieu du jeu
+**Phrase française** — Où est-ce que nous jouons ?  
+**Blocs attendus** — 🟨 **Where** (où) · 🟪 **do** · 🟦 **we** (nous) · 🟥 **play** (jouer) · ?  
+**Piège** — 🟪 **does**. Cet auxiliaire va avec **he** (il), **she** (elle), ou **it** (ça). Avec **we** (nous), on choisit **do**.
+
+### ÉCRAN 39 — Puzzle — Demander où ils étudient
+**Phrase française** — Où est-ce qu’ils étudient ?  
+**Blocs attendus** — 🟨 **Where** (où) · 🟪 **do** · 🟦 **they** (ils) · 🟥 **study** (étudier) · ?  
+**Pièges** — 🟨 **What** (quoi) demanderait ce qu’ils étudient. 🟥 **studies** (il étudie, elle étudie) est une forme conjuguée. Dans la question, on garde la base **study** (étudier).
+
+### ÉCRAN 40 — Puzzle — Le lieu de lecture de Tom
+**Phrase française** — Où est-ce que Tom lit ?  
+**Blocs attendus** — 🟨 **Where** (où) · 🟪 **does** · 🟦 **Tom** (Tom) · 🟥 **read** (lire) · ?  
+**Pièges** — 🟪 **do** : Tom correspond à **he** (il), donc on emploie **does**. 🟥 **reads** (il lit, avec Tom) : on reprend la base **read** (lire).
+
+### ÉCRAN 41 — Puzzle — L’endroit où elle nage
+**Phrase française** — Où est-ce qu’elle nage ?  
+**Blocs attendus** — 🟨 **Where** (où) · 🟪 **does** · 🟦 **she** (elle) · 🟥 **swim** (nager) · ?  
+**Pièges** — 🟪 **do** : avec **she** (elle), on utilise **does**. 🟥 **swims** (elle nage, avec **she**) : après le sujet de la question, on garde **swim** (nager).
+
+### ÉCRAN 42 — En raccourci — Reconnaître la forme courte à l’oral
+
+**Texte affiché**
+
+Dans une conversation, tu entendras souvent **Where’s…?** (Où est… ?). Écoute les formes longues et les formes courtes.
+
+| Forme longue | Forme courte | Traduction |
+|---|---|---|
+| **Where is the pen?** | **Where’s the pen?** | Où est le stylo ? |
+| **Where is Tom?** | **Where’s Tom?** | Où est Tom ? |
+
+### ÉCRAN 43 — Bilan — Tu sais demander où
+
+- Tu sais maintenant utiliser **Where** (où) pour demander un lieu.
+- Tu sais maintenant choisir entre **Where is…?** (Où est… ?) et **Where are…?** (Où sont… ?, avec un sujet au pluriel).
+- Tu sais maintenant employer **do** ou **does** pour demander le lieu d’une action en regardant le sujet.
+- Tu sais maintenant garder la base du verbe dans les questions avec ces deux auxiliaires.
+- Tu sais maintenant reconnaître **Where’s…?** (Où est… ?) à l’oral.

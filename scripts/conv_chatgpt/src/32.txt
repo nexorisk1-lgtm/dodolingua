@@ -1,0 +1,368 @@
+# DodoLingua · Grammaire A1 · Cours 32
+## Demander une personne
+**Identifiant dans l’application** — a1-13-4
+
+### ÉCRAN 1 — Bienvenue — Poser une question avec « qui »
+
+**Texte affiché**
+
+Voici les trois points que tu vas apprendre dans ce cours.
+
+> **1️⃣ Demander de quelle personne on parle**  
+> **Who is this?** (Qui est-ce ?, en montrant une personne près de toi.) **Who** (qui) est le **mot interrogatif** qui demande l’identité d’une personne.
+>
+> **2️⃣ Choisir la forme de la question**  
+> Il y a 3 formes : identifier une personne avec **Who is that?** (Qui est-ce ?, en montrant quelqu’un plus loin), demander qui fait l’action avec **Who calls Emma?** (Qui appelle Emma ?), et demander qui est concerné par l’action avec **Who do you call?** (Qui est-ce que tu appelles ?).
+>
+> **3️⃣ Construire la question**  
+> On commence par le **mot interrogatif**. Pour identifier, on ajoute le **verbe to be** (être) au singulier et le **sujet**. Pour demander qui fait l’action, le mot interrogatif est lui-même le **sujet**. Il est suivi du **verbe au présent simple** et, si nécessaire, du **complément**. Si le sujet est déjà connu, on place l’**auxiliaire**, le **sujet**, et la **base du verbe** après le mot interrogatif. À l’écrit, on termine par un **point d’interrogation**.
+
+👉 Prêt ? On commence.
+
+### ÉCRAN 2 — Découverte — Identifier une personne
+
+**Texte affiché**
+
+On commence par **Who is…?** (Qui est… ?) pour demander l’identité d’une personne. Dans les questions de cet écran, la personne montrée ou désignée est au singulier.
+
+**Six repères à retrouver**
+
+- **this** (ce…-ci, près de toi)
+- **that** (ce…-là, plus loin)
+- **he** (il)
+- **she** (elle)
+- **the teacher** (le professeur ou la professeure)
+- **your friend** (ton ami ou ton amie)
+
+Avec la structure complète, ça donne :
+
+- **Who is your teacher?** | Qui est ton professeur ?
+- **Who is she?** | Qui est-elle ?
+
+### ÉCRAN 3 — Structure — Placer le verbe avant la personne montrée
+
+**Formule**  
+[Mot interrogatif — jaune] + [Verbe **to be** (être) au singulier — rouge] + [Sujet — bleu] + [Point d’interrogation]
+
+**Exemple décomposé** — **Who is that?** (Qui est-ce ?, en montrant quelqu’un plus loin.)
+
+- **Who** (qui) — mot interrogatif — jaune.
+- **is** (il est, elle est) — verbe **to be** (être) au singulier — rouge.
+- **that** (ce…-là) — sujet — bleu dans cette formule. Il désigne la personne montrée sans nom après lui.
+- **?** — point d’interrogation.
+
+**Astuce** — Imagine deux photos, une près de toi et une plus loin. Dans ces deux questions, le début **Who is…?** (Qui est-ce ?) reste le même. Seul le mot qui indique la photo change : **this** (ce…-ci) ou **that** (ce…-là).
+
+### ÉCRAN 4 — Découverte — Demander qui fait l’action
+
+**Texte affiché**
+
+Pour demander qui fait l’action, **Who** (qui) tient la place du sujet. Dans ces questions simples au présent, le verbe qui suit prend la même forme qu’avec **he** (il) ou **she** (elle), souvent avec **-s**.
+
+**Six formes à retrouver**
+
+| Base du verbe | Forme employée après le sujet « qui » |
+|---|---|
+| **live** (habiter) | **lives** (il habite, elle habite) |
+| **call** (appeler) | **calls** (il appelle, elle appelle) |
+| **help** (aider) | **helps** (il aide, elle aide) |
+| **work** (travailler) | **works** (il travaille, elle travaille) |
+| **read** (lire) | **reads** (il lit, elle lit) |
+| **play** (jouer) | **plays** (il joue, elle joue) |
+
+Avec la structure complète, ça donne :
+
+- **Who lives here?** | Qui habite ici ?
+- **Who reads the book?** | Qui lit le livre ?
+
+### ÉCRAN 5 — Structure — Mettre « qui » à la place du sujet
+
+**Formule**  
+[Mot interrogatif sujet — jaune] + [Verbe au présent simple — rouge] + [Complément, si besoin — vert] + [Point d’interrogation]
+
+**Exemple décomposé** — **Who helps Lina?** (Qui aide Lina ?)
+
+- **Who** (qui) — mot interrogatif sujet — jaune.
+- **helps** (il aide, elle aide) — verbe au présent simple — rouge.
+- **Lina** (Lina) — complément — vert.
+- **?** — point d’interrogation.
+
+**Astuce** — Imagine que tu connais la réponse : **Tom helps Lina.** (Tom aide Lina.) Dans la question, remplace simplement le nom de la personne qui aide par **Who** (qui). Lina reste à la même place.
+
+### ÉCRAN 6 — Découverte — Demander qui est concerné par l’action
+
+**Texte affiché**
+
+Dans **Who do you call?** (Qui est-ce que tu appelles ?), **you** (tu) est la personne qui appelle. **Who** (qui) demande le nom de la personne appelée. On utilise **do** avec **I** (je), **you** (tu ou vous), **we** (nous), et **they** (ils ou elles). Avec **he** (il), **she** (elle), ou **it** (ça), on utilise **does**.
+
+**Six bases à essayer**
+
+- **call** (appeler)
+- **help** (aider)
+- **see** (voir)
+- **visit** (rendre visite à)
+- **know** (connaître)
+- **invite** (inviter)
+
+Avec la structure complète, ça donne :
+
+- **Who do they visit?** | À qui est-ce qu’ils rendent visite ?
+- **Who does Emma invite?** | Qui est-ce qu’Emma invite ?
+
+### ÉCRAN 7 — Structure — Garder la personne qui fait l’action dans la question
+
+**Formule**  
+[Mot interrogatif — jaune] + [Auxiliaire — violet] + [Sujet — bleu] + [Base du verbe — rouge] + [Point d’interrogation]
+
+**Exemple décomposé** — **Who does he help?** (Qui est-ce qu’il aide ?)
+
+- **Who** (qui) — mot interrogatif — jaune.
+- **does** — auxiliaire — violet.
+- **he** (il) — sujet — bleu.
+- **help** (aider) — base du verbe — rouge.
+- **?** — point d’interrogation.
+
+**Astuce** — Dans **He helps Lina.** (Il aide Lina.), tu connais déjà le nom de la personne aidée. Si tu veux le demander, garde **he** (il) dans la question. Le prénom Lina disparaît, car **Who** (qui) représente cette information.
+
+### ÉCRAN 8 — Erreur — Garder le verbe dans la question d’identité
+
+❌ **Who this?** (Sens voulu : qui est-ce ?, en montrant une personne près de toi.)  
+C’est une erreur.
+
+**Pourquoi ?** **This** (ce…-ci) désigne une seule personne. Dans cette question, il manque le verbe **to be** (être) au singulier, **is** (il est, elle est), avant le sujet.
+
+**La bonne phrase est :** **Who is this?** (Qui est-ce ?, en montrant une personne près de toi.)
+
+### ÉCRAN 9 — Erreur — Employer la forme attendue après « qui » sujet
+
+❌ **Who live here?** (Sens voulu : qui habite ici ?)  
+C’est une erreur.
+
+**Pourquoi ?** **Live** (habiter) est la base du verbe. Ici, **Who** (qui) demande qui fait l’action, et on utilise **lives** (il habite, elle habite) comme avec **he** (il) ou **she** (elle).
+
+**La bonne phrase est :** **Who lives here?** (Qui habite ici ?)
+
+### ÉCRAN 10 — Erreur — Garder la base dans une question avec « elle »
+
+❌ **Who does she calls?** (Sens voulu : qui est-ce qu’elle appelle ?)  
+C’est une erreur.
+
+**Pourquoi ?** Dans cette question, **she** (elle) est déjà le sujet. L’auxiliaire **does** vient avant ce sujet. Après lui, on reprend **call** (appeler) à la place de **calls** (elle appelle, avec **she**).
+
+**La bonne phrase est :** **Who does she call?** (Qui est-ce qu’elle appelle ?)
+
+### ÉCRAN 11 — Attention — Qui appelle, et qui reçoit l’appel ?
+
+> **Tu cherches le nom de la personne qui appelle**.  
+> **Who calls Tom?** (Qui appelle Tom ?) Tom reçoit l’appel.
+>
+> **Tu sais que Tom appelle et tu cherches le nom de l’autre personne**.  
+> **Who does Tom call?** (Qui est-ce que Tom appelle ?) Tom passe l’appel.
+>
+> **Tu cherches seulement à identifier Tom sur une photo**.  
+> **Who is Tom?** (Qui est Tom ?) Tu peux répondre en le montrant.
+
+### ÉCRAN 12 — Récap — Récap
+
+**Voix** — Voici les trois façons de poser une question avec « qui ». Touche chaque ligne pour l’entendre.
+
+| Ce que tu veux savoir | Question |
+|---|---|
+| Identifier une personne | **Who is he?** (Qui est-il ?) |
+| Trouver la personne qui fait l’action | **Who plays football?** (Qui joue au football ?) |
+| Trouver la personne concernée par l’action | **Who do you see?** (Qui est-ce que tu vois ?) · **Who does Lina know?** (Qui est-ce que Lina connaît ?) |
+
+**À retrouver**
+
+- **Pour identifier** — **this** (ce…-ci), **that** (ce…-là), **he** (il), **she** (elle), **the teacher** (le professeur ou la professeure), et **your friend** (ton ami ou ton amie).
+- **Si « qui » fait l’action** — **lives** (il habite, elle habite), **calls** (il appelle, elle appelle), **helps** (il aide, elle aide), **works** (il travaille, elle travaille), **reads** (il lit, elle lit), et **plays** (il joue, elle joue).
+- **Si le sujet est déjà connu** — **call** (appeler), **help** (aider), **see** (voir), **visit** (rendre visite à), **know** (connaître), et **invite** (inviter).
+
+### ÉCRAN 13 — QCM — Une personne sur la photo près de toi
+**QCM** — Tu montres une personne inconnue sur la photo près de toi. « Qui est-ce ? »
+
+- ✅ **Who is this?** (Qui est-ce ?)
+- ❌ **Who are this?** (Sens voulu : qui est-ce ?) — **This** (ce…-ci) désigne une seule personne. On utilise le verbe **to be** (être) au singulier, **is** (il est, elle est).
+- ❌ **Who this is?** (Sens voulu : qui est-ce ?) — Dans cette question directe sur une seule personne, le verbe **to be** (être) au singulier, **is** (il est, elle est), vient avant **this** (ce…-ci).
+
+### ÉCRAN 14 — QCM — Une personne plus loin
+**QCM** — Tu montres quelqu’un plus loin de toi. « Qui est-ce ? »
+
+- ❌ **Who that?** (Sens voulu : qui est-ce ?) — **That** (ce…-là) désigne une seule personne. Le verbe **to be** (être) au singulier, **is** (il est, elle est), manque avant le sujet.
+- ✅ **Who is that?** (Qui est-ce ?)
+- ❌ **Who are that?** (Sens voulu : qui est-ce ?) — On désigne une seule personne. Il faut le verbe **to be** (être) au singulier, **is** (il est, elle est).
+
+### ÉCRAN 15 — QCM — La personne dont tu parles
+**QCM** — Qui est-elle ?
+
+- ❌ **Who she is?** (Sens voulu : qui est-elle ?) — Dans la question directe, on place le verbe **to be** (être) au singulier, **is** (elle est, ici), avant **she** (elle).
+- ❌ **Who she?** (Sens voulu : qui est-elle ?) — **She** (elle) renvoie à une seule personne. Il manque le verbe **to be** (être) au singulier, **is** (elle est, ici).
+- ✅ **Who is she?** (Qui est-elle ?)
+
+### ÉCRAN 16 — QCM — Ton professeur
+**QCM** — Qui est ton professeur ?
+
+- ✅ **Who is your teacher?** (Qui est ton professeur ?)
+- ❌ **Who are your teacher?** (Sens voulu : qui est ton professeur ?) — **Your teacher** (ton professeur) désigne une seule personne. Le verbe **to be** (être) est au singulier, **is** (il est, elle est).
+- ❌ **Who your teacher is?** (Sens voulu : qui est ton professeur ?) — On place le verbe **to be** (être) au singulier, **is** (il est, elle est), avant **your teacher** (ton professeur) dans cette question directe.
+
+### ÉCRAN 17 — QCM — L’habitant de la maison
+**QCM** — Qui habite ici ?
+
+- ❌ **Who does lives here?** (Sens voulu : qui habite ici ?) — **Who** (qui) fait déjà l’action. On place **lives** (il habite, elle habite) directement après **Who**.
+- ✅ **Who lives here?** (Qui habite ici ?)
+- ❌ **Who here lives?** (Sens voulu : qui habite ici ?) — **Here** (ici) indique le lieu. Le verbe **lives** (il habite, elle habite) se place juste après le sujet **Who** (qui).
+
+### ÉCRAN 18 — QCM — Le téléphone d’Emma
+**QCM** — Qui appelle Emma ?
+
+- ❌ **Who call Emma?** (Sens voulu : qui appelle Emma ?) — **Call** (appeler) est la base. Ici, **Who** (qui) est le sujet. Dans cette question simple, on dit **calls** (il appelle, elle appelle).
+- ❌ **Who does Emma call?** (Qui est-ce qu’Emma appelle ?) — **Emma** est le sujet dans cette question. Dans la phrase demandée, Emma reçoit l’appel et **Who** (qui) tient la place du sujet.
+- ✅ **Who calls Emma?** (Qui appelle Emma ?)
+
+### ÉCRAN 19 — QCM — Une aide pour Tom
+**QCM** — Qui aide Tom ?
+
+- ✅ **Who helps Tom?** (Qui aide Tom ?)
+- ❌ **Who help Tom?** (Sens voulu : qui aide Tom ?) — **Help** (aider) est la base. Ici, **Who** (qui) fait l’action. On utilise **helps** (il aide, elle aide).
+- ❌ **Who does Tom help?** (Qui est-ce que Tom aide ?) — Dans cette question, Tom donne l’aide. La phrase demandée cherche qui aide Tom.
+
+### ÉCRAN 20 — QCM — La personne au travail
+**QCM** — Qui travaille ici ?
+
+- ❌ **Who work here?** (Sens voulu : qui travaille ici ?) — **Work** (travailler) est la base. Quand **Who** (qui) est le sujet de cette question, on emploie **works** (il travaille, elle travaille).
+- ✅ **Who works here?** (Qui travaille ici ?)
+- ❌ **Who does works here?** (Sens voulu : qui travaille ici ?) — **Does** ne s’ajoute pas dans cette question simple. **Who** (qui) est le sujet et **works** (il travaille, elle travaille) vient juste après.
+
+### ÉCRAN 21 — QCM — La lecture du livre
+**QCM** — Qui lit le livre ?
+
+- ❌ **Who the book reads?** (Sens voulu : qui lit le livre ?) — **The book** (le livre) est le complément. On le place après **reads** (il lit, elle lit).
+- ❌ **Who does reads the book?** (Sens voulu : qui lit le livre ?) — Ici, **Who** (qui) fait l’action. On place **reads** (il lit, elle lit) directement après, sans ajouter **does**.
+- ✅ **Who reads the book?** (Qui lit le livre ?)
+
+### ÉCRAN 22 — QCM — La personne qui joue
+**QCM** — Qui joue au football ?
+
+- ✅ **Who plays football?** (Qui joue au football ?)
+- ❌ **Who play football?** (Sens voulu : qui joue au football ?) — **Play** (jouer) est la base. Dans cette question, **Who** (qui) est le sujet. On choisit **plays** (il joue, elle joue).
+- ❌ **Who does plays football?** (Sens voulu : qui joue au football ?) — **Who** (qui) désigne la personne qui joue. On le fait suivre directement de **plays** (il joue, elle joue).
+
+### ÉCRAN 23 — QCM — Le nom que tu cherches au téléphone
+**QCM** — Qui est-ce que tu appelles ?
+
+- ❌ **Who you call?** (Sens voulu : qui est-ce que tu appelles ?) — **You** (tu ou vous) est le sujet. Dans cette question simple, il manque **do** avant ce sujet.
+- ✅ **Who do you call?** (Qui est-ce que tu appelles ?)
+- ❌ **Who does you call?** (Sens voulu : qui est-ce que tu appelles ?) — Avec **you** (tu ou vous), l’auxiliaire est **do**.
+
+### ÉCRAN 24 — QCM — La personne que nous voyons
+**QCM** — Qui est-ce que nous voyons ?
+
+- ❌ **Who does we see?** (Sens voulu : qui est-ce que nous voyons ?) — Avec **we** (nous), l’auxiliaire attendu est **do**.
+- ❌ **Who do see we?** (Sens voulu : qui est-ce que nous voyons ?) — **We** (nous) est le sujet. Il se place avant la base **see** (voir).
+- ✅ **Who do we see?** (Qui est-ce que nous voyons ?)
+
+### ÉCRAN 25 — QCM — La personne de leur visite
+**QCM** — À qui est-ce qu’ils rendent visite ?
+
+- ✅ **Who do they visit?** (À qui est-ce qu’ils rendent visite ?)
+- ❌ **Who does they visit?** (Sens voulu : à qui est-ce qu’ils rendent visite ?) — **They** (ils ou elles) prend **do** dans cette question.
+- ❌ **Who do they visits?** (Sens voulu : à qui est-ce qu’ils rendent visite ?) — **Visits** (il rend visite, elle rend visite) porte **-s**. Dans la question, on reprend **visit** (rendre visite à).
+
+### ÉCRAN 26 — QCM — La personne qu’Emma invite
+**QCM** — Qui est-ce qu’Emma invite ?
+
+- ❌ **Who do Emma invite?** (Sens voulu : qui est-ce qu’Emma invite ?) — Emma correspond à **she** (elle). On utilise **does**.
+- ✅ **Who does Emma invite?** (Qui est-ce qu’Emma invite ?)
+- ❌ **Who does Emma invites?** (Sens voulu : qui est-ce qu’Emma invite ?) — **Invites** (elle invite, avec Emma) porte **-s**. Ici, on reprend la base **invite** (inviter).
+
+### ÉCRAN 27 — QCM — Les personnes que Lina connaît
+**QCM** — Qui est-ce que Lina connaît ?
+
+- ❌ **Who does Lina knows?** (Sens voulu : qui est-ce que Lina connaît ?) — **Knows** (elle connaît, avec Lina) porte **-s**. On garde **know** (connaître) dans la question.
+- ❌ **Who knows Lina?** (Qui connaît Lina ?) — Ici, **Who** (qui) est le sujet. Dans la phrase demandée, c’est Lina qui connaît quelqu’un. Elle doit rester le sujet.
+- ✅ **Who does Lina know?** (Qui est-ce que Lina connaît ?)
+
+### ÉCRAN 28 — QCM — La personne aidée par Tom
+**QCM** — Qui est-ce que Tom aide ?
+
+- ✅ **Who does Tom help?** (Qui est-ce que Tom aide ?)
+- ❌ **Who do Tom help?** (Sens voulu : qui est-ce que Tom aide ?) — Tom correspond à **he** (il). L’auxiliaire est **does**.
+- ❌ **Who helps Tom?** (Qui aide Tom ?) — Dans cette question, Tom reçoit l’aide. La phrase demandée cherche la personne que Tom aide.
+
+### ÉCRAN 29 — QCM — L’ami de ton interlocuteur
+**QCM** — Qui est ton ami ?
+
+- ❌ **Who your friend is?** (Sens voulu : qui est ton ami ?) — Le verbe **to be** (être) au singulier, **is** (il est, ici), vient avant **your friend** (ton ami) dans une question directe.
+- ✅ **Who is your friend?** (Qui est ton ami ?)
+- ❌ **Who are your friend?** (Sens voulu : qui est ton ami ?) — **Your friend** (ton ami) désigne une seule personne. On utilise le verbe **to be** (être) au singulier, **is** (il est, ici).
+
+### ÉCRAN 30 — QCM — La personne qui appelle le groupe
+**QCM** — Qui nous appelle ?
+
+- ❌ **Who call us?** (Sens voulu : qui nous appelle ?) — **Call** (appeler) est la base. Dans cette question, **Who** (qui) fait l’action et on utilise **calls** (il appelle, elle appelle).
+- ❌ **Who do we call?** (Qui est-ce que nous appelons ?) — **We** (nous) est le sujet et passe l’appel. Dans la phrase demandée, **us** (nous) reçoit l’appel.
+- ✅ **Who calls us?** (Qui nous appelle ?)
+
+### ÉCRAN 31 — QCM — Ton tour d’aider
+**QCM** — Tu dois répartir l’aide avec une autre personne. « Qui est-ce que j’aide ? »
+
+- ✅ **Who do I help?** (Qui est-ce que j’aide ?)
+- ❌ **Who does I help?** (Sens voulu : qui est-ce que j’aide ?) — Avec **I** (je), l’auxiliaire est **do**.
+- ❌ **Who helps me?** (Qui m’aide ?) — **Me** (moi) représente ici la personne qui reçoit l’aide. Dans la phrase demandée, **I** (je) est la personne qui aide.
+
+### ÉCRAN 32 — QCM — La personne qu’il voit
+**QCM** — Qui est-ce qu’il voit ?
+
+- ❌ **Who do he see?** (Sens voulu : qui est-ce qu’il voit ?) — Avec **he** (il), on utilise **does**.
+- ✅ **Who does he see?** (Qui est-ce qu’il voit ?)
+- ❌ **Who does he sees?** (Sens voulu : qui est-ce qu’il voit ?) — **Sees** (il voit, avec **he**) porte **-s**. La base **see** (voir) vient après le sujet dans la question.
+
+### ÉCRAN 33 — Puzzle — Identifier une personne sur la photo
+**Phrase française** — Qui est-il ?  
+**Blocs attendus** — 🟨 **Who** (qui) · 🟥 **is** (il est, ici) · 🟦 **he** (il) · ?  
+**Piège** — 🟥 **are** (ils sont, elles sont). Pour une seule personne désignée par **he** (il), on met le verbe **to be** (être) au singulier, **is** (il est).
+
+### ÉCRAN 34 — Puzzle — Identifier le professeur
+**Phrase française** — Qui est le professeur ?  
+**Blocs attendus** — 🟨 **Who** (qui) · 🟥 **is** (il est, ici) · 🟦 **the teacher** (le professeur) · ?  
+**Piège** — 🟪 **does**. Cet auxiliaire sert dans les questions sur une action. Pour identifier un seul professeur, utilise le verbe **to be** (être) au singulier, **is** (il est).
+
+### ÉCRAN 35 — Puzzle — Trouver la personne qui lit
+**Phrase française** — Qui lit ici ?  
+**Blocs attendus** — 🟨 **Who** (qui) · 🟥 **reads** (il lit, elle lit) · 🟩 **here** (ici) · ?  
+**Piège** — 🟪 **does**. Dans cette question simple, **Who** (qui) est le sujet. On place le verbe **reads** (il lit, elle lit) directement après lui.
+
+### ÉCRAN 36 — Puzzle — Demander qui fait l’appel
+**Phrase française** — Qui appelle Lina ?  
+**Blocs attendus** — 🟨 **Who** (qui) · 🟥 **calls** (il appelle, elle appelle) · 🟩 **Lina** (Lina) · ?  
+**Piège** — 🟥 **call** (appeler). Dans cette question, **Who** (qui) fait l’action. On utilise **calls** (il appelle, elle appelle).
+
+### ÉCRAN 37 — Puzzle — Trouver la personne que tu connais
+**Phrase française** — Qui est-ce que tu connais ?  
+**Blocs attendus** — 🟨 **Who** (qui) · 🟪 **do** · 🟦 **you** (tu) · 🟥 **know** (connaître) · ?  
+**Pièges** — 🟪 **does** : avec **you** (tu ou vous), on utilise **do**. 🟥 **knows** (il connaît, elle connaît) : dans la question, on reprend la base **know** (connaître).
+
+### ÉCRAN 38 — Puzzle — Trouver la personne qu’elle voit
+**Phrase française** — Qui est-ce qu’elle voit ?  
+**Blocs attendus** — 🟨 **Who** (qui) · 🟪 **does** · 🟦 **she** (elle) · 🟥 **see** (voir) · ?  
+**Pièges** — 🟪 **do** : avec **she** (elle), on utilise **does**. 🟥 **sees** (elle voit, avec **she**) : après le sujet, il faut la base **see** (voir).
+
+### ÉCRAN 39 — En raccourci — Reconnaître la forme courte à l’oral
+
+**Texte affiché**
+
+Dans une conversation, **Who** (qui) et **is** se prononcent souvent ensemble dans ces questions d’identité.
+
+| Forme longue | Forme courte | Traduction |
+|---|---|---|
+| **Who is that?** | **Who’s that?** | Qui est-ce ?, en montrant une personne plus loin. |
+| **Who is your friend?** | **Who’s your friend?** | Qui est ton ami ? |
+
+### ÉCRAN 40 — Bilan — Tu sais poser une question sur une personne
+
+- Tu sais maintenant utiliser **Who** (qui) pour demander l’identité d’une personne.
+- Tu sais maintenant poser une question avec **Who is…?** (Qui est… ?).
+- Tu sais maintenant placer le verbe directement après **Who** (qui) quand tu demandes qui fait l’action.
+- Tu sais maintenant garder le sujet et choisir **do** ou **does** quand tu demandes qui est concerné par l’action.
+- Tu sais maintenant reconnaître **Who’s…?** (Qui est… ?) à l’oral.

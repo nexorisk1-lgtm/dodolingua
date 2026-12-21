@@ -1,0 +1,396 @@
+# DodoLingua · Grammaire A1 · Cours 31
+## Demander un moment
+**Identifiant dans l’application** — a1-13-3
+
+### ÉCRAN 1 — Bienvenue — Demander quand ou à quelle heure
+
+**Texte affiché**
+
+Voici les trois points que tu vas apprendre dans ce cours.
+
+> **1️⃣ Demander le moment d’un événement ou d’une action**  
+> **When is the lesson?** (Quand est-ce que le cours a lieu ?) **When** (quand) est un **mot interrogatif**. Il permet de demander un moment. La réponse peut indiquer, par exemple, un jour ou une heure.
+>
+> **2️⃣ Choisir le début de la question**  
+> Il y a 4 formes : **When is…?**, comme **When is the party?** (Quand est-ce que la fête a lieu ?), **When do…?**, comme **When do you work?** (Quand est-ce que tu travailles ?), **When does…?**, comme **When does Emma study?** (Quand est-ce qu’Emma étudie ?), et **What time…?**, comme **What time do we start?** (À quelle heure est-ce que nous commençons ?).
+>
+> **3️⃣ Construire la question**  
+> On commence par le **mot ou groupe interrogatif**. Pour demander quand a lieu un événement, on met le **verbe to be** (être) au singulier avant le **sujet**. Pour demander le moment d’une action au présent simple, on place l’**auxiliaire**, le **sujet**, et la **base du verbe**. À l’écrit, on termine par un **point d’interrogation**.
+
+👉 Prêt ? On commence.
+
+### ÉCRAN 2 — Découverte — Demander quand a lieu un événement
+
+**Texte affiché**
+
+Pour demander le moment d’un événement, on peut commencer par **When is…?** (Quand est-ce que… a lieu ?). Dans les questions de cet écran, on parle d’un seul événement, et le verbe **to be** (être) est au singulier.
+
+**Six repères à retrouver** — **the lesson** (le cours), **the party** (la fête), **the meeting** (la réunion), **the match** (le match), **the concert** (le concert), et **the test** (le contrôle).
+
+Avec la structure complète, ça donne :
+
+- **When is the match?** | Quand est-ce que le match a lieu ?
+- **When is the concert?** | Quand est-ce que le concert a lieu ?
+
+### ÉCRAN 3 — Structure — Placer le verbe avant le nom de l’événement
+
+**Formule**  
+[Mot ou groupe interrogatif — jaune] + [Verbe **to be** (être) au singulier — rouge] + [Sujet — bleu] + [Point d’interrogation]
+
+**Exemple décomposé** — **When is the meeting?** (Quand est-ce que la réunion a lieu ?)
+
+- **When** (quand) — mot interrogatif — jaune.
+- **is** — verbe **to be** (être) au singulier — rouge. Dans cette question sur un événement, le français utilise « a lieu ».
+- **the meeting** (la réunion) — sujet — bleu : **the** (la), **meeting** (réunion).
+- **?** — point d’interrogation.
+
+**Astuce** — Imagine un calendrier avec une case vide pour la réunion. À cette question, une réponse possible est **on Monday** (lundi). Ici, **on** se place devant le jour en anglais et ne se traduit pas séparément en français.
+
+### ÉCRAN 4 — Découverte — Demander le moment d’une action avec « je », « tu », « nous » ou « ils »
+
+**Texte affiché**
+
+Avec **I** (je), **you** (tu ou vous), **we** (nous), et **they** (ils ou elles), on ajoute **do** après **When** (quand). Comme dans les cours précédents, **do** et **does** aident à poser la question. En français, on ne les traduit pas séparément.
+
+**Six bases à retrouver** — **start** (commencer), **work** (travailler), **eat** (manger), **study** (étudier), **play** (jouer), et **leave** (partir).
+
+Avec la structure complète, ça donne :
+
+- **When do we eat?** | Quand est-ce que nous mangeons ?
+- **When do they play?** | Quand est-ce qu’ils jouent ?
+
+### ÉCRAN 5 — Structure — Mettre « quand » devant une question déjà connue
+
+**Formule**  
+[Mot ou groupe interrogatif — jaune] + [Auxiliaire — violet] + [Sujet — bleu] + [Base du verbe — rouge] + [Point d’interrogation]
+
+**Exemple décomposé** — **When do you study?** (Quand est-ce que tu étudies ?)
+
+- **When** (quand) — mot interrogatif — jaune.
+- **do** — auxiliaire — violet.
+- **you** (tu) — sujet — bleu.
+- **study** (étudier) — base du verbe — rouge.
+- **?** — point d’interrogation.
+
+**Astuce** — Compare **Where do you study?** (Où est-ce que tu étudies ?) et la question de l’exemple. Le début suffit à changer la réponse attendue : un lieu dans la première, un moment dans la seconde.
+
+### ÉCRAN 6 — Découverte — Demander le moment d’une action avec « il », « elle » ou « ça »
+
+**Texte affiché**
+
+Avec **he** (il), **she** (elle), ou **it** (ça), on utilise **does** après **When** (quand). Le verbe principal garde sa base après le sujet.
+
+**Six bases à retrouver** — **start** (commencer), **work** (travailler), **eat** (manger), **study** (étudier), **play** (jouer), et **leave** (partir).
+
+Avec la structure complète, ça donne :
+
+- **When does Tom leave?** | Quand est-ce que Tom part ?
+- **When does the cat eat?** | Quand est-ce que le chat mange ?
+
+### ÉCRAN 7 — Structure — Retrouver la base du verbe après « elle »
+
+**Formule**  
+[Mot ou groupe interrogatif — jaune] + [Auxiliaire — violet] + [Sujet — bleu] + [Base du verbe — rouge] + [Point d’interrogation]
+
+**Exemple décomposé** — **When does she work?** (Quand est-ce qu’elle travaille ?)
+
+- **When** (quand) — mot interrogatif — jaune.
+- **does** — auxiliaire — violet.
+- **she** (elle) — sujet — bleu.
+- **work** (travailler) — base du verbe — rouge.
+- **?** — point d’interrogation.
+
+**Astuce** — Dans **She works in the morning.** (Elle travaille le matin.), tu connais déjà le moment. Pour le demander, enlève le groupe de temps de la phrase et construis la question de l’exemple. C’est la réponse qui donnera le moment.
+
+### ÉCRAN 8 — Découverte — Demander une heure
+
+**Texte affiché**
+
+On commence par **What time** (à quelle heure) quand on attend une réponse qu’on peut donner en regardant l’horloge. Après ce groupe, on garde l’un des débuts déjà appris : le verbe **to be** (être) avant le sujet, ou l’auxiliaire suivi du sujet et de la base du verbe.
+
+**Six débuts à écouter**
+
+- **What time is the lesson?** (À quelle heure est le cours ?)
+- **What time is the party?** (À quelle heure est la fête ?)
+- **What time do you leave?** (À quelle heure pars-tu ?)
+- **What time do they play?** (À quelle heure jouent-ils ?)
+- **What time does Emma start?** (À quelle heure Emma commence-t-elle ?)
+- **What time does he eat?** (À quelle heure mange-t-il ?)
+
+Avec la structure complète, ça donne :
+
+- **What time is the concert?** | À quelle heure est le concert ?
+- **What time does Lina leave?** | À quelle heure Lina part-elle ?
+
+### ÉCRAN 9 — Structure — Garder « à quelle heure » dans un seul bloc
+
+**Formules**
+
+- [Mot ou groupe interrogatif — jaune] + [Verbe **to be** (être) au singulier — rouge] + [Sujet — bleu] + [Point d’interrogation]
+- [Mot ou groupe interrogatif — jaune] + [Auxiliaire — violet] + [Sujet — bleu] + [Base du verbe — rouge] + [Point d’interrogation]
+
+**Exemple décomposé** — **What time does it start?** (À quelle heure est-ce que ça commence ?)
+
+- **What time** (à quelle heure) — groupe interrogatif — jaune.
+- **does** — auxiliaire — violet.
+- **it** (ça) — sujet — bleu.
+- **start** (commencer) — base du verbe — rouge.
+- **?** — point d’interrogation.
+
+**Astuce** — En français, on entend « à » au début de la question et de la réponse. En anglais, apprends **What time** (à quelle heure) pour demander, et **at six o’clock** (à six heures) comme exemple de réponse.
+
+### ÉCRAN 10 — Erreur — Garder le verbe dans la question sur un événement
+
+❌ **When the concert?** (Sens voulu : quand est-ce que le concert a lieu ?)  
+C’est une erreur.
+
+**Pourquoi ?** **The concert** (le concert) est un seul événement. Il manque le verbe **to be** (être) au singulier, **is** (il est, elle est), avant le sujet.
+
+**La bonne phrase est :** **When is the concert?** (Quand est-ce que le concert a lieu ?)
+
+### ÉCRAN 11 — Erreur — Choisir l’auxiliaire avec « ils »
+
+❌ **When does they leave?** (Sens voulu : quand est-ce qu’ils partent ?)  
+C’est une erreur.
+
+**Pourquoi ?** **Does** s’utilise avec **he** (il), **she** (elle), ou **it** (ça). Avec **they** (ils ou elles), on utilise **do**.
+
+**La bonne phrase est :** **When do they leave?** (Quand est-ce qu’ils partent ?)
+
+### ÉCRAN 12 — Erreur — Enlever la terminaison du verbe après « elle »
+
+❌ **When does she starts?** (Sens voulu : quand est-ce qu’elle commence ?)  
+C’est une erreur.
+
+**Pourquoi ?** **Starts** (elle commence, avec **she**) porte **-s** quand on dit ce qu’elle fait. Dans la question avec **does**, la base **start** (commencer) vient après le sujet.
+
+**La bonne phrase est :** **When does she start?** (Quand est-ce qu’elle commence ?)
+
+### ÉCRAN 13 — Erreur — Garder le sujet avant le verbe dans la question sur l’heure
+
+❌ **What time do start we?** (Sens voulu : à quelle heure est-ce que nous commençons ?)  
+C’est une erreur.
+
+**Pourquoi ?** **We** (nous) est le sujet. Il doit se placer après l’auxiliaire **do** et avant la base **start** (commencer). Pour formuler cette question, tu peux commencer directement par **What time** (à quelle heure).
+
+**La bonne phrase est :** **What time do we start?** (À quelle heure est-ce que nous commençons ?)
+
+### ÉCRAN 14 — Attention — Demander un jour ou demander l’heure
+
+> **Tu veux savoir quand le match a lieu, sans limiter la réponse à une heure**.  
+> **When is the match?** (Quand est-ce que le match a lieu ?)  
+> **On Saturday.** (Samedi.)
+>
+> **Tu connais déjà le jour du match et tu veux l’heure**.  
+> **What time is the match?** (À quelle heure est le match ?)  
+> **At four o’clock.** (À quatre heures.)
+>
+> **On peut aussi répondre par une heure à une question avec « quand »**.  
+> **When do you start?** (Quand est-ce que tu commences ?)  
+> **At nine o’clock.** (À neuf heures.)
+
+### ÉCRAN 15 — Récap — Récap
+
+**Voix** — Voici les quatre façons de demander un moment. Touche chaque ligne pour l’entendre.
+
+| Ce que tu veux demander | Exemple |
+|---|---|
+| Le moment d’un événement | **When is the test?** (Quand est-ce que le contrôle a lieu ?) |
+| Le moment d’une action avec **I** (je), **you** (tu ou vous), **we** (nous), ou **they** (ils ou elles) | **When do they work?** (Quand est-ce qu’ils travaillent ?) |
+| Le moment d’une action avec **he** (il), **she** (elle), ou **it** (ça) | **When does he play?** (Quand est-ce qu’il joue ?) |
+| L’heure | **What time is the meeting?** (À quelle heure est la réunion ?) · **What time do we eat?** (À quelle heure mangeons-nous ?) · **What time does she leave?** (À quelle heure part-elle ?) |
+
+**À retrouver**
+
+- **Événements** — **the lesson** (le cours), **the party** (la fête), **the meeting** (la réunion), **the match** (le match), **the concert** (le concert), et **the test** (le contrôle).
+- **Bases du verbe** — **start** (commencer), **work** (travailler), **eat** (manger), **study** (étudier), **play** (jouer), et **leave** (partir).
+- **Pour demander l’heure** — **What time is…?**, **What time do…?**, et **What time does…?** (À quelle heure… ?).
+
+### ÉCRAN 16 — QCM — La date du cours
+**QCM** — Quand est-ce que le cours a lieu ?
+
+- ✅ **When is the lesson?** (Quand est-ce que le cours a lieu ?)
+- ❌ **When the lesson?** (Sens voulu : quand est-ce que le cours a lieu ?) — **The lesson** (le cours) désigne un seul événement. Il manque le verbe **to be** (être) au singulier, **is** (il est, il a lieu ici).
+- ❌ **When are the lesson?** (Sens voulu : quand est-ce que le cours a lieu ?) — Pour un seul cours, on utilise le verbe **to be** (être) au singulier, **is** (il est, il a lieu ici).
+
+### ÉCRAN 17 — QCM — Le programme du repas
+**QCM** — Quand est-ce qu’ils mangent ?
+
+- ❌ **When does they eat?** (Sens voulu : quand est-ce qu’ils mangent ?) — Avec **they** (ils ou elles), l’auxiliaire est **do**.
+- ✅ **When do they eat?** (Quand est-ce qu’ils mangent ?)
+- ❌ **When do they eats?** (Sens voulu : quand est-ce qu’ils mangent ?) — **Eats** (il mange, elle mange) porte **-s**. Après le sujet de la question, on garde **eat** (manger).
+
+### ÉCRAN 18 — QCM — Le moment où Lina travaille
+**QCM** — Quand est-ce que Lina travaille ?
+
+- ❌ **When do Lina work?** (Sens voulu : quand est-ce que Lina travaille ?) — Lina correspond à **she** (elle). On utilise l’auxiliaire **does**.
+- ❌ **When does Lina works?** (Sens voulu : quand est-ce que Lina travaille ?) — **Works** (elle travaille, avec Lina) porte **-s**. Dans cette question, on utilise **work** (travailler).
+- ✅ **When does Lina work?** (Quand est-ce que Lina travaille ?)
+
+### ÉCRAN 19 — QCM — L’heure du match
+**QCM** — À quelle heure est le match ?
+
+- ✅ **What time is the match?** (À quelle heure est le match ?)
+- ❌ **What is time the match?** (Sens voulu : à quelle heure est le match ?) — **Time** fait partie de **What time** (à quelle heure). Pour un seul match, **is**, la forme du verbe **to be** (être) au singulier, vient après ce groupe.
+- ❌ **What time are the match?** (Sens voulu : à quelle heure est le match ?) — **The match** (le match) désigne un événement unique. Le verbe **to be** (être) se met au singulier, **is** (il est, il a lieu ici).
+
+### ÉCRAN 20 — QCM — La réunion à noter
+**QCM** — Quand est-ce que la réunion a lieu ?
+
+- ❌ **When the meeting is?** (Sens voulu : quand est-ce que la réunion a lieu ?) — Dans cette question directe sur une seule réunion, le verbe **to be** (être) au singulier, **is** (elle est, elle a lieu ici), vient avant **the meeting** (la réunion).
+- ✅ **When is the meeting?** (Quand est-ce que la réunion a lieu ?)
+- ❌ **When does the meeting?** (Sens voulu : quand est-ce que la réunion a lieu ?) — **Does** sert dans une question avec un verbe d’action. Ici, on demande le moment d’un événement avec le verbe **to be** (être) au singulier, **is** (elle est, elle a lieu ici).
+
+### ÉCRAN 21 — QCM — Le tour de jeu
+**QCM** — Tu attends ton tour. « Quand est-ce que je joue ? »
+
+- ❌ **When does I play?** (Sens voulu : quand est-ce que je joue ?) — Avec **I** (je), l’auxiliaire attendu est **do**.
+- ❌ **When do play I?** (Sens voulu : quand est-ce que je joue ?) — **I** (je) est le sujet. Il vient avant la base du verbe **play** (jouer).
+- ✅ **When do I play?** (Quand est-ce que je joue ?)
+
+### ÉCRAN 22 — QCM — Les habitudes du chat
+**QCM** — Quand est-ce que le chat mange ?
+
+- ✅ **When does the cat eat?** (Quand est-ce que le chat mange ?)
+- ❌ **When do the cat eat?** (Sens voulu : quand est-ce que le chat mange ?) — **The cat** (le chat) désigne un seul animal et correspond ici à **it** (ça). On utilise **does**.
+- ❌ **When does the cat eats?** (Sens voulu : quand est-ce que le chat mange ?) — **Eats** (il mange, pour le chat) porte **-s**. La question demande la base **eat** (manger).
+
+### ÉCRAN 23 — QCM — L’heure de départ
+**QCM** — À quelle heure pars-tu ?
+
+- ❌ **What time does you leave?** (Sens voulu : à quelle heure pars-tu ?) — Avec **you** (tu ou vous), on utilise l’auxiliaire **do**.
+- ✅ **What time do you leave?** (À quelle heure pars-tu ?)
+- ❌ **What do you leave time?** (Sens voulu : à quelle heure pars-tu ?) — **Time** doit rester avec **What**. Ensemble, **What time** signifie « à quelle heure ».
+
+### ÉCRAN 24 — QCM — Le jour de la fête
+**QCM** — Tu veux noter le jour de la fête dans ton calendrier. « Quand est-ce que la fête a lieu ? »
+
+- ❌ **What time is the party?** (À quelle heure est la fête ?) — **What time** (à quelle heure) demande ce que montre l’horloge. **When** (quand) permet ici de demander le jour.
+- ❌ **When are the party?** (Sens voulu : quand est-ce que la fête a lieu ?) — **The party** (la fête) désigne un seul événement. On choisit le verbe **to be** (être) au singulier, **is** (elle est, elle a lieu ici).
+- ✅ **When is the party?** (Quand est-ce que la fête a lieu ?)
+
+### ÉCRAN 25 — QCM — Le début de notre séance
+**QCM** — Quand est-ce que nous commençons ?
+
+- ✅ **When do we start?** (Quand est-ce que nous commençons ?)
+- ❌ **When does we start?** (Sens voulu : quand est-ce que nous commençons ?) — Avec **we** (nous), on choisit **do**.
+- ❌ **Where do we start?** (Où est-ce que nous commençons ?) — **Where** (où) demande un lieu. Ici, on demande un moment avec **When** (quand).
+
+### ÉCRAN 26 — QCM — Les études d’Emma
+**QCM** — Quand est-ce qu’Emma étudie ?
+
+- ❌ **When does Emma studies?** (Sens voulu : quand est-ce qu’Emma étudie ?) — **Studies** (elle étudie, avec Emma) finit en **-ies**. On reprend la base **study** (étudier) dans cette question.
+- ✅ **When does Emma study?** (Quand est-ce qu’Emma étudie ?)
+- ❌ **When do Emma study?** (Sens voulu : quand est-ce qu’Emma étudie ?) — Emma correspond à **she** (elle). L’auxiliaire est **does**.
+
+### ÉCRAN 27 — QCM — L’heure où Tom commence
+**QCM** — À quelle heure est-ce que Tom commence ?
+
+- ❌ **What time do Tom start?** (Sens voulu : à quelle heure est-ce que Tom commence ?) — Tom correspond à **he** (il). On utilise **does**.
+- ❌ **What time does Tom starts?** (Sens voulu : à quelle heure est-ce que Tom commence ?) — **Starts** (il commence, avec Tom) porte **-s**. Après le sujet de la question, il faut la base **start** (commencer).
+- ✅ **What time does Tom start?** (À quelle heure est-ce que Tom commence ?)
+
+### ÉCRAN 28 — QCM — Le contrôle au programme
+**QCM** — Quand est-ce que le contrôle a lieu ?
+
+- ✅ **When is the test?** (Quand est-ce que le contrôle a lieu ?)
+- ❌ **When the test is?** (Sens voulu : quand est-ce que le contrôle a lieu ?) — Dans la question directe sur un seul contrôle, le verbe **to be** (être) au singulier, **is** (il est, il a lieu ici), vient avant **the test** (le contrôle).
+- ❌ **When are the test?** (Sens voulu : quand est-ce que le contrôle a lieu ?) — **The test** (le contrôle) désigne un seul événement. On choisit **is** (il est, il a lieu ici), le verbe **to be** (être) au singulier.
+
+### ÉCRAN 29 — QCM — Le moment de jouer
+**QCM** — Quand est-ce que vous jouez ?
+
+- ❌ **When does you play?** (Sens voulu : quand est-ce que vous jouez ?) — Avec **you** (tu ou vous), on utilise **do**, même quand on parle à plusieurs personnes.
+- ✅ **When do you play?** (Quand est-ce que vous jouez ?)
+- ❌ **When do you plays?** (Sens voulu : quand est-ce que vous jouez ?) — **Plays** (il joue, elle joue) porte **-s**. Dans la question, on garde la base **play** (jouer).
+
+### ÉCRAN 30 — QCM — Son moment pour jouer
+**QCM** — Quand est-ce qu’il joue ?
+
+- ❌ **Where does he play?** (Où est-ce qu’il joue ?) — **Where** (où) cherche un lieu. Pour demander un moment, utilise **When** (quand).
+- ❌ **When does he plays?** (Sens voulu : quand est-ce qu’il joue ?) — **Plays** (il joue, avec **he**) porte **-s**. Dans la question, on reprend **play** (jouer).
+- ✅ **When does he play?** (Quand est-ce qu’il joue ?)
+
+### ÉCRAN 31 — QCM — L’heure du repas
+**QCM** — À quelle heure mangeons-nous ?
+
+- ✅ **What time do we eat?** (À quelle heure mangeons-nous ?)
+- ❌ **What time we do eat?** (Sens voulu : à quelle heure mangeons-nous ?) — L’auxiliaire **do** se place avant **we** (nous).
+- ❌ **What time do we eats?** (Sens voulu : à quelle heure mangeons-nous ?) — **Eats** (il mange, elle mange) porte **-s**. Après le sujet de la question, utilise **eat** (manger).
+
+### ÉCRAN 32 — QCM — Le moment où ils travaillent
+**QCM** — Quand est-ce qu’ils travaillent ?
+
+- ❌ **When does they work?** (Sens voulu : quand est-ce qu’ils travaillent ?) — Avec **they** (ils ou elles), l’auxiliaire est **do**.
+- ✅ **When do they work?** (Quand est-ce qu’ils travaillent ?)
+- ❌ **Where do they work?** (Où est-ce qu’ils travaillent ?) — **Where** (où) demande le lieu de travail. Ici, on demande le moment avec **When** (quand).
+
+### ÉCRAN 33 — QCM — Son heure de départ
+**QCM** — À quelle heure part-elle ?
+
+- ❌ **What time do she leave?** (Sens voulu : à quelle heure part-elle ?) — Avec **she** (elle), l’auxiliaire attendu est **does**.
+- ❌ **What time does she leaves?** (Sens voulu : à quelle heure part-elle ?) — **Leaves** (elle part, avec **she**) porte **-s**. Dans la question, on garde la base **leave** (partir).
+- ✅ **What time does she leave?** (À quelle heure part-elle ?)
+
+### ÉCRAN 34 — QCM — Le moment où elle mange
+**QCM** — Quand est-ce qu’elle mange ?
+
+- ✅ **When does she eat?** (Quand est-ce qu’elle mange ?)
+- ❌ **When she does eat?** (Sens voulu : quand est-ce qu’elle mange ?) — L’auxiliaire **does** doit précéder le sujet **she** (elle).
+- ❌ **What does she eat?** (Qu’est-ce qu’elle mange ?) — **What** (quoi) demande l’aliment. **When** (quand) demande le moment.
+
+### ÉCRAN 35 — QCM — L’heure de la réunion
+**QCM** — À quelle heure est la réunion ?
+
+- ❌ **What time the meeting is?** (Sens voulu : à quelle heure est la réunion ?) — Dans cette question directe sur une seule réunion, le verbe **to be** (être) au singulier, **is** (elle est, elle a lieu ici), précède le sujet.
+- ✅ **What time is the meeting?** (À quelle heure est la réunion ?)
+- ❌ **What time does the meeting?** (Sens voulu : à quelle heure est la réunion ?) — **Does** accompagne un verbe d’action dans cette structure. Ici, le verbe **to be** (être) au singulier, **is** (elle est, elle a lieu ici), suffit pour demander l’heure de la réunion.
+
+### ÉCRAN 36 — Puzzle — Retrouver le moment d’un cours
+**Phrase française** — Quand est-ce que le cours a lieu ?  
+**Blocs attendus** — 🟨 **When** (quand) · 🟥 **is** (il est, il a lieu ici) · 🟦 **the lesson** (le cours) · ?  
+**Piège** — 🟥 **are** (ils sont, elles sont). Pour un seul cours, on utilise le verbe **to be** (être) au singulier, **is**.
+
+### ÉCRAN 37 — Puzzle — Demander le moment du départ
+**Phrase française** — Quand est-ce que nous partons ?  
+**Blocs attendus** — 🟨 **When** (quand) · 🟪 **do** · 🟦 **we** (nous) · 🟥 **leave** (partir) · ?  
+**Piège** — 🟪 **does**. Avec le sujet **we** (nous), l’auxiliaire est **do**.
+
+### ÉCRAN 38 — Puzzle — Situer le repas du chien dans le temps
+**Phrase française** — Quand est-ce que le chien mange ?  
+**Blocs attendus** — 🟨 **When** (quand) · 🟪 **does** · 🟦 **the dog** (le chien) · 🟥 **eat** (manger) · ?  
+**Pièges** — 🟨 **Where** (où) demanderait un lieu. 🟥 **eats** (il mange, pour le chien) porte **-s**. Dans la question, on reprend la base **eat** (manger).
+
+### ÉCRAN 39 — Puzzle — Fixer l’heure de la fête
+**Phrase française** — À quelle heure est la fête ?  
+**Blocs attendus** — 🟨 **What time** (à quelle heure) · 🟥 **is** (elle est, elle a lieu ici) · 🟦 **the party** (la fête) · ?  
+**Piège** — 🟨 **What** (quoi ou quel). Pour demander l’heure, on garde le groupe entier **What time** (à quelle heure).
+
+### ÉCRAN 40 — Puzzle — Demander l’heure du début
+**Phrase française** — À quelle heure est-ce que vous commencez ?  
+**Blocs attendus** — 🟨 **What time** (à quelle heure) · 🟪 **do** · 🟦 **you** (vous) · 🟥 **start** (commencer) · ?  
+**Pièges** — 🟪 **does** ne va pas avec **you** (tu ou vous) : il faut **do**. 🟥 **starts** (il commence, elle commence) porte **-s**. Dans la question, on reprend **start** (commencer).
+
+### ÉCRAN 41 — Puzzle — L’heure où Lina mange
+**Phrase française** — À quelle heure Lina mange-t-elle ?  
+**Blocs attendus** — 🟨 **What time** (à quelle heure) · 🟪 **does** · 🟦 **Lina** (Lina) · 🟥 **eat** (manger) · ?  
+**Pièges** — 🟪 **do** : avec Lina, qui correspond à **she** (elle), on utilise **does**. 🟥 **eats** (elle mange, avec Lina) : dans la question, on garde la base **eat** (manger).
+
+### ÉCRAN 42 — En raccourci — Écouter « quand est » et « à quelle heure est »
+
+**Texte affiché**
+
+Dans une conversation, tu peux entendre le groupe interrogatif et **is** prononcés ensemble.
+
+| Forme longue | Forme courte | Traduction |
+|---|---|---|
+| **When is the lesson?** | **When’s the lesson?** | Quand est-ce que le cours a lieu ? |
+| **What time is the party?** | **What time’s the party?** | À quelle heure est la fête ? |
+
+### ÉCRAN 43 — Bilan — Tu sais demander un moment ou une heure
+
+- Tu sais maintenant utiliser **When** (quand) pour demander un moment sans imposer une réponse en heures.
+- Tu sais maintenant utiliser **When is…?** (Quand est-ce que… a lieu ?) pour demander quand a lieu un événement.
+- Tu sais maintenant choisir **do** ou **does** d’après le sujet et garder la base du verbe.
+- Tu sais maintenant utiliser **What time** (à quelle heure) pour demander l’heure.
+- Tu sais maintenant reconnaître **When’s…?** (Quand est-ce que… a lieu ?) et **What time’s…?** (À quelle heure… ?) à l’oral.

@@ -1,0 +1,380 @@
+# DodoLingua — A1, cours 42 — Dire qu’on aime faire
+
+## ÉCRAN 1 — Bienvenue — Les activités qui te plaisent
+
+- Texte affiché :
+  - **Pavé 1.** Tu peux dire quelle activité te plaît. **I like reading.** (J’aime lire.) En grammaire anglaise, cette forme du verbe qui nomme une activité s’appelle le gérondif.
+  - **Pavé 2.** Il y a 4 formes : dire un goût avec **I like singing.** (J’aime chanter.), parler du goût d’une personne avec **She likes dancing.** (Elle aime danser.), dire qu’on adore avec **We love swimming.** (Nous adorons nager.), et préciser l’activité avec **They like playing football.** (Ils aiment jouer au football.). Pour écrire le verbe de l’activité, tu apprendras trois changements courants.
+  - **Pavé 3.** Place les blocs « sujet », « verbe de goût », et « verbe de l’activité en -ing ». Tu peux ajouter un bloc « information » après l’activité.
+
+## ÉCRAN 2 — Découverte — Dire ce que tu aimes faire
+
+- Texte affiché : Avec **I** (je), **you** (tu ou vous), **we** (nous), ou **they** (ils ou elles), mets **like** (aimer) devant le verbe de l’activité terminé par -ing. Avec la structure complète, ça donne :
+- Exemples :
+  - **You like drawing.** | Tu aimes dessiner.
+  - **They like walking.** | Ils aiment marcher.
+- À retenir : **like** (aimer). Activités : **reading** (lire), **singing** (chanter), **drawing** (dessiner), **walking** (marcher), **cooking** (cuisiner), et **playing** (jouer).
+
+## ÉCRAN 3 — Structure — Le goût exprimé avec je, tu, nous, ou ils
+
+- Formule : [sujet — bleu] + [verbe de goût — rouge] + [verbe de l’activité en -ing — violet].
+- Exemple décomposé : **We like cooking.** (Nous aimons cuisiner.)
+  - **We** (nous) — sujet — bleu.
+  - **like** (nous aimons) — verbe de goût — rouge.
+  - **cooking** (cuisiner) — verbe de l’activité en -ing — violet.
+- Astuce : Pour parler à un ami, tu peux remplacer **we** (nous) par **you** (tu) et garder les deux autres blocs tels quels.
+
+## ÉCRAN 4 — Découverte — Dire ce qu’une autre personne aime faire
+
+- Texte affiché : Écris **likes** (il aime, elle aime) avec **he** (il), **she** (elle), **it** (il ou elle, pour un animal), un prénom, ou le nom d’un seul animal. Le verbe de l’activité garde sa fin en -ing. Avec la structure complète, ça donne :
+- Exemples :
+  - **Tom likes skating.** | Tom aime patiner.
+  - **The dog likes running.** | Le chien aime courir.
+- À retenir : **likes** (il aime, elle aime). Activités : **skating** (patiner), **running** (courir), **dancing** (danser), **reading** (lire), **swimming** (nager), et **drawing** (dessiner).
+
+## ÉCRAN 5 — Structure — Le S du verbe de goût
+
+- Formule : [sujet — bleu] + [verbe de goût avec S — rouge] + [verbe de l’activité en -ing — violet].
+- Exemple décomposé : **Mia likes reading.** (Mia aime lire.)
+  - **Mia** (Mia) — sujet — bleu.
+  - **likes** (Mia aime) — verbe de goût avec S — rouge.
+  - **reading** (lire) — verbe de l’activité en -ing — violet.
+- Astuce : Pour vérifier le bloc rouge, remplace le prénom par **she** (elle). Le S que tu entends à la fin de **likes** (elle aime) ne se met pas dans le bloc violet.
+
+## ÉCRAN 6 — Découverte — Dire ce qu’on adore faire
+
+- Texte affiché : Pour dire qu’une activité te plaît beaucoup, mets **love** (adorer) devant le verbe de l’activité en -ing. Avec **he** (il), **she** (elle), **it** (il ou elle, pour un animal), un prénom, ou le nom d’un seul animal, écris **loves** (il adore, elle adore). Avec la structure complète, ça donne :
+- Exemples :
+  - **I love writing.** | J’adore écrire.
+  - **She loves singing.** | Elle adore chanter.
+- À retenir : **love** (adorer), **loves** (il adore, elle adore). Activités : **writing** (écrire), **singing** (chanter), **dancing** (danser), **swimming** (nager), **playing** (jouer), et **cooking** (cuisiner).
+
+## ÉCRAN 7 — Structure — Un goût plus fort pour une activité
+
+- Formule : [sujet — bleu] + [verbe de goût — rouge] + [verbe de l’activité en -ing — violet].
+- Exemple décomposé : **Ben loves swimming.** (Ben adore nager.)
+  - **Ben** (Ben) — sujet — bleu.
+  - **loves** (Ben adore) — verbe de goût — rouge.
+  - **swimming** (nager) — verbe de l’activité en -ing — violet.
+- Astuce : Sur deux cartes, écris **Ben likes swimming.** (Ben aime nager.) et **Ben loves swimming.** (Ben adore nager.) Retourne la carte qui décrit le goût le plus fort. L’activité est la même sur les deux cartes.
+
+## ÉCRAN 8 — Découverte — Préciser l’activité
+
+- Texte affiché : Tu peux dire à quoi tu joues, ce que tu lis, ou ce que tu prépares. Place cette information après le verbe de l’activité en -ing. Avec la structure complète, ça donne :
+- Exemples :
+  - **I like playing tennis.** | J’aime jouer au tennis.
+  - **Lena loves reading books.** | Lena adore lire des livres.
+- Six groupes à réutiliser : **playing football** (jouer au football), **playing tennis** (jouer au tennis), **reading books** (lire des livres), **writing letters** (écrire des lettres), **making cakes** (faire des gâteaux), et **drawing cats** (dessiner des chats).
+
+## ÉCRAN 9 — Structure — L’information après l’activité
+
+- Formule : [sujet — bleu] + [verbe de goût — rouge] + [verbe de l’activité en -ing — violet] + [information — vert].
+- Exemple décomposé : **We like drawing cats.** (Nous aimons dessiner des chats.)
+  - **We** (nous) — sujet — bleu.
+  - **like** (nous aimons) — verbe de goût — rouge.
+  - **drawing** (dessiner) — verbe de l’activité en -ing — violet.
+  - **cats** (chats) — information — vert.
+- Astuce : Le français dit « jouer **au** tennis ». En anglais, **playing tennis** (jouer au tennis) se dit en deux mots. Garde ces deux mots ensemble quand tu ajoutes le groupe après le goût.
+
+## ÉCRAN 10 — Découverte — Ajouter la fin en -ing
+
+- Texte affiché : Pour beaucoup de verbes, ajoute -ing à la fin et garde toute la base. Avec la structure complète, ça donne :
+- Exemples :
+  - **They love cooking.** | Ils adorent cuisiner.
+  - **Nina likes drawing.** | Nina aime dessiner.
+- Six changements à retenir : **read** (lire) → **reading** (lire) ; **play** (jouer) → **playing** (jouer) ; **sing** (chanter) → **singing** (chanter) ; **walk** (marcher) → **walking** (marcher) ; **draw** (dessiner) → **drawing** (dessiner) ; **cook** (cuisiner) → **cooking** (cuisiner).
+
+## ÉCRAN 11 — Structure — La base reste entière
+
+- Formule : [sujet — bleu] + [verbe de goût — rouge] + [verbe de l’activité en -ing — violet].
+- Exemple décomposé : **You love singing.** (Tu adores chanter.)
+  - **You** (tu) — sujet — bleu.
+  - **love** (tu adores) — verbe de goût — rouge.
+  - **singing** (chanter) — verbe de l’activité en -ing — violet.
+- Astuce : Dans **singing** (chanter), tu vois la base entière **sing** (chanter), même si elle se termine déjà par les lettres N et G.
+
+## ÉCRAN 12 — Découverte — Enlever le E final qui ne s’entend pas
+
+- Texte affiché : Pour les verbes de cette série, enlève le E final avant d’ajouter -ing. Avec la structure complète, ça donne :
+- Exemples :
+  - **We like skating.** | Nous aimons patiner.
+  - **She loves baking.** | Elle adore faire de la pâtisserie.
+- Six changements à retenir : **dance** (danser) → **dancing** (danser) ; **write** (écrire) → **writing** (écrire) ; **make** (faire) → **making** (faire) ; **skate** (patiner) → **skating** (patiner) ; **bake** (faire de la pâtisserie) → **baking** (faire de la pâtisserie) ; **smile** (sourire) → **smiling** (sourire).
+
+## ÉCRAN 13 — Structure — Le E final disparaît
+
+- Formule : [sujet — bleu] + [verbe de goût — rouge] + [verbe de l’activité en -ing — violet].
+- Exemple décomposé : **Eva loves dancing.** (Eva adore danser.)
+  - **Eva** (Eva) — sujet — bleu.
+  - **loves** (Eva adore) — verbe de goût — rouge.
+  - **dancing** (danser) — verbe de l’activité en -ing — violet.
+- Astuce : Pour retrouver **dance** (danser) dans le dictionnaire, retire -ing à **dancing** (danser) et remets le E à la fin.
+
+## ÉCRAN 14 — Découverte — Doubler la dernière lettre de certains verbes courts
+
+- Texte affiché : Dans les verbes courts de cette série, une seule voyelle écrite précède la dernière consonne. Double cette consonne avant d’ajouter -ing. Avec la structure complète, ça donne :
+- Exemples :
+  - **I like running.** | J’aime courir.
+  - **Grandad loves knitting.** | Papi adore tricoter.
+- Six changements à retenir : **run** (courir) → **running** (courir) ; **swim** (nager) → **swimming** (nager) ; **sit** (s’asseoir) → **sitting** (s’asseoir) ; **hop** (sautiller) → **hopping** (sautiller) ; **clap** (applaudir) → **clapping** (applaudir) ; **knit** (tricoter) → **knitting** (tricoter).
+
+## ÉCRAN 15 — Structure — La dernière consonne doublée
+
+- Formule : [sujet — bleu] + [verbe de goût — rouge] + [verbe de l’activité en -ing — violet].
+- Exemple décomposé : **They like clapping.** (Ils aiment applaudir.)
+  - **They** (ils) — sujet — bleu.
+  - **like** (ils aiment) — verbe de goût — rouge.
+  - **clapping** (applaudir) — verbe de l’activité en -ing — violet.
+- Astuce : Dans **playing** (jouer), le Y reste seul. Pour les verbes courts de ce type, les lettres W, X, et Y ne se doublent pas.
+
+## ÉCRAN 16 — Erreur — L’activité après le goût
+
+- Texte affiché : ❌ **We like cook.** (Sens voulu : nous aimons cuisiner.) C’est une erreur.
+- Pourquoi ? **Cook** (cuisiner) est resté à sa base. Pour construire cette phrase avec un verbe de l’activité en -ing, dis **cooking** (cuisiner).
+- La bonne phrase est **We like cooking.** (Nous aimons cuisiner.)
+
+## ÉCRAN 17 — Erreur — Le S après un prénom
+
+- Texte affiché : ❌ **Emma like singing.** (Sens voulu : Emma aime chanter.) C’est une erreur.
+- Pourquoi ? **Like** (aimer) a besoin du S dans cette phrase. Emma peut être remplacée par **she** (elle). Dis **Emma likes** (Emma aime).
+- La bonne phrase est **Emma likes singing.** (Emma aime chanter.)
+
+## ÉCRAN 18 — Erreur — Adorer avec « nous »
+
+- Texte affiché : ❌ **We loves writing.** (Sens voulu : nous adorons écrire.) C’est une erreur.
+- Pourquoi ? **Loves** (il adore, elle adore) convient avec **he** (il) ou **she** (elle). Avec **we** (nous), le verbe de goût est **love** (nous adorons).
+- La bonne phrase est **We love writing.** (Nous adorons écrire.)
+
+## ÉCRAN 19 — Erreur — Le sport après « jouer »
+
+- Texte affiché : ❌ **I like football playing.** (Sens voulu : j’aime jouer au football.) C’est une erreur dans cette phrase.
+- Pourquoi ? **Football** (football) dit à quoi tu joues. Cette information se place après **playing** (jouer).
+- La bonne phrase est **I like playing football.** (J’aime jouer au football.)
+
+## ÉCRAN 20 — Erreur — Garder la base entière
+
+- Texte affiché : ❌ **I like reding books.** (Sens voulu : j’aime lire des livres.) C’est une erreur.
+- Pourquoi ? **Reding** (forme incorrecte pour « lire ») a perdu le A de **read** (lire). Tu gardes la base entière et ajoutes -ing pour écrire **reading** (lire).
+- La bonne phrase est **I like reading books.** (J’aime lire des livres.)
+
+## ÉCRAN 21 — Erreur — Écrire sans le E final
+
+- Texte affiché : ❌ **She likes danceing.** (Sens voulu : elle aime danser.) C’est une erreur.
+- Pourquoi ? **Danceing** (forme incorrecte pour « danser ») garde le E final de **dance** (danser). Enlève ce E avant d’ajouter -ing.
+- La bonne phrase est **She likes dancing.** (Elle aime danser.)
+
+## ÉCRAN 22 — Erreur — Deux M pour « nager »
+
+- Texte affiché : ❌ **He loves swiming.** (Sens voulu : il adore nager.) C’est une erreur.
+- Pourquoi ? **Swiming** (forme incorrecte pour « nager ») a un seul M. Dans **swim** (nager), le I est la seule voyelle devant le M final. Double le M et ajoute -ing.
+- La bonne phrase est **He loves swimming.** (Il adore nager.)
+
+## ÉCRAN 23 — Attention — Aimer une chose ou aimer une activité
+
+- Texte affiché :
+  - **Une chose que tu aimes.** **I like books.** (J’aime les livres.) **Books** (livres) dit ce qui te plaît.
+  - **Une activité qui te plaît.** **I like reading books.** (J’aime lire des livres.) **Reading** (lire) dit ce que tu aimes faire.
+  - **Une action en cours.** **I am reading a book.** (Je lis un livre.) Cette phrase peut décrire ce que tu fais maintenant. **I like reading.** (J’aime lire.) parle de ton goût, même si tu ne lis rien à cet instant.
+  - **À retenir pour l’écriture.** Deux changements utiles à reconnaître : **lie** (s’allonger) → **lying** (s’allonger), et **tie** (attacher) → **tying** (attacher). Dans ces mots, la fin IE devient Y devant -ing.
+
+## ÉCRAN 24 — Récap — Récap
+
+- Voix : Touche chaque ligne pour écouter une façon de parler de tes activités préférées ou un exemple d’écriture.
+- Texte affiché :
+  - **Aimer faire.** **like** (aimer) + **reading** (lire), **singing** (chanter), **drawing** (dessiner), **walking** (marcher), **cooking** (cuisiner), ou **playing** (jouer).
+  - **Il ou elle aime faire.** **likes** (il aime, elle aime) + **skating** (patiner), **running** (courir), **dancing** (danser), **reading** (lire), **swimming** (nager), ou **drawing** (dessiner).
+  - **Adorer faire.** **love** (adorer) ou **loves** (il adore, elle adore) + **writing** (écrire), **singing** (chanter), **dancing** (danser), **swimming** (nager), **playing** (jouer), ou **cooking** (cuisiner).
+  - **Préciser.** **playing football** (jouer au football), **playing tennis** (jouer au tennis), **reading books** (lire des livres), **writing letters** (écrire des lettres), **making cakes** (faire des gâteaux), ou **drawing cats** (dessiner des chats).
+  - **Garder la base.** **read** (lire) → **reading** (lire) ; **play** (jouer) → **playing** (jouer) ; **sing** (chanter) → **singing** (chanter) ; **walk** (marcher) → **walking** (marcher) ; **draw** (dessiner) → **drawing** (dessiner) ; **cook** (cuisiner) → **cooking** (cuisiner).
+  - **Enlever le E.** **dance** (danser) → **dancing** (danser) ; **write** (écrire) → **writing** (écrire) ; **make** (faire) → **making** (faire) ; **skate** (patiner) → **skating** (patiner) ; **bake** (faire de la pâtisserie) → **baking** (faire de la pâtisserie) ; **smile** (sourire) → **smiling** (sourire).
+  - **Doubler la dernière consonne.** **run** (courir) → **running** (courir) ; **swim** (nager) → **swimming** (nager) ; **sit** (s’asseoir) → **sitting** (s’asseoir) ; **hop** (sautiller) → **hopping** (sautiller) ; **clap** (applaudir) → **clapping** (applaudir) ; **knit** (tricoter) → **knitting** (tricoter).
+  - **Changer IE en Y.** **lie** (s’allonger) → **lying** (s’allonger), et **tie** (attacher) → **tying** (attacher).
+
+## ÉCRAN 25 — QCM — Un livre à la main
+
+- QCM : J’aime lire.
+  - ✅ **I like reading.** (J’aime lire.)
+  - ❌ **I like read.** (Sens voulu : j’aime lire.) **Read** (lire) est resté à sa base. Dans la construction de ce cours, mets **reading** (lire) après **like** (j’aime).
+  - ❌ **I likes reading.** (Sens voulu : j’aime lire.) **Likes** (il aime, elle aime) a un S. Avec **I** (je), choisis **like** (j’aime).
+
+## ÉCRAN 26 — QCM — Une chanson à deux
+
+- QCM : Nous aimons chanter.
+  - ❌ **We likes singing.** (Sens voulu : nous aimons chanter.) **Likes** (il aime, elle aime) prend un S. Avec **we** (nous), dis **like** (nous aimons).
+  - ✅ **We like singing.** (Nous aimons chanter.)
+  - ❌ **We like sing.** (Sens voulu : nous aimons chanter.) **Sing** (chanter) est la base de l’activité. Ajoute -ing pour donner **singing** (chanter).
+
+## ÉCRAN 27 — QCM — Un crayon pour dessiner
+
+- QCM : Tu aimes dessiner.
+  - ❌ **You like draw.** (Sens voulu : tu aimes dessiner.) **Draw** (dessiner) a besoin de la fin -ing après le verbe de goût dans cette construction.
+  - ❌ **You likes drawing.** (Sens voulu : tu aimes dessiner.) **Likes** (il aime, elle aime) appartient à un autre sujet. Avec **you** (tu), utilise **like** (tu aimes).
+  - ✅ **You like drawing.** (Tu aimes dessiner.)
+
+## ÉCRAN 28 — QCM — À pied ensemble
+
+- QCM : Ils aiment marcher.
+  - ✅ **They like walking.** (Ils aiment marcher.)
+  - ❌ **They like walk.** (Sens voulu : ils aiment marcher.) **Walk** (marcher) garde sa base seule. Écris **walking** (marcher) pour nommer l’activité dans cette construction.
+  - ❌ **They likes walking.** (Sens voulu : ils aiment marcher.) **Likes** (il aime, elle aime) a la mauvaise fin avec **they** (ils). Choisis **like** (ils aiment).
+
+## ÉCRAN 29 — QCM — Patiner avec Tom
+
+- QCM : Tom aime patiner.
+  - ❌ **Tom like skating.** (Sens voulu : Tom aime patiner.) **Like** (aimer) doit prendre un S avec Tom, comme avec **he** (il).
+  - ✅ **Tom likes skating.** (Tom aime patiner.)
+  - ❌ **Tom likes skateing.** (Sens voulu : Tom aime patiner.) **Skateing** (forme incorrecte pour « patiner ») garde le E final de **skate** (patiner). Enlève-le avant d’écrire **skating** (patiner).
+
+## ÉCRAN 30 — QCM — Sur la piste de danse
+
+- QCM : Compare les sens et traduis « Elle aime danser. »
+  - ❌ **She likes dances.** (Elle aime des danses.) **Dances** (danses) désigne des danses. Pour dire qu’elle aime pratiquer l’activité, utilise **dancing** (danser).
+  - ❌ **She like dancing.** (Sens voulu : elle aime danser.) **Like** (aimer) doit prendre un S avec **she** (elle). Dis **she likes** (elle aime).
+  - ✅ **She likes dancing.** (Elle aime danser.)
+
+## ÉCRAN 31 — QCM — Les promenades du chien
+
+- QCM : Le chien aime courir.
+  - ✅ **The dog likes running.** (Le chien aime courir.)
+  - ❌ **The dog like running.** (Sens voulu : le chien aime courir.) **Like** (aimer) a besoin d’un S avec **the dog** (le chien), un seul animal.
+  - ❌ **The dog likes runing.** (Sens voulu : le chien aime courir.) **Runing** (forme incorrecte pour « courir ») a oublié un N. Écris **running** (courir), avec deux N.
+
+## ÉCRAN 32 — QCM — Une activité à la piscine
+
+- QCM : Elle aime nager.
+  - ❌ **She likes swim.** (Sens voulu : elle aime nager.) **Swim** (nager) est la base. Derrière **likes** (elle aime), la forme travaillée est **swimming** (nager).
+  - ✅ **She likes swimming.** (Elle aime nager.)
+  - ❌ **She like swimming.** (Sens voulu : elle aime nager.) **Like** (aimer) doit porter le S avec **she** (elle).
+
+## ÉCRAN 33 — QCM — Une passion pour l’écriture
+
+- QCM : Compare les sens et traduis « J’adore écrire. »
+  - ❌ **I like writing.** (J’aime écrire.) **Like** (aimer) dit que l’activité te plaît. Pour « j’adore », choisis **love** (j’adore).
+  - ❌ **I love writeing.** (Sens voulu : j’adore écrire.) **Writeing** (forme incorrecte pour « écrire ») conserve le E final de **write** (écrire). La bonne forme est **writing** (écrire).
+  - ✅ **I love writing.** (J’adore écrire.)
+
+## ÉCRAN 34 — QCM — La cuisine du dimanche
+
+- QCM : Ils adorent cuisiner.
+  - ✅ **They love cooking.** (Ils adorent cuisiner.)
+  - ❌ **They loves cooking.** (Sens voulu : ils adorent cuisiner.) **Loves** (il adore, elle adore) a un S. Avec **they** (ils), dis **love** (ils adorent).
+  - ❌ **They love cook.** (Sens voulu : ils adorent cuisiner.) **Cook** (cuisiner) manque de la fin de l’activité. Ajoute -ing pour obtenir **cooking** (cuisiner).
+
+## ÉCRAN 35 — QCM — Les gâteaux d’Eva
+
+- QCM : Eva adore faire des gâteaux.
+  - ❌ **Eva love making cakes.** (Sens voulu : Eva adore faire des gâteaux.) **Love** (adorer) a besoin d’un S parce qu’Eva est une seule personne, comme avec **she** (elle).
+  - ✅ **Eva loves making cakes.** (Eva adore faire des gâteaux.)
+  - ❌ **Eva loves makeing cakes.** (Sens voulu : Eva adore faire des gâteaux.) **Makeing** (forme incorrecte pour « faire ») conserve le E de **make** (faire). Écris **making** (faire).
+
+## ÉCRAN 36 — QCM — À chacun sa chanson
+
+- QCM : Compare les sens et traduis « Il adore chanter. »
+  - ❌ **He likes singing.** (Il aime chanter.) **Likes** (il aime) est moins fort. Pour « il adore », utilise **loves** (il adore).
+  - ❌ **He love singing.** (Sens voulu : il adore chanter.) **Love** (adorer) doit prendre un S avec **he** (il).
+  - ✅ **He loves singing.** (Il adore chanter.)
+
+## ÉCRAN 37 — QCM — Un match de tennis
+
+- QCM : J’aime jouer au tennis.
+  - ✅ **I like playing tennis.** (J’aime jouer au tennis.)
+  - ❌ **I like play tennis.** (Sens voulu : j’aime jouer au tennis.) **Play** (jouer) doit devenir **playing** (jouer) dans cette phrase. Garde **tennis** (tennis) juste après.
+  - ❌ **I like playing to tennis.** (Sens voulu : j’aime jouer au tennis.) **To** (à, dans ce calque) reprend le « au » français. Le groupe anglais est **playing tennis** (jouer au tennis).
+
+## ÉCRAN 38 — QCM — Une lettre sur la table
+
+- QCM : Nous aimons écrire des lettres.
+  - ❌ **We like write letters.** (Sens voulu : nous aimons écrire des lettres.) **Write** (écrire) est resté à sa base. Il faut **writing** (écrire) avant **letters** (lettres).
+  - ✅ **We like writing letters.** (Nous aimons écrire des lettres.)
+  - ❌ **We like writeing letters.** (Sens voulu : nous aimons écrire des lettres.) **Writeing** (forme incorrecte pour « écrire ») garde le E qui doit disparaître avant -ing.
+
+## ÉCRAN 39 — QCM — Des chats sur le papier
+
+- QCM : Tu aimes dessiner des chats.
+  - ❌ **You likes drawing cats.** (Sens voulu : tu aimes dessiner des chats.) **Likes** (il aime, elle aime) ne convient pas avec **you** (tu). Dis **you like** (tu aimes).
+  - ❌ **You like draw cats.** (Sens voulu : tu aimes dessiner des chats.) **Draw** (dessiner) est resté à sa base. Choisis **drawing** (dessiner) et dis ensuite ce que tu dessines.
+  - ✅ **You like drawing cats.** (Tu aimes dessiner des chats.)
+
+## ÉCRAN 40 — QCM — Les tricots de Papi
+
+- QCM : Papi adore tricoter.
+  - ✅ **Grandad loves knitting.** (Papi adore tricoter.)
+  - ❌ **Grandad loves kniting.** (Sens voulu : Papi adore tricoter.) **Kniting** (forme incorrecte pour « tricoter ») garde un seul T. Dans **knitting** (tricoter), on écrit deux T.
+  - ❌ **Grandad love knitting.** (Sens voulu : Papi adore tricoter.) **Love** (adorer) manque du S qui va avec **Grandad** (Papi), comme avec **he** (il).
+
+## ÉCRAN 41 — QCM — Les applaudissements
+
+- QCM : Ils aiment applaudir.
+  - ❌ **They like claping.** (Sens voulu : ils aiment applaudir.) **Claping** (forme incorrecte pour « applaudir ») manque d’un P. La forme de l’activité est **clapping** (applaudir).
+  - ✅ **They like clapping.** (Ils aiment applaudir.)
+  - ❌ **They like clap.** (Sens voulu : ils aiment applaudir.) **Clap** (applaudir) est la base. Double le P et ajoute -ing.
+
+## ÉCRAN 42 — QCM — Lire maintenant ou aimer lire
+
+- QCM : Compare les sens et traduis « Elle aime lire des livres. »
+  - ❌ **She is reading books.** (Elle lit des livres, en ce moment.) **Is reading** (elle lit, en ce moment) décrit l’action en cours. Pour parler de son goût, il faut **likes** (elle aime) avant **reading** (lire).
+  - ❌ **She likes read books.** (Sens voulu : elle aime lire des livres.) **Read** (lire) doit prendre la forme **reading** (lire) dans cette construction.
+  - ✅ **She likes reading books.** (Elle aime lire des livres.)
+
+## ÉCRAN 43 — QCM — Un ballon de football
+
+- QCM : Nous adorons jouer au football.
+  - ✅ **We love playing football.** (Nous adorons jouer au football.)
+  - ❌ **We love football playing.** (Sens voulu : nous adorons jouer au football.) **Football** (football) dit à quoi on joue et se place après **playing** (jouer).
+  - ❌ **We love playing to football.** (Sens voulu : nous adorons jouer au football.) **To** (à, dans ce calque) n’apparaît pas dans **playing football** (jouer au football).
+
+## ÉCRAN 44 — QCM — Les pâtisseries de Sam
+
+- QCM : Compare les sens et traduis « Sam aime faire de la pâtisserie. »
+  - ❌ **Sam loves baking.** (Sam adore faire de la pâtisserie.) **Loves** (Sam adore) donne un goût plus fort. Le mot attendu pour « Sam aime » est **likes** (Sam aime).
+  - ✅ **Sam likes baking.** (Sam aime faire de la pâtisserie.)
+  - ❌ **Sam likes bakeing.** (Sens voulu : Sam aime faire de la pâtisserie.) **Bakeing** (forme incorrecte pour « faire de la pâtisserie ») garde le E de **bake** (faire de la pâtisserie). La forme est **baking** (faire de la pâtisserie).
+
+## ÉCRAN 45 — Puzzle — Une promenade que j’aime
+
+- Puzzle : J’aime marcher.
+- Mots attendus : **I** (je) — bleu · **like** (j’aime) — rouge · **walking** (marcher) — violet.
+- Piège : **walk** (marcher) — violet. C’est la base du verbe. Pour le bloc de l’activité, ajoute -ing sans changer la base.
+
+## ÉCRAN 46 — Puzzle — Elle aime le patin
+
+- Puzzle : Elle aime patiner.
+- Mots attendus : **She** (elle) — bleu · **likes** (elle aime) — rouge · **skating** (patiner) — violet.
+- Piège : **like** (aimer) — rouge. C’est le bloc du goût. Avec **she** (elle), il prend un S.
+
+## ÉCRAN 47 — Puzzle — Tricoter avec Papi
+
+- Puzzle : Papi aime tricoter.
+- Mots attendus : **Grandad** (Papi) — bleu · **likes** (Papi aime) — rouge · **knitting** (tricoter) — violet.
+- Piège : **kniting** (forme incorrecte pour « tricoter ») — violet. Dans le bloc de l’activité, écris deux T avant -ing.
+
+## ÉCRAN 48 — Puzzle — Quand nous adorons danser
+
+- Puzzle : Nous adorons danser.
+- Mots attendus : **We** (nous) — bleu · **love** (nous adorons) — rouge · **dancing** (danser) — violet.
+- Pièges :
+  - **loves** (il adore, elle adore) — rouge. Dans le bloc du goût avec **we** (nous), garde **love** (nous adorons).
+  - **danceing** (forme incorrecte pour « danser ») — violet. Dans le bloc de l’activité, enlève le E final de **dance** (danser) avant -ing.
+
+## ÉCRAN 49 — Puzzle — Ce que Léo aime écrire
+
+- Puzzle : Léo aime écrire des lettres.
+- Mots attendus : **Leo** (Léo) — bleu · **likes** (Léo aime) — rouge · **writing** (écrire) — violet · **letters** (lettres) — vert.
+- Piège : **write** (écrire) — violet. Ce mot est à la base. Enlève le E final et ajoute -ing pour former le bloc de l’activité, **writing** (écrire).
+
+## ÉCRAN 50 — Puzzle — Leur sport préféré
+
+- Puzzle : Ils adorent jouer au tennis.
+- Mots attendus : **They** (ils) — bleu · **love** (ils adorent) — rouge · **playing** (jouer) — violet · **tennis** (tennis) — vert.
+- Pièges :
+  - **like** (ils aiment) — rouge. Le bloc du goût demandé est plus fort. Choisis **love** (ils adorent).
+  - **play** (jouer) — violet. Le bloc de l’activité se construit avec la base et -ing. Écris **playing** (jouer), et garde le nom du sport après.
+
+## ÉCRAN 51 — Bilan — Tu peux parler de tes activités préférées
+
+- Texte affiché :
+  - Tu sais maintenant dire ce que tu aimes faire.
+  - Tu sais maintenant parler de ce qu’une autre personne aime faire.
+  - Tu sais maintenant dire que tu adores une activité.
+  - Tu sais maintenant ajouter une information après le verbe de l’activité.
+  - Tu sais maintenant écrire des formes en -ing en gardant la base, en retirant le E final, ou en doublant la dernière consonne selon le verbe.
