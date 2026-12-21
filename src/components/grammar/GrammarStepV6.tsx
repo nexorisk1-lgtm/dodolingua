@@ -1465,7 +1465,8 @@ function StepRecognition({
       // v10.68 (Raïssa 20/12) — l'explication écrite garde son contexte, et on ajoute toujours le rôle des mots
       const rolePart = diag ? diag.replace(/^[^.]*\.\s*/, '') : ''
       const written = options[idx].explanation_fr
-      const explanation = written ? (rolePart && !/\+\+|commence par/.test(written) ? `${written} ${rolePart}` : written) : (diag || c.explanation_fr)
+      // v10.75 (Raïssa 21/12) — pas d'explication trop lourde : le rôle des mots n'est ajouté que si l'explication écrite est très courte
+      const explanation = written ? (rolePart && written.length < 60 && !/\+\+|commence par/.test(written) ? `${written} ${rolePart}` : written) : (diag || c.explanation_fr)
       const correctLang = correctOpt ? detectOptionLang(correctOpt.text) : 'en-GB'
       const segs: SequenceSegment[] = [
         { text: options[idx].text, lang, pauseAfter: 300 },

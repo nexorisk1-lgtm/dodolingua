@@ -489,7 +489,7 @@ def convert(text, title_course=''):
             exs = [e for e in exs if e]
             examples_all.extend(exs)
             _t = B(' '.join(texts))
-            R = [{'icon': '🟥', 'text_fr': _t + (('\n' if '\n' in _t or len(_t) > 0 else ' ') + 'Avec la structure complète, ça donne :' if exs and 'structure complète' not in _t else ''),
+            R = [{'icon': '🟥', 'text_fr': _t + (('\n' if '\n' in _t or len(_t) > 0 else ' ') + 'Avec la structure complète, ça donne :' if exs and 'structure complète' not in _t and 'Par exemple' not in _t else ''),
                   'examples_en': [e[0] for e in exs], 'examples_fr': [e[1] for e in exs]}]
             # listes : une règle par ligne (titres de liste fusionnés)
             buf = None
@@ -561,7 +561,7 @@ def convert(text, title_course=''):
                 for t in toks:
                     if not t['meaning_fr']: t.pop('meaning_fr')
                 add('discover_text', {'tokens': toks, 'audio_fr': ex[1] if ex else '', 'title_fr': ex[1].rstrip('.') if ex and ex[1] else title,
-                                      'audio_full': ex[0] if ex else '', 'audio_intro': 'Décortiquons la phrase ensemble.'})
+                                      'audio_full': ex[0] if ex else '', 'audio_intro': 'Décortiquons la phrase ensemble.' if ex and re.search(r'[.?!]$', strip_b(ex[0])) else 'Décortiquons la forme ensemble.'})
             c = {'rules': [], 'title_fr': 'Structure : ' + title[0].lower() + title[1:] if title and not title.startswith('**') else 'Structure : ' + title, 'audio_intro': B(voice) if voice else 'Voici la structure.'}
             if astuce:
                 c['rules'].append({'icon': '💡', 'text_fr': B(' '.join(astuce)), 'examples_en': [], 'examples_fr': []})
