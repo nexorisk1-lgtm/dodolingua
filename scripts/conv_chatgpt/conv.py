@@ -407,6 +407,7 @@ def convert(text, title_course=''):
     first_qcm = True
     first_puz = True
     form_i = 0
+    quiz_buf = []
     for s in scr:
         ty = s['type'].lower()
         st_old['v'] = not any('**' in l for l in s['lines'])
@@ -620,7 +621,26 @@ def convert(text, title_course=''):
             EI = ['Voici une erreur fréquente des francophones.', 'Voilà un autre exemple d\'erreur.', 'Et encore une erreur fréquente.']
             add('intro', {'rules': R, 'title_fr': 'Erreur fréquente : ' + title[0].lower() + title[1:] if title else 'Erreur fréquente', 'audio_intro': EI[min(err_i, 2)]})
             err_i += 1
-        elif ty.startswith('qcm'):
+        elif ty.startswith('dialogue'):
+            D = {}
+            for l in body:
+                k, _, v = l.partition(':')
+                D[k.strip().lower()] = v.strip()
+            def pair(v):
+                a, _, b = v.partition(' | ')
+                return a.strip(), b.strip()
+            ctx, emo = pair(D.get('contexte', ''))
+            qen, qfr = pair(D.get('question', ''))
+            oen, ofr = pair(D.get('oui', ''))
+            nen, nfr = pair(D.get('non', ''))
+            ot, nt = parse_tokens(oen), parse_tokens(nen)
+            full = lambda t: ' '.join(x['text'] for x in t) + '.'
+            add('dialog', {'context_fr': B(ctx), 'context_emoji': emo, 'audio_intro': 'Voici un mini-dialogue.',
+                           'question_en': strip_b(qen), 'question_fr': qfr,
+                           'answer_tokens': [{'text': x['text'], 'color': x['color']} for x in ot], 'answer_en_full': full(ot), 'answer_fr': ofr,
+                           'answer_neg_tokens': [{'text': x['text'], 'color': x['color']} for x in nt], 'answer_neg_en_full': full(nt), 'answer_neg_fr': nfr,
+                           'explanation_fr': B(D.get('explication', ''))})
+        elif ty.startswith('qcm') or ty.startswith('quiz'):
             prompt, opts = None, []
             for l in body:
                 m = LABELS.match(l)
@@ -644,11 +664,12 @@ def convert(text, title_course=''):
                     d['explanation_fr'] = B(o['expl'])
                 O.append(d)
             ctx = B(prompt or '')
-            add('recognition', {'options': O, 'title_fr': title, 'audio_full': good['text'] if good else '', 'context_fr': ctx,
+            isq = ty.startswith('quiz')
+            (lambda t, c: quiz_buf.append({'type': t, 'c': {**c, **M, **({'title_fr': 'Quiz éclair', 'mode_complete': True, 'mode_speaking': True, 'audio_intro': "Petit quiz éclair pour finir. Touche le haut-parleur à côté de chaque réponse pour l'écouter, puis touche la bonne réponse." if not quiz_buf else 'Écoute chaque réponse, puis touche la bonne.'})}}) if isq else add(t, c))('recognition', {'options': O, 'title_fr': title, 'audio_full': good['text'] if good else '', 'context_fr': ctx,
                                 'audio_intro': ("Faisons quelques exercices. Touche le haut-parleur à côté de chaque réponse pour l'écouter en anglais. Ensuite, touche la bonne réponse." if first_qcm else 'Choisis la bonne réponse.'),
                                 'question_fr': 'Quelle phrase correspond ?',
                                 'explanation_fr': B(good['expl']) if good and good['expl'] else (f"La bonne réponse est **{good['text']}**" + (f" ({good['fr']})." if good and good['fr'] else '.') if good else '')})
-            first_qcm = False
+            if not isq: first_qcm = False
         elif ty.startswith('puzzle'):
             fr, exp, pieges = None, [], []
             mode = None
@@ -685,7 +706,7 @@ def convert(text, title_course=''):
             exp_toks = [{'text': t['text'], 'color': t['color']} for t in exp]
             target = ' '.join(t['text'] for t in exp_toks)
             target = target[0].upper() + target[1:] if target else target
-            if target and not re.search(r'[.?!]$', target):
+            if target and not re.search(r'[.?!]$', target) and re.search(r'[.?!]$', norm(fr or '')):
                 target += '.'
             frs = norm(fr or '')
             add('tap_build', {'audio_intro': ('Construis la phrase. Touche les mots dans l\'ordre.' if first_puz else 'Construis la phrase suivante.'),
@@ -708,9 +729,12 @@ def convert(text, title_course=''):
             for e in examples_all:
                 if e and e[0] not in seen and e[1]:
                     seen.add(e[0]); picks.append(e)
-            picks = (picks[::2] + picks[1::2])[:5]
+            prs = [picks[i:i + 2] for i in range(0, len(picks), 2)]
+            first = [pr[i % 2] if len(pr) > i % 2 else pr[0] for i, pr in enumerate(prs)]
+            picks = (first + [e for e in picks if e not in first])[:5]
             for e in picks:
                 add('repeat', {'media': {'emoji': emoji_for(e[0])}, 'audio_fr': e[1], 'audio_full': e[0], 'audio_intro': f"{e[1]} Dis la phrase en anglais."})
+            steps.extend(quiz_buf)
             add('validation_final', steps_bilan)
         else:  # Attention, Récap, En raccourci, autres
             R = []
