@@ -1982,7 +1982,7 @@ const wordCount = (arr: { text: string }[]) => arr.reduce((n, t) => n + t.text.t
 function StepTapBuild({ step, onContinue, rate }: { step: StepV6; onContinue: (correct: boolean) => void; rate: number }) {
   const c = step.content_json as {
     audio_intro?: string; audio_target?: string; audio_target_fr?: string;
-    expected_tokens?: ColorToken[]; distractors?: ColorToken[];
+    expected_tokens?: ColorToken[]; distractors?: (ColorToken & { explanation_fr?: string })[];
     // v9.105 — Explication post-erreur. Affichée + lue après mauvaise composition.
     explanation_fr?: string;
   }
@@ -2053,8 +2053,10 @@ function StepTapBuild({ step, onContinue, rate }: { step: StepV6; onContinue: (c
       ]
       if (c.audio_target) segs.push({ text: c.audio_target, lang: 'en-GB', pauseAfter: 600 })
       // v10.72 (Raïssa 20/12) — « Ici, on met X, pas Y. » seul ne suffit pas : on ajoute toujours la raison
+      // v10.73 — si l'élève a pris un piège qui a sa propre explication (cours rédigés 21/12), on la donne
+      const trap = picked.find(p => p._idx >= expected.length && (p as { explanation_fr?: string }).explanation_fr)
       const d0 = diagnoseEnglish(picked.map(p => p.text).join(' '), expected.map(p => p.text).join(' '))
-      const why = !d0 ? (c.explanation_fr || '') : (/^Ici, on (met|dit) [^.]*\.$/.test(d0) && c.explanation_fr ? `${d0} ${c.explanation_fr}` : d0)
+      const why = trap ? `**${trap.text}** : ${(trap as { explanation_fr?: string }).explanation_fr}` : !d0 ? (c.explanation_fr || '') : (/^Ici, on (met|dit) [^.]*\.$/.test(d0) && c.explanation_fr ? `${d0} ${c.explanation_fr}` : d0)
       setWhy(why)
       if (why) {
         segs.push({ text: 'Pourquoi ?', lang: 'fr-FR', pauseAfter: 300 })
