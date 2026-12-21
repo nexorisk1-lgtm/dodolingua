@@ -402,7 +402,7 @@ function StepIntro({ step, onContinue, rate }: { step: StepV6; onContinue: () =>
     }
     rules.forEach((r, ri) => {
       // v10.61 (Raïssa 17/12) — une pause entre chaque phrase de la règle (« Quelqu'un demande qui est là. » … « C'est toi. »)
-      const sentences = (r.text_fr || '').split(/(?<=[.!?])\s+(?=[*«A-ZÀ-ÖØ-Ý])/)
+      const sentences = (r.text_fr || '').split(/\n+|(?<=[.!?])\s+(?=[*«+A-ZÀ-ÖØ-Ý])/).filter(x => x.trim())
       sentences.forEach((s, si) => segs.push({ text: s, lang: 'fr-FR', pauseAfter: si < sentences.length - 1 ? 800 : 600, meta: { ruleIdx: ri } }))
       // v10.69 (Raïssa 20/12) — schéma coloré : chaque mot, puis son rôle
       if (r.schema && r.schema.length) {
@@ -517,11 +517,14 @@ function StepIntro({ step, onContinue, rate }: { step: StepV6; onContinue: () =>
             <div key={i} data-guided-active={active && hlRuleEx === null ? 'true' : undefined}
               className={`border-l-4 p-4 rounded-r-lg animate-in fade-in slide-in-from-bottom-2 duration-500 transition-all ${active ? 'bg-yellow-50 border-amber-400 ring-2 ring-amber-300' : 'bg-blue-50 border-primary-500'}`}>
               <div className="flex items-start gap-3">
-                <span className="text-3xl">{r.icon}</span>
+                {r.icon && <span className="text-3xl">{r.icon}</span>}
                 <div className="flex-1 space-y-2">
-                  <div className="text-lg font-semibold text-primary-900 leading-snug">
-                    <MixedText text={r.text_fr} />
-                  </div>
+                  {/* v10.74 — retour à la ligne dans un pavé (texte aéré, demande de Raïssa 21/12) */}
+                  {(r.text_fr || '').split('\n').map((line, li) => (
+                    <div key={li} className="text-lg font-semibold text-primary-900 leading-snug">
+                      <MixedText text={line} />
+                    </div>
+                  ))}
                   {r.schema && r.schema.length > 0 && (
                     <div className="pt-1">
                       <div className="flex flex-wrap items-start gap-2">
@@ -2056,7 +2059,7 @@ function StepTapBuild({ step, onContinue, rate }: { step: StepV6; onContinue: (c
       // v10.73 — si l'élève a pris un piège qui a sa propre explication (cours rédigés 21/12), on la donne
       const trap = picked.find(p => p._idx >= expected.length && (p as { explanation_fr?: string }).explanation_fr)
       const d0 = diagnoseEnglish(picked.map(p => p.text).join(' '), expected.map(p => p.text).join(' '))
-      const why = trap ? `**${trap.text}** : ${(trap as { explanation_fr?: string }).explanation_fr}` : !d0 ? (c.explanation_fr || '') : (/^Ici, on (met|dit) [^.]*\.$/.test(d0) && c.explanation_fr ? `${d0} ${c.explanation_fr}` : d0)
+      const why = trap ? `${(trap as { explanation_fr?: string }).explanation_fr}` : !d0 ? (c.explanation_fr || '') : (/^Ici, on (met|dit) [^.]*\.$/.test(d0) && c.explanation_fr ? `${d0} ${c.explanation_fr}` : d0)
       setWhy(why)
       if (why) {
         segs.push({ text: 'Pourquoi ?', lang: 'fr-FR', pauseAfter: 300 })

@@ -46,7 +46,7 @@ def screens(text):
     return out
 
 
-LABELS = re.compile(r"^(?:\*\*)?(Texte affiché|Voix|Exemple décomposé|Exemples?|Formule|Astuce|QCM|Puzzle|Phrase française|Mots attendus|Blocs attendus|À placer|Pièges?|Pourquoi ?\?|La bonne phrase(?: est)?)\s*:?\s*(?:\*\*(?=\s|$))?\s*(?:[:—–]\s*)?(.*)$", re.I)
+LABELS = re.compile(r"^(?:\*\*)?(Texte affiché|Voix|Exemple décomposé|Exemples?|Formule|Astuce|QCM|Puzzle|Phrase française|Mots attendus|Blocs attendus|À placer|Pièges?|Pourquoi ?\?|La bonne phrase(?: est)?)\s*:?\s*(?:\*\*(?=\s|$))?\s*(?:[:—–]\s*)?(.*)$", re.I | re.S)
 
 
 def clean_lines(lines):
@@ -56,6 +56,9 @@ def clean_lines(lines):
         l = re.sub(r'^>\s?', '', l).strip()
         l = re.sub(r'^(?:[-*•]\s+)+', '', l).strip()
         if not l or re.fullmatch(r'[-|: ]+', l) or l in ('---',):
+            continue
+        if l.startswith('↵') and res:
+            res[-1] = res[-1] + '\n' + l.lstrip('↵ ').strip()
             continue
         res.append(l)
     return res
@@ -292,7 +295,7 @@ def parse_formula(l):
         if not col:
             continue
         x = x.strip()
-        x = x[0].lower() + x[1:] if x and not x.startswith('**') else x
+        x = x[0].upper() + x[1:] if x and not x.startswith('**') else x
         toks.append({'text': x, 'color': col})
     return toks
 
@@ -400,6 +403,7 @@ def convert(text, title_course=''):
             s = bold_english(s, V)
         return mark_terms(frfix(fix_bold(s)))
     err_i = 0
+    last_disc = []
     first_qcm = True
     first_puz = True
     form_i = 0
@@ -434,7 +438,7 @@ def convert(text, title_course=''):
                     continue
                 if l.startswith('Voici les') or l.startswith('👉'):
                     continue
-                mm = re.match(r'^(?:\*\*)?(?:Pavé\s*(\d)\.?|(\d)️⃣)\s*(.*?)(?:\*\*)?\s*$', l)
+                mm = re.match(r'^(?:\*\*)?(?:Pavé\s*(\d)\.?|(\d)️⃣)\s*(.*?)(?:\*\*)?\s*$', l, re.S)
                 if mm:
                     rest = mm.group(3).strip()
                     # « **Pavé 1.** texte » : le texte suit
@@ -485,7 +489,7 @@ def convert(text, title_course=''):
             exs = [e for e in exs if e]
             examples_all.extend(exs)
             _t = B(' '.join(texts))
-            R = [{'icon': '🟥', 'text_fr': _t + (' Avec la structure complète, ça donne :' if exs and 'structure complète' not in _t else ''),
+            R = [{'icon': '🟥', 'text_fr': _t + (('\n' if '\n' in _t or len(_t) > 0 else ' ') + 'Avec la structure complète, ça donne :' if exs and 'structure complète' not in _t else ''),
                   'examples_en': [e[0] for e in exs], 'examples_fr': [e[1] for e in exs]}]
             # listes : une règle par ligne (titres de liste fusionnés)
             buf = None
@@ -498,7 +502,8 @@ def convert(text, title_course=''):
                     t = buf + ' : ' + t; buf = None
                 R.append({'icon': '📝', 'text_fr': t, 'examples_en': [], 'examples_fr': []})
             ordn = ['Première', 'Deuxième', 'Troisième', 'Quatrième', 'Cinquième', 'Sixième', 'Septième', 'Huitième']
-            add('intro', {'rules': R, 'title_fr': title, 'audio_intro': (f"Voyons maintenant la {ordn[form_i-1].lower() if form_i <= 8 else 'forme suivante'} forme." if not ty.startswith('rappel') else 'Petit rappel.')})
+            last_disc = exs
+            add('intro', {'rules': R, 'title_fr': title, 'audio_intro': B(voice) if voice else (f"Voyons maintenant la {ordn[form_i-1].lower() if form_i <= 8 else 'forme suivante'} forme." if not ty.startswith('rappel') else 'Petit rappel.')})
         elif ty.startswith('structure'):
             formula, decomp, ex, astuce = [], [], None, []
             mode = None
@@ -557,7 +562,7 @@ def convert(text, title_course=''):
                     if not t['meaning_fr']: t.pop('meaning_fr')
                 add('discover_text', {'tokens': toks, 'audio_fr': ex[1] if ex else '', 'title_fr': ex[1].rstrip('.') if ex and ex[1] else title,
                                       'audio_full': ex[0] if ex else '', 'audio_intro': 'Décortiquons la phrase ensemble.'})
-            c = {'rules': [], 'title_fr': 'Structure : ' + title[0].lower() + title[1:] if title and not title.startswith('**') else 'Structure : ' + title, 'audio_intro': 'Voici la structure.'}
+            c = {'rules': [], 'title_fr': 'Structure : ' + title[0].lower() + title[1:] if title and not title.startswith('**') else 'Structure : ' + title, 'audio_intro': B(voice) if voice else 'Voici la structure.'}
             if astuce:
                 c['rules'].append({'icon': '💡', 'text_fr': B(' '.join(astuce)), 'examples_en': [], 'examples_fr': []})
             if ex:
@@ -567,6 +572,10 @@ def convert(text, title_course=''):
             add('intro', c)
             if ex:
                 add('repeat', {'media': {'emoji': emoji_for(ex[0])}, 'audio_fr': ex[1], 'title_fr': 'Écoute et répète', 'audio_full': ex[0], 'audio_intro': ''})
+            for e2 in (last_disc or []):
+                if e2 and ex and strip_b(e2[0]) != strip_b(ex[0]) and e2[1]:
+                    add('repeat', {'media': {'emoji': emoji_for(e2[0])}, 'audio_fr': e2[1], 'title_fr': 'Écoute et répète', 'audio_full': strip_b(e2[0]), 'audio_intro': ''})
+                    break
         elif ty.startswith('erreur'):
             bad, why, good = None, [], None
             mode = None
@@ -699,7 +708,8 @@ def convert(text, title_course=''):
             for e in examples_all:
                 if e and e[0] not in seen and e[1]:
                     seen.add(e[0]); picks.append(e)
-            for e in picks[:5]:
+            picks = (picks[::2] + picks[1::2])[:5]
+            for e in picks:
                 add('repeat', {'media': {'emoji': emoji_for(e[0])}, 'audio_fr': e[1], 'audio_full': e[0], 'audio_intro': f"{e[1]} Dis la phrase en anglais."})
             add('validation_final', steps_bilan)
         else:  # Attention, Récap, En raccourci, autres

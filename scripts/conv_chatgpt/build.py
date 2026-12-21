@@ -29,8 +29,10 @@ def build(n):
     if os.path.exists(fp):
         spec = importlib.util.spec_from_file_location(f'fix{n}', fp)
         fx = importlib.util.module_from_spec(spec); spec.loader.exec_module(fx)
+    if fx and hasattr(fx, 'SOURCE'):
+        text = open(f'{base}/{fx.SOURCE}').read().replace('’', "'")
     head, blocks = split(text)
-    if fx:
+    if fx and not hasattr(fx, 'SOURCE'):
         for a, b in getattr(fx, 'REPL', []):
             hits = sum(blk[1].count(a) for blk in blocks)
             if hits == 0:
