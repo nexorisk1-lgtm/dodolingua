@@ -112,7 +112,7 @@ Un seul point rouge = le cours ne part pas.
 
 ## K. Parcours « juste à temps » (validé par Raïssa le 24/12)
 - [ ] Vocabulaire contrôlé sur l'ordre du parcours consolidé (`docs/PARCOURS_A1_juste_a_temps.md`, outil `scripts/conv_chatgpt/check_new.py`), pas sur les numéros des leçons.
-- [ ] Un mot nouveau peut être montré avec une image et la voix. Si l'élève doit le retrouver ou le manipuler (QCM, puzzle, répétition), il est présenté explicitement avant (ex. G09 : the sun, the moon, the sky).
+- [ ] Un mot pas encore appris : d'abord chercher un mot déjà appris. S'il n'y en a pas et que le mot est connu de tous (the sun, the moon, the sky), on le garde avec son image et sa traduction dans l'écran prévu par la maquette ; il sera révisé dans sa leçon. Jamais d'écran ajouté hors maquette (Raïssa, 24/12).
 - [ ] Quelques mots anciens (↩️, au moins 2 unités plus tôt) reviennent volontairement, dans un QCM ou un puzzle où l'élève doit les retrouver.
 - [ ] Une notion pas encore apprise peut être entendue et reconnue, jamais produite (ex. because en G33, produit à partir de G56).
 - [ ] Pas de question au présent continu avant son cours : habitude = question avec Do ; action en cours = image + consigne orale « Dis ce que tu fais maintenant. »
