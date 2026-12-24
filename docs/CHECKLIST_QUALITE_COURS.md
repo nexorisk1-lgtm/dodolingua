@@ -119,3 +119,5 @@ Un seul point rouge = le cours ne part pas.
 - [ ] Pas de -s de la 3e personne produit avant G14.
 - [ ] Cours validés : on garde la règle et la structure, mais on peut ajuster une phrase ou un exercice si le parcours le justifie, avec l'accord de Raïssa.
 - [ ] Bienvenue : chaque mot anglais en gras a sa traduction entre parenthèses à sa première apparition dans le pavé, y compris **to be** (être), **is** (est), **are** (sont) dans la structure (rappel de Raïssa, 24/12). Contrôle automatique : BIENVENUE_TRAD.
+- [ ] « Attention : ne pas confondre » et astuces 💡 : chaque mot anglais comparé a sa traduction (**a** (un, une), **the** (le, la, ou les)…), sinon on ne sait pas ce qu'on ne doit pas confondre (Raïssa, 24/12).
+- [ ] Images : la lune en croissant 🌙 (la pleine lune 🌕 ressemble au soleil).
