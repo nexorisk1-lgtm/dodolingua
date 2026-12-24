@@ -94,8 +94,12 @@ def build(n):
             c['rules'] = lines + tips
     # Bienvenue aérée (Raïssa 21/12) : une phrase par ligne
     if steps and steps[0]['type'] == 'intro':
+        from bienv_trad import fix as _trad
         for r in steps[0]['c'].get('rules', []):
-            r['text_fr'] = re.sub(r'(?<=[.!])\s+(?=(?:\*\*|\+\+|\[\[)?[A-ZÀ-Ý])', '\n', r['text_fr'])
+            t = r['text_fr']
+            def _cut(m):
+                return '\n' if t[:m.start()].count('**') % 2 == 0 else m.group(0)
+            r['text_fr'] = _trad(re.sub(r'(?:(?<=[.!])|(?<=[.!?]\)))\s+(?=(?:\*\*|\+\+|\[\[)?[A-ZÀ-Ý])', _cut, t))
     if fx and hasattr(fx, 'POST'):
         steps = fx.POST(steps)
     tid = f'v3_a1_{TOPIC[n]}'
