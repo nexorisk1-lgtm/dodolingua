@@ -8,7 +8,7 @@ def dev(a, af, b, bf):
 D2 = """
 ## ÉCRAN 0 — Découverte — Utiliser la base du verbe
 - Texte affiché : Avec **I** (je), **you** (tu ou vous), **we** (nous), et **they** (ils ou elles), on utilise le verbe à sa base : **work** (travailler), sans **to**. Pour dire « je travaille », on dit **I work.** (Je travaille.)
-- Verbes à retenir : **work** (travailler), **drink** (boire), **play** (jouer), **eat** (manger), **read** (lire), et **sleep** (dormir).
+- Verbes à retenir : **work** (travailler), **play** (jouer), **eat** (manger), **read** (lire), et **sleep** (dormir).
 - Avec la structure complète, ça donne :
   - **I work every day.** | Je travaille tous les jours.
   - **They drink tea every morning.** | Ils boivent du thé tous les matins.
@@ -16,7 +16,7 @@ D2 = """
 D4 = """
 ## ÉCRAN 0 — Découverte — Ajouter -s
 - Texte affiché : Avec **he** (il), **she** (elle), et **it** (il ou elle, pour une chose ou un animal), on ajoute **toujours** quelque chose au verbe. Le plus souvent, c'est un [[s::esse]].
-- Verbes à retenir : """ + ', '.join([dev('work', 'travailler', 'works', 'il travaille, elle travaille'), dev('drink', 'boire', 'drinks', 'il boit, elle boit'), dev('play', 'jouer', 'plays', 'il joue, elle joue'), dev('eat', 'manger', 'eats', 'il mange, elle mange'), dev('read', 'lire', 'reads', 'il lit, elle lit')]) + ', et ' + dev('sleep', 'dormir', 'sleeps', 'il dort, elle dort') + """.
+- Verbes à retenir : """ + ', '.join([dev('work', 'travailler', 'works', 'il travaille, elle travaille'), dev('play', 'jouer', 'plays', 'il joue, elle joue'), dev('eat', 'manger', 'eats', 'il mange, elle mange'), dev('read', 'lire', 'reads', 'il lit, elle lit')]) + ', et ' + dev('sleep', 'dormir', 'sleeps', 'il dort, elle dort') + """.
 - Avec la structure complète, ça donne :
   - **She works every day.** | Elle travaille tous les jours.
   - **He drinks tea every morning.** | Il boit du thé tous les matins.
@@ -41,8 +41,8 @@ D8 = """
 R15 = """
 ## ÉCRAN 0 — Récap — Récap
 - Voix : Voici les verbes pour parler de tes habitudes. Touche chaque ligne pour entendre.
-- Avec **I**, **you**, **we**, et **they** : la base du verbe. **work** (travailler), **drink** (boire), **play** (jouer), **eat** (manger), **read** (lire), et **sleep** (dormir).
-- Avec **he**, **she**, et **it**, on ajoute [[s::esse]] : **works**, **drinks**, **plays**, **eats**, **reads**, et **sleeps**.
+- Avec **I**, **you**, **we**, et **they** : la base du verbe. **work** (travailler), **play** (jouer), **eat** (manger), **read** (lire), et **sleep** (dormir).
+- Avec **he**, **she**, et **it**, on ajoute [[s::esse]] : **works**, **plays**, **eats**, **reads**, et **sleeps**.
 - Avec **he**, **she**, et **it**, on ajoute [[es::e, esse]] : **watches**, **teaches**, **brushes**, et **dresses**. À retenir : **goes** (il va, elle va) et **does** (il fait, elle fait).
 - Avec **he**, **she**, et **it**, le [[y::i grec]] devient [[ies::i, e, esse]] : **studies** et **tries**.
 - Exemples : **I work every day.** (Je travaille tous les jours.) **She works every day.** (Elle travaille tous les jours.)

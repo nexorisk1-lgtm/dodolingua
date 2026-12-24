@@ -113,6 +113,18 @@ for a in arr:
     for k, t in T:
         if 'par cœur' in t and k == 'text_fr' and t.count('**') < 4: add(a, 'PAR_COEUR_SANS_LISTE', t)
 
+    # 14. (25/12) cohérence : morceaux du puzzle / décortiquer / bonne réponse = la phrase anglaise ; lettres « commence par … »
+    def _nn(x): return re.sub(r"[^a-z' ]", "", (x or '').lower()).split()
+    tk = c.get('expected_tokens') if a['type'] == 'tap_build' else c.get('tokens') if a['type'] == 'discover_text' else None
+    sent = c.get('audio_target') if a['type'] == 'tap_build' else c.get('audio_full')
+    if tk and sent and _nn(' '.join(x.get('text', '') for x in tk)) != _nn(sent): add(a, 'MORCEAUX_PHRASE', f"{sent} ≠ {[x.get('text') for x in tk]}")
+    if a['type'] == 'recognition' and c.get('options') and c.get('audio_full') and len(_nn(c['audio_full'])) > 1:
+        ok = [o['text'] for o in c['options'] if o.get('correct')]
+        if ok and _nn(ok[0]) != _nn(c['audio_full']): add(a, 'QCM_PHRASE', f"{c['audio_full']} ≠ {ok[0]}")
+    for k, t in T:
+        for m in re.finditer(r'\*\*([A-Za-z][\w ]*)\*\* commence par une (?:voyelle|consonne), (\w)\b', t):
+            if m.group(2).lower() != m.group(1)[0].lower(): add(a, 'LETTRE', m.group(0))
+
 json.dump({k: v for k, v in issues.items()}, open('issues.json', 'w'), ensure_ascii=False, indent=0)
 cnt = collections.Counter(code for v in issues.values() for _, code, _ in v)
 print('TOTAL', sum(cnt.values()), dict(cnt.most_common()))

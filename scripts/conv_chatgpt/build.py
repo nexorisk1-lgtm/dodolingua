@@ -109,6 +109,8 @@ def build(n):
         for r in c.get('rules', []) or []:
             if (att or r.get('icon') == '💡') and r.get('text_fr'):
                 r['text_fr'] = _trad2(r['text_fr'], 'v3_a1_' + TOPIC.get(n, ''))
+    from tok_sync import sync as _sync
+    for st in steps: _sync(st['c'], st['type'])
     if fx and hasattr(fx, 'POST'):
         steps = fx.POST(steps)
     tid = f'v3_a1_{TOPIC[n]}'
