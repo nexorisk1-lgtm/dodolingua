@@ -122,3 +122,5 @@ Un seul point rouge = le cours ne part pas.
 - [ ] « Attention : ne pas confondre » et astuces 💡 : chaque mot anglais comparé a sa traduction (**a** (un, une), **the** (le, la, ou les)…), sinon on ne sait pas ce qu'on ne doit pas confondre (Raïssa, 24/12).
 - [ ] Images : la lune en croissant 🌙 (la pleine lune 🌕 ressemble au soleil).
 - [ ] Lune : dessin `/img/lune.svg` (croissant blanc sur ciel de nuit) via `media.image`, pas d'émoji (Raïssa, 24/12).
+- [ ] Quand on remplace un mot dans un cours (25/12) : le changer PARTOUT dans le cours — phrase anglaise, traduction, morceaux du puzzle, mots à décortiquer et leur sens, explications, astuces, accords en français (le/la, un/une, il/elle, « du » et pas « de le »), et la lettre citée (« **oven** commence par une voyelle, o »). Contrôle automatique : `scripts/qc_cours.py` (MORCEAUX_PHRASE, QCM_PHRASE, LETTRE).
+- [ ] Si le nouveau mot casse la règle enseignée (ex. watch → read perd le « -es »), garder le verbe et changer seulement l'objet (watch TV → watch the birds).
