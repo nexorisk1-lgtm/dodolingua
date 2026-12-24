@@ -100,6 +100,15 @@ def build(n):
             def _cut(m):
                 return '\n' if t[:m.start()].count('**') % 2 == 0 else m.group(0)
             r['text_fr'] = _trad(re.sub(r'(?:(?<=[.!])|(?<=[.!?]\)))\s+(?=(?:\*\*|\+\+|\[\[)?[A-ZÀ-Ý])', _cut, t))
+    # Attention / À ne pas confondre / astuces 💡 : chaque mot anglais en gras traduit (Raïssa 24/12)
+    from bienv_trad import fix as _trad2
+    for st in steps[1:]:
+        c = st['c']
+        if st['type'] != 'intro': continue
+        att = 'confondre' in (c.get('title_fr') or '').lower() or (c.get('title_fr') or '').startswith('Attention')
+        for r in c.get('rules', []) or []:
+            if (att or r.get('icon') == '💡') and r.get('text_fr'):
+                r['text_fr'] = _trad2(r['text_fr'], 'v3_a1_' + TOPIC.get(n, ''))
     if fx and hasattr(fx, 'POST'):
         steps = fx.POST(steps)
     tid = f'v3_a1_{TOPIC[n]}'
