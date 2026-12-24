@@ -31,8 +31,24 @@ V['V24']['words'] = list(dict.fromkeys(V['V24']['words']))
 V['V25']['words'] += ['home', 'study']
 V['V26']['words'] = [w for w in V['V26']['words'] if w not in ('morning', 'evening')]
 V['V44']['words'] = [w for w in V['V44']['words'] if w != 'study']
-VALIDES = set(range(1, 12))  # G01 à G11 validés
-OVERRIDE = {'V26': 17, 'V27': 17}  # unité 8 validée : now et les verbes du -ing avant G17
+VALIDES = set(range(1, 12))
+SCENES = {
+ 2: (["Écouter et choisir : Dodo présente trois enfants et dit leur âge ; l'élève touche la bonne fiche d'âge (9, 10, 12).",
+      "Reconstituer, avec les couleurs : « I am ten. » et « She is nine. »",
+      "Répondre à l'oral, avec un modèle : « Dis ton âge. » → « I am ten. »"],
+     ["Ce qu'il vérifie : Je peux me présenter et comprendre un nombre de 1 à 20.",
+      "Écouter et choisir, sans répétition : la fiche qui correspond à « He is twelve. »",
+      "Reconstituer, sans couleur : « They are friends. »",
+      "Répondre à l'oral, sans modèle : « Dis ton prénom et ton âge. »"]),
+ 5: (["Écouter et choisir : Dodo fait visiter la cuisine ; l'élève touche l'objet nommé (an oven, a cup, a table).",
+      "Reconstituer, avec les couleurs : « It is an oven. » et « The cup is red. »",
+      "Répondre à l'oral, avec un modèle : « Is it a cup? » → « It is a cup. »"],
+     ["Ce qu'il vérifie : Je peux nommer une chose et dire à qui elle est, avec a, an ou the.",
+      "Écouter et choisir, sans répétition : « an engineer » ou « a engineer » ?",
+      "Reconstituer, sans couleur : « This bag is mine. »",
+      "Répondre à l'oral, sans modèle : nommer 2 objets de la cuisine avec a ou an."]),
+}  # G01 à G11 validés
+OVERRIDE = {'V26': 17, 'V27': 17, 'V56': 54}  # unité 8 validée : now et les verbes du -ing avant G17
 
 def used_words(n):
     f = f'/home/claude/conv/out/{"val_" if n <= 10 else ""}{n}.json'
@@ -203,19 +219,32 @@ for u in UNITS:
     struct = ' ; '.join(G[g]['title'] for g in gs)
     step += 1
     L.append(f'{step}. 🔁 **Révision — mini-scène guidée** ({struct})')
+    un_ = unit_no(u)
+    def ok_sentence(e):
+        return all(w.lower() in seen or any(x in seen for x in stem(w.lower())) or w.lower() in FUNC or w[0].isupper()
+                   for w in re.findall(r"[A-Za-z][A-Za-z']*", e) if len(w) > 1)
+    exs = [e for g in gs for e in examples(g) if ok_sentence(e)]
+    uw = {w.lower() for v in unit_v for w in V[v]['words']}
+    exs.sort(key=lambda e: -sum(w.lower() in uw for w in re.findall(r"[A-Za-z']+", e)))
+    exs = list(dict.fromkeys(exs))
     sw = [w for v in unit_v for w in V[v]['words'][:2]][:5]
-    exs = [e for g in gs for e in examples(g)[:2]]
-    L.append(f'   - Écouter et choisir : Dodo raconte une petite scène ({obj.get(u, "")[:-1].lower().replace("je peux ", "")}) ; l\'élève touche la bonne image' + (f' ({", ".join(sw)}).' if sw else '.'))
-    if exs:
-        L.append(f'   - Reconstituer, avec les couleurs : « {exs[0]} »' + (f' et « {exs[-1]} ».' if len(exs) > 1 else '.'))
-        L.append(f'   - Répondre à l\'oral, avec un modèle : redire une phrase de la scène' + (f', par exemple « {exs[len(exs)//2]} ».' if exs else '.'))
+    if un_ in SCENES:
+        rev, chk = SCENES[un_]
     else:
-        L.append(f'   - Reconstituer, avec les couleurs : 2 phrases de la scène (cours pas encore écrit).')
-        L.append(f'   - Répondre à l\'oral, avec un modèle : une phrase de la scène.')
+        e1, e2, e3, e4 = (exs + ['', '', '', ''])[:4]
+        rev = [f"Écouter et choisir : Dodo raconte une petite scène ({obj.get(u, '')[:-1].lower().replace('je peux ', '')}) ; l'élève touche la bonne image" + (f" ({', '.join(sw)})." if sw else '.'),
+               (f"Reconstituer, avec les couleurs : « {e1} »" + (f" et « {e2} »." if e2 else '.')) if e1 else "Reconstituer, avec les couleurs : 2 phrases de la scène, à écrire avec les mots de la réserve (cours pas encore écrit).",
+               (f"Répondre à l'oral, avec un modèle : « {e2 or e1} »." if e1 else "Répondre à l'oral, avec un modèle : une phrase de la scène.")]
+        chk = [f"Ce qu'il vérifie : {obj.get(u, '')}",
+               (f"Écouter et choisir, sans répétition : la bonne image pour « {e3 or e1} »." if e1 else "Écouter et choisir, sans répétition : la bonne image pour une phrase de la scène."),
+               (f"Reconstituer, sans couleur : « {e4 or e2 or e1} »." if e1 else "Reconstituer, sans couleur : une phrase de la scène."),
+               "Répondre à l'oral, sans modèle : une question de la scène."]
+    for x in rev: L.append(f'   - {x}')
     if notyet:
-        L.append(f'   - Mots de l\'unité que la grammaire n\'a pas encore réutilisés, à faire retrouver ici puis dans l\'unité suivante : {", ".join(notyet)}')
+        L.append(f"   - Mots de l'unité que la grammaire n'a pas encore réutilisés, à faire retrouver ici puis dans l'unité suivante : {', '.join(notyet)}")
     step += 1
-    L.append(f'{step}. ✅ **Checkpoint — {u.split("— ", 1)[1]}** : même type de scène, moins d\'aide (écouter et choisir sans répétition, reconstituer sans couleur, répondre à l\'oral sans modèle).')
+    L.append(f'{step}. ✅ **Checkpoint — {u.split("— ", 1)[1]}** (même scène, moins d\'aide)')
+    for x in chk: L.append(f'   - {x}')
     if 29 in gs:
         step += 1; L.append(f'{step}. 🏁 **Bilan de mi-parcours** (unités 1 à 13, G01 à G29)')
     if 58 in gs:
