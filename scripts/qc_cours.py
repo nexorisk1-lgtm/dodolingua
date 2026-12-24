@@ -71,6 +71,13 @@ for a in arr:
             add(a, 'BIENVENUE_ANGLAIS', rules[1]['text_fr'])
         if not re.search(r"(s'appelle|s'appellent|appelle|fait partie des|font partie des|\+\+[^+]+\+\+)", alltxt):
             add(a, 'BIENVENUE_TERME', 'pas de nom scolaire (« ces mots s\'appellent… »)')
+        for r in rules:  # Raïssa 24/12 : chaque mot anglais en gras de Bienvenue a sa traduction
+            tx = r.get('text_fr', ''); vus = set()
+            for m in re.finditer(r'\*\*([^*]+)\*\*', tx):
+                w = m.group(1); apres = tx[m.end():m.end() + 60]
+                if apres.startswith(' (') or w in vus or '«' in apres[:45] or "n'a pas de mot" in apres or 'sans traduction' in apres[:25]:
+                    vus.add(w); continue
+                vus.add(w); add(a, 'BIENVENUE_TRAD', f'« {w} » sans traduction')
         for r in rules:
             tx = r.get('text_fr', '')
             if tx.startswith('La structure simple') and re.search(r'(le mot qui|la personne qui)(?! \()', tx) and '++' not in tx:

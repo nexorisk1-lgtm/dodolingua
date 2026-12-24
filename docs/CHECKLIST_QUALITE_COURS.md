@@ -118,3 +118,4 @@ Un seul point rouge = le cours ne part pas.
 - [ ] Pas de question au présent continu avant son cours : habitude = question avec Do ; action en cours = image + consigne orale « Dis ce que tu fais maintenant. »
 - [ ] Pas de -s de la 3e personne produit avant G14.
 - [ ] Cours validés : on garde la règle et la structure, mais on peut ajuster une phrase ou un exercice si le parcours le justifie, avec l'accord de Raïssa.
+- [ ] Bienvenue : chaque mot anglais en gras a sa traduction entre parenthèses à sa première apparition dans le pavé, y compris **to be** (être), **is** (est), **are** (sont) dans la structure (rappel de Raïssa, 24/12). Contrôle automatique : BIENVENUE_TRAD.
