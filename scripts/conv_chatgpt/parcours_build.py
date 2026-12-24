@@ -26,16 +26,32 @@ for i, r in enumerate(rows):
         n = int(code[1:]); G[n] = dict(title=r['title'].split('— ', 1)[1], unit=r['unit'], reserve=[w for w in re.findall(r'\*\*(.+?)\*\*', r['reuse'])], i=i)
         GU.setdefault(r['unit'], []).append(n)
 # Décisions validées (21/12 et 24/12)
+G[56]['unit'] = G[33]['unit']  # because juste après why (24/12)
 V['V24']['words'] += ['play', 'come back', 'every day', 'morning', 'evening']
 V['V24']['words'] = list(dict.fromkeys(V['V24']['words']))
 V['V25']['words'] += ['home', 'study']
+V['V12']['words'] += ['grey', 'colour']
+V['V08']['words'] += ['dad']
+V['V38']['words'] += ['spring', 'summer', 'autumn', 'winter', "o'clock"]  # validé le 21/12
+V['V60'] = dict(title='Verbes du quotidien (pour le passé en -ed)', words=['arrive', 'live', 'move', 'visit', 'plan', 'shop', 'drop', 'chat', 'clap', 'carry', 'cry', 'tidy', 'hurry', 'smile'], unit=None, i=G[36]['i'] - 0.5)
+VORD.insert(next(k for k, v in enumerate(VORD) if V[v]['i'] > V['V60']['i']), 'V60')  # ajoutée le 21/12 (mots validés)
 V['V26']['words'] = [w for w in V['V26']['words'] if w not in ('morning', 'evening')]
 V['V44']['words'] = [w for w in V['V44']['words'] if w != 'study']
+GSEQ = [n for n in range(1, 59) if n != 56]
+GSEQ.insert(GSEQ.index(33) + 1, 56)
+POS = {n: i for i, n in enumerate(GSEQ)}
 VALIDES = set(range(1, 12))
 SCENES = {
+ 15: (["Écouter et choisir : à l'école, Dodo demande qui est qui ; l'élève touche la bonne personne (teacher, waiter, student).",
+       "Reconstituer, avec les couleurs : « Who is your teacher? » puis l'échange « Why are you sad? » → « Because I am tired. »",
+       "Répondre à l'oral, avec un modèle : « Why are you happy? » → « Because I am with my friend. »"],
+      ["Ce qu'il vérifie : Je peux demander qui fait quelque chose, demander pourquoi, et donner une raison simple.",
+       "Écouter et choisir, sans répétition : la bonne image pour « Who works here? »",
+       "Reconstituer, sans couleur : « Because I am hungry. »",
+       "Répondre à l'oral, sans modèle : Dodo demande « Why are you tired? » ; l'élève donne une raison avec because."]),
  2: (["Écouter et choisir : Dodo présente trois enfants et dit leur âge ; l'élève touche la bonne fiche d'âge (9, 10, 12).",
       "Reconstituer, avec les couleurs : « I am ten. » et « She is nine. »",
-      "Répondre à l'oral, avec un modèle : « Dis ton âge. » → « I am ten. »"],
+      "Répondre à l'oral, avec un modèle : « Dis ton prénom. » → « I am Lina. » puis « Dis ton âge. » → « I am ten. »"],
      ["Ce qu'il vérifie : Je peux me présenter et comprendre un nombre de 1 à 20.",
       "Écouter et choisir, sans répétition : la fiche qui correspond à « He is twelve. »",
       "Reconstituer, sans couleur : « They are friends. »",
@@ -48,7 +64,7 @@ SCENES = {
       "Reconstituer, sans couleur : « This bag is mine. »",
       "Répondre à l'oral, sans modèle : nommer 2 objets de la cuisine avec a ou an."]),
 }  # G01 à G11 validés
-OVERRIDE = {'V26': 17, 'V27': 17, 'V56': 54}  # unité 8 validée : now et les verbes du -ing avant G17
+OVERRIDE = {'V26': 17, 'V27': 17, 'V56': 54, 'V19': 6}  # unité 8 validée : now et les verbes du -ing avant G17
 
 def used_words(n):
     f = f'/home/claude/conv/out/{"val_" if n <= 10 else ""}{n}.json'
@@ -71,15 +87,15 @@ def hits(v, n):
 #    Un seul mot utilisé plus tôt : on remplace ce mot dans le cours (cours non validé) ou on le signale (cours validé).
 place, isolated, val_exc = {}, collections.defaultdict(list), collections.defaultdict(list)
 for v in VORD:
-    orig = int(next(rows[k]['code'] for k in range(V[v]['i'], len(rows)) if rows[k]['typ'] == 'Grammaire')[1:])
-    H = {n: hits(v, n) for n in sorted(G)}
-    need2 = next((n for n in sorted(G) if len(H[n]) >= 3), None)
-    p = OVERRIDE.get(v, min([orig] + ([need2] if need2 else [])))
+    orig = 36 if v == 'V60' else int(next(rows[k]['code'] for k in range(V[v]['i'], len(rows)) if rows[k]['typ'] == 'Grammaire')[1:])
+    H = {n: hits(v, n) for n in GSEQ}
+    need2 = next((n for n in GSEQ if len(H[n]) >= 3 and USED[n] is not None), None)
+    p = OVERRIDE.get(v, min([orig] + ([need2] if need2 else []), key=lambda x: POS[x]))
     place[v] = p
     V[v]['orig'] = orig
-    V[v]['first_use'] = next((n for n in sorted(G) if H[n] and n >= p), None)
-    for n in sorted(G):
-        if n < p and H[n]:
+    V[v]['first_use'] = next((n for n in GSEQ if H[n] and POS[n] >= POS[p]), None)
+    for n in GSEQ:
+        if POS[n] < POS[p] and H[n]:
             (val_exc if n in VALIDES else isolated)[n].append((v, H[n]))
 # 2. Pas plus de 3 leçons juste avant un cours. Le surplus va d'abord APRÈS ce cours s'il n'en a pas besoin,
 #    sinon il avance d'un cours.
@@ -93,22 +109,22 @@ for _ in range(80):
         if len(vs) > 3:
             later = [v for v in vs if not needed(v, pp) and v not in OVERRIDE]
             if later:
-                v0 = max(later, key=lambda v: V[v]['i']); place[v0] = pp + 1; moved = True; break
+                v0 = max(later, key=lambda v: V[v]['i']); place[v0] = GSEQ[POS[pp] + 1]; moved = True; break
             earlier = sorted(vs, key=lambda v: V[v]['i'])
             v0 = earlier[0]
-            if pp > 1: place[v0] = pp - 1; moved = True; break
+            if POS[pp] > 0: place[v0] = GSEQ[POS[pp] - 1]; moved = True; break
     if not moved: break
 
 # 3. Ordre final : unités de la grammaire ; leçons juste avant leur cours
 learned_at, order = {}, []
 cur = set()
-for n in sorted(G):
+for n in GSEQ:
     vs = sorted([v for v, p in place.items() if p == n], key=lambda v: V[v]['i'])
     for v in vs:
         order.append(('V', v, G[n]['unit'])); cur |= {w.lower() for w in V[v]['words']}
         for w in V[v]['words']: learned_at.setdefault(w.lower(), v)
     order.append(('G', n, G[n]['unit']))
-UNITS = list(dict.fromkeys(G[n]['unit'] for n in sorted(G)))
+UNITS = list(dict.fromkeys(G[n]['unit'] for n in GSEQ))
 vunit = {}
 for t, x, u in order:
     if t == 'V': vunit[x] = u
@@ -147,7 +163,7 @@ def prereq(n):
     out = {}
     for s in english_sentences(n):
         for rx, g, lab in PRE:
-            if g > n and re.search(rx, s, re.I):
+            if POS[g] > POS[n] and re.search(rx, s, re.I):
                 out.setdefault(lab + f' (G{g})', s)
     return out
 
@@ -157,6 +173,7 @@ L = ['# Parcours A1 DodoLingua — version « juste à temps » (24/12, proposit
      'Règles : une leçon de vocabulaire arrive juste avant le premier cours qui utilise vraiment ses mots ; 2 leçons d\'affilée au plus (3 si elles servent toutes le cours suivant) ; un cours réutilise tout le vocabulaire déjà vu, en priorité le plus récent, avec quelques mots anciens qu\'il fait retrouver.', '']
 moves = []
 for v in VORD:
+    if v == 'V60': continue
     old = next(rows[k]['code'] for k in range(V[v]['i'], len(rows)) if rows[k]['typ'] == 'Grammaire')
     new = f'G{place[v]:02d}'
     if old != new: moves.append((v, old, new))
@@ -170,7 +187,7 @@ for u in UNITS:
         step += 1
         if t == 'V':
             ws = V[x]['words']
-            fu = V[x].get('first_use'); tag = '' if fu and fu - place[x] <= 3 else (f' *(premier vrai usage en grammaire : G{fu:02d} ; d\'ici là, mots repris dans les révisions)*' if fu else ' *(pas encore réutilisée par la grammaire : mots repris dans les révisions)*')
+            fu = V[x].get('first_use'); tag = '' if fu and POS[fu] - POS[place[x]] <= 3 else (f' *(premier vrai usage en grammaire : G{fu:02d} ; d\'ici là, mots repris dans les révisions)*' if fu else ' *(pas encore réutilisée par la grammaire : mots repris dans les révisions)*')
             L.append(f'{step}. 📗 **{x} — {V[x]["title"]}** — {", ".join(ws)}{tag}')
             seen |= {w.lower() for w in ws}
         else:
@@ -205,7 +222,7 @@ for u in UNITS:
                 return wl in seen or any(x in seen for x in stem(wl)) or (wl.startswith('every ') ) or all(x in seen for x in wl.split())
             iso_l = [(v, [w for w in ws if not known(w)]) for v, ws in isolated.get(n, [])]
             iso_l = [(v, ws) for v, ws in iso_l if ws]
-            if iso_l and n not in VALIDES and S is not None:
+            if iso_l and n not in VALIDES and S is not None and n != 13:
                 iso = '; '.join(f"{', '.join(ws)} ({v}, placée avant G{place[v]:02d})" for v, ws in iso_l)
                 L.append(f'   - ⚠️ Mots pas encore appris à cette étape, à remplacer par un mot connu : {iso}')
             pr = prereq(n) if n not in VALIDES else {}
@@ -239,6 +256,8 @@ for u in UNITS:
                (f"Écouter et choisir, sans répétition : la bonne image pour « {e3 or e1} »." if e1 else "Écouter et choisir, sans répétition : la bonne image pour une phrase de la scène."),
                (f"Reconstituer, sans couleur : « {e4 or e2 or e1} »." if e1 else "Reconstituer, sans couleur : une phrase de la scène."),
                "Répondre à l'oral, sans modèle : une question de la scène."]
+    if un_ == 25:
+        rev = rev + ["Rappel de because (appris en unité 15) : « I am happy because it is sunny. » ; l'élève relie deux idées avec and, but ou because."]
     for x in rev: L.append(f'   - {x}')
     if notyet:
         L.append(f"   - Mots de l'unité que la grammaire n'a pas encore réutilisés, à faire retrouver ici puis dans l'unité suivante : {', '.join(notyet)}")
@@ -258,3 +277,10 @@ for v, o, nw in moves: L.append(f'| {v} {V[v]["title"]} | avant {o} | avant {nw}
 open('/home/claude/out/Parcours A1 juste a temps.md', 'w').write('\n'.join(L) + '\n')
 print('étapes', step, 'déplacées', len(moves))
 cnt = collections.Counter(place.values()); print('max leçons avant un cours', max(cnt.values()))
+
+# Export : mots appris avant chaque cours, dans le nouvel ordre (pour le contrôle des cours)
+_lb, _cur = {}, set()
+for t, x, u in order:
+    if t == 'V': _cur |= {w.lower() for w in V[x]['words']}
+    else: _lb[x] = sorted(_cur)
+json.dump(_lb, open('/home/claude/conv/learned_new.json', 'w'))

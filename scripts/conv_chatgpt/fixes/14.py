@@ -24,7 +24,7 @@ D4 = """
 D6 = """
 ## ÉCRAN 0 — Découverte — Ajouter -es
 - Texte affiché : Avec **he** (il), **she** (elle), et **it**, on ajoute [[es::e, esse]] aux verbes qui finissent par [[ch::cé, hache]], [[sh::esse, hache]], [[s::esse]], [[x::ixe]], ou [[o::o]].
-- Verbes à retenir : """ + ', '.join([dev('watch', 'regarder', 'watches', 'il regarde, elle regarde'), dev('teach', 'enseigner', 'teaches', 'il enseigne, elle enseigne'), dev('brush', 'brosser', 'brushes', 'il brosse, elle brosse'), dev('finish', 'finir', 'finishes', 'il finit, elle finit')]) + ', et ' + dev('dress', 'habiller', 'dresses', 'il habille, elle habille') + """.
+- Verbes à retenir : """ + ', '.join([dev('watch', 'regarder', 'watches', 'il regarde, elle regarde'), dev('teach', 'enseigner', 'teaches', 'il enseigne, elle enseigne'), dev('brush', 'brosser', 'brushes', 'il brosse, elle brosse'), dev('watch', 'regarder', 'watches', 'il regarde, elle regarde')]) + ', et ' + dev('dress', 'habiller', 'dresses', 'il habille, elle habille') + """.
 - À retenir : """ + dev('go', 'aller', 'goes', 'il va, elle va') + ', et ' + dev('do', 'faire', 'does', 'il fait, elle fait') + """.
 - Avec la structure complète, ça donne :
   - **He watches TV every evening.** | Il regarde la télé tous les soirs.
@@ -43,7 +43,7 @@ R15 = """
 - Voix : Voici les verbes pour parler de tes habitudes. Touche chaque ligne pour entendre.
 - Avec **I**, **you**, **we**, et **they** : la base du verbe. **work** (travailler), **drink** (boire), **play** (jouer), **eat** (manger), **read** (lire), et **sleep** (dormir).
 - Avec **he**, **she**, et **it**, on ajoute [[s::esse]] : **works**, **drinks**, **plays**, **eats**, **reads**, et **sleeps**.
-- Avec **he**, **she**, et **it**, on ajoute [[es::e, esse]] : **watches**, **teaches**, **brushes**, **finishes**, et **dresses**. À retenir : **goes** (il va, elle va) et **does** (il fait, elle fait).
+- Avec **he**, **she**, et **it**, on ajoute [[es::e, esse]] : **watches**, **teaches**, **brushes**, et **dresses**. À retenir : **goes** (il va, elle va) et **does** (il fait, elle fait).
 - Avec **he**, **she**, et **it**, le [[y::i grec]] devient [[ies::i, e, esse]] : **studies** et **tries**.
 - Exemples : **I work every day.** (Je travaille tous les jours.) **She works every day.** (Elle travaille tous les jours.)
 """
@@ -83,3 +83,7 @@ VERBS3 = ['works', 'drinks', 'plays', 'watches', 'studies', 'goes', 'eats', 'rea
 RX += [(r"\*\*(%s)\*\* \(((?!il |elle )[^()]+?)\)" % '|'.join(VERBS3), lambda m: f"**{m.group(1)}** (il {m.group(2)}, elle {m.group(2)})" if ' ' not in m.group(2) else m.group(0)),
        (r"\*\*(Works|Drinks|Plays|Watches|Studies|Goes|Watchs|Studys)\*\* \(((?!il |elle )[^()]+?)\)", lambda m: f"**{m.group(1)}** (il {m.group(2)}, elle {m.group(2)})" if ' ' not in m.group(2) else m.group(0))]
 REPL += [("ÉCRAN 35 — QCM — Changer la personne qui fait l'action", "ÉCRAN 35 — QCM — Changer le sujet")]
+
+import importlib.util as _iu9, os as _os9
+_sp9 = _iu9.spec_from_file_location('ttrx', _os9.path.join(_os9.path.dirname(__file__), '_tea_tv_rx.py')); _m9 = _iu9.module_from_spec(_sp9); _sp9.loader.exec_module(_m9)
+RX = list(globals().get('RX', [])) + _m9.RX_TT

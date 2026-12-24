@@ -19,3 +19,7 @@ RACC = """
 INSERT_BEFORE = {36: RACC}
 RX = [(r"(?<!\*)\bdo not et does not\b", "**do not** et **does not**")]
 RX += [(r"Sens voulu : ça ne joue pas", "Sens voulu : il ne joue pas"), (r"Parler d'un chat avec « ça »", "Parler du chat avec « it »")]
+
+import importlib.util as _iu9, os as _os9
+_sp9 = _iu9.spec_from_file_location('ttrx', _os9.path.join(_os9.path.dirname(__file__), '_tea_tv_rx.py')); _m9 = _iu9.module_from_spec(_sp9); _sp9.loader.exec_module(_m9)
+RX = list(globals().get('RX', [])) + _m9.RX_TT

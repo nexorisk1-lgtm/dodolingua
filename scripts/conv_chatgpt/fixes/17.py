@@ -22,11 +22,16 @@ RX = list(globals().get('RX', [])) + _m.RX_ING
 
 POST = _m.drop_rows
 
-DIALOG = """
-## ÉCRAN 0 — Dialogue — En ce moment
-- Contexte : Quelqu'un t'appelle au téléphone. | 📱❓
-- Question : **Are you working now?** | Est-ce que tu es en train de travailler ?
-- Oui : 🟦 **Yes, I** · 🟥 **am** · 🟪 **working** | Oui, je suis en train de travailler.
-- Non : 🟦 **No, I** · 🟥 **am not** · 🟪 **working** | Non, je ne suis pas en train de travailler.
-- Explication : Pour ce qui se passe maintenant, on dit **I am working**, ou **I am not working**.
-"""
+
+
+import importlib.util as _iu9, os as _os9
+_sp9 = _iu9.spec_from_file_location('ttrx', _os9.path.join(_os9.path.dirname(__file__), '_tea_tv_rx.py')); _m9 = _iu9.module_from_spec(_sp9); _sp9.loader.exec_module(_m9)
+RX = list(globals().get('RX', [])) + _m9.RX_TT
+
+def _oral_now(steps, en="I am writing now.", fr="Je suis en train d'écrire.", emo="✍️"):
+    k = next(i for i, x in enumerate(steps) if x['type'] == 'repeat' and 'Dis la phrase' in (x['c'].get('audio_intro') or ''))
+    steps.insert(k, {'type': 'repeat', 'c': {'media': {'emoji': emo}, 'audio_fr': fr, 'audio_full': en,
+        'audio_intro': "Regarde l'image. Dis ce que tu fais maintenant.", 'mode_complete': True, 'mode_speaking': True, 'lesson_format_version': 'v6'}})
+    return steps
+_post0 = POST
+POST = lambda steps: _oral_now(_post0(steps))

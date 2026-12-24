@@ -20,10 +20,22 @@ RX = list(globals().get('RX', [])) + _m.RX_ING
 POST = _m.drop_rows
 
 DIALOG = """
-## ÉCRAN 0 — Dialogue — Maintenant ou tous les jours ?
-- Contexte : Quelqu'un te voit lire un livre. | 📖❓
-- Question : **Are you reading now?** | Est-ce que tu es en train de lire ?
-- Oui : 🟦 **Yes, I** · 🟥 **am** · 🟪 **reading** | Oui, je suis en train de lire.
-- Non : 🟦 **No, I** · 🟥 **am not** · 🟪 **reading** | Non, je ne suis pas en train de lire.
-- Explication : Pour ce qui se passe maintenant, on utilise le présent continu : **I am reading**.
+## ÉCRAN 0 — Dialogue — Tous les soirs ?
+- Contexte : Quelqu'un te demande ce que tu fais le soir. | 📖❓
+- Question : **Do you read every evening?** | Est-ce que tu lis tous les soirs ?
+- Oui : 🟦 **Yes, I** · 🟥 **read** · 🟩 **every evening** | Oui, je lis tous les soirs.
+- Non : 🟦 **No, I** · 🟪 **do not** · 🟥 **read** · 🟩 **every evening** | Non, je ne lis pas tous les soirs.
+- Explication : C'est une habitude : on utilise le présent simple, **I read every evening**.
 """
+
+import importlib.util as _iu9, os as _os9
+_sp9 = _iu9.spec_from_file_location('ttrx', _os9.path.join(_os9.path.dirname(__file__), '_tea_tv_rx.py')); _m9 = _iu9.module_from_spec(_sp9); _sp9.loader.exec_module(_m9)
+RX = list(globals().get('RX', [])) + _m9.RX_TT
+
+def _oral_now(steps, en="I am reading now.", fr="Je suis en train de lire.", emo="📖"):
+    k = next(i for i, x in enumerate(steps) if x['type'] == 'repeat' and 'Dis la phrase' in (x['c'].get('audio_intro') or ''))
+    steps.insert(k, {'type': 'repeat', 'c': {'media': {'emoji': emo}, 'audio_fr': fr, 'audio_full': en,
+        'audio_intro': "Regarde l'image. Dis ce que tu fais maintenant.", 'mode_complete': True, 'mode_speaking': True, 'lesson_format_version': 'v6'}})
+    return steps
+_post0 = POST
+POST = lambda steps: _oral_now(_post0(steps))
