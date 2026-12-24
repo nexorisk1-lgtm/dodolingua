@@ -109,3 +109,12 @@ Un seul point rouge = le cours ne part pas.
 - [ ] « Dis la phrase en anglais » : au moins une phrase par forme ; these ET those pour les formes qui ont les deux.
 - [ ] Images : animaux entiers (🐈 🐕 🐁 🐇 🐖 🐄 🐎), jamais une tête seule (🐱 ressemblait à un rat) ; pas d'émoji trompeur (🍽️ pour « table ») : changer de mot si besoin.
 - [ ] this = ceci, that = cela au singulier (comme le cours 10) ; those = « ces, là-bas » au pluriel.
+
+## K. Parcours « juste à temps » (validé par Raïssa le 24/12)
+- [ ] Vocabulaire contrôlé sur l'ordre du parcours consolidé (`docs/PARCOURS_A1_juste_a_temps.md`, outil `scripts/conv_chatgpt/check_new.py`), pas sur les numéros des leçons.
+- [ ] Un mot nouveau peut être montré avec une image et la voix. Si l'élève doit le retrouver ou le manipuler (QCM, puzzle, répétition), il est présenté explicitement avant (ex. G09 : the sun, the moon, the sky).
+- [ ] Quelques mots anciens (↩️, au moins 2 unités plus tôt) reviennent volontairement, dans un QCM ou un puzzle où l'élève doit les retrouver.
+- [ ] Une notion pas encore apprise peut être entendue et reconnue, jamais produite (ex. because en G33, produit à partir de G56).
+- [ ] Pas de question au présent continu avant son cours : habitude = question avec Do ; action en cours = image + consigne orale « Dis ce que tu fais maintenant. »
+- [ ] Pas de -s de la 3e personne produit avant G14.
+- [ ] Cours validés : on garde la règle et la structure, mais on peut ajuster une phrase ou un exercice si le parcours le justifie, avec l'accord de Raïssa.

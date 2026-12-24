@@ -256,3 +256,6 @@ répété en tête et avec la raison complète ; un losange par pavé dans Atten
 - Vocabulaire du parcours A1 uniquement (mots appris avant le cours, liste « mots à réutiliser » en priorité).
 - Fin de cours : dialogue, « Dis la phrase » équilibré par forme, 4 Quiz éclair, bilan (comme les cours validés).
 - Détail : docs/CHECKLIST_QUALITE_COURS.md, section J.
+
+## 21. Parcours « juste à temps » (24/12)
+Voir docs/CHECKLIST_QUALITE_COURS.md, section K : vocabulaire sur l'ordre du parcours consolidé, mot nouveau présenté avant d'être manipulé, mots anciens à retrouver, notion entendue avant d'être produite, cours validés ajustables (phrases et exercices) avec accord.
