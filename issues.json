@@ -1,0 +1,211 @@
+{
+"v3_a1_01_1": [
+[
+1,
+"BIENVENUE_TERME",
+"pas de nom scolaire (« ces mots s'appellent… »)"
+],
+[
+14,
+"ERREUR_FORMAT",
+"**She happy.** — sans verbe, c'est incorrect."
+],
+[
+14,
+"ERREUR_FORMAT",
+"**She happy.** — sans verbe, c'est incorrect."
+],
+[
+15,
+"ERREUR_FORMAT",
+"**I is happy.** — cette phrase est incorrecte."
+],
+[
+15,
+"ERREUR_FORMAT",
+"**I is happy.** — cette phrase est incorrecte."
+],
+[
+16,
+"ERREUR_FORMAT",
+"**They is ready.** — cette phrase est incorrecte."
+],
+[
+16,
+"ERREUR_FORMAT",
+"**They is ready.** — cette phrase est incorrecte."
+]
+],
+"v3_a1_01_2": [
+[
+1,
+"BIENVENUE_TERME",
+"pas de nom scolaire (« ces mots s'appellent… »)"
+],
+[
+14,
+"ERREUR_FORMAT",
+"**I amn't tired.** — cette phrase est incorrecte."
+],
+[
+14,
+"ERREUR_FORMAT",
+"**I amn't tired.** — cette phrase est incorrecte."
+],
+[
+15,
+"ERREUR_FORMAT",
+"**She is no happy.** — cette phrase est incorrecte."
+],
+[
+15,
+"ERREUR_FORMAT",
+"**She is no happy.** — cette phrase est incorrecte."
+],
+[
+16,
+"ERREUR_FORMAT",
+"**They is not here.** — cette phrase est incorrecte."
+],
+[
+16,
+"ERREUR_FORMAT",
+"**They is not here.** — cette phrase est incorrecte."
+]
+],
+"v3_a1_02_3": [
+[
+19,
+"PATTERN_TRANSFO",
+"His → book : « son livre, à lui »"
+],
+[
+19,
+"PATTERN_TRANSFO",
+"His → books : « ses livres, à lui »"
+],
+[
+19,
+"PATTERN_TRANSFO",
+"Her → dress : « sa robe, à elle »"
+],
+[
+19,
+"PATTERN_TRANSFO",
+"Her → dresses : « ses robes, à elle »"
+]
+],
+"v3_a1_02_4": [
+[
+19,
+"PATTERN_MOTS",
+"Voici quatre mots pour parler de moi : **I**, **me**, **my** et **mine**. Regarde leur place dans la phrase. Touche chaque ligne pour entendre."
+],
+[
+25,
+"COULEUR",
+"« This » en blue (doit être jaune)"
+],
+[
+26,
+"COULEUR",
+"« These » en blue (doit être jaune)"
+]
+],
+"v3_a1_03_1": [
+[
+27,
+"COULEUR",
+"« my » en green (doit être jaune)"
+],
+[
+28,
+"COULEUR",
+"« his » en green (doit être jaune)"
+],
+[
+29,
+"COULEUR",
+"« my » en green (doit être jaune)"
+],
+[
+30,
+"COULEUR",
+"« My » en blue (doit être jaune)"
+]
+],
+"v3_a1_03_2": [
+[
+19,
+"PATTERN_TRANSFO",
+"a → dog : « un chien, que tu vois pour la première fois »"
+],
+[
+19,
+"PATTERN_TRANSFO",
+"the → dog : « le chien, que tu connais déjà »"
+],
+[
+19,
+"PATTERN_TRANSFO",
+"an → apple : « une pomme, que tu vois pour la première fois »"
+],
+[
+19,
+"PATTERN_TRANSFO",
+"the → apple : « la pomme, que tu connais déjà »"
+],
+[
+19,
+"PATTERN_TRANSFO",
+"a → book : « un livre, que tu vois pour la première fois »"
+],
+[
+19,
+"PATTERN_TRANSFO",
+"the → book : « le livre, que tu connais déjà »"
+],
+[
+27,
+"ARTICLE_NON_NOMME",
+"« Un œuf » : première fois, et **egg** commence par une voyelle : a, e, i, o, u. On dit **an**."
+]
+],
+"v3_a1_04_1": [
+[
+10,
+"PRESENTER_FLOU",
+"Voyons maintenant la troisième forme : **this is**, ou **that is**, pour présenter."
+],
+[
+12,
+"PRESENTER_FLOU",
+"Voyons la structure pour présenter."
+],
+[
+19,
+"COULEUR",
+"pattern : « That » pas en jaune"
+],
+[
+19,
+"COULEUR",
+"pattern : « This » pas en jaune"
+],
+[
+27,
+"COULEUR",
+"« my » en green (doit être jaune)"
+],
+[
+29,
+"COULEUR",
+"« my » en green (doit être jaune)"
+],
+[
+30,
+"COULEUR",
+"« my » en green (doit être jaune)"
+]
+]
+}

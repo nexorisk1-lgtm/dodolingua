@@ -731,7 +731,7 @@ function StepRepeat({ step, onContinue, rate, userName }: { step: StepV6; onCont
   const first = (userName || '').trim().split(/\s+/)[0] || 'Sam'
   const fill = (t?: string) => t?.replace(/\{name\}/g, first)
   const raw = step.content_json as {
-    audio_intro?: string; audio_full?: string; audio_fr?: string; media?: { emoji?: string }
+    audio_intro?: string; audio_full?: string; audio_fr?: string; media?: { emoji?: string; image?: string }
     mode?: 'repeat' | 'say' | 'answer'; question_en?: string; question_fr?: string
   }
   const c = { ...raw, audio_full: fill(raw.audio_full), audio_fr: fill(raw.audio_fr), audio_intro: fill(raw.audio_intro) }
@@ -889,7 +889,7 @@ function StepRepeat({ step, onContinue, rate, userName }: { step: StepV6; onCont
   return (
     <div className="space-y-5">
       <StepHeader icon="" label="Répète à voix haute" />
-      {c.media?.emoji && <div className="text-center text-5xl">{c.media.emoji}</div>}
+      {c.media?.image ? <img src={c.media.image} alt="" className="mx-auto h-24 w-24" /> : c.media?.emoji && <div className="text-center text-5xl">{c.media.emoji}</div>}
 
       {mode !== 'repeat' && !shown && (
         <div className="w-full bg-amber-50 rounded-2xl p-5 border-2 border-amber-200 text-center">
@@ -1136,7 +1136,7 @@ function StepValidationFinal({ step, onContinue, rate, userName, topicTitle }: {
 // ============================================================================
 
 function StepImmersion({ step, onContinue, rate }: { step: StepV6; onContinue: () => void; rate: number }) {
-  const c = step.content_json as { audio_intro?: string; audio_full?: string; audio_fr?: string; media?: { emoji?: string } }
+  const c = step.content_json as { audio_intro?: string; audio_full?: string; audio_fr?: string; media?: { emoji?: string; image?: string } }
   const segments: SequenceSegment[] = useMemo(() => [
     ...(c.audio_intro ? [{ text: c.audio_intro, lang: 'fr-FR' as const, pauseAfter: 1500 }] : []),
     ...(c.audio_full ? [{ text: c.audio_full, lang: 'en-GB' as const, pauseAfter: 1000 }] : []),
@@ -1163,7 +1163,7 @@ function StepImmersion({ step, onContinue, rate }: { step: StepV6; onContinue: (
     <div className="space-y-6">
       <StepHeader icon="👂" label="Écoute" onReplay={replay} />
       <div className="text-center py-8 space-y-4">
-        {c.media?.emoji && <div className="text-7xl">{c.media.emoji}</div>}
+        {c.media?.image ? <img src={c.media.image} alt="" className="mx-auto h-32 w-32" /> : c.media?.emoji && <div className="text-7xl">{c.media.emoji}</div>}
         {c.audio_full && (
           <div className="text-3xl font-extrabold text-primary-900">{c.audio_full}</div>
         )}
@@ -1184,7 +1184,7 @@ function StepImmersion({ step, onContinue, rate }: { step: StepV6; onContinue: (
 // ============================================================================
 
 function StepDiscoverText({ step, onContinue, rate }: { step: StepV6; onContinue: () => void; rate: number }) {
-  const c = step.content_json as { audio_intro?: string; tokens?: ColorToken[]; audio_fr?: string; media?: { emoji?: string } }
+  const c = step.content_json as { audio_intro?: string; tokens?: ColorToken[]; audio_fr?: string; media?: { emoji?: string; image?: string } }
   const tokens = c.tokens || []
   // v9.92 — Surbrillance du token en cours de lecture audio (comme StepIntro)
   const [highlightedTokenIdx, setHighlightedTokenIdx] = useState<number | null>(null)
@@ -1212,7 +1212,7 @@ function StepDiscoverText({ step, onContinue, rate }: { step: StepV6; onContinue
     <div className="space-y-6">
       <StepHeader icon="🎨" label="Découverte" onReplay={replay} />
       <div className="text-center space-y-4 py-4">
-        {c.media?.emoji && <div className="text-5xl">{c.media.emoji}</div>}
+        {c.media?.image ? <img src={c.media.image} alt="" className="mx-auto h-24 w-24" /> : c.media?.emoji && <div className="text-5xl">{c.media.emoji}</div>}
         {/* v6.1 — Tokens avec emoji + meaning_fr en dessous (ancrage cognitif renforcé)
             v9.92 — Surbrillance synchronisée avec la lecture audio */}
         <div className="flex flex-wrap items-end justify-center gap-2">
@@ -1389,7 +1389,7 @@ function StepRecognition({
     audio_intro?: string; context_fr?: string; question_fr?: string; audio_full?: string;
     listen_en?: string; hide_text?: boolean;   // v10.47 — écoute sans texte : phrase dite 2 fois, jamais affichée
     options?: { text: string; correct: boolean; explanation_fr?: string }[];
-    media?: { emoji?: string };
+    media?: { emoji?: string; image?: string };
     // v9.105 — Explication post-erreur (Raïssa : "marteler la règle"). Affiché + lu
     // après mauvaise réponse. Peut être au niveau du step (règle générale) ou par option.
     explanation_fr?: string;
@@ -1490,7 +1490,7 @@ function StepRecognition({
     <div className="space-y-5">
       <StepHeader icon="🎯" label="Choisis la bonne phrase" onReplay={replay} />
       <div className="text-center space-y-2 py-2">
-        {c.media?.emoji && <div className="text-5xl">{c.media.emoji}</div>}
+        {c.media?.image ? <img src={c.media.image} alt="" className="mx-auto h-24 w-24" /> : c.media?.emoji && <div className="text-5xl">{c.media.emoji}</div>}
         {c.context_fr && <MixedText text={c.context_fr} className="text-lg font-semibold text-primary-900 block" />}
         {c.listen_en && (
           <button onClick={() => { stopSpeaking(); blockAutoNext(); speak(c.listen_en!) }} aria-label="Réécouter la phrase"
