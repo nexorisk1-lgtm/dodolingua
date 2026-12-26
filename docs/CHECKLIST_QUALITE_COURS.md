@@ -144,3 +144,4 @@ Un seul point rouge = le cours ne part pas.
 - [ ] Écran « Attention » à deux blocs : le losange 🔹 seulement sur le titre de chaque bloc ; la règle expliquée (« en général, on ajoute -s »), jamais « on applique une règle connue ».
 - [ ] Majuscule au début de chaque pavé. Mot français lu de travers par la voix (« bus ») : utiliser un synonyme (« autobus »).
 - [ ] Puzzle : si plusieurs morceaux sont faux, une explication par erreur (code v10.77).
+- [ ] (26/12) Structure : ne pas laisser croire qu'un mot est obligatoire (ex. pluriel ≠ these/those). Formule générale (« petit mot devant le nom, si besoin ») et exemples variés (these/those, the, my, rien).
