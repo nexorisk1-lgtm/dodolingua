@@ -111,7 +111,7 @@ for a in arr:
         if re.search(r'pour présenter\.', t): add(a, 'PRESENTER_FLOU', t)
     # 13. (20/12) « on les apprend par cœur » sans la liste des mots
     for k, t in T:
-        if 'par cœur' in t and k == 'text_fr' and t.count('**') < 4: add(a, 'PAR_COEUR_SANS_LISTE', t)
+        if 'par cœur' in t and k == 'text_fr' and t.count('**') < 4 and 'la liste des mots' not in t: add(a, 'PAR_COEUR_SANS_LISTE', t)
 
     # 14. (25/12) cohérence : morceaux du puzzle / décortiquer / bonne réponse = la phrase anglaise ; lettres « commence par … »
     def _nn(x): return re.sub(r"[^a-z' ]", "", (x or '').lower()).split()

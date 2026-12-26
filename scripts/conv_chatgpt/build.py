@@ -118,6 +118,8 @@ def build(n):
     for st in steps: _sync(st['c'], st['type'])
     if fx and hasattr(fx, 'POST'):
         steps = fx.POST(steps)
+    import post26 as _p26
+    steps = _p26.apply(n, steps) if n >= 12 else steps
     tid = f'v3_a1_{TOPIC[n]}'
     json.dump(steps, open(f'{base}/out/{n}.json', 'w'), ensure_ascii=False, indent=1)
     arr = [{'topic_id': tid, 'position': i, 'type': s['type'], 'c': s['c']} for i, s in enumerate(steps, 1)]

@@ -2058,9 +2058,12 @@ function StepTapBuild({ step, onContinue, rate }: { step: StepV6; onContinue: (c
       if (c.audio_target) segs.push({ text: c.audio_target, lang: 'en-GB', pauseAfter: 600 })
       // v10.72 (Raïssa 20/12) — « Ici, on met X, pas Y. » seul ne suffit pas : on ajoute toujours la raison
       // v10.73 — si l'élève a pris un piège qui a sa propre explication (cours rédigés 21/12), on la donne
-      const trap = picked.find(p => p._idx >= expected.length && (p as { explanation_fr?: string }).explanation_fr)
+      // v10.77 (Raïssa 26/12) — plusieurs erreurs : on explique CHAQUE morceau faux, pas seulement le premier
+      const trapWhy = Array.from(new Set(picked
+        .filter(p => p._idx >= expected.length && (p as { explanation_fr?: string }).explanation_fr)
+        .map(p => (p as { explanation_fr?: string }).explanation_fr as string)))
       const d0 = diagnoseEnglish(picked.map(p => p.text).join(' '), expected.map(p => p.text).join(' '))
-      const why = trap ? `${(trap as { explanation_fr?: string }).explanation_fr}` : !d0 ? (c.explanation_fr || '') : (/^Ici, on (met|dit) [^.]*\.$/.test(d0) && c.explanation_fr ? `${d0} ${c.explanation_fr}` : d0)
+      const why = trapWhy.length ? trapWhy.join('\n') : !d0 ? (c.explanation_fr || '') : (/^Ici, on (met|dit) [^.]*\.$/.test(d0) && c.explanation_fr ? `${d0} ${c.explanation_fr}` : d0)
       setWhy(why)
       if (why) {
         segs.push({ text: 'Pourquoi ?', lang: 'fr-FR', pauseAfter: 300 })
@@ -2141,7 +2144,7 @@ function StepTapBuild({ step, onContinue, rate }: { step: StepV6; onContinue: (c
               {why && (
                 <div className="mt-3 bg-yellow-50 border-l-4 border-warn p-3 rounded-r-lg text-base">
                   <div className="font-bold text-warn mb-1">💡 Pourquoi ?</div>
-                  <MixedText text={why} className="text-gray-700" />
+                  <MixedText text={why} className="text-gray-700 whitespace-pre-line" />
                 </div>
               )}
             </>

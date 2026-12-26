@@ -264,3 +264,6 @@ Voir docs/CHECKLIST_QUALITE_COURS.md, section K : vocabulaire sur l'ordre du par
 - Bienvenue : pavé 1 = ce qu'on apprend dans ce cours + règle générale + nom scolaire + exceptions renvoyées au bon cours ; pavé 2 = « Il y a N formes : » puis « Première forme… », « Deuxième forme… » (quand l'utiliser + exemple sur sa ligne) ; pavé 3 = structure bloc par bloc, noms scolaires expliqués avec exemple, phrase d'exemple traduite. Modèle : `scripts/conv_chatgpt/bienvenue_v2.py`.
 - Un mot remplacé l'est PARTOUT (puzzle, mots décortiqués et leur sens, explications, traduction, accords, lettre citée). `qc_cours.py` contrôle MORCEAUX_PHRASE, QCM_PHRASE, LETTRE, BIENVENUE_TRAD.
 - Passer `qc_cours.py` sur TOUS les cours 11 à 42 avant toute livraison.
+
+## 23. Retours du 26/12 (2e partie) — voir checklist section M
+Bienvenue « Pour …, il existe N formes : » + astuce 💡 pour les exceptions (nom du cours) ; voyelle (a, e, i, o, u) / consonne (b, c, d, f, l…) ; verbe to be toujours nommé ; voix off qui cite la forme ; plusieurs images au pluriel ; listes à tirets ; mots anglais faux en gras ; losange seulement sur les titres de bloc ; une explication par erreur dans le puzzle.

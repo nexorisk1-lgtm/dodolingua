@@ -131,3 +131,16 @@ Un seul point rouge = le cours ne part pas.
 - [ ] Pavé 3 : la structure, bloc par bloc (« le sujet, puis…, puis… ») ; chaque nom scolaire de la formule expliqué avec un exemple (**these** ou **those** = les ++démonstratifs++) ; une phrase d'exemple traduite.
 - [ ] Exemples de Bienvenue pris dans le cours (vocabulaire déjà appris), chaque mot anglais traduit.
 - [ ] Après un changement de mot par règle automatique (swim → walk, shout → talk…) : vérifier aussi la traduction française (« We did not walk » ≠ « Nous n'avons pas nagé »).
+
+## M. Retours du 26/12 (2e partie) — appliqués par `scripts/conv_chatgpt/post26.py`
+- [ ] Bienvenue pavé 2 commence par « Pour <objectif>, il existe N formes : ». Les exceptions vont dans une ligne « 💡 Astuce : … Tu les verras dans le cours « Nom du cours ». » (jamais « prochain cours » : l'ordre peut changer).
+- [ ] « voyelle » et « consonne » toujours avec des exemples de lettres : voyelle (a, e, i, o, u), consonne (b, c, d, f, l…).
+- [ ] Le verbe to be est toujours nommé : « le verbe **to be** (être) au singulier, **is** (est) » / « au pluriel, **are** (sont) ».
+- [ ] Exemples de pluriel : « **book** (livre) au singulier devient **books** (livres) au pluriel ».
+- [ ] Voix off d'une forme : « Voyons maintenant la deuxième forme : <titre de la forme>. » Voix off d'un écran Attention : elle annonce le sujet (« Attention : … »).
+- [ ] Image d'une phrase au pluriel : plusieurs images (📦📦📦), jamais une seule.
+- [ ] Listes (mots à apprendre par cœur…) : un élément par ligne, avec un tiret ; chaque liste avec sa forme, jamais mélangée.
+- [ ] Erreurs fréquentes : tout mot anglais, même faux (**mans**, **sheeps**), en gras pour être lu par la voix anglaise.
+- [ ] Écran « Attention » à deux blocs : le losange 🔹 seulement sur le titre de chaque bloc ; la règle expliquée (« en général, on ajoute -s »), jamais « on applique une règle connue ».
+- [ ] Majuscule au début de chaque pavé. Mot français lu de travers par la voix (« bus ») : utiliser un synonyme (« autobus »).
+- [ ] Puzzle : si plusieurs morceaux sont faux, une explication par erreur (code v10.77).
