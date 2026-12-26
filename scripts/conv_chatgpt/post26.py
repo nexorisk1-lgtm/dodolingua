@@ -3,7 +3,7 @@ import re
 
 ORD = ['première', 'deuxième', 'troisième', 'quatrième', 'cinquième', 'sixième', 'septième', 'huitième']
 NAMES = {'tom', 'emma', 'mia', 'ben', 'lily', 'lina', 'leo', 'nina', 'sam', 'lena', 'max', 'anna', 'paul'}
-FR_SAME = {'table', 'football', 'page', 'photo', 'orange', 'bus', 'tennis', 'pizza', 'chocolat', 'radio', 'piano', 'zoo', 'taxi', 'menu', 'film'}
+FR_SAME = {'pain', 'chat', 'coin', 'four', 'main', 'sale', 'bras', 'rate', 'pour', 'tape', 'ample', 'table', 'football', 'page', 'photo', 'orange', 'bus', 'tennis', 'pizza', 'chocolat', 'radio', 'piano', 'zoo', 'taxi', 'menu', 'film'}
 FR_STOP = {'est', 'une', 'des', 'les', 'pour', 'par', 'dans', 'avec', 'pas', 'son', 'ses', 'mon', 'qui', 'que', 'sur', 'nom', 'mot',
            'ici', 'tel', 'quel', 'bon', 'fin', 'on', 'il', 'elle', 'a', 'de', 'le', 'la', 'un', 'en', 'ce', 'du', 'au', 'et', 'ou', 'se'}
 PLURAL_RX = re.compile(r"^(These|Those) are\b|^There are\b|\b(two|three|four|five|many|a few)\b|^(The|My|Your|His|Her|Our|Their) \w+s are\b", re.I)
@@ -207,42 +207,52 @@ def apply(n, steps):
     return generic(steps)
 
 
-# ---- Structure du pluriel validée par Raïssa le 26/12 : petit mot devant le nom si besoin (ou rien), exemples variés ----
-FORMULA_PL = {"tokens": [{"text": "++Démonstratif++, ++article défini++, ou ++adjectif possessif++, si besoin", "color": "yellow"},
+# ---- Structure du pluriel validée par Raïssa le 26/12 (v2) : démonstratif, article défini, adjectif possessif, ou rien + nom au pluriel + verbe to be au pluriel + information ; 4 exemples par forme ----
+FORMULA_PL = {"tokens": [{"text": "++Démonstratif++, ++article défini++, ++adjectif possessif++, ou rien", "color": "yellow"},
                          {"text": "Nom au pluriel", "color": "green"},
-                         {"text": "Suite de la phrase", "color": "red"}], "separator": "+"}
+                         {"text": "Verbe **to be** au pluriel", "color": "red"},
+                         {"text": "Information", "color": "blue"}], "separator": "+"}
 
 
-def _ex(en, fr, det, noun, rest):
-    toks = ([{"text": det, "color": "yellow"}] if det else []) + [{"text": noun, "color": "green"}, {"text": rest, "color": "red"}]
+def _ex(en, fr, det, noun, info):
+    toks = ([{"text": det, "color": "yellow"}] if det else []) + [{"text": noun, "color": "green"}, {"text": "are", "color": "red"}, {"text": info, "color": "blue"}]
     return {"en": en, "fr": fr, "tokens": toks}
 
 
 PL = {
- 12: {'forms': {2: (['These are books.', 'My cats are small.'], ['Ce sont des livres, près de toi.', 'Mes chats sont petits.']),
-                7: (['The boxes are big.', 'Those buses are red.'], ['Les boîtes sont grandes.', 'Ces autobus, là-bas, sont rouges.']),
-                12: (['These are babies.', 'Families are happy.'], ['Ce sont des bébés, près de toi.', 'Les familles sont heureuses (en général).'])},
-      'struct': {4: _ex('My cats are small.', 'Mes chats sont petits.', 'My', 'cats', 'are small'),
-                 9: _ex('The boxes are big.', 'Les boîtes sont grandes.', 'The', 'boxes', 'are big'),
-                 14: _ex('Families are happy.', 'Les familles sont heureuses (en général).', '', 'Families', 'are happy')},
-      'rep': {6: ('My cats are small.', 'Mes chats sont petits.', '🐈'), 10: ('The boxes are big.', 'Les boîtes sont grandes.', '📦'),
-              11: ('Those buses are red.', 'Ces autobus, là-bas, sont rouges.', '🚌'), 16: ('Families are happy.', 'Les familles sont heureuses.', '👪'),
-              40: ('Families are happy.', 'Les familles sont heureuses.', '👪'), 42: ('My cats are small.', 'Mes chats sont petits.', '🐈')}},
- 13: {'forms': {2: (['These are men.', 'My feet are big.'], ['Ce sont des hommes, près de toi.', 'Mes pieds sont grands.']),
-                7: (['Those are people.', 'My children are happy.'], ['Ce sont des personnes, là-bas.', 'Mes enfants sont heureux.']),
-                12: (['Those are wives.', 'The leaves are red.'], ['Ce sont des épouses, là-bas.', 'Les feuilles sont rouges.']),
-                17: (['Those are sheep.', 'The fish are small.'], ['Ce sont des moutons, là-bas.', 'Les poissons sont petits.'])},
-      'struct': {4: _ex('My feet are big.', 'Mes pieds sont grands.', 'My', 'feet', 'are big'),
-                 9: _ex('My children are happy.', 'Mes enfants sont heureux.', 'My', 'children', 'are happy'),
-                 14: _ex('The leaves are red.', 'Les feuilles sont rouges.', 'The', 'leaves', 'are red'),
-                 19: _ex('The fish are small.', 'Les poissons sont petits.', 'The', 'fish', 'are small')},
-      'rep': {6: ('My feet are big.', 'Mes pieds sont grands.', '🦶'), 10: ('My children are happy.', 'Mes enfants sont heureux.', '🧒'),
-              16: ('The leaves are red.', 'Les feuilles sont rouges.', '🍁'), 21: ('The fish are small.', 'Les poissons sont petits.', '🐟'),
-              44: ('The leaves are red.', 'Les feuilles sont rouges.', '🍁'), 45: ('The fish are small.', 'Les poissons sont petits.', '🐟')}},
+ 12: {'forms': {2: (['These are books.', 'The cats are black.', 'My dogs are small.', 'Apples are red.'],
+                    ['Ce sont des livres, près de toi.', 'Les chats sont noirs.', 'Mes chiens sont petits.', 'Les pommes sont rouges (en général).']),
+                7: (['Those are buses.', 'The boxes are big.', 'My boxes are red.', 'Buses are big.'],
+                    ['Ce sont des autobus, là-bas.', 'Les boîtes sont grandes.', 'Mes boîtes sont rouges.', 'Les autobus sont grands (en général).']),
+                12: (['These are babies.', 'The strawberries are red.', 'My lorries are big.', 'Babies are small.'],
+                     ['Ce sont des bébés, près de toi.', 'Les fraises sont rouges.', 'Mes camions sont grands.', 'Les bébés sont petits (en général).'])},
+      'struct': {4: _ex('My dogs are small.', 'Mes chiens sont petits.', 'My', 'dogs', 'small'),
+                 9: _ex('The boxes are big.', 'Les boîtes sont grandes.', 'The', 'boxes', 'big'),
+                 14: _ex('Babies are small.', 'Les bébés sont petits (en général).', '', 'Babies', 'small')},
+      'rep': {6: ('My dogs are small.', 'Mes chiens sont petits.', '🐕'), 10: ('The boxes are big.', 'Les boîtes sont grandes.', '📦'),
+              11: ('Buses are big.', 'Les autobus sont grands.', '🚌'), 16: ('Babies are small.', 'Les bébés sont petits.', '👶'),
+              40: ('The strawberries are red.', 'Les fraises sont rouges.', '🍓'), 42: ('My dogs are small.', 'Mes chiens sont petits.', '🐕')},
+      'tips': {4: "Quand un nom passe au pluriel, on peut entendre « s » à la fin, comme dans **books** (livres).\nOu on peut entendre « z » à la fin, comme dans **dogs** (chiens).\nDans les deux mots, on écrit la lettre [[s::esse]] à la fin du nom.",
+               9: "Au pluriel, on entend une syllabe de plus, « iz », à la fin du mot.\nÉcoute la différence : **box** (boîte) au singulier devient **boxes** (boîtes) au pluriel.",
+               14: "N'oublie pas : pour les noms dont la lettre avant le [[y::i grec]] est une voyelle (a, e, i, o, u), on garde le [[y::i grec]] et on ajoute [[-s::esse]] à la fin du mot.\nPar exemple : **key** (clé) au singulier devient **keys** (clés) au pluriel."}},
+ 13: {'forms': {2: (['These are men.', 'The women are tall.', 'My feet are big.', 'Mice are small.'],
+                    ['Ce sont des hommes, près de toi.', 'Les femmes sont grandes.', 'Mes pieds sont grands.', 'Les souris sont petites (en général).']),
+                7: (['These are children.', 'The people are happy.', 'My children are happy.', 'Children are small.'],
+                    ['Ce sont des enfants, près de toi.', 'Les personnes sont heureuses.', 'Mes enfants sont heureux.', 'Les enfants sont petits (en général).']),
+                12: (['Those are wives.', 'The leaves are green.', 'My knives are big.', 'Wolves are big.'],
+                     ['Ce sont des épouses, là-bas.', 'Les feuilles sont vertes.', 'Mes couteaux sont grands.', 'Les loups sont grands (en général).']),
+                17: (['Those are sheep.', 'The fish are small.', 'My sheep are white.', 'Deer are big.'],
+                     ['Ce sont des moutons, là-bas.', 'Les poissons sont petits.', 'Mes moutons sont blancs.', 'Les cerfs sont grands (en général).'])},
+      'struct': {4: _ex('My feet are big.', 'Mes pieds sont grands.', 'My', 'feet', 'big'),
+                 9: _ex('The people are happy.', 'Les personnes sont heureuses.', 'The', 'people', 'happy'),
+                 14: _ex('The leaves are green.', 'Les feuilles sont vertes.', 'The', 'leaves', 'green'),
+                 19: _ex('Deer are big.', 'Les cerfs sont grands (en général).', '', 'Deer', 'big')},
+      'rep': {6: ('My feet are big.', 'Mes pieds sont grands.', '🦶'), 10: ('The people are happy.', 'Les personnes sont heureuses.', '👥'),
+              16: ('The leaves are green.', 'Les feuilles sont vertes.', '🍃'), 21: ('The fish are small.', 'Les poissons sont petits.', '🐟'),
+              44: ('The leaves are green.', 'Les feuilles sont vertes.', '🍃'), 45: ('The fish are small.', 'Les poissons sont petits.', '🐟')},
+      'tips': {4: "Écoute la différence : **woman** (femme) au singulier devient **women** (femmes) au pluriel.\nÀ l'écrit, la lettre qui change se trouve dans la deuxième syllabe : woman, women.\nÀ l'oral, c'est la première syllabe qui sonne autrement : on entend « wou » dans **woman**, et « wi » dans **women**.",
+               19: None}},
 }
-TIP_PL = ("Devant un nom au pluriel, on peut mettre **these** (ces-ci), **those** (ces, là-bas), **the** (les), ou **my** (mes)…\n"
-          "Quand on parle en général, on ne met rien : **Families are happy.** (Les familles sont heureuses.)\n"
-          "Attention : on ne met jamais **a** (un) ou **an** (une) devant un nom au pluriel.")
 
 
 def plural_structure(n, steps):
@@ -254,14 +264,32 @@ def plural_structure(n, steps):
         if i in cfg['struct']:
             c['formula'] = FORMULA_PL
             c['example'] = cfg['struct'][i]
-            if i == 4 and n == 12:
-                c['rules'] = [{'icon': '💡', 'text_fr': "Quand un nom passe au pluriel, on peut entendre « s » à la fin, comme dans **books** (livres).\nOu on peut entendre « z » à la fin, comme dans **dogs** (chiens).\nDans les deux mots, on écrit la lettre [[s::esse]] à la fin du nom.", 'examples_en': [], 'examples_fr': []}]
+        if i in cfg.get('tips', {}):
+            t = cfg['tips'][i]
+            c['rules'] = [{'icon': '💡', 'text_fr': t, 'examples_en': [], 'examples_fr': []}] if t else []
         if i in cfg['rep'] and st['type'] == 'repeat':
             en, fr, emo = cfg['rep'][i]
             c['audio_full'], c['audio_fr'] = en, fr
             c['media'] = {'emoji': emo * 3}
             if c.get('audio_intro'):
                 c['audio_intro'] = f"{fr} Dis la phrase en anglais."
+    if n == 13:
+        import json as _j
+        for st in steps:
+            st['c'] = _j.loads(_j.dumps(st['c'], ensure_ascii=False).replace("est incorrect pour « mouton ». Ce nom garde la forme **sheep** (mouton) au singulier.", "est incorrect pour « moutons ». Ce nom garde la même forme au pluriel : **sheep** (moutons)."))
+        for st in steps:
+            c = st['c']; t = c.get('title_fr') or ''
+            for r in c.get('rules', []) or []:
+                x = r.get('text_fr', '')
+                x = x.replace("Pour certains noms, on apprend le mot entier au pluriel.", "Pour certains noms, le mot change complètement : il faut apprendre par cœur le mot entier au pluriel.")
+                x = x.replace("Ce nom a un pluriel où une voyelle (a, e, i, o, u) change. Le a de **man** (homme) devient un e dans **men** (hommes).",
+                              "**Man** (homme) fait partie des noms où une voyelle change au pluriel : le a de **man** devient un e dans **men** (hommes).")
+                r['text_fr'] = x
+            if t.startswith('Attention : pluriel régulier ou pluriel spécial'):
+                c['audio_intro'] = "Attention : ne confonds pas le pluriel régulier et le pluriel spécial."
+                c['rules'][-1]['text_fr'] = ("Pour savoir s'il y en a un ou plusieurs, écoute le verbe **to be** (être) :\n"
+                    "- Au singulier, **is** (est) : il y en a un seul.\n- Au pluriel, **are** (sont) : il y en a plusieurs.\n"
+                    "Par exemple : **That is a sheep.** (C'est un mouton, là-bas.)\n**Those are sheep.** (Ce sont des moutons, là-bas.)")
     return steps
 
 
@@ -276,12 +304,34 @@ def apply(n, steps):
             m = st['c'].get('media') if st['type'] == 'repeat' else None
             if isinstance(m, dict) and m.get('emoji') and len(m['emoji']) <= 3:
                 m['emoji'] = m['emoji'] * 3
+        bold_qcm(steps)
         return steps
     steps = _apply0(n, steps)
+    bold_qcm(steps)
     if n in PL:
         plural_structure(n, steps)
     for st in steps:  # « bus » lu « bu » par la voix française
         for k in ('audio_fr', 'audio_intro', 'audio_target_fr', 'context_fr', 'title_fr'):
             if isinstance(st['c'].get(k), str):
                 st['c'][k] = st['c'][k].replace('des bus,', 'des autobus,').replace('des bus.', 'des autobus.')
+    return steps
+
+
+def bold_qcm(steps):
+    """Explications des QCM et des puzzles : chaque mot anglais (même faux) en gras, pour la voix anglaise (Raïssa 26/12)."""
+    for st in steps:
+        c = st['c']
+        words = set()
+        for o in (c.get('options') or []) + (c.get('distractors') or []) + (c.get('expected_tokens') or []):
+            for w in re.findall(r"[A-Za-z']+", o.get('text', '')):
+                if len(w) >= 3 and w.lower() not in FR_STOP | NAMES | FR_SAME and w.lower().rstrip('s') not in FR_SAME:
+                    words.add(w.lower())
+        if not words:
+            continue
+        ws = sorted(words, key=len, reverse=True)
+        for o in (c.get('options') or []) + (c.get('distractors') or []):
+            if o.get('explanation_fr'):
+                o['explanation_fr'] = _bold_words(o['explanation_fr'], ws)
+        if isinstance(c.get('explanation_fr'), str):
+            c['explanation_fr'] = _bold_words(c['explanation_fr'], ws)
     return steps
