@@ -109,6 +109,11 @@ def build(n):
         for r in c.get('rules', []) or []:
             if (att or r.get('icon') == '💡') and r.get('text_fr'):
                 r['text_fr'] = _trad2(r['text_fr'], 'v3_a1_' + TOPIC.get(n, ''))
+    # Bienvenue modèle du 26/12 (Raïssa) : pavés 1 à 3 réécrits
+    from bienvenue_v2 import B as _B2
+    if n in _B2 and steps and steps[0]['type'] == 'intro':
+        _r = steps[0]['c']['rules']
+        for _i, _t in enumerate(_B2[n]): _r[_i]['text_fr'] = _t
     from tok_sync import sync as _sync
     for st in steps: _sync(st['c'], st['type'])
     if fx and hasattr(fx, 'POST'):

@@ -124,3 +124,10 @@ Un seul point rouge = le cours ne part pas.
 - [ ] Lune : dessin `/img/lune.svg` (croissant blanc sur ciel de nuit) via `media.image`, pas d'émoji (Raïssa, 24/12).
 - [ ] Quand on remplace un mot dans un cours (25/12) : le changer PARTOUT dans le cours — phrase anglaise, traduction, morceaux du puzzle, mots à décortiquer et leur sens, explications, astuces, accords en français (le/la, un/une, il/elle, « du » et pas « de le »), et la lettre citée (« **oven** commence par une voyelle, o »). Contrôle automatique : `scripts/qc_cours.py` (MORCEAUX_PHRASE, QCM_PHRASE, LETTRE).
 - [ ] Si le nouveau mot casse la règle enseignée (ex. watch → read perd le « -es »), garder le verbe et changer seulement l'objet (watch TV → watch the birds).
+
+## L. Modèle « Bienvenue » (Raïssa, 26/12) — modèle de référence : `scripts/conv_chatgpt/bienvenue_v2.py`
+- [ ] Pavé 1 : dire directement ce qu'on apprend DANS CE COURS (pas un rappel général) ; la règle générale ; le nom scolaire (« En classe, on appelle ça… ») ; les exceptions annoncées et renvoyées au cours qui les traite (nom du cours entre « »).
+- [ ] Pavé 2 : « Il y a N formes : » puis une ligne par forme, nommée « Première forme… », « Deuxième forme… », « Troisième forme… »… ; pour chaque forme : quand on l'utilise (ex. « pour les noms qui finissent par… ») + « Par exemple : » sur sa propre ligne. Une seule forme → on le dit.
+- [ ] Pavé 3 : la structure, bloc par bloc (« le sujet, puis…, puis… ») ; chaque nom scolaire de la formule expliqué avec un exemple (**these** ou **those** = les ++démonstratifs++) ; une phrase d'exemple traduite.
+- [ ] Exemples de Bienvenue pris dans le cours (vocabulaire déjà appris), chaque mot anglais traduit.
+- [ ] Après un changement de mot par règle automatique (swim → walk, shout → talk…) : vérifier aussi la traduction française (« We did not walk » ≠ « Nous n'avons pas nagé »).

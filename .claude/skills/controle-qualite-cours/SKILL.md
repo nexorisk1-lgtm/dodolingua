@@ -259,3 +259,8 @@ répété en tête et avec la raison complète ; un losange par pavé dans Atten
 
 ## 21. Parcours « juste à temps » (24/12)
 Voir docs/CHECKLIST_QUALITE_COURS.md, section K : vocabulaire sur l'ordre du parcours consolidé, mot nouveau présenté avant d'être manipulé, mots anciens à retrouver, notion entendue avant d'être produite, cours validés ajustables (phrases et exercices) avec accord.
+
+## 22. Bienvenue (26/12) et cohérence (25/12)
+- Bienvenue : pavé 1 = ce qu'on apprend dans ce cours + règle générale + nom scolaire + exceptions renvoyées au bon cours ; pavé 2 = « Il y a N formes : » puis « Première forme… », « Deuxième forme… » (quand l'utiliser + exemple sur sa ligne) ; pavé 3 = structure bloc par bloc, noms scolaires expliqués avec exemple, phrase d'exemple traduite. Modèle : `scripts/conv_chatgpt/bienvenue_v2.py`.
+- Un mot remplacé l'est PARTOUT (puzzle, mots décortiqués et leur sens, explications, traduction, accords, lettre citée). `qc_cours.py` contrôle MORCEAUX_PHRASE, QCM_PHRASE, LETTRE, BIENVENUE_TRAD.
+- Passer `qc_cours.py` sur TOUS les cours 11 à 42 avant toute livraison.

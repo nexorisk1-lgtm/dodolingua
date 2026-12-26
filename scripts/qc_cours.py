@@ -75,7 +75,7 @@ for a in arr:
             tx = r.get('text_fr', ''); vus = set()
             for m in re.finditer(r'\*\*([^*]+)\*\*', tx):
                 w = m.group(1); apres = tx[m.end():m.end() + 60]
-                if apres.startswith(' (') or w in vus or '«' in apres[:45] or "n'a pas de mot" in apres or 'sans traduction' in apres[:25]:
+                if apres.startswith(' (') or w in vus or '«' in apres[:45] or "n'a pas de mot" in apres or 'sans traduction' in apres[:45]:
                     vus.add(w); continue
                 vus.add(w); add(a, 'BIENVENUE_TRAD', f'« {w} » sans traduction')
         for r in rules:

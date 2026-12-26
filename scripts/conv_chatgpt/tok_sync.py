@@ -5,7 +5,7 @@ W = {'drink': 'eat', 'drinks': 'eats', 'drinking': 'eating', 'watch': 'read', 'w
 M = {('eat', 'boire'): 'manger', ('eat', 'bois'): 'mange', ('eats', 'boit'): 'mange', ('eating', 'en train de boire'): 'en train de manger',
      ('reads', 'regarde'): 'lit', ('reading', 'en train de regarder'): 'en train de lire', ('read', 'regarder'): 'lire',
      ('an apple', 'du thé'): 'une pomme', ('an apple', 'thé'): 'une pomme', ('a book', 'la télé'): 'un livre'}
-FR = [(r"\btu mange\b", "tu manges")]
+FR = [(r"\btu mange\b", "tu manges"), (r"Nous n'avons pas nagé", "Nous n'avons pas marché"), (r"Tu ne cries pas", "Tu ne parles pas")]
 def _n(s): return re.sub(r"[^a-z' ]", "", (s or '').lower()).split()
 def sync(c, typ):
     key = 'expected_tokens' if typ == 'tap_build' else 'tokens' if typ == 'discover_text' else None
@@ -20,7 +20,11 @@ def sync(c, typ):
         for t in toks:
             m = t.get('meaning_fr')
             if m and (t['text'].strip('?.!,'), m) in M: t['meaning_fr'] = M[(t['text'].strip('?.!,'), m)]
-    for k in ('audio_fr', 'audio_target_fr', 'context_fr'):
-        if isinstance(c.get(k), str):
-            for a, b in FR: c[k] = re.sub(a, b, c[k])
+    def _fr(x):
+        if isinstance(x, dict): return {k: _fr(v) for k, v in x.items()}
+        if isinstance(x, list): return [_fr(v) for v in x]
+        if isinstance(x, str):
+            for a, b in FR: x = re.sub(a, b, x)
+        return x
+    c.update(_fr(c))
     return c
