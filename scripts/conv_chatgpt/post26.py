@@ -42,7 +42,7 @@ def _list_lines(t):
 
 def _voyelles(t):
     t = re.sub(r"\bune voyelle\b(?! \()", "une voyelle (a, e, i, o, u)", t, count=1)
-    t = re.sub(r"\bd'une consonne\b(?! \()", "d'une consonne (b, c, d, f, l…)", t, count=1)
+    t = re.sub(r"\b(d'une consonne|une consonne juste avant|juste devant est une consonne)\b(?! \()", r"\1 (toutes les lettres sauf a, e, i, o, u)", t, count=1)
     return t
 
 
@@ -127,8 +127,9 @@ def course12(steps):
         for r in c.get('rules', []) or []:
             x = r.get('text_fr', '')
             x = x.replace("**bus** (bus)", "**bus** (autobus)")
+            x = x.replace("Dans **family** (famille), le t avant", "Dans **family** (famille), le l avant")
             if x.startswith("Quand un nom se termine par un [[y::i grec]] précédé d'une consonne"):
-                x = ("Quand un nom se termine par un [[y::i grec]] précédé d'une consonne (b, c, d, f, l…), on remplace le [[y::i grec]] par [[-ies::i, e, esse]] au pluriel.\n"
+                x = ("Quand un nom se termine par un [[y::i grec]], avec une consonne juste avant (toutes les lettres sauf a, e, i, o, u), on remplace le [[y::i grec]] par [[-ies::i, e, esse]] au pluriel.\n"
                      "Par exemple, dans **baby** (bébé), la lettre juste avant le [[y::i grec]] est un b : c'est une consonne.\n"
                      "Dans **family** (famille), la lettre avant le [[y::i grec]] est un l : c'est aussi une consonne.\n"
                      "Avec la structure complète, ça donne :")
@@ -192,8 +193,15 @@ def course13(steps):
 
 
 def apply(n, steps):
+    for st in steps:
+        for r in st['c'].get('rules', []) or []:
+            if r.get('text_fr'):
+                r['text_fr'] = r['text_fr'].replace("la voyelle **a** (un, une)", "la voyelle a").replace("la consonne **d**", "la consonne d")
     if n == 12:
         course12(steps)
+        import json as _j
+        for st in steps:
+            st['c'] = _j.loads(_j.dumps(st['c'], ensure_ascii=False).replace("Dans **family** (famille), le t avant", "Dans **family** (famille), le l avant"))
     if n == 13:
         course13(steps)
     return generic(steps)
