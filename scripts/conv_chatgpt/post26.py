@@ -194,3 +194,81 @@ def apply(n, steps):
     if n == 13:
         course13(steps)
     return generic(steps)
+
+
+# ---- Structure du pluriel validée par Raïssa le 26/12 : petit mot devant le nom si besoin (ou rien), exemples variés ----
+FORMULA_PL = {"tokens": [{"text": "Petit mot devant le nom, si besoin", "color": "yellow"},
+                         {"text": "Nom au pluriel", "color": "green"},
+                         {"text": "Suite de la phrase", "color": "red"}], "separator": "+"}
+
+
+def _ex(en, fr, det, noun, rest):
+    toks = ([{"text": det, "color": "yellow"}] if det else []) + [{"text": noun, "color": "green"}, {"text": rest, "color": "red"}]
+    return {"en": en, "fr": fr, "tokens": toks}
+
+
+PL = {
+ 12: {'forms': {2: (['These are books.', 'My cats are small.'], ['Ce sont des livres, près de toi.', 'Mes chats sont petits.']),
+                7: (['The boxes are big.', 'Those buses are red.'], ['Les boîtes sont grandes.', 'Ces autobus, là-bas, sont rouges.']),
+                12: (['These are babies.', 'Families are happy.'], ['Ce sont des bébés, près de toi.', 'Les familles sont heureuses (en général).'])},
+      'struct': {4: _ex('My cats are small.', 'Mes chats sont petits.', 'My', 'cats', 'are small'),
+                 9: _ex('The boxes are big.', 'Les boîtes sont grandes.', 'The', 'boxes', 'are big'),
+                 14: _ex('Families are happy.', 'Les familles sont heureuses (en général).', '', 'Families', 'are happy')},
+      'rep': {6: ('My cats are small.', 'Mes chats sont petits.', '🐈'), 10: ('The boxes are big.', 'Les boîtes sont grandes.', '📦'),
+              11: ('Those buses are red.', 'Ces autobus, là-bas, sont rouges.', '🚌'), 16: ('Families are happy.', 'Les familles sont heureuses.', '👪'),
+              40: ('Families are happy.', 'Les familles sont heureuses.', '👪'), 42: ('My cats are small.', 'Mes chats sont petits.', '🐈')}},
+ 13: {'forms': {2: (['These are men.', 'My feet are big.'], ['Ce sont des hommes, près de toi.', 'Mes pieds sont grands.']),
+                7: (['Those are people.', 'My children are happy.'], ['Ce sont des personnes, là-bas.', 'Mes enfants sont heureux.']),
+                12: (['Those are wives.', 'The leaves are red.'], ['Ce sont des épouses, là-bas.', 'Les feuilles sont rouges.']),
+                17: (['Those are sheep.', 'The fish are small.'], ['Ce sont des moutons, là-bas.', 'Les poissons sont petits.'])},
+      'struct': {4: _ex('My feet are big.', 'Mes pieds sont grands.', 'My', 'feet', 'are big'),
+                 9: _ex('My children are happy.', 'Mes enfants sont heureux.', 'My', 'children', 'are happy'),
+                 14: _ex('The leaves are red.', 'Les feuilles sont rouges.', 'The', 'leaves', 'are red'),
+                 19: _ex('The fish are small.', 'Les poissons sont petits.', 'The', 'fish', 'are small')},
+      'rep': {6: ('My feet are big.', 'Mes pieds sont grands.', '🦶'), 10: ('My children are happy.', 'Mes enfants sont heureux.', '🧒'),
+              16: ('The leaves are red.', 'Les feuilles sont rouges.', '🍁'), 21: ('The fish are small.', 'Les poissons sont petits.', '🐟'),
+              44: ('The leaves are red.', 'Les feuilles sont rouges.', '🍁'), 45: ('The fish are small.', 'Les poissons sont petits.', '🐟')}},
+}
+TIP_PL = ("Devant un nom au pluriel, on peut mettre **these** (ces-ci), **those** (ces, là-bas), **the** (les), ou **my** (mes)…\n"
+          "Quand on parle en général, on ne met rien : **Families are happy.** (Les familles sont heureuses.)\n"
+          "Attention : on ne met jamais **a** (un) ou **an** (une) devant un nom au pluriel.")
+
+
+def plural_structure(n, steps):
+    cfg = PL[n]
+    for i, st in enumerate(steps, 1):
+        c = st['c']
+        if i in cfg['forms'] and c.get('rules'):
+            c['rules'][0]['examples_en'], c['rules'][0]['examples_fr'] = cfg['forms'][i]
+        if i in cfg['struct']:
+            c['formula'] = FORMULA_PL
+            c['example'] = cfg['struct'][i]
+            if i == 4 and n == 12 and not any(r.get('text_fr') == TIP_PL for r in c.get('rules', [])):
+                c.setdefault('rules', []).append({'icon': '💡', 'text_fr': TIP_PL, 'examples_en': [], 'examples_fr': []})
+        if i in cfg['rep'] and st['type'] == 'repeat':
+            en, fr, emo = cfg['rep'][i]
+            c['audio_full'], c['audio_fr'] = en, fr
+            c['media'] = {'emoji': emo * 3}
+            if c.get('audio_intro'):
+                c['audio_intro'] = f"{fr} Dis la phrase en anglais."
+    return steps
+
+
+_apply0 = apply
+
+
+def apply(n, steps):
+    if n == 11:  # cours validé : seulement les images au pluriel (accord de Raïssa, 26/12)
+        for st in steps:
+            m = st['c'].get('media') if st['type'] == 'repeat' else None
+            if isinstance(m, dict) and m.get('emoji') and len(m['emoji']) <= 3:
+                m['emoji'] = m['emoji'] * 3
+        return steps
+    steps = _apply0(n, steps)
+    if n in PL:
+        plural_structure(n, steps)
+    for st in steps:  # « bus » lu « bu » par la voix française
+        for k in ('audio_fr', 'audio_intro', 'audio_target_fr', 'context_fr', 'title_fr'):
+            if isinstance(st['c'].get(k), str):
+                st['c'][k] = st['c'][k].replace('des bus,', 'des autobus,').replace('des bus.', 'des autobus.')
+    return steps
