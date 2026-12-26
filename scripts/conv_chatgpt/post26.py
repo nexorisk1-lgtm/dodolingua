@@ -261,7 +261,9 @@ _apply0 = apply
 
 
 def apply(n, steps):
-    if n == 11:  # cours validé : seulement les images au pluriel (accord de Raïssa, 26/12)
+    if n == 11:  # cours validé : images au pluriel + tirets du Bienvenue (accord de Raïssa, 26/12)
+        r = steps[0]['c']['rules'][1]
+        r['text_fr'] = re.sub(r"(?m)^(?=(Première|Deuxième|Troisième|Quatrième) forme)", "- ", r['text_fr'])
         for st in steps:
             m = st['c'].get('media') if st['type'] == 'repeat' else None
             if isinstance(m, dict) and m.get('emoji') and len(m['emoji']) <= 3:
