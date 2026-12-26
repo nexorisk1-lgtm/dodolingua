@@ -48,6 +48,9 @@ def _voyelles(t):
 
 def generic(steps):
     form_i = 0
+    if steps and steps[0]['type'] == 'intro' and len(steps[0]['c'].get('rules', [])) > 1:
+        r = steps[0]['c']['rules'][1]
+        r['text_fr'] = re.sub(r"(?m)^(?=(Première|Deuxième|Troisième|Quatrième|Cinquième|Sixième|Septième|Huitième) (forme|façon))", "- ", r['text_fr'])
     vocab = set()
     for st in steps:
         for v in re.findall(r"\*\*([A-Za-z']+)\*\*", __import__('json').dumps(st['c'], ensure_ascii=False)):
@@ -197,7 +200,7 @@ def apply(n, steps):
 
 
 # ---- Structure du pluriel validée par Raïssa le 26/12 : petit mot devant le nom si besoin (ou rien), exemples variés ----
-FORMULA_PL = {"tokens": [{"text": "Petit mot devant le nom, si besoin", "color": "yellow"},
+FORMULA_PL = {"tokens": [{"text": "++Démonstratif++, ++article défini++, ou ++adjectif possessif++, si besoin", "color": "yellow"},
                          {"text": "Nom au pluriel", "color": "green"},
                          {"text": "Suite de la phrase", "color": "red"}], "separator": "+"}
 
@@ -243,8 +246,8 @@ def plural_structure(n, steps):
         if i in cfg['struct']:
             c['formula'] = FORMULA_PL
             c['example'] = cfg['struct'][i]
-            if i == 4 and n == 12 and not any(r.get('text_fr') == TIP_PL for r in c.get('rules', [])):
-                c.setdefault('rules', []).append({'icon': '💡', 'text_fr': TIP_PL, 'examples_en': [], 'examples_fr': []})
+            if i == 4 and n == 12:
+                c['rules'] = [{'icon': '💡', 'text_fr': "Quand un nom passe au pluriel, on peut entendre « s » à la fin, comme dans **books** (livres).\nOu on peut entendre « z » à la fin, comme dans **dogs** (chiens).\nDans les deux mots, on écrit la lettre [[s::esse]] à la fin du nom.", 'examples_en': [], 'examples_fr': []}]
         if i in cfg['rep'] and st['type'] == 'repeat':
             en, fr, emo = cfg['rep'][i]
             c['audio_full'], c['audio_fr'] = en, fr
