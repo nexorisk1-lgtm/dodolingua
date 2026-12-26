@@ -151,3 +151,4 @@ Un seul point rouge = le cours ne part pas.
 - [ ] (26/12) Structure d'une notion avec déterminant : 4 exemples par forme (démonstratif, article défini, adjectif possessif, rien). Pavé 3 du Bienvenue : la structure, sans exemples, puis l'astuce.
 - [ ] (26/12) Explications des QCM et des puzzles : tout mot anglais, même faux (**mans**, **tooths**, **leafs**), en gras pour la voix anglaise — contrôlé par `post26.bold_qcm` sur tous les cours.
 - [ ] (26/12) Astuce : seulement si elle apporte quelque chose (comment repérer, comment ne pas se tromper). Sinon, on l'enlève.
+- [ ] (26/12) Le cours sert son titre : « Parler de ses habitudes » montre le lien avec l'habitude (repère de temps), pas seulement la conjugaison. Les règles d'orthographe (-es, -ies) ne sont pas des « formes » : un écran Attention dans la forme concernée. Jamais de pavé « Verbes à retenir ».

@@ -88,6 +88,13 @@ def generic(steps):
                 if t.startswith('Pourquoi'):
                     ws = {w.lower() for w in words} | vocab
                     r['text_fr'] = _bold_words(t, sorted(ws, key=len, reverse=True))
+        # 5 ter. Écran Attention à blocs : losange seulement sur les titres de bloc
+        rr = c.get('rules', []) or []
+        if typ == 'intro' and title.startswith('Attention') and len(rr) > 2 and all(r.get('icon') == '🔹' for r in rr):
+            for r in rr:
+                x = r.get('text_fr', '')
+                if '.' in x or '**' in x or len(x) > 45:
+                    r['icon'] = ''
         # 5 bis. Majuscule au début de chaque pavé
         for r in c.get('rules', []) or []:
             x = r.get('text_fr') or ''
@@ -306,6 +313,8 @@ def apply(n, steps):
                 m['emoji'] = m['emoji'] * 3
         bold_qcm(steps)
         return steps
+    if n == 14:
+        steps = course14(steps)
     steps = _apply0(n, steps)
     bold_qcm(steps)
     if n in PL:
@@ -335,3 +344,58 @@ def bold_qcm(steps):
         if isinstance(c.get('explanation_fr'), str):
             c['explanation_fr'] = _bold_words(c['explanation_fr'], ws)
     return steps
+
+
+# ---- Cours 14 refait (Raïssa 26/12, validé avec ChatGPT) : parler de ses habitudes, 2 formes seulement ----
+def course14(steps):
+    def F(verb, verb_color='red'):
+        return {"tokens": [{"text": "Sujet", "color": "blue"}, {"text": verb, "color": verb_color},
+                           {"text": "Information, ou rien", "color": "green"}, {"text": "Repère de temps", "color": "yellow"}], "separator": "+"}
+    keep = []
+    for i, st in enumerate(steps, 1):
+        if i in (13, 14, 15, 16, 17, 18, 19, 20, 21, 24, 25):
+            continue
+        c = st['c']
+        if i == 2:
+            c['title_fr'] = "La base du verbe"
+            c['rules'] = [{'icon': '🟥', 'text_fr': "Avec **I** (je), **you** (tu ou vous), **we** (nous), et **they** (ils ou elles), on utilise la base du verbe.\n"
+                           "**To work**, c'est « travailler ». La base, c'est **work**, sans **to**.\n"
+                           "Pour dire « je travaille », on dit **I work.** (Je travaille.)\nAvec la structure complète, ça donne :",
+                           'examples_en': ['I work every day.', 'They eat an apple every morning.'],
+                           'examples_fr': ['Je travaille tous les jours.', 'Ils mangent une pomme tous les matins.']}]
+        if i == 4:
+            c['title_fr'] = "Structure : la base du verbe"
+            c['formula'] = F("Base du verbe")
+            c['rules'] = [{'icon': '💡', 'text_fr': "Pour repérer une habitude, demande-toi : est-ce que ça se répète ?\n"
+                           "Un repère de temps comme **every day** (tous les jours) ou **every morning** (tous les matins) le montre.", 'examples_en': [], 'examples_fr': []}]
+        if i == 7:
+            c['title_fr'] = "Le verbe avec [[-s::esse]]"
+            r0 = c['rules'][0]
+            r0['text_fr'] = ("Avec **he** (il), **she** (elle), et **it** (il ou elle, pour une chose ou un animal), on ajoute ++toujours++ [[-s::esse]] à la base du verbe.\n"
+                             "Par exemple : **work** (travailler) devient **works** (il travaille, elle travaille).\nAvec la structure complète, ça donne :")
+            r0['examples_en'] = ['She works every day.', 'He eats an apple every morning.']
+            r0['examples_fr'] = ['Elle travaille tous les jours.', 'Il mange une pomme tous les matins.']
+            c['rules'] = [r0]
+        if i == 9:
+            c['title_fr'] = "Structure : le verbe avec [[-s::esse]]"
+            c['formula'] = F("Verbe avec [[-s::esse]]")
+            c['rules'] = [{'icon': '💡', 'text_fr': "Un prénom prend la place de **he** (il) ou **she** (elle) : on ajoute aussi [[-s::esse]].\n"
+                           "Par exemple : **Emma works every day.** (Emma travaille tous les jours.)", 'examples_en': [], 'examples_fr': []}]
+        if i == 12:
+            c['title_fr'] = "Attention : les verbes en [[-es::e, esse]] et en [[-ies::i, e, esse]]"
+            c['audio_intro'] = "Attention : certains verbes prennent -es ou -ies avec he, she, it."
+            c['rules'] = [
+                {'icon': '⚠️', 'text_fr': "Avec **he** (il), **she** (elle), et **it** (il ou elle), certains verbes ne prennent pas seulement [[-s::esse]] :\n"
+                 "- Quand le verbe finit par [[ch::cé, hache]], [[sh::esse, hache]], [[s::esse]], [[x::ixe]], ou [[o::o]], on ajoute [[-es::e, esse]]. Par exemple : **watch** (regarder) devient **watches** (il regarde, elle regarde).\n"
+                 "- Quand le verbe finit par un [[y::i grec]], avec une consonne juste avant (toutes les lettres sauf a, e, i, o, u), on remplace le [[y::i grec]] par [[-ies::i, e, esse]]. Par exemple : **study** (étudier) devient **studies** (il étudie, elle étudie).",
+                 'examples_en': ['He watches the birds every evening.', 'She studies every day.'],
+                 'examples_fr': ['Il regarde les oiseaux tous les soirs.', 'Elle étudie tous les jours.']}]
+        if (c.get('title_fr') or '') == 'Récap' and st['type'] == 'intro':
+            c['audio_intro'] = "Voici les 2 formes pour parler de tes habitudes."
+            c['rules'] = [
+                {'icon': '🔹', 'text_fr': "Avec **I** (je), **you** (tu ou vous), **we** (nous), et **they** (ils ou elles) : la base du verbe.\nPar exemple : **I work every day.** (Je travaille tous les jours.)", 'examples_en': [], 'examples_fr': []},
+                {'icon': '🔹', 'text_fr': "Avec **he** (il), **she** (elle), et **it** (il ou elle) : la base du verbe avec [[-s::esse]].\nPar exemple : **She works every day.** (Elle travaille tous les jours.)", 'examples_en': [], 'examples_fr': []},
+                {'icon': '⚠️', 'text_fr': "Certains verbes prennent [[-es::e, esse]] ou [[-ies::i, e, esse]] : **watches** (il regarde, elle regarde), **studies** (il étudie, elle étudie).", 'examples_en': [], 'examples_fr': []},
+                {'icon': '💡', 'text_fr': "Un repère de temps comme **every day** (tous les jours) montre que c'est une habitude.", 'examples_en': [], 'examples_fr': []}]
+        keep.append(st)
+    return keep
